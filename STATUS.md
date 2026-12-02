@@ -16,7 +16,7 @@
 - メモ：このセッションのアプリ内ブラウザは GitHub・Amazon・Google がログアウトのまま（ログインはセッションごとに別）。ブラウザ作業が要るときはグループ社長に頼む。git push は資格情報マネージャーで通る。
 
 ## グループ社長への依頼（handoff）
-- [ ] Search Console 登録・sitemap 送信（`自立型AI\handoff\2026-12-02_ツール工房_完了報告.md` に依頼。済んだら末尾に「登録済み」と書いてもらう）
+- [x] Search Console 登録・sitemap 送信：グループ社長が完了（2026-12-02。7サイトと同じ Google アカウント、URL プレフィックス https://keisan-kobo.github.io/、HTMLファイルで確認、sitemap.xml 送信済み。直後の「取得できませんでした」は正常）
 - [ ] 導線の展開（`自立型AI\handoff\2026-12-02_ツール工房_導線のお願い.md`）
 
 ## 次にやること
