@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { STAGES, KITTEN_WEEKS, WEIGHT_MAX, energyNeed, foodGrams, mixedFeeding, treatLimit } from "./calc.js";
+import { STAGES, KITTEN_WEEKS, WEIGHT_MAX, WEIGHT_MIN, KITTEN_TABLE_MAX_KG, energyNeed, foodGrams, mixedFeeding, treatLimit } from "./calc.js";
 
 const form = $("#calc-form");
 
@@ -16,6 +16,9 @@ function update() {
   $("#kitten-field").style.display = stage === "kitten" ? "" : "none";
   const kg = num("kg");
   const cf = num("custom-factor");
+  const lossHint = stage === "loss"
+    ? "減量中は、獣医師が決めた目標（理想）体重で計算するのが一般的です。現在の体重のまま計算すると多めに出ます。体重の入れ方も獣医師に確認してください。"
+    : "";
   const need = energyNeed(kg, stage, { kittenWeeks: $("#kitten-weeks").value, customFactor: Number.isNaN(cf) ? "" : cf });
 
   if (!need.valid) {
@@ -24,19 +27,25 @@ function update() {
       "r-detail",
       kg > WEIGHT_MAX
         ? `体重は ${WEIGHT_MAX}kg 以下で入れてください。`
-        : "体重（kg）を入れてください（0 より大きい値）。係数を直接入れる場合は 0 より大きく 6 以下で。"
+        : `体重（kg）を ${WEIGHT_MIN}kg 以上で入れてください。`+"係数を直接入れる場合は 0 より大きく 6 以下で。"
     );
     setHTML("f-detail", "");
+    setHTML("stage-hint", lossHint ? escapeHTML(lossHint) : "");
     return;
   }
 
   const st = STAGES[stage];
   setText("r-main", range(need.kcal, need.kcalMax));
   let html = `<dl><dt>RER（安静時）</dt><dd>${kcal(need.rer)} kcal</dd><dt>係数</dt><dd>${fmt(need.factor, 2)}${need.factorMax !== need.factor ? `〜${fmt(need.factorMax, 2)}` : ""}（${escapeHTML(Number.isNaN(cf) ? st.label : "自分で入れた係数")}）</dd>`;
-  if (need.env) {
+  setHTML("stage-hint", lossHint ? escapeHTML(lossHint) : "");
+  if (stage === "kitten" && kg > KITTEN_TABLE_MAX_KG) {
+    html += `<dt>環境省の目安</dt><dd>表は ${KITTEN_TABLE_MAX_KG}kg までのため、この体重では出しません</dd>`;
+  } else if (need.env) {
     html += `<dt>環境省の目安</dt><dd>${range(need.env.min, need.env.max)} kcal（体重 × ${need.env.perKgMin}${need.env.perKgMax !== need.env.perKgMin ? `〜${need.env.perKgMax}` : ""} kcal/kg）</dd>`;
   }
-  html += `</dl><p class="note">資料によって数字に幅があります。猫には個体差があるので、体重と体型の変化を見ながら調整してください。</p>`;
+  html += `</dl>`;
+  if (stage === "kitten") html += `<p class="note">子猫は、計算方法によって数字が大きく違います（環境省の値との差が大きい）。体重を週1回ほど量り、獣医師に相談しながら量を決めてください。</p>`;
+  html += `<p class="note">資料によって数字に幅があります。猫には個体差があるので、体重と体型の変化を見ながら調整してください。</p>`;
   setHTML("r-detail", html);
 
   // フード量。目標は幅の下限側（代表値）を使う

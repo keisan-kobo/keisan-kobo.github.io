@@ -48,4 +48,5 @@ export const published = [
   "denkidai",
   "teiden-sonae",
   "solar-charge-time",
+  "cat-calorie",
 ];

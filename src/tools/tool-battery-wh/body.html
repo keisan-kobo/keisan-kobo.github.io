@@ -1,9 +1,10 @@
+<style>.items-table.bt tr{grid-template-columns:1fr 1fr}.items-table.bt td:nth-child(1){grid-column:1/-1}.items-table.bt td:last-child{align-self:end;justify-self:end}</style>
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>1. バッテリーを入れる（複数入れると比べられます）</legend>
 <p class="hint">電圧（V）と容量（Ah）は、バッテリー本体のラベルや公式の仕様表の値を入れます。18V 工具を2本使って 36V で動かす機種は、電圧 18、本数 2 と入れます。</p>
 <datalist id="volt-list"></datalist>
-<div class="table-wrap"><table class="items-table">
+<div class="table-wrap"><table class="items-table bt">
 <thead><tr><th>名前</th><th>V</th><th>Ah</th><th>本数</th><th>kg</th><th>分</th><th></th></tr></thead>
 <tbody id="items"></tbody>
 </table></div>

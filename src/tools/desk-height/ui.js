@@ -58,7 +58,7 @@ function update() {
   setHTML(
     "stand-detail",
     Number.isFinite(top)
-      ? `<dl><dt>立って使う天板の高さの目安</dt><dd>${cm(top)}（立ったときの肘の高さ）</dd></dl><p class="note">キーボードを打つとき、上腕と前腕の角度が 90度以上になる高さです。靴を履く場合は靴を履いた状態の肘の高さで測ってください。</p>`
+      ? `<dl><dt>立って使う天板の高さの目安</dt><dd>${cm(top)}（立ったときの肘の高さ）</dd></dl><p class="note">肘の高さなら、キーボードを打つときの上腕と前腕の角度は 90度になります（厚生労働省の解説では 90度以上が好ましい姿勢）。靴を履いて使うなら、靴を履いた状態で測ってください。</p>`
       : "立ったときの肘の高さ（床から、60〜150cm）を入れると表示されます。"
   );
 
@@ -73,3 +73,5 @@ function update() {
 }
 
 live(form, update);
+live($("#stand-form"), update);
+live($("#mon-form"), update);

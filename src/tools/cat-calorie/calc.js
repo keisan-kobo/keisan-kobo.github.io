@@ -6,6 +6,9 @@
 
 // 体重の受け付ける範囲（kg）。猫の一般的な範囲を超える値は入力ミスとして扱う。
 export const WEIGHT_MAX = 15;
+export const WEIGHT_MIN = 0.1; // 環境省の表は 0.8kg から。これ未満は入力ミスとして扱う
+// 環境省の子猫の表は体重 5.0kg まで（これを超えると表の外）
+export const KITTEN_TABLE_MAX_KG = 5;
 
 /**
  * ライフステージ。factor は代表値（資料の下限側）、factorMax は資料に書かれた幅の上限。
@@ -30,9 +33,9 @@ export const KITTEN_WEEKS = [
 // 間食（おやつ）の上限の目安：1日のカロリーの 10%（WSAVA の猫のおやつのガイド）
 export const TREAT_RATIO = 0.1;
 
-/** RER ＝ 70 × 体重^0.75。体重が空・0・負・上限超は NaN。 */
+/** RER ＝ 70 × 体重^0.75。体重が空・0・負・下限（0.1kg）未満・上限超は NaN。 */
 export function rer(kg) {
-  if (!(kg > 0) || !Number.isFinite(kg) || kg > WEIGHT_MAX) return NaN;
+  if (!(kg >= WEIGHT_MIN) || !Number.isFinite(kg) || kg > WEIGHT_MAX) return NaN;
   return round6(70 * Math.pow(kg, 0.75));
 }
 
