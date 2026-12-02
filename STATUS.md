@@ -25,7 +25,7 @@
 ## 第3弾（2026-12-02 着手。グループ社長経由で会長「できることをどんどん進めて」）
 - 追加10本：nas-raid / ups-runtime / transfer-time / power-strip / monitor-size / neko-age / exercise-calorie / pace-speed / iryouhi-koujo / torque-convert（理由は docs/plan.md）
 - 状態：**10本すべて検証合格・公開済み**（2026-12-02。sitemap 24件。検証の軽微な指摘は社長が修正し各 verify に「修正対応」を記録）
-- 完了報告：`自立型AI\handoff6-12-02_ツール工房_第3弾完了（20本・英語版企画）.md`（新ツールの導線先の表、Search Console 再送信の手順＝任意）
+- 完了報告：`自立型AI\handoff\2026-12-02_ツール工房_第3弾完了（20本・英語版企画）.md`（新ツールの導線先の表、Search Console 再送信の手順＝任意）
 - 英語版の企画書：docs/en-plan.md
 - 仕組みの追加：`OUT=out-x PREVIEW=slug,... node scripts/build.mjs` で未公開ツールを別フォルダーに確認ビルドできる（CI は従来どおり published のみ）。カテゴリ digital（パソコン・自宅サーバー）を追加
 
