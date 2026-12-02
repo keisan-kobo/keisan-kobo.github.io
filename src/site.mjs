@@ -17,6 +17,7 @@ export const categories = [
   { key: "power", name: "電気・ポータブル電源" },
   { key: "fab", name: "3Dプリント・ものづくり" },
   { key: "money", name: "税金・家計" },
+  { key: "digital", name: "パソコン・自宅サーバー" },
   { key: "life", name: "暮らし・健康・ペット" },
 ];
 

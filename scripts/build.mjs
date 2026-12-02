@@ -9,7 +9,10 @@ import { fileURLToPath } from "node:url";
 import { site, categories, groupSites, booth, published } from "../src/site.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const dist = path.join(root, "dist");
+// OUT=フォルダー名 で出力先を変えられる（社員が並行して確認ビルドするとき用）
+const dist = path.join(root, process.env.OUT || "dist");
+// PREVIEW=slug1,slug2（または all）で未公開ツールも確認用にビルドする。公開（CI）では使わない
+const preview = (process.env.PREVIEW || "").split(",").map((s) => s.trim()).filter(Boolean);
 const errors = [];
 const today = new Date().toISOString().slice(0, 10);
 fs.rmSync(dist, { recursive: true, force: true });
@@ -43,6 +46,10 @@ const tools = fs
   .filter((e) => e.isDirectory() && !e.name.startsWith("_"))
   .filter((e) => {
     if (published.includes(e.name)) return true;
+    if (preview.includes("all") || preview.includes(e.name)) {
+      console.log(`👀 ${e.name} は未公開だが PREVIEW でビルド`);
+      return true;
+    }
     console.log(`ℹ️ ${e.name} は未公開（src/site.mjs の published に無い）`);
     return false;
   })
