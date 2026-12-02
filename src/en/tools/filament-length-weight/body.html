@@ -1,0 +1,67 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Filament type</legend>
+<div class="field"><label>Diameter</label>
+<div class="choices" role="radiogroup" aria-label="Filament diameter">
+<label><input type="radio" name="dia" value="1.75" checked> 1.75 mm</label>
+<label><input type="radio" name="dia" value="2.85"> 2.85 mm (3 mm)</label>
+<label><input type="radio" name="dia" value="custom"> Other</label>
+</div>
+<div class="unit" id="dia-custom-wrap" style="display:none"><input type="number" id="dia-custom" inputmode="decimal" min="0" step="any" placeholder="e.g. 1.75" aria-label="Diameter in mm"><span>mm</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="mat">Material</label><select id="mat"></select></div>
+<div class="field"><label for="density">Density</label><div class="unit"><input type="number" id="density" inputmode="decimal" min="0" step="any" value="1.24"><span>g/cm³</span></div><span class="hint" id="mat-note">Picking a material fills in a typical density. If your spool or data sheet lists one, use that.</span></div>
+</div>
+<p class="small" id="gpm-line"></p>
+</fieldset>
+
+<fieldset>
+<legend>2. Length to weight</legend>
+<div class="field"><label for="len">Length</label><div class="unit"><input type="number" id="len" inputmode="decimal" min="0" step="any" value="10"><select id="len-unit" aria-label="Length unit"><option value="m">m</option><option value="ft">ft</option></select></div></div>
+<p style="font-size:1.2rem;margin:.4rem 0" id="r-weight" aria-live="polite">—</p>
+</fieldset>
+
+<fieldset>
+<legend>3. Weight to length</legend>
+<div class="field"><label for="wt">Weight</label><div class="unit"><input type="number" id="wt" inputmode="decimal" min="0" step="any" value="1000"><select id="wt-unit" aria-label="Weight unit"><option value="g">g</option><option value="oz">oz</option><option value="lb">lb</option></select></div><span class="hint">A 1 kg spool is 1000 g (about 2.2 lb). This unit is also used in section 4</span></div>
+<p style="font-size:1.2rem;margin:.4rem 0" id="r-length" aria-live="polite">—</p>
+</fieldset>
+
+<fieldset>
+<legend>4. What is left on a spool</legend>
+<div class="row2">
+<div class="field"><label for="gross">Spool with filament</label><div class="unit"><input type="number" id="gross" inputmode="decimal" min="0" step="any" placeholder="e.g. 640"><span class="wt-label">g</span></div><span class="hint">Weigh it on a kitchen or postal scale</span></div>
+<div class="field"><label for="spool">Empty spool</label><div class="unit"><input type="number" id="spool" inputmode="decimal" min="0" step="any" placeholder="e.g. 200"><span class="wt-label">g</span></div><span class="hint">Blank counts as 0 (if you weighed the filament alone)</span></div>
+</div>
+<p style="font-size:1.2rem;margin:.4rem 0" id="r-remain" aria-live="polite">—</p>
+</fieldset>
+</form>
+
+<h2>Length of a 1 kg spool</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Material</th><th class="num">Density</th><th class="num">1.75 mm</th><th class="num">2.85 mm</th></tr></thead>
+<tbody id="spool-table"></tbody>
+</table></div>
+<p class="small">Net filament weight, spool not included. Lengths use the typical densities in this tool and are estimates. Some 750 g or 2 kg spools are common too: scale the figures in proportion.</p>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Length to weight</strong>: take the length your slicer says a print will use and see what it weighs.</li>
+<li><strong>Weight to length</strong>: handy for "how many meters are on my 1 kg spool?"</li>
+<li><strong>What is left</strong>: weigh the spool, subtract the empty spool, and the rest is filament. Compare that length with what the next print needs.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Cross-section (cm²) = π x (diameter / 2)², with diameter in cm (mm / 10)<br>Weight per meter (g/m) = density (g/cm³) x cross-section (cm²) x 100<br>Weight (g) = weight per meter x length (m)<br>Length (m) = weight (g) / weight per meter<br>1 ft = 0.3048 m, 1 lb = 453.59 g, 1 oz = 28.35 g</div>
+<p>Example: 1.75 mm PLA at 1.24 g/cm³ has a cross-section of about 0.02405 cm², so 1 m weighs 1.24 x 0.02405 x 100, or about 2.98 g. A 1 kg spool is then about 335 m (1,100 ft). At 2.85 mm the cross-section is about 2.65 times larger, so 1 m weighs about 7.9 g and 1 kg is about 126 m.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Density changes with brand, color and grade. The values here are typical figures from maker data sheets, so treat them as estimates. Glass- or carbon-fiber filled materials can be denser or lighter than the base plastic. If you know your product's density, enter it.</li>
+<li>Real filament diameter has a tolerance, often around 0.02 to 0.05 mm. A 1% error in diameter changes length by about 2%.</li>
+<li>Empty spool weight differs by brand and batch. For the best remaining-length estimate, weigh a used-up spool of the same product.</li>
+<li>Slicers usually count supports and purge material in the length they report, but not all do the same. Leave some margin when deciding if a spool is enough.</li>
+</ul>
+</div>

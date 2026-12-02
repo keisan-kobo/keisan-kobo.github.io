@@ -1,0 +1,30 @@
+{
+  "ja": "3d-print-cost",
+  "title": "3D Print Cost Calculator: Filament, Electricity and Printer Wear",
+  "h1": "3D Print Cost Calculator",
+  "short": "3D print cost",
+  "cardText": "Filament, electricity, failed prints and printer depreciation in one estimate per part",
+  "description": "Estimate what one 3D print costs: filament, electricity, failed-print allowance, printer depreciation and wear parts. Optional selling price with fees and margin. Free, runs in your browser, nothing is sent anywhere.",
+  "lead": "Enter the spool price, the grams your slicer reports and the print time. You get filament and electricity cost per part, plus optional printer depreciation, a failure allowance and a selling price. These are estimates.",
+  "category": "fab",
+  "order": 1,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "PLA filament, 1 kg spool", "q": "PLA filament 1.75mm 1kg" },
+    { "label": "PETG filament, 1 kg spool", "q": "PETG filament 1.75mm 1kg" },
+    { "label": "Filament dryers", "q": "filament dryer" },
+    { "label": "Plug-in watt meters (measure real printer draw)", "q": "kill a watt electricity usage monitor" }
+  ],
+  "related": ["filament-length-weight", "power-station-runtime", "mah-to-wh", "solar-charge-time"],
+  "faq": [
+    { "q": "Can I enter the grams from my slicer as is?", "a": "Yes. Use the filament weight your slicer shows for one part. It normally includes supports and brim, but what is counted varies by slicer, so check the breakdown if it matters. If you print several parts on one plate, divide the total by the number of parts." },
+    { "q": "How many watts should I enter for my printer?", "a": "It varies by model, material and bed temperature. Spec sheets usually list the maximum power, and the average over a whole print is lower. For a real number, plug the printer into a watt meter and read the kWh used over one print. The default of 120 W is only a placeholder." },
+    { "q": "Where does the default electricity price come from?", "a": "The default is $0.18 per kWh, rounded from the U.S. average residential price of 18.17 cents per kWh for September 2026 in the EIA Electric Power Monthly (preliminary figure). Your rate depends on your state and plan, so replace it with the rate on your bill." },
+    { "q": "What failure rate should I use?", "a": "There is no standard value. Something like 0 to 5% suits a well-tuned printer and a familiar material. Use 10% or more for new materials or fussy models. The calculator divides the cost by (1 minus the rate), so 5% adds about 5.3%." }
+  ],
+  "sources": [
+    { "name": "U.S. EIA, Electric Power Monthly, Table 5.6.A (average price of electricity to ultimate customers)", "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a", "note": "residential average, 18.17 cents/kWh for September 2026 (preliminary)" },
+    { "name": "U.S. EIA FAQ: How much electricity does an American home use?", "url": "https://www.eia.gov/tools/faqs/faq.php?id=97", "note": "background on household electricity use in kWh" }
+  ]
+}

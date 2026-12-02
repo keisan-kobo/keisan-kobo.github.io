@@ -1,0 +1,60 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Direction</legend>
+<div class="choices">
+<label><input type="radio" name="mode" value="mah" checked> mAh to Wh</label>
+<label><input type="radio" name="mode" value="wh"> Wh to mAh</label>
+</div>
+</fieldset>
+<div class="row2">
+<div class="field"><label for="val" id="val-label">Capacity (mAh)</label><div class="unit"><input type="number" id="val" inputmode="decimal" min="0" step="any" value="10000"><span id="val-unit">mAh</span></div></div>
+<div class="field"><label for="volt">Battery voltage</label><div class="unit"><input type="number" id="volt" inputmode="decimal" min="0.1" step="any" value="3.7"><span>V</span></div><span class="hint">3.7 V is typical for a power bank. Use the voltage on the label if there is one.</span></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Result</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">Wh</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>Can I take it on a plane?</h2>
+<div class="result" aria-live="polite">
+<p class="big" style="font-size:1.4em"><span id="f-label">—</span></p>
+<div id="f-detail"></div>
+</div>
+<ul>
+<li><strong>100 Wh or less</strong>: allowed in the cabin. The FAA sets no quantity limit for personal-use batteries, though airlines may.</li>
+<li><strong>101 to 160 Wh</strong>: needs airline approval. Up to two spares per person, carry-on only.</li>
+<li><strong>Over 160 Wh</strong>: not allowed on passenger aircraft.</li>
+<li>Spare batteries and power banks are <strong>carry-on only</strong>. Protect the terminals from short circuits (tape, a case or a pouch).</li>
+</ul>
+<p class="small">Exactly 100 Wh and exactly 160 Wh count as the lower group.</p>
+
+<h2>Quick reference</h2>
+<div class="table-wrap"><table>
+<thead><tr><th class="num">Rated capacity</th><th class="num">Wh (<span id="q-volt">3.7</span> V)</th><th>Airline limit group</th></tr></thead>
+<tbody id="quick"></tbody>
+</table></div>
+<p class="small">Calculated with the voltage entered above. Check the Wh printed on your actual product.</p>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Wh (watt-hours)</strong> is the amount of energy the battery holds. mAh only becomes energy once you know the voltage, so compare batteries in Wh.</li>
+<li>A power bank's mAh rating is normally measured at the internal cell voltage (about 3.7 V), not the 5 V of the USB port. Using 5 V gives a number that is too high.</li>
+<li>If the battery has a Wh rating printed on it, use that. This calculator is for when it only shows mAh.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Wh = mAh x V / 1,000<br>mAh = Wh x 1,000 / V</div>
+<p>Example: 10,000 mAh at 3.7 V is 10,000 x 3.7 / 1,000 = 37 Wh. A 27,000 mAh pack at 3.7 V is 99.9 Wh, just under 100 Wh. The FAA gives the same rule: multiply volts by amp-hours to get watt-hours.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>These limits come from the FAA's PackSafe guidance (see Sources). <strong>Airlines can be stricter</strong>: some cap the number of power banks, or ban using or charging them in flight. Check your airline before you fly.</li>
+<li>Flying a Japanese airline or within Japan? Japan's transport ministry has added its own rules on power banks (for example, how many you can carry and charging them on board). Check with your airline; the <a href="/tools/mah-wh/">Japanese version</a> of this tool summarizes them.</li>
+<li>Voltage varies (3.6 V, 3.7 V, 3.85 V). If your battery is near 100 Wh or 160 Wh, rely on the printed Wh rating, not this calculation.</li>
+<li>This is an estimate. Whether a battery is accepted is decided by airline staff and security screening.</li>
+</ul>
+</div>

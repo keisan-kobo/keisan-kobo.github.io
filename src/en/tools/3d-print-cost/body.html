@@ -1,0 +1,74 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Filament</legend>
+<div class="row2">
+<div class="field"><label for="price">Spool price</label><div class="unit"><span>$</span><input type="number" id="price" inputmode="decimal" min="0" step="any" value="20"></div><span class="hint">$20 is only a rough placeholder. Use what you paid</span></div>
+<div class="field"><label for="spool">Spool weight</label><div class="unit"><input type="number" id="spool" inputmode="decimal" min="0" step="any" value="1000"><span>g</span></div><span class="hint">Most spools are 1 kg (1000 g). Check the label</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="used">Filament used per part</label><div class="unit"><input type="number" id="used" inputmode="decimal" min="0" step="any" value="45"><span>g</span></div><span class="hint">The weight your slicer shows, supports and brim included</span></div>
+<div class="field"><label for="loss">Failed-print allowance</label><div class="unit"><input type="number" id="loss" inputmode="decimal" min="0" max="90" step="any" value="5"><span>%</span></div><span class="hint">Share of prints you expect to scrap. 0 is fine</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Print time and electricity</legend>
+<div class="row2">
+<div class="field"><label for="hh">Print time per part</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="3" aria-label="Hours"><span>h</span><input type="number" id="mm" inputmode="numeric" min="0" step="any" value="30" aria-label="Minutes"><span>min</span></div><span class="hint">The slicer's estimate</span></div>
+<div class="field"><label for="watts">Average printer power</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="120"><span>W</span></div><span class="hint">Spec sheets list peak power; the average is lower. A watt meter gives the real figure</span></div>
+</div>
+<div class="field"><label for="tariff">Electricity price</label><div class="unit"><span>$</span><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="0.18"><span>per kWh</span></div><span class="hint">Default: U.S. average residential price, 18.17 cents/kWh for September 2026 (EIA), rounded. Use the rate on your bill</span></div>
+</fieldset>
+
+<fieldset>
+<legend>3. Optional: printer wear, parts and packaging</legend>
+<div class="row2">
+<div class="field"><label for="mprice">Printer price</label><div class="unit"><span>$</span><input type="number" id="mprice" inputmode="decimal" min="0" step="any" placeholder="e.g. 400"></div></div>
+<div class="field"><label for="mlife">Expected printer life</label><div class="unit"><input type="number" id="mlife" inputmode="decimal" min="0" step="any" placeholder="e.g. 3000"><span>hours</span></div><span class="hint">Enter this along with the price</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="consum">Nozzles and wear parts</label><div class="unit"><span>$</span><input type="number" id="consum" inputmode="decimal" min="0" step="any" placeholder="e.g. 0.05"><span>per hour</span></div><span class="hint">Part price divided by hours until replacement</span></div>
+<div class="field"><label for="pack">Packaging per part</label><div class="unit"><span>$</span><input type="number" id="pack" inputmode="decimal" min="0" step="any" placeholder="e.g. 0.50"></div></div>
+</div>
+<div class="field"><label for="qty">Quantity</label><div class="unit"><input type="number" id="qty" inputmode="numeric" min="1" step="1" value="1"><span>parts</span></div><span class="hint">Grams and time above are for one part. A total is shown if you enter more than 1</span></div>
+</fieldset>
+
+<fieldset>
+<legend>4. Optional: selling price</legend>
+<div class="row2">
+<div class="field"><label for="margin">Target margin</label><div class="unit"><input type="number" id="margin" inputmode="decimal" min="0" max="99" step="any" placeholder="e.g. 30"><span>%</span></div><span class="hint">Profit as a share of the selling price. Leave blank to skip</span></div>
+<div class="field"><label for="fee">Marketplace fee</label><div class="unit"><input type="number" id="fee" inputmode="decimal" min="0" max="99" step="any" placeholder="e.g. 10"><span>%</span></div><span class="hint">Check the fee on your selling platform. A price appears once a margin is entered</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated cost per part</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+<div id="r-price"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Filament</strong>: grams used times the price per gram. For most parts this is the biggest line.</li>
+<li><strong>Electricity, depreciation and wear parts</strong>: these scale with print time, so long prints carry a larger share of non-filament cost.</li>
+<li><strong>Failed-print allowance</strong>: the cost of scrapped prints, spread across the parts that come out good.</li>
+<li><strong>Selling price</strong>: a price that covers the cost, the marketplace fee and your target margin. It does not include your labor for cleanup, photos or shipping.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Price per gram = spool price / spool weight (g)<br>Filament = grams used x price per gram<br>Electricity = watts x hours / 1,000 x price per kWh<br>Depreciation = printer price / expected life (h) x print hours<br>Wear parts = $ per hour x print hours<br>Cost per part = (filament + electricity + depreciation + wear parts) / (1 - failure rate) + packaging<br>Selling price = cost per part / (1 - fee rate - margin)</div>
+<p>Example: a $20, 1,000 g spool is $0.02 per gram, so 45 g of filament is $0.90. At 120 W for 3.5 hours the printer uses 0.42 kWh, which is about $0.08 at $0.18 per kWh. With a 5% failure allowance, ($0.90 + $0.08) / 0.95 is about $1.03. On a small part, filament costs far more than electricity.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Printer power swings between heat-up and steady printing. The default of 120 W is only a placeholder. If it matters to you, measure one print with a plug-in watt meter.</li>
+<li>Electricity rates vary by state, utility and plan, and some have time-of-use pricing. The default is a national average, not your rate.</li>
+<li>The spool price default is a rough planning figure. Prices differ by brand, material and sale.</li>
+<li>Depreciation here is a way to spread the printer's price over its use. It is not a tax depreciation schedule.</li>
+<li>The selling price leaves out your time for post-processing, photos and shipping, plus marketplace fixed fees and sales tax. Add them to "Packaging per part" if you want them counted.</li>
+<li>Resin printing uses the same logic, but also budget for isopropyl alcohol, gloves and other consumables.</li>
+</ul>
+</div>

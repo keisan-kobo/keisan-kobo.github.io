@@ -1,0 +1,65 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Solar panels</legend>
+<div class="row2">
+<div class="field"><label for="rated">Rated power per panel</label><div class="unit"><input type="number" id="rated" inputmode="decimal" min="1" step="any" value="200"><span>W</span></div><span class="hint">The "max power" on the spec sheet, such as 100 W or 200 W</span></div>
+<div class="field"><label for="count">Number of panels</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="1"><span>panels</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. Conditions</legend>
+<div class="row2">
+<div class="field"><label for="loss">System efficiency (after heat, wiring and conversion losses)</label><div class="unit"><input type="number" id="loss" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">80% (0.8) is a common planning figure</span></div>
+<div class="field"><label for="weather">Weather</label><select id="weather"></select></div>
+</div>
+<div class="field"><label for="orient">Panel angle</label><select id="orient"></select></div>
+<p class="small" id="coef-note"></p>
+</fieldset>
+<fieldset>
+<legend>3. Power station to charge</legend>
+<div class="row2">
+<div class="field"><label for="cap">Capacity</label><div class="unit"><input type="number" id="cap" inputmode="decimal" min="1" step="any" value="1000"><span>Wh</span></div></div>
+<div class="field"><label for="limit">Max solar input (optional)</label><div class="unit"><input type="number" id="limit" inputmode="decimal" min="1" step="any" placeholder="blank = no limit"><span>W</span></div><span class="hint">From the station's specs or manual</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="from">Charge now</label><div class="unit"><input type="number" id="from" inputmode="decimal" min="0" max="100" step="any" value="0"><span>%</span></div></div>
+<div class="field"><label for="to">Charge to</label><div class="unit"><input type="number" id="to" inputmode="decimal" min="0" max="100" step="any" value="100"><span>%</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>4. Daily output (optional)</legend>
+<div class="row2">
+<div class="field"><label for="psh">Peak sun hours</label><div class="unit"><input type="number" id="psh" inputmode="decimal" min="0.1" step="any" value="4"><span>h/day</span></div><span class="hint">Hours of full-strength sun per day, already averaged over clouds. The weather setting above is not applied to daily output, so lower this number for a cloudy stretch.</span></div>
+<div class="field"><label for="psh-pick">Rough guide by region</label><select id="psh-pick" aria-label="Pick a regional peak sun hours example"></select></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated hours of strong sun needed for the charge</p>
+<p class="big"><span id="r-hours">—</span> <small>hours</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Hours of strong sun</strong>: the time it takes if the panels keep making the power shown, as in the middle of a sunny day. Mornings and evenings are weaker, so on the clock it takes longer.</li>
+<li><strong>Power into the station</strong>: panel output after the station's solar input limit is applied. Output above the limit is not used for charging.</li>
+<li><strong>Days to charge</strong>: the energy to add divided by the estimated daily output. Cloudy days stretch it out.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Panel output (W) = rated W x panels x factor<br>Factor = system efficiency x weather x angle<br>Power into station (W) = lesser of panel output and the station's solar input limit<br>Charge hours = energy to add (Wh) / power into station (W)<br>Daily output (Wh) = power into station (W) x peak sun hours<br>(The weather share is not applied to daily output, because peak sun hours already include cloud.)</div>
+<p>Example: one 200 W panel, 80% system efficiency, sunny, well aimed, gives 200 x 0.8 = 160 W. Charging 1,000 Wh from empty takes 1,000 / 160 = 6.25 hours of strong sun. If the station accepts only 100 W of solar input, it takes 10 hours.</p>
+<p>The 0.8 factor is a commonly used planning figure, not a fixed standard, so you can change it. BLUETTI also says poor orientation can lose 20 to 40%, and cloudy skies leave roughly 10 to 30% of full-sun output. The region guide for peak sun hours is rounded from published ranges (the Southwest above 6, Texas and Florida about 4.5 to 5.5, the Pacific Northwest and Great Lakes under 4). It is not an official table; the values are on the low side of PVWatts annual averages for south-facing panels tilted near your latitude. For an exact figure at your address, use NLR's PVWatts calculator (NLR is the former NREL).</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Output swings with weather, season, time of day, panel angle, temperature and shade. Treat every number here as an <strong>estimate</strong>. Manufacturers' charge times are for test conditions.</li>
+<li>Each power station has its own limits on solar input watts, voltage and current. Check the manual and use a compatible panel and cable. The same goes for wiring several panels in series or parallel.</li>
+<li>Losses inside the station when charging its battery can be extra. For more margin, enter a lower system efficiency.</li>
+<li>Cloudy and rainy days cut output a lot. Winter sun is weaker than the yearly averages shown. Shorten the peak sun hours to plan for it.</li>
+<li>Panels get hot outdoors. Follow the maker's instructions for weatherproofing and setup.</li>
+</ul>
+</div>

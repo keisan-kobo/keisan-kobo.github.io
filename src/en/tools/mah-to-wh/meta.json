@@ -1,0 +1,28 @@
+{
+  "ja": "mah-wh",
+  "title": "mAh to Wh Calculator + Airline Power Bank Limit Check (100Wh / 160Wh)",
+  "h1": "mAh to Wh Calculator and Carry-On Check",
+  "short": "mAh to Wh",
+  "cardText": "Convert mAh to Wh and see where a power bank falls against the 100 Wh and 160 Wh airline limits",
+  "description": "Convert mAh to Wh (and back) for power banks and batteries, and see which airline limit it falls under: 100 Wh, 160 Wh or over. Free, runs in your browser.",
+  "lead": "Enter the capacity and voltage printed on your battery. You get Wh, plus where it falls against the 100 Wh and 160 Wh limits used for flying. These are estimates; the label and your airline have the final say.",
+  "category": "power",
+  "order": 2,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "Power banks, 20,000 mAh", "q": "power bank 20000mAh" },
+    { "label": "Power banks, 10,000 mAh", "q": "power bank 10000mAh" }
+  ],
+  "related": ["power-station-runtime", "solar-charge-time"],
+  "faq": [
+    { "q": "How do I convert mAh to Wh?", "a": "Multiply mAh by the battery voltage and divide by 1,000. A 10,000 mAh power bank at 3.7 V is 10,000 x 3.7 / 1,000 = 37 Wh. Use the voltage printed on the battery if it shows one." },
+    { "q": "Which voltage should I use for a power bank?", "a": "Use the cell voltage, usually 3.6 to 3.85 V (3.7 V is the common default). The 5 V on the USB port is the output voltage, not the battery's. Using 5 V overstates Wh by about a third." },
+    { "q": "What is the airline limit for power banks?", "a": "The FAA says spare lithium-ion batteries and power banks must be in carry-on bags. Up to 100 Wh is allowed; 101 to 160 Wh needs airline approval, with up to two spares per person; above 160 Wh is not allowed. Many airlines set stricter limits, so check yours." }
+  ],
+  "sources": [
+    { "name": "FAA PackSafe: Lithium Batteries", "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries", "note": "100 Wh limit, 101-160 Wh with airline approval (two spares), spares in carry-on only, airlines may be stricter" },
+    { "name": "FAA PackSafe: Airline Passengers and Batteries", "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries", "note": "0-100 Wh allowed, 101-160 Wh needs air carrier approval, over 160 Wh forbidden" },
+    { "name": "TSA: Power Banks", "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks", "note": "spare batteries are not allowed in checked baggage" }
+  ]
+}
