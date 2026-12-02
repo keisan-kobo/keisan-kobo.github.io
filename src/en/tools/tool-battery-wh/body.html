@@ -1,0 +1,66 @@
+<style>.items-table.bt tr{grid-template-columns:1fr 1fr}.items-table.bt td:nth-child(1){grid-column:1/-1}.items-table.bt td:last-child{align-self:end;justify-self:end}</style>
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Enter your batteries (add more to compare)</legend>
+<p class="hint">Use the nominal voltage and the Ah from the label or the maker's spec sheet. "20V MAX" packs are 18 V nominal. For two packs used together, enter the pack's own voltage and set Packs to 2.</p>
+<datalist id="volt-list"></datalist>
+<div class="table-wrap"><table class="items-table bt">
+<thead><tr><th>Name</th><th>V</th><th>Ah</th><th>Packs</th><th>lb</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-blank" class="sub">+ Add a battery</button></p>
+<p class="hint">Weight is optional and gives Wh per pound. The starting rows are examples, not specific products.</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">First battery's energy</p>
+<p class="big"><span id="r-main">—</span> <small>Wh</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>Compare batteries</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Battery</th><th class="num">Energy</th><th class="num">Largest = 100%</th><th class="num">Per pound</th><th>Airline limit group (one pack)</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table></div>
+<p class="small">The airline group looks at one pack, using the FAA's 100 Wh and 160 Wh limits. To check a pack from its mAh rating, use the <a href="/en/tools/mah-to-wh/">mAh to Wh calculator</a>.</p>
+
+<h2>Charging from a power station</h2>
+<form class="calc" autocomplete="off" id="p-form">
+<div class="row2">
+<div class="field"><label for="times">Full charges (empty to full)</label><div class="unit"><input type="number" id="times" inputmode="decimal" min="0" step="any" value="1"><span>times</span></div></div>
+<div class="field"><label for="eff">Overall efficiency</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="85"><span>%</span></div><span class="hint">An assumed planning figure for AC output plus charger losses. Real losses vary; lower it if you want a safer margin.</span></div>
+</div>
+<div class="field"><label for="cap">Power station capacity (optional)</label><div class="unit"><input type="number" id="cap" inputmode="decimal" min="0" step="any" value="500"><span>Wh</span></div></div>
+</form>
+<div class="result" aria-live="polite"><div id="p-detail"></div></div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Wh (watt-hours)</strong> is the energy a battery holds. Ah alone only compares packs at the same voltage. Wh lets you compare an 18 V 5.0 Ah pack with a 54 V 2.0 Ah pack on the same scale.</li>
+<li><strong>Per pound</strong> shows how much energy a pack carries for its weight. It is a rough guide to how a pack will feel on the tool.</li>
+<li><strong>Airline limit group</strong> is a quick check of one pack against the 100 Wh and 160 Wh limits. See Notes.</li>
+</ul>
+
+<h2>What "20V MAX" and "60V MAX" mean</h2>
+<ul>
+<li><strong>DeWalt 20V MAX</strong>: a footnote on DeWalt's 20V MAX XR page says the maximum initial battery voltage, measured without a workload, is 20 volts and the nominal voltage is 18. For Wh, use 18 V.</li>
+<li><strong>DeWalt FLEXVOLT (60V MAX, 120V MAX)</strong>: The footnote on DeWalt's FLEXVOLT 6Ah battery page gives maximum initial voltages of 20, 60 and 120 volts, with nominal voltages of 18, 54 and 108.</li>
+<li><strong>Milwaukee M18</strong>: Milwaukee lists these packs as 18 volts, for example the M18 REDLITHIUM XC 5.0 as 18 V and 5.0 Ah. That works out to 90 Wh.</li>
+</ul>
+<p>Other brands label voltage their own way and are not covered here. Use the nominal voltage on the label or spec sheet when there is one.</p>
+
+<h2>How it works</h2>
+<div class="formula">Energy (Wh) = nominal volts x amp-hours x packs<br>Wh per pound = energy (Wh) / weight (lb)<br>Taken from a power station (Wh) = energy (Wh) x charges / efficiency</div>
+<p>Example: a 20V MAX 5.0 Ah pack is 18 x 5 = 90 Wh. One full charge from a power station at 85% efficiency takes about 90 / 0.85 = 106 Wh from its rated capacity. A 500 Wh station would give roughly 500 x 0.85 / 90 = 4.7 full charges.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Wh is the energy a pack is rated to hold. How long a tool runs depends on the tool's power draw, the job, temperature and the age of the pack.</li>
+<li><strong>Flying with tool batteries:</strong> the FAA says spare lithium-ion batteries go in carry-on bags only. 100 Wh or less is allowed, 101 to 160 Wh needs airline approval (up to two spares), and over 160 Wh is not allowed. An 18 V pack of 5.0 Ah is 90 Wh; 6.0 Ah is 108 Wh. Airlines can be stricter, and the battery's printed Wh rating is what counts. See the <a href="/en/tools/mah-to-wh/">mAh to Wh calculator</a> for more on airline limits.</li>
+<li>Same voltage does not mean same fit. Packs from different brands or platforms usually do not fit each other's tools or chargers. Check the maker's compatibility information.</li>
+<li>The 85% efficiency is an assumption for planning, not a measurement of any charger and power station pair. Charging also makes heat, so use the charger the maker specifies.</li>
+</ul>
+</div>

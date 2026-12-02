@@ -1,0 +1,64 @@
+{
+  "ja": "ups-runtime",
+  "title": "UPS Runtime Calculator: How Long Will My Battery Backup Last?",
+  "h1": "UPS Runtime Calculator",
+  "short": "UPS runtime",
+  "cardText": "Estimate how many minutes a UPS will run your PC, router or NAS, with an overload warning",
+  "description": "Estimate UPS battery backup runtime from battery capacity (Wh, or volts and amp-hours) and your total load in watts. Converts VA and power factor to watts and warns if the load is too high. Free, runs in your browser.",
+  "lead": "Enter the battery capacity and the total watts you plug in, and you get an estimated runtime. It also checks that your load is within the UPS watt rating. These are estimates; the manufacturer's runtime chart is more accurate.",
+  "category": "digital",
+  "order": 2,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    {
+      "label": "UPS battery backup, 1500VA",
+      "q": "UPS battery backup 1500VA"
+    },
+    {
+      "label": "UPS for NAS and home network",
+      "q": "UPS battery backup NAS"
+    },
+    {
+      "label": "Plug-in watt meter",
+      "q": "kill a watt electricity usage monitor"
+    }
+  ],
+  "related": [
+    "power-station-runtime",
+    "transfer-time",
+    "mah-to-wh",
+    "tool-battery-wh"
+  ],
+  "faq": [
+    {
+      "q": "Can a 1000 VA UPS power 1000 watts?",
+      "a": "Usually not. Watts = VA x power factor, and many consumer UPS units have a power factor well below 1. For example, On some consumer units the watt rating is well below the VA figure, so check both. The watt rating on the spec sheet is the limit that matters."
+    },
+    {
+      "q": "Why is my real UPS runtime different from the calculation?",
+      "a": "This tool uses a simple formula: battery Wh x usable share x efficiency / load. Real runtime also depends on how heavy the load is, battery age and charge, and temperature. The runtime chart or tool from the manufacturer is the most accurate for a specific model."
+    },
+    {
+      "q": "How much load should I put on a UPS?",
+      "a": "CyberPower suggests keeping the load at 80% or less of the UPS capacity, which means multiplying your total watts by 1.25 to find the minimum UPS size. A lighter load also gives a longer runtime."
+    }
+  ],
+  "sources": [
+    {
+      "name": "APC by Schneider Electric: VA vs. watts, what's the difference anyway?",
+      "url": "https://blog.se.com/infrastructure-and-grid/power-management-metering-monitoring-power-quality/2015/02/20/watts-vs-va-whats-difference-anyway/",
+      "note": "watts to VA ratio is the power factor; VA is always equal to or larger than watts for computer equipment"
+    },
+    {
+      "name": "CyberPower: Runtime Recommendations",
+      "url": "https://www.cyberpowersystems.com/blog/runtime-recommendations/",
+      "note": "keep load at 80% or less of UPS capacity (load x 1.25); use the manufacturer's runtime tool"
+    },
+    {
+      "name": "CyberPower: UPS runtime tool",
+      "url": "https://www.cyberpowersystems.com/tools/runtimes/",
+      "note": "model-specific runtime estimates, more accurate than this formula"
+    }
+  ]
+}

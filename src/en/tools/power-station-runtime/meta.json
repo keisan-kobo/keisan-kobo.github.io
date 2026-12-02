@@ -11,18 +11,47 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "Portable power stations around 1,000 Wh", "q": "portable power station 1000Wh" },
-    { "label": "Portable power stations around 500 Wh", "q": "portable power station 500Wh" },
-    { "label": "Plug-in watt meters (measure real appliance draw)", "q": "kill a watt electricity usage monitor" }
+    {
+      "label": "Portable power stations around 1,000 Wh",
+      "q": "portable power station 1000Wh"
+    },
+    {
+      "label": "Portable power stations around 500 Wh",
+      "q": "portable power station 500Wh"
+    },
+    {
+      "label": "Plug-in watt meters (measure real appliance draw)",
+      "q": "kill a watt electricity usage monitor"
+    }
   ],
-  "related": [],
+  "related": [
+    "ups-runtime",
+    "tool-battery-wh"
+  ],
   "faq": [
-    { "q": "What is the difference between Wh and W?", "a": "Watt-hours (Wh) is how much energy the battery holds. Watts (W) is how much power it can deliver at one moment. Too little capacity and it runs out early; too little output and the appliance won't run at all. Check both." },
-    { "q": "Why divide by 85% instead of using the full rated capacity?", "a": "Running AC appliances means converting the battery's DC power to AC, which loses some energy, and the station uses a little itself. Anker and EcoFlow both use 85% in their runtime examples, and 80 to 85% is a common planning range. Using only USB or DC ports usually loses less." },
-    { "q": "What wattage should I enter for a refrigerator?", "a": "A fridge cycles on and off, so use its average draw. Take the yearly kWh on the EnergyGuide label, divide by 8,760 and multiply by 1,000. For example, 400 kWh a year is about 46 W on average. The compressor draws far more when it starts, so leave headroom in the output rating." }
+    {
+      "q": "What is the difference between Wh and W?",
+      "a": "Watt-hours (Wh) is how much energy the battery holds. Watts (W) is how much power it can deliver at one moment. Too little capacity and it runs out early; too little output and the appliance won't run at all. Check both."
+    },
+    {
+      "q": "Why divide by 85% instead of using the full rated capacity?",
+      "a": "Running AC appliances means converting the battery's DC power to AC, which loses some energy, and the station uses a little itself. Anker and EcoFlow both use 85% in their runtime examples, and 80 to 85% is a common planning range. Using only USB or DC ports usually loses less."
+    },
+    {
+      "q": "What wattage should I enter for a refrigerator?",
+      "a": "A fridge cycles on and off, so use its average draw. Take the yearly kWh on the EnergyGuide label, divide by 8,760 and multiply by 1,000. For example, 400 kWh a year is about 46 W on average. The compressor draws far more when it starts, so leave headroom in the output rating."
+    }
   ],
   "sources": [
-    { "name": "Anker SOLIX: Portable Power Station Calculator", "url": "https://www.ankersolix.com/ca/blogs/portable-power-station/portable-power-station-calculator", "note": "runtime formula with an 85% efficiency factor" },
-    { "name": "EcoFlow: How Long Will a 3000-Watt Solar Generator Run?", "url": "https://www.ecoflow.com/us/blog/how-long-will-a-3000-watt-solar-generator-run", "note": "runtime = capacity x inverter efficiency / load; 0.85 as a conservative figure" }
+    {
+      "name": "Anker SOLIX: Portable Power Station Calculator",
+      "url": "https://www.ankersolix.com/ca/blogs/portable-power-station/portable-power-station-calculator",
+      "note": "runtime formula with an 85% efficiency factor"
+    },
+    {
+      "name": "EcoFlow: How Long Will a 3000-Watt Solar Generator Run?",
+      "url": "https://www.ecoflow.com/us/blog/how-long-will-a-3000-watt-solar-generator-run",
+      "note": "runtime = capacity x inverter efficiency / load; 0.85 as a conservative figure"
+    }
   ]
 }

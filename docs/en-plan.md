@@ -61,3 +61,13 @@
 ## 実施状況（2026-12-02）
 - グループ社長の指示（Amazon.com 登録を待たずに商品リンクなしで公開）により、最初の5本を `/en/` で公開した：power-station-runtime / mah-to-wh / solar-charge-time / 3d-print-cost / filament-length-weight（すべて検証合格、`docs/verify/en-*.md`）。
 - Amazon の差し込み：`src/site.mjs` の `siteEn.amazonTag` に米国のトラッキングIDを入れて push するだけで、各ページの amazon.com 検索リンク（各 meta.json の `amazon`）・開示文・About/Privacy の該当節が出る。
+
+## 英語 第2弾（2026-12-02 着手、計10本へ）
+グループ社長の指示：国ごとの制度が絡むもの（電気代・医療費控除・電源タップの定格など）は避け、単位換算・電力・DIY を優先。
+| slug | 元ツール | 狙う検索（英語） |
+|---|---|---|
+| ups-runtime | ups-runtime | UPS runtime calculator / how long will my UPS last |
+| transfer-time | transfer-time | file transfer time calculator / download time calculator |
+| monitor-size | monitor-size | monitor size calculator / 27 inch monitor dimensions |
+| torque-converter | torque-convert | torque converter ft-lb to Nm / in-lbs to Nm |
+| tool-battery-wh | tool-battery-wh | 20V 5Ah battery Wh / power tool battery watt hours（20V MAX＝公称18V の説明で差別化） |

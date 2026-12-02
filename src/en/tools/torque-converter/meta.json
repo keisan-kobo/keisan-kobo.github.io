@@ -1,0 +1,39 @@
+{
+  "ja": "torque-convert",
+  "title": "Torque Converter: N·m, ft-lb, in-lb, kgf·cm (Impact Driver Specs)",
+  "h1": "Torque Unit Converter (N·m, ft-lb, in-lb, kgf·cm)",
+  "short": "Torque converter",
+  "cardText": "Convert between N·m, N·cm, kgf·m, kgf·cm, lbf·ft and lbf·in, and line up tool specs side by side",
+  "description": "Free torque converter for N·m, N·cm, kgf·m, kgf·cm, lbf·ft (ft-lb) and lbf·in (in-lb). Is 1,800 in-lbs the same as 203 N·m? Compare impact driver and wrench specs in one table. Runs in your browser.",
+  "lead": "Enter a torque and a unit and get every other unit at once. You can also line up specs from different catalogs, such as in-lbs on one tool and N·m on another, in a single table.",
+  "category": "fab",
+  "order": 19,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "Preset torque wrenches", "q": "torque wrench 1/2 inch drive" },
+    { "label": "Cordless impact drivers, 18V/20V", "q": "cordless impact driver 20V" }
+  ],
+  "related": ["tool-battery-wh", "power-station-runtime"],
+  "faq": [
+    {
+      "q": "How many N·m is 1,800 in-lbs?",
+      "a": "1 lbf·in is about 0.11298 N·m, so 1,800 in-lbs is about 203.4 N·m. Divide by 12 to get ft-lbs: 1,800 in-lbs is 150 ft-lbs."
+    },
+    {
+      "q": "Are ft-lb, lb-ft and lbf·ft the same thing?",
+      "a": "In everyday tool use, yes. All of them mean one pound-force acting on a one-foot lever arm. Strictly, some engineers write lbf·ft for torque and ft·lbf for work (energy), but tool catalogs and torque wrenches use them interchangeably. The same goes for in-lb and lbf·in. One lbf·ft is 12 lbf·in."
+    },
+    {
+      "q": "Is the 9.80665 factor for kgf exact?",
+      "a": "Yes. NIST lists 9.80665 N·m per kgf·m as exact because it comes from the definition of standard gravity. The pound-force factors are rounded values: NIST gives 1.355818 N·m per lbf·ft and 0.1129848 N·m per lbf·in. This tool uses more digits internally and shows 6 significant digits."
+    }
+  ],
+  "sources": [
+    {
+      "name": "NIST SP 811, Appendix B.8: Conversion factors for torque",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "note": "kgf·m to N·m is 9.80665 (exact); lbf·ft to N·m is 1.355818; lbf·in to N·m is 0.1129848"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "ja": "tool-battery-wh",
+  "title": "Power Tool Battery Ah to Wh Calculator (20V MAX, 60V MAX, M18)",
+  "h1": "Power Tool Battery Ah to Wh Calculator",
+  "short": "Tool battery Ah to Wh",
+  "cardText": "Turn volts and amp-hours into Wh, compare packs side by side, and check the 100 Wh airline limit",
+  "description": "Convert power tool battery Ah to Wh (Wh = V x Ah). Is a 20V MAX 5.0Ah battery 90 Wh or 100 Wh? Compare packs, see Wh per pound, and check the 100 Wh and 160 Wh airline limits. Free, runs in your browser.",
+  "lead": "Enter volts and amp-hours to get watt-hours, and line up several batteries to compare them on the same scale. Use the nominal voltage, not the bigger number on the box. These are estimates; the battery label has the final say.",
+  "category": "power",
+  "order": 6,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "20V MAX 5.0Ah batteries", "q": "20V MAX 5.0Ah battery" },
+    { "label": "18V 6.0Ah tool batteries", "q": "18V 6.0Ah battery power tool" },
+    { "label": "Portable power stations, 500Wh class", "q": "portable power station 500Wh" }
+  ],
+  "related": ["mah-to-wh", "power-station-runtime", "torque-converter"],
+  "faq": [
+    {
+      "q": "How many Wh is a 20V MAX 5.0Ah battery?",
+      "a": "About 90 Wh. DeWalt's product pages say the 20-volt figure is the maximum initial voltage measured without a load and give the nominal voltage as 18. Energy is nominal volts times amp-hours, so 18 x 5.0 = 90 Wh. Using 20 V would give 100 Wh, which overstates it."
+    },
+    {
+      "q": "What does 60V MAX or 120V MAX mean for Wh?",
+      "a": "The footnote on DeWalt's FLEXVOLT 6Ah battery page lists maximum initial voltages of 20, 60 and 120 volts with nominal voltages of 18, 54 and 108. Use the nominal figure with the Ah that goes with it on the label. FLEXVOLT packs are sold as 20V/60V MAX, so check the label or spec sheet for the Ah that goes with the voltage you use."
+    },
+    {
+      "q": "Can I bring a tool battery on a plane?",
+      "a": "The FAA says spare lithium-ion batteries must go in carry-on bags, not checked bags. Up to 100 Wh is allowed, 101 to 160 Wh needs airline approval (up to two spares), and over 160 Wh is not allowed. A 6.0 Ah pack at 18 V is 108 Wh, so it needs approval. Airlines can be stricter, so check yours."
+    }
+  ],
+  "sources": [
+    {
+      "name": "DeWalt: 20V MAX XR platform",
+      "url": "https://www.dewalt.com/en-us/products/systems/cordless-platforms/20v/xr",
+      "note": "footnote: maximum initial battery voltage (measured without a workload) is 20 volts; nominal voltage is 18"
+    },
+    {
+      "name": "DeWalt: 20V/60V MAX FLEXVOLT 6Ah Battery (DCB606)",
+      "url": "https://www.dewalt.com/en-us/product/dcb606/20v60v-max-flexvolt-6ah-battery",
+      "note": "footnote: maximum initial voltage is 20, 60 and 120 volts; nominal voltage is 18, 54 and 108"
+    },
+    {
+      "name": "Milwaukee: M18 REDLITHIUM XC 5.0 battery pack (48-11-1850)",
+      "url": "https://www.milwaukeetool.com/products/details/m18-redlithium-xc-5-0-extended-capacity-battery-pack/48-11-1850",
+      "note": "listed as an 18-volt, 5.0 Ah pack"
+    },
+    {
+      "name": "FAA PackSafe: Lithium Batteries",
+      "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
+      "note": "spares in carry-on only; 100 Wh limit; 101-160 Wh with airline approval; airlines may be stricter"
+    },
+    {
+      "name": "Anker SOLIX: Portable Power Station Calculator",
+      "url": "https://www.ankersolix.com/ca/blogs/portable-power-station/portable-power-station-calculator",
+      "note": "runtime formula with an 85% efficiency factor (basis for the default efficiency)"
+    }
+  ]
+}

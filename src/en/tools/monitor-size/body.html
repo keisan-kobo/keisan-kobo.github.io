@@ -1,0 +1,52 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Screen size</legend>
+<div class="row2">
+<div class="field"><label for="diag">Diagonal</label><div class="unit"><input type="number" id="diag" inputmode="decimal" min="1" step="any" value="27"></div></div>
+<div class="field"><label for="unit">Unit</label><select id="unit"><option value="inch" selected>inches</option><option value="cm">cm</option></select></div>
+</div>
+<div class="field"><label for="aspect">Aspect ratio (width : height)</label><select id="aspect"></select><span class="hint">If the spec sheet lists the screen's width and height, use those instead.</span></div>
+</fieldset>
+<fieldset>
+<legend>2. Resolution (for pixel density)</legend>
+<div class="row2">
+<div class="field"><label for="resw">Horizontal pixels</label><div class="unit"><input type="number" id="resw" inputmode="numeric" min="1" step="1" value="2560"><span>px</span></div></div>
+<div class="field"><label for="resh">Vertical pixels</label><div class="unit"><input type="number" id="resh" inputmode="numeric" min="1" step="1" value="1440"><span>px</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Screen width x height (inches)</p>
+<p class="big"><span id="r-main">—</span> <small>in</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Width x height</strong> is the size of the picture area. Use it to check desk depth, or whether two monitors fit side by side. The whole monitor is wider, because of the bezel.</li>
+<li><strong>Pixel density (PPI)</strong> is pixels per inch. A higher number means finer detail and a smaller pixel pitch.</li>
+<li><strong>Viewing distance:</strong> OSHA's computer workstation guidance says the preferred distance is 20 to 40 inches (50 to 100 cm) from your eyes to the screen, and notes that text may need to be larger on a smaller monitor. It is a general guide, not a rule, and it does not give a distance for each screen size.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">1 inch = 2.54 cm<br>Width = diagonal x a / sqrt(a<sup>2</sup> + b<sup>2</sup>)&nbsp;&nbsp; Height = diagonal x b / sqrt(a<sup>2</sup> + b<sup>2</sup>)<br>PPI = sqrt(horizontal pixels<sup>2</sup> + vertical pixels<sup>2</sup>) / diagonal (inches)</div>
+<p>Example: a 27-inch 16:9 monitor. sqrt(16<sup>2</sup> + 9<sup>2</sup>) is about 18.36, so the width is 27 x 16 / 18.36, about 23.5 in (59.8 cm), and the height is about 13.2 in (33.6 cm). At 2560 x 1440, sqrt(2560<sup>2</sup> + 1440<sup>2</sup>) is about 2,937 pixels along the diagonal; divided by 27 that is about 109 PPI.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Diagonal (16:9)</th><th class="num">Width in</th><th class="num">Height in</th><th class="num">Width cm</th><th class="num">Height cm</th></tr></thead>
+<tbody>
+<tr><td>24 in</td><td class="num">20.9</td><td class="num">11.8</td><td class="num">53.1</td><td class="num">29.9</td></tr>
+<tr><td>27 in</td><td class="num">23.5</td><td class="num">13.2</td><td class="num">59.8</td><td class="num">33.6</td></tr>
+<tr><td>32 in</td><td class="num">27.9</td><td class="num">15.7</td><td class="num">70.8</td><td class="num">39.8</td></tr>
+</tbody>
+</table></div>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li><strong>This is the visible screen only.</strong> It does not include the bezel or the stand. Check the "product dimensions" on the spec sheet before you buy a desk, mount or monitor arm.</li>
+<li>Products sold as "21:9" or "32:9" often have a slightly different true ratio (for example, 2560 x 1080). Use the resolution's ratio option, or the spec sheet.</li>
+<li>The advertised size is a rounded marketing number and can differ a little from the true diagonal. On a curved monitor, the stated size may follow the curve.</li>
+<li>Pixel density assumes square pixels.</li>
+</ul>
+</div>

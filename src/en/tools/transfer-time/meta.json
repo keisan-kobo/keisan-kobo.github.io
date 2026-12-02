@@ -1,0 +1,58 @@
+{
+  "ja": "transfer-time",
+  "title": "File Transfer & Download Time Calculator (MB, GB, Mbps, Gbps)",
+  "h1": "File Transfer and Download Time Calculator",
+  "short": "Transfer time",
+  "cardText": "How long will a file take? Enter size and speed (Mbps or Gbps); also works backward to the speed you need",
+  "description": "Estimate how long a download or file transfer will take from file size (MB, GB, TB, MiB, GiB, TiB) and connection speed (Mbps, Gbps). Explains bits vs. bytes and works backward to the speed you need. Free, runs in your browser.",
+  "lead": "Enter the file size and your connection speed to get an estimated transfer time. You can also work backward: how fast a connection do you need to finish in a set time? These are estimates; real speeds are usually lower than the rated speed.",
+  "category": "digital",
+  "order": 3,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    {
+      "label": "Cat6a Ethernet cable",
+      "q": "Cat6a ethernet cable"
+    },
+    {
+      "label": "2.5GbE network switch",
+      "q": "2.5GbE network switch"
+    },
+    {
+      "label": "1TB portable SSD",
+      "q": "portable SSD 1TB"
+    }
+  ],
+  "related": [
+    "ups-runtime",
+    "monitor-size",
+    "mah-to-wh"
+  ],
+  "faq": [
+    {
+      "q": "How long does a 1 GB file take on a 1 Gbps connection?",
+      "a": "1 GB is 8 gigabits, so at the full rated speed it takes 8 seconds. In practice speeds are lower. At 60% of rated speed it is about 13 seconds."
+    },
+    {
+      "q": "Why is my 1 Gbps connection not downloading at 125 MB/s?",
+      "a": "1 Gbps divided by 8 is 125 MB/s, but that is the upper limit. Internet plans are usually sold as \"up to\" a speed, and real speeds fall with congestion, Wi-Fi, your router and cables, and how fast the server on the other end can send."
+    },
+    {
+      "q": "What is the difference between GB and GiB?",
+      "a": "GB means 1,000,000,000 bytes (decimal). GiB means 2^30 = 1,073,741,824 bytes (binary), about 7% more. NIST recommends the binary names (kibi, mebi, gibi) for powers of two. This tool lets you pick either one."
+    }
+  ],
+  "sources": [
+    {
+      "name": "NIST: Prefixes for binary multiples",
+      "url": "https://physics.nist.gov/cuu/Units/binary.html",
+      "note": "kibi, mebi, gibi = powers of 1,024; 1 kbit = 1,000 bits"
+    },
+    {
+      "name": "NIST: SI prefixes",
+      "url": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+      "note": "decimal prefixes (kilo, mega, giga) are powers of 1,000"
+    }
+  ]
+}

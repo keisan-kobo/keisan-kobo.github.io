@@ -1,0 +1,65 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. File size</legend>
+<div class="row2">
+<div class="field"><label for="size">Size</label><input type="number" id="size" inputmode="decimal" min="0" step="any" value="100"></div>
+<div class="field"><label for="size-unit">Unit</label><select id="size-unit"></select></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. Connection speed</legend>
+<div class="row2">
+<div class="field"><label for="speed">Rated speed</label><input type="number" id="speed" inputmode="decimal" min="0" step="any" value="1"></div>
+<div class="field"><label for="speed-unit">Unit</label><select id="speed-unit"></select></div>
+</div>
+<div class="field"><label for="eff">Real-world speed as a share of rated speed</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="60"><span>%</span></div>
+<span class="hint">How much of the rated speed you actually get. 60% is a cautious placeholder; it varies a lot with your network, devices, Wi-Fi and the server on the other end.</span></div>
+<div class="field"><label for="preset">Pick a rough starting point</label><select id="preset">
+<option value="">Choose to fill in the percentage above</option>
+<option value="90">Wired home network (NAS, local) ... 90%</option>
+<option value="60">Internet, wired ... 60%</option>
+<option value="40">Internet, over Wi-Fi ... 40%</option>
+<option value="100">Best case (rated speed) ... 100%</option>
+</select><span class="hint">All of these are rough placeholders, not measurements.</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated transfer time</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>What speed do I need to finish in a set time?</h2>
+<form id="r-form" class="calc" autocomplete="off">
+<div class="row2">
+<div class="field"><label for="hh">Hours</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="0"><span>h</span></div></div>
+<div class="field"><label for="mm">Minutes</label><div class="unit"><input type="number" id="mm" inputmode="numeric" min="0" step="1" value="10"><span>min</span></div></div>
+</div>
+<p class="hint">Uses the file size and real-world share from above.</p>
+</form>
+<div class="result" aria-live="polite"><div id="rev-detail"></div></div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Best case</strong> is the time if you got the full rated speed. It will not be faster than this.</li>
+<li><strong>The estimate with a real-world share</strong> is closer to what you will see. Falling short of the advertised speed is common because of congestion, your router, cables, Wi-Fi and the server you download from.</li>
+<li><strong>MB/s</strong> is the number most download windows and file managers show, so you can compare it with what you see.</li>
+</ul>
+
+<h2>Bits vs. bytes</h2>
+<p>Connection speeds in Mbps and Gbps are <strong>megabits</strong> and <strong>gigabits</strong> per second. File sizes in MB and GB are <strong>megabytes</strong> and <strong>gigabytes</strong>. There are <strong>8 bits in a byte</strong>, so a 1 Gbps (1,000 Mbps) connection tops out at 125 MB per second. A 1 GB file does not take 1 second on a gigabit line; it takes about 8 seconds at best.</p>
+
+<h2>How it works</h2>
+<div class="formula">Time (sec) = file size (bytes) x 8 / (speed (bits per sec) x real-world share)<br>Speed needed (Mbps) = file size (bytes) x 8 / seconds / real-world share / 1,000,000</div>
+<p>Example: 100 GB over a 1 Gbps link at 60%: 100 x 10<sup>9</sup> x 8 / (10<sup>9</sup> x 0.6) is about 1,333 seconds, or roughly 22 minutes. At 100% it would be 800 seconds, about 13 minutes.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>MB, GB and TB are decimal (powers of 1,000). MiB, GiB and TiB are binary (powers of 1,024), as defined by NIST and the IEC. Some operating systems label binary sizes as "GB", so check which one you have. This tool calculates with the unit you pick.</li>
+<li>Internet speeds are usually advertised as "up to" a maximum, not a guaranteed rate. Your real speed depends on your plan, network and the other end of the connection.</li>
+<li>Many small files take longer than one big file of the same total size, because each file adds overhead. This tool is an estimate for one large file.</li>
+<li>If your drive, NAS or computer is slower than the connection, it sets the limit instead.</li>
+</ul>
+</div>

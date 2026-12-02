@@ -1,0 +1,52 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Torque to convert</legend>
+<div class="row2">
+<div class="field"><label for="value">Torque</label><input type="number" id="value" inputmode="decimal" min="0" step="any" value="1800"></div>
+<div class="field"><label for="unit">Unit</label><select id="unit"></select></div>
+</div>
+<p class="hint">US cordless tool specs are often in in-lbs (for example 1,800 in-lbs on an impact driver) or ft-lbs. Metric catalogs use N·m. Older documents sometimes use kgf·cm.</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">Result</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit">N·m</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>Compare specs from different catalogs</h2>
+<p>Put torque values on the same scale to see which is bigger. Enter a name, a value and a unit. The starting rows are made-up examples, not real products.</p>
+<form id="cmp-form" class="calc" autocomplete="off">
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>Name</th><th>Value</th><th>Unit</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-row" class="sub">+ Add a row</button></p>
+</form>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th class="num">In N·m</th><th class="num">In in-lb</th><th class="num">Largest = 100%</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table></div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>N·m (newton-meter)</strong> is the SI unit of torque. Spec sheets outside the US mostly use it, and many US ones list it too.</li>
+<li><strong>ft-lb and in-lb</strong> (lbf·ft and lbf·in) are the US customary units. 1 ft-lb is 12 in-lb. Impact drivers are often rated in in-lbs and impact wrenches in ft-lbs.</li>
+<li><strong>kgf·m and kgf·cm</strong> use the kilogram-force, the force of gravity on one kilogram. You will mostly see them in older or imported documents.</li>
+<li>Rule of thumb: 1 ft-lb is about 1.36 N·m, and 1 in-lb is about 0.113 N·m.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">1 kgf = 9.80665 N (exact)&nbsp; 1 lbf = 4.4482216152605 N&nbsp; 1 ft = 0.3048 m&nbsp; 1 in = 0.0254 m<br>1 kgf·m = 9.80665 N·m&nbsp; 1 kgf·cm = 0.0980665 N·m&nbsp; 1 N·cm = 0.01 N·m<br>1 lbf·ft = 4.4482216152605 x 0.3048 = 1.355818 N·m&nbsp; 1 lbf·in = 4.4482216152605 x 0.0254 = 0.1129848 N·m<br>converted value = value x (N·m per input unit) / (N·m per output unit)</div>
+<p>Example: an impact driver rated 1,800 in-lbs is 1,800 x 0.1129848 = 203.4 N·m, or 150 ft-lbs. A tool listed at 250 ft-lbs is 250 x 1.355818 = 339.0 N·m, or 3,000 in-lbs. The factors match the NIST table listed in Sources.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This tool only converts units. For the correct tightening torque of a bolt or fastener, use the manual or service data for that part, and a torque wrench.</li>
+<li>A catalog's maximum torque is the most the tool can deliver. What you actually get depends on the mode, the battery charge and the fastener. Impact tools also tighten by hammering, so the rated number does not tell you how tight a fastener ends up.</li>
+<li>Some catalogs list fastening torque and breakaway torque separately. Compare like with like.</li>
+<li>kgf and lbf are units of force, not mass. Do not mix them up with kg and lb.</li>
+</ul>
+</div>

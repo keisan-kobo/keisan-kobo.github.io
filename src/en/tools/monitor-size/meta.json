@@ -1,0 +1,58 @@
+{
+  "ja": "monitor-size",
+  "title": "Monitor Size Calculator: Width, Height and PPI from Diagonal Inches",
+  "h1": "Monitor Size Calculator (Width, Height, PPI)",
+  "short": "Monitor size",
+  "cardText": "How big is a 27-inch monitor? Get width and height in inches and cm from the diagonal and aspect ratio, plus PPI",
+  "description": "Calculate a monitor's screen width and height in inches and centimeters from its diagonal size and aspect ratio (16:9, 16:10, 21:9, 32:9, 4:3). Enter a resolution to get pixel density (PPI). Free, runs in your browser.",
+  "lead": "Pick the diagonal size and aspect ratio to see the screen's width and height in inches and cm. Enter the resolution to get pixels per inch (PPI). Handy for planning a desk or a dual-monitor setup. These are estimates for the visible screen only.",
+  "category": "digital",
+  "order": 4,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    {
+      "label": "27-inch monitor",
+      "q": "27 inch monitor"
+    },
+    {
+      "label": "Ultrawide monitor, 34-inch",
+      "q": "ultrawide monitor 34 inch"
+    },
+    {
+      "label": "Monitor arm",
+      "q": "monitor arm"
+    }
+  ],
+  "related": [
+    "transfer-time",
+    "ups-runtime",
+    "torque-converter"
+  ],
+  "faq": [
+    {
+      "q": "How wide is a 27-inch monitor?",
+      "a": "For a 16:9 screen, the visible width is about 23.5 inches (59.8 cm) and the height is about 13.2 inches (33.6 cm). The diagonal is 27 inches, or 68.6 cm. The bezel and stand make the whole monitor larger."
+    },
+    {
+      "q": "How many centimeters is an inch?",
+      "a": "One inch is exactly 2.54 centimeters (NIST lists this as an exact conversion factor)."
+    },
+    {
+      "q": "How far should I sit from my monitor?",
+      "a": "OSHA's computer workstation guidance says the preferred viewing distance is 20 to 40 inches (50 to 100 cm) from your eyes to the screen, and that text may need to be larger on smaller monitors. Choose a distance where you can read comfortably without leaning forward."
+    }
+  ],
+  "sources": [
+    {
+      "name": "OSHA Computer Workstations eTool: Monitors",
+      "url": "https://www.osha.gov/etools/computer-workstations/components/monitors",
+      "note": "preferred viewing distance 20 to 40 inches (50 to 100 cm), eye to screen"
+    },
+    {
+      "name": "NIST Guide to the SI, Appendix B.8 (conversion factors)",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "note": "1 inch = 0.0254 m exactly (2.54 cm)"
+    }
+  ]
+}

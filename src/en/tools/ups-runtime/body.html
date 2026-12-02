@@ -1,0 +1,69 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. UPS output rating</legend>
+<div class="field"><label for="rated-mode">How do you want to enter it?</label>
+<select id="rated-mode"><option value="w">Enter the watt rating</option><option value="va">Enter VA and power factor</option></select></div>
+<div id="mode-w" class="field"><label for="ratedw">Output rating</label><div class="unit"><input type="number" id="ratedw" inputmode="decimal" min="0" step="any" value="450"><span>W</span></div><span class="hint">The watts figure from the spec sheet. 450 W is just a placeholder.</span></div>
+<div id="mode-va" class="row2" hidden>
+<div class="field"><label for="va">Capacity</label><div class="unit"><input type="number" id="va" inputmode="decimal" min="0" step="any" value="750"><span>VA</span></div></div>
+<div class="field"><label for="pf">Power factor</label><div class="unit"><input type="number" id="pf" inputmode="decimal" min="0.1" max="1" step="any" value="0.6"><span></span></div><span class="hint">Use watts divided by VA from the spec sheet. Some consumer models are about 0.6; newer ones can be 0.9 or higher.</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. Battery capacity</legend>
+<div class="field"><label for="bwh">Capacity in Wh (if you know it)</label><div class="unit"><input type="number" id="bwh" inputmode="decimal" min="0" step="any" value="" placeholder="e.g. 100"><span>Wh</span></div><span class="hint">If you enter this, it is used instead of the volts and amp-hours below.</span></div>
+<div class="row2">
+<div class="field"><label for="bv">Battery voltage</label><div class="unit"><input type="number" id="bv" inputmode="decimal" min="0" step="any" value="12"><span>V</span></div></div>
+<div class="field"><label for="bah">Battery capacity</label><div class="unit"><input type="number" id="bah" inputmode="decimal" min="0" step="any" value="9"><span>Ah</span></div></div>
+</div>
+<div class="field"><label for="bc">Number of batteries</label><div class="unit"><input type="number" id="bc" inputmode="numeric" min="1" step="1" value="1"><span>pcs</span></div><span class="hint">1 x 12 V x 9 Ah = 108 Wh is a placeholder. Check the battery label or the UPS spec sheet.</span></div>
+</fieldset>
+<fieldset>
+<legend>3. Equipment and assumptions</legend>
+<div class="row2">
+<div class="field"><label for="load">Total load</label><div class="unit"><input type="number" id="load" inputmode="decimal" min="0" step="any" value="100"><span>W</span></div><span class="hint">Add up the watts of everything on the battery outlets. A plug-in watt meter gives the most reliable number.</span></div>
+<div class="field"><label for="health">Battery condition</label><select id="health"><option value="100">New (100%)</option><option value="75">Slightly worn (75%)</option><option value="50">Worn (about half)</option></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="eff">Inverter efficiency</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="85"><span>%</span></div><span class="hint">The share of battery energy that reaches your equipment after DC-to-AC conversion. 85% is a rough placeholder.</span></div>
+<div class="field"><label for="usable">Usable share of battery</label><div class="unit"><input type="number" id="usable" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">The UPS shuts down before the battery is fully empty. 80% is a rough placeholder.</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated runtime</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>Battery needed for a target runtime</h2>
+<form id="t-form" class="calc" autocomplete="off">
+<div class="field"><label for="target">Runtime you want</label><div class="unit"><input type="number" id="target" inputmode="decimal" min="0" step="any" value="10"><span>min</span></div><span class="hint">Enough time to save your work and shut down safely.</span></div>
+</form>
+<div class="result" aria-live="polite"><div id="t-detail"></div></div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Runtime</strong> is roughly how long the battery can carry your load after the power fails. Most UPS units are meant to give you time to save and shut down, not to run for hours.</li>
+<li><strong>The watt rating</strong> is the most the UPS can deliver. If your equipment draws more than that, the UPS can overload and shut off.</li>
+<li><strong>A higher load</strong> means a shorter runtime, and the drop is often steeper than the simple math suggests.</li>
+</ul>
+
+<h2>VA vs. watts</h2>
+<p>UPS capacity is often printed in VA (volt-amperes), but your equipment uses watts. Watts = VA x power factor, and the power factor of a UPS is often somewhere between 0.6 and 1.0. Sizing by VA alone can leave you short on watts. APC notes that for computer equipment the VA rating is always equal to or larger than the watt rating, and On some consumer units the watt rating is well below the VA figure, so check both numbers on the spec sheet and keep the load under each of them. Compare the watts figure.</p>
+
+<h2>How it works</h2>
+<div class="formula">Watts = VA x power factor<br>Battery Wh = volts x amp-hours x number of batteries<br>Minutes = Wh x usable share x inverter efficiency x battery condition / load (W) x 60</div>
+<p>Example: a 108 Wh battery, 80% usable, 85% efficiency, new, with a 100 W load gives 108 x 0.8 x 0.85 / 100 x 60, or about 44 minutes. If the battery has worn down to half its capacity, that is about 22 minutes.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an <strong>estimate</strong>. The most accurate number is the runtime chart or runtime tool that the manufacturer publishes for your exact model (APC, CyberPower and Eaton all have them). Real runtime also depends on battery age, charge level and temperature.</li>
+<li>Lead-acid batteries give up less usable energy at heavy loads, so real runtime is often shorter than this formula at high loads. Leave some margin.</li>
+<li>Batteries wear out and need replacing. An older UPS battery can hold much less than a new one, so use the "Battery condition" option for older units.</li>
+<li>For headroom, CyberPower suggests keeping your load at 80% or less of the UPS capacity (multiply your total watts by 1.25 to find the minimum size).</li>
+<li>Do not plug in more than the watt rating. Equipment that draws a large surge on startup (a laser printer, for example) is usually not meant for a UPS; check your UPS manual.</li>
+</ul>
+</div>
