@@ -1,0 +1,51 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. What are you converting?</legend>
+<div class="field"><label for="mode">Direction</label>
+<select id="mode"><option value="w2a">Watts to amps</option><option value="a2w">Amps to watts</option></select></div>
+<div class="field"><label for="sys">Voltage</label>
+<select id="sys"></select>
+<span class="hint">These are nominal voltages. Real outlets and batteries vary a little (a "12 V" battery reads about 12 to 14 V). Three-phase is not covered.</span></div>
+<div class="field"><label for="vcustom">Other voltage (optional)</label><div class="unit"><input type="number" id="vcustom" inputmode="decimal" min="0" step="any" value="" placeholder="e.g. 208"><span>V</span></div><span class="hint">If filled in, this overrides the choice above. Power factor then applies as entered below.</span></div>
+</fieldset>
+<fieldset>
+<legend>2. Values</legend>
+<div class="field"><label for="value" id="value-label">Power</label><div class="unit"><input type="number" id="value" inputmode="decimal" min="0" step="any" value="1500"><span id="value-unit">W</span></div></div>
+<div class="field" id="pf-field"><label for="pf">Power factor (above 0, up to 1)</label><div class="unit"><input type="number" id="pf" inputmode="decimal" min="0" max="1" step="any" value="1"><span>default 1</span></div><span class="hint">Heaters and incandescent bulbs are close to 1. Motors (compressors, pumps, many power tools) and some power supplies are lower. Use the value on the nameplate if there is one. Ignored for DC.</span></div>
+</fieldset>
+<fieldset>
+<legend>3. Breaker check (optional, AC)</legend>
+<div class="field"><label for="breaker">Circuit breaker</label><select id="breaker"></select>
+<span class="hint">Shows the load as a share of the breaker rating, and the 80% rule of thumb for loads that run 3 hours or more.</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-label">Current (estimate)</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">A</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Watts (W)</strong> is the real power a device uses. <strong>Amps (A)</strong> is the current flowing. At a fixed voltage, one follows from the other.</li>
+<li><strong>VA (volt-amps)</strong> is volts times amps, the apparent power. With a power factor of 1 it equals watts; below 1, VA is larger than watts. Wires and breakers care about amps, so check the amps.</li>
+<li><strong>kW and kVA</strong> are the same numbers divided by 1,000.</li>
+<li>The same watts at a higher voltage means fewer amps: 1,500 W is 12.5 A at 120 V and 6.25 A at 240 V.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Watts to amps: amps = watts / (volts x power factor)<br>Amps to watts: watts = volts x amps x power factor<br>Apparent power (VA) = volts x amps; kW = watts / 1000<br>DC: power factor = 1</div>
+<p>Example: a 1,500 W space heater on 120 V (power factor 1) draws 1,500 / 120 = 12.5 A. A motor load of 1,000 W on 120 V at a power factor of 0.8 draws 1,000 / (120 x 0.8) = 10.4 A, or 1,250 VA. A 120 W load on a 12 V DC system draws 120 / 12 = 10 A.</p>
+<p>Breaker check: a common rule of thumb for loads that run 3 hours or more is to stay at or below 80% of the breaker rating, so 12 A on a 15 A breaker (1,440 W at 120 V) and 16 A on a 20 A breaker (1,920 W). The 80% figure comes from the National Electrical Code's rule (NEC 210.20(A)) that a breaker be sized at 125% of a continuous load. It is not a limit for short runs, and it is not a substitute for local code.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>The nameplate or manual on a device is the number to trust. Motors can draw much more than their running current for a moment at startup, so a breaker or inverter needs room for that surge.</li>
+<li>The breaker is only one part of the limit. The wire gauge, the outlet, the extension cord and everything else on the same circuit count too. Add up everything that runs at once.</li>
+<li>Use the breaker check as a planning aid, not as a wiring decision. For new circuits, 240 V work or anything in a wall, hire a licensed electrician and follow your local code.</li>
+<li>For small DC systems (12 V, 24 V), long thin wires lose voltage and run hot at high amps. This tool does not size wire.</li>
+<li>Inverters add losses between a battery and an AC load. See the <a href="/en/tools/power-station-runtime/">power station runtime planner</a> for runtime estimates.</li>
+</ul>
+</div>

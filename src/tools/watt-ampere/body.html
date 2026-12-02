@@ -1,0 +1,45 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 換算の向きと電圧</legend>
+<div class="field"><label for="mode">換算の向き</label>
+<select id="mode"><option value="w2a">W（消費電力）→ A（電流）</option><option value="a2w">A（電流）→ W（消費電力）</option></select></div>
+<div class="field"><label for="volts">電圧</label>
+<select id="volts"><option value="100">100V（家庭用コンセント）</option><option value="200">200V（単相。エアコンなどの専用回路）</option></select>
+<span class="hint">三相 200V の機器には使えません（単相の式です）。</span></div>
+<div class="field"><label for="vcustom">上にない電圧を使うとき（任意）</label><div class="unit"><input type="number" id="vcustom" inputmode="decimal" min="0" step="any" value="" placeholder="例：12"><span>V</span></div><span class="hint">入れると、上の選択より優先します（直流 12V など）。</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 値</legend>
+<div class="field"><label for="value" id="value-label">消費電力</label><div class="unit"><input type="number" id="value" inputmode="decimal" min="0" step="any" value="1500"><span id="value-unit">W</span></div></div>
+<div class="field"><label for="pf">力率（0 より大きく 1 まで）</label><div class="unit"><input type="number" id="pf" inputmode="decimal" min="0" max="1" step="any" value="1"><span>（既定 1）</span></div><span class="hint">ヒーター・電球などは 1。モーターを使う機器（エアコン、冷蔵庫、洗濯機など）や一部の電源回路は 1 未満です。本体に力率の表示があれば、その値を入れます。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-label">電流</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">A</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>W（ワット）</strong>は実際に使う電力（有効電力）、<strong>A（アンペア）</strong>は流れる電流です。電圧が決まれば、W と A は式で行き来できます。</li>
+<li><strong>VA（ボルトアンペア）</strong>は電圧×電流の値（皮相電力）です。力率が 1 なら W と同じ数字で、1 未満なら VA のほうが大きくなります。電源タップ・延長コードや電源設備の容量は、電流（A）で見るのが安全側です。</li>
+<li><strong>kW・kVA</strong> は 1000 で割った値です。</li>
+<li>家庭の「契約アンペア」を考えるときは、<strong>同時に使う家電の A を合計</strong>します。東京電力は 100V で「100W が約 1A」と案内しています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">W → A：電流 A ＝ W ÷ （電圧 V × 力率）<br>A → W：W ＝ 電圧 V × 電流 A × 力率<br>皮相電力 VA ＝ 電圧 V × 電流 A　（kW ＝ W ÷ 1000）</div>
+<p>例：100V で 1500W（力率 1）なら 1500 ÷ 100 ＝ 15A。200V なら 1500 ÷ 200 ＝ 7.5A です。力率 0.8 のモーター機器で 1000W を 100V で使うと、電流は 1000 ÷ (100 × 0.8) ＝ 12.5A、VA は 1250 です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>家電の消費電力は、機種や運転状態（起動時・強弱）で変わります。<strong>本体ラベル・取扱説明書の値が優先</strong>です。モーターを使う機器は、起動の瞬間に定格より大きな電流が流れることがあります。</li>
+<li>換算した A が、<strong>延長コード・タップの定格、壁のコンセント、分電盤のブレーカーの容量</strong>を超えないようにします。複数の家電をまとめるときは、<a href="/tools/power-strip/">電源タップの合計W チェック</a>が使えます。</li>
+<li>家庭のコンセントの電圧は、100V と表示されても実際は少し上下します。このツールは表示の電圧で計算した目安です。</li>
+<li>200V の機器は専用の回路・コンセントが必要なことが多く、工事や配線の判断は電気工事士など専門家に相談してください。このツールは電気工事の判断に使わないでください。</li>
+<li>三相交流、インバーターの入力側・出力側の違いなどは扱っていません。</li>
+</ul>
+</div>

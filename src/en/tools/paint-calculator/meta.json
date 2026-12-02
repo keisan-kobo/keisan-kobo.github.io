@@ -1,0 +1,45 @@
+{
+  "ja": "paint-amount",
+  "title": "Paint Calculator: How Much Paint Do I Need? (Gallons, Sq Ft)",
+  "h1": "Paint Calculator: How Much Paint Do I Need?",
+  "short": "Paint calculator",
+  "cardText": "Wall size, coats and coverage in, gallons and quarts out. Subtracts doors and windows and adds a waste allowance",
+  "description": "How much paint do you need? Enter wall width and height (feet or meters) or a square footage, subtract doors and windows, set the number of coats and the coverage from the can, and get gallons and quarts to buy. Free, runs in your browser.",
+  "lead": "Enter the room, the number of coats and the coverage printed on the can. You get the gallons needed and a simple shopping plan. Coverage varies by paint and surface, so these are estimates.",
+  "category": "fab",
+  "order": 8,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "Roller and brush sets for painting walls", "q": "paint roller brush set interior walls" },
+    { "label": "Painter's tape and drop cloths", "q": "painters tape drop cloth kit" },
+    { "label": "Paint trays and extension poles", "q": "paint tray roller extension pole" }
+  ],
+  "related": ["3d-print-cost", "monitor-size", "power-station-runtime"],
+  "faq": [
+    {
+      "q": "How many square feet does a gallon of paint cover?",
+      "a": "Sherwin-Williams says a gallon of paint typically covers about 350 to 400 square feet, and suggests having a little more than a gallon on hand for textured walls. It also notes that the printed figure is theoretical because wall texture and paint left on the roller and tools are not counted. Use the number on your can if it differs."
+    },
+    {
+      "q": "How much paint do I need for a 12 x 12 room?",
+      "a": "With 8-foot ceilings, the four walls are 48 x 8 = 384 square feet before subtracting a door and a couple of windows. At 350 square feet per gallon and two coats, that is about 2.2 gallons before any extra for waste. The calculator does this math and rounds up to whole quarts."
+    },
+    {
+      "q": "Do I need to paint two coats?",
+      "a": "Check the can. Many labels give a recommended number of coats, and a big color change or bare surface usually needs more. Enter the number of coats you plan to apply. Primer is a separate product with its own coverage figure."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Sherwin-Williams: Paint Calculator FAQs",
+      "url": "https://www.sherwin-williams.com/en-us/color/color-tools/paint-calculator",
+      "note": "a gallon typically covers about 350-400 square feet; have a little extra for textured walls; amounts vary with application method and surface"
+    },
+    {
+      "name": "Sherwin-Williams: How do I calculate how much paint I need for a given surface?",
+      "url": "https://www.sherwin-williams.com/homeowners/contact-us",
+      "note": "gallons = square feet to cover / square feet per gallon; the printed coverage is theoretical (texture and paint left on tools are not counted)"
+    }
+  ]
+}

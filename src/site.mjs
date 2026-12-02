@@ -82,6 +82,8 @@ export const published = [
   "booth-fee",
   "dojin-profit",
   "nenpi",
+  "watt-ampere",
+  "paint-amount",
 ];
 
 // ---------- 英語版（/en/） ----------
@@ -107,4 +109,4 @@ export const categoriesEn = [
 ];
 
 // 公開する英語ツール（src/en/tools/<slug>/）。検証合格したものだけ足す。
-export const publishedEn = ["power-station-runtime", "mah-to-wh", "solar-charge-time", "3d-print-cost", "filament-length-weight", "ups-runtime", "transfer-time", "monitor-size", "torque-converter", "tool-battery-wh", "battery-runtime", "solar-panel-size", "electricity-cost"];
+export const publishedEn = ["power-station-runtime", "mah-to-wh", "solar-charge-time", "3d-print-cost", "filament-length-weight", "ups-runtime", "transfer-time", "monitor-size", "torque-converter", "tool-battery-wh", "battery-runtime", "solar-panel-size", "electricity-cost", "watts-amps", "paint-calculator"];

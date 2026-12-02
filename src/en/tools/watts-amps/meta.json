@@ -1,0 +1,50 @@
+{
+  "ja": "watt-ampere",
+  "title": "Watts to Amps Calculator (120V, 240V, 12V DC) and Amps to Watts",
+  "h1": "Watts to Amps Calculator (and Amps to Watts)",
+  "short": "Watts to amps",
+  "cardText": "Convert watts to amps or amps to watts for 120 V, 240 V and 12/24 V DC, with power factor and a breaker check",
+  "description": "Convert watts to amps and amps to watts. Choose 120 V or 240 V AC, or 12 V, 24 V and 48 V DC, set the power factor, and see kW and VA. Optional 15 A or 20 A breaker check using the 80% continuous-load rule of thumb. Free, runs in your browser.",
+  "lead": "Enter watts to get amps, or amps to get watts, for the voltage you use. Power factor defaults to 1, which fits heaters and most resistive loads. Results are estimates; the nameplate on the device has the final say.",
+  "category": "power",
+  "order": 7,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "Plug-in watt meters (power meters)", "q": "plug in watt meter electricity usage monitor" },
+    { "label": "Clamp meters for measuring amps", "q": "clamp meter AC current" },
+    { "label": "Heavy-duty 12-gauge extension cords", "q": "12 gauge extension cord 15 amp" }
+  ],
+  "related": ["power-station-runtime", "ups-runtime", "tool-battery-wh"],
+  "faq": [
+    {
+      "q": "How many amps is 1500 watts?",
+      "a": "At 120 V with a power factor of 1, 1500 / 120 = 12.5 A. At 240 V it is 6.25 A. Resistive loads such as space heaters have a power factor close to 1. For motor loads the real current can be higher, because amps = watts / (volts x power factor)."
+    },
+    {
+      "q": "What is power factor, and what should I enter?",
+      "a": "Power factor is the ratio of real power (watts) to apparent power (volts x amps, in VA). Fluke describes it as the ratio of working power in kW to apparent power in kVA. Heaters and incandescent bulbs are close to 1. Motors and some power supplies are below 1. If you do not know it, leave it at 1 and allow some margin. DC circuits have no power factor, so the tool uses 1."
+    },
+    {
+      "q": "How many watts can a 15 A or 20 A circuit carry?",
+      "a": "The breaker rating times voltage gives the ceiling: 15 A x 120 V = 1,800 W and 20 A x 120 V = 2,400 W. For loads that run 3 hours or more, a common rule is to stay at or below 80% of the breaker rating: 12 A (1,440 W) on a 15 A circuit and 16 A (1,920 W) on a 20 A circuit. This tool shows that as a rule of thumb. Local code, wire size and what else is on the circuit decide the real limit."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fluke: Power factor formula",
+      "url": "https://www.fluke.com/en-us/learn/blog/power-quality/power-factor-formula",
+      "note": "power factor is the ratio of working power (kW) to apparent power (kVA); apparent power = volts x amps"
+    },
+    {
+      "name": "Electrical Construction & Maintenance: Sizing a Circuit Breaker",
+      "url": "https://www.ecmweb.com/basics/sizing-circuit-breaker",
+      "note": "trade article on the NEC rule: size the overcurrent device at 125% of a continuous load (3 hours or more); equivalently, load it to 80% (older NEC section numbers are used in the text)"
+    },
+    {
+      "name": "NIST: Office safety standard (S 7101.62)",
+      "url": "https://www.nist.gov/system/files/documents/2026/07/17/NIST%20S%207101-62_Office%20Safety_01122021.pdf",
+      "note": "example of the 80% practice: load on permanent outlets not above 12 A (1,440 W) on 15 A circuits and 16 A (1,920 W) on 20 A circuits. A workplace rule, not residential code"
+    }
+  ]
+}

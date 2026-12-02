@@ -1,0 +1,65 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. What are you painting?</legend>
+<div class="row2">
+<div class="field"><label for="areamode">Enter the area as</label>
+<select id="areamode"><option value="room">Walls: width x height</option><option value="direct">A total area</option></select></div>
+<div class="field"><label for="unit">Units</label>
+<select id="unit"><option value="ft">Feet (sq ft)</option><option value="m">Meters (m²)</option></select><span class="hint">Switching units does not convert the wall sizes you already typed; re-enter them in the new unit.</span></div>
+</div>
+<div id="room-fields">
+<div class="row2">
+<div class="field"><label for="width">Total wall length</label><div class="unit"><input type="number" id="width" inputmode="decimal" min="0" step="any" value="48"><span class="u-len">ft</span></div><span class="hint">Add up the walls you will paint. For a room, that is the distance around it.</span></div>
+<div class="field"><label for="height">Wall height</label><div class="unit"><input type="number" id="height" inputmode="decimal" min="0" step="any" value="8"><span class="u-len">ft</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="doors">Doors (not painted)</label><div class="unit"><input type="number" id="doors" inputmode="numeric" min="0" step="1" value="1"><span>pcs</span></div></div>
+<div class="field"><label for="doorarea">Area of one door</label><div class="unit"><input type="number" id="doorarea" inputmode="decimal" min="0" step="any" value="20"><span class="u-area">sq ft</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="windows">Windows (not painted)</label><div class="unit"><input type="number" id="windows" inputmode="numeric" min="0" step="1" value="2"><span>pcs</span></div></div>
+<div class="field"><label for="winarea">Area of one window</label><div class="unit"><input type="number" id="winarea" inputmode="decimal" min="0" step="any" value="15"><span class="u-area">sq ft</span></div></div>
+</div>
+<span class="hint">The door (about 3 x 6.7 ft) and window (about 3 x 5 ft) sizes are only examples. Measure yours, or set the count to 0 to skip.</span>
+</div>
+<div id="direct-fields" hidden>
+<div class="field"><label for="area">Total area to paint</label><div class="unit"><input type="number" id="area" inputmode="decimal" min="0" step="any" value="400"><span class="u-area">sq ft</span></div></div>
+</div>
+<div class="field"><label for="extra">Extra area to add (ceiling, trim; optional)</label><div class="unit"><input type="number" id="extra" inputmode="decimal" min="0" step="any" value=""><span class="u-area">sq ft</span></div><span class="hint">Added to the total above. A ceiling is length x width of the room.</span></div>
+<div class="field"><label for="coats">Coats</label><div class="unit"><input type="number" id="coats" inputmode="numeric" min="1" step="1" value="2"><span>coats</span></div></div>
+</fieldset>
+<fieldset>
+<legend>2. Paint</legend>
+<div class="field"><label for="coverage">Coverage per gallon (one coat)</label><div class="unit"><input type="number" id="coverage" inputmode="decimal" min="0" step="any" value="350"><span>sq ft/gal</span></div><span class="hint">Use the figure on your can or data sheet. Sherwin-Williams gives about 350 to 400 for a typical gallon; the default is the low end, which leaves a little margin. Primer and rough surfaces usually cover less.</span></div>
+<div class="field"><label for="waste">Extra for waste and touch-ups</label><div class="unit"><input type="number" id="waste" inputmode="decimal" min="0" step="any" value="10"><span>%</span></div><span class="hint">An assumed planning figure (10%), not an industry standard. Set 0 to turn it off.</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Paint needed (estimate)</p>
+<p class="big"><span id="r-main">—</span> <small>gallons</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Paint needed</strong> includes the waste allowance. The <strong>shopping plan</strong> rounds it up to whole quarts, then groups it into 5-gallon pails, gallons and quarts. Check what sizes your store carries.</li>
+<li>Paint is often cheaper per gallon in larger containers, so a plan with several quarts may be better bought as one more gallon. Compare prices.</li>
+<li>If you are between two sizes, rounding up leaves a little for touch-ups. Keep a leftover can labeled with the color and room.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Wall area = total wall length x height - doors - windows (+ any extra area)<br>Gallons = area x coats / coverage (sq ft per gallon) x (1 + waste%)</div>
+<p>Example: a 12 x 12 ft room with 8 ft walls has 48 ft of wall, so 48 x 8 = 384 sq ft. Subtract one door (20) and two windows (30) to get 334 sq ft. Two coats at 350 sq ft per gallon is 334 x 2 / 350 = 1.91 gallons. With 10% extra, that is 2.10 gallons, which rounds up to 2 gallons and 1 quart.</p>
+<p>Sherwin-Williams gives the same method: divide the square feet to cover by the square feet one gallon covers. Metric: 350 sq ft per gallon is about 8.6 m² per liter.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Coverage on the can is a theoretical figure. Sherwin-Williams says wall texture and the paint left on rollers and tools are not counted. Rough, porous or freshly patched surfaces take more paint.</li>
+<li>A big color change, such as light over dark, or bare drywall may need primer or more coats. Primer has its own coverage figure on its label.</li>
+<li>Measure instead of guessing. Ceiling height, bay windows and open doorways change the result. Closets, trim and the inside of doors are not included unless you add them under extra area.</li>
+<li>Paint sizes and names differ by brand and store. Your can label and the maker's data sheet are the reference.</li>
+<li>If the building is old, ask about lead paint and follow safe-work rules before sanding or scraping. Ventilate while you work and follow the label for cleanup and disposal.</li>
+</ul>
+</div>

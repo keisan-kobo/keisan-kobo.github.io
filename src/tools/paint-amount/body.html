@@ -1,0 +1,66 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 塗る面積</legend>
+<div class="field"><label for="areamode">面積の入れ方</label>
+<select id="areamode"><option value="wall">壁：幅 × 高さ − 窓・ドアなど</option><option value="direct">面積（㎡）を直接入力</option></select></div>
+<div id="wall-fields">
+<div class="row2">
+<div class="field"><label for="width">壁の幅（長さの合計）</label><div class="unit"><input type="number" id="width" inputmode="decimal" min="0" step="any" value="12"><span>m</span></div><span class="hint">塗る壁の長さを足した合計（部屋を一周するなら周囲の長さ）。</span></div>
+<div class="field"><label for="height">高さ</label><div class="unit"><input type="number" id="height" inputmode="decimal" min="0" step="any" value="2.4"><span>m</span></div></div>
+</div>
+<div class="field"><label for="deduct">塗らない面積（窓・ドア・収納など）</label><div class="unit"><input type="number" id="deduct" inputmode="decimal" min="0" step="any" value="3.6"><span>㎡</span></div><span class="hint">例：幅 0.8m × 高さ 2.0m のドアは 1.6㎡。1.8m × 1.1m の窓は約 2.0㎡。差し引かないなら 0。</span></div>
+</div>
+<div id="direct-fields" hidden>
+<div class="field"><label for="area">塗る面積</label><div class="unit"><input type="number" id="area" inputmode="decimal" min="0" step="any" value="20"><span>㎡</span></div></div>
+</div>
+<div class="field"><label for="coats">塗り回数</label><div class="unit"><input type="number" id="coats" inputmode="numeric" min="1" step="1" value="2"><span>回</span></div><span class="hint">缶の表示の標準回数を確認してください。</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 塗料の塗り面積</legend>
+<div class="field"><label for="coverage">1L あたりに塗れる面積（1回塗り）</label><div class="unit"><input type="number" id="coverage" inputmode="decimal" min="0" step="any" value="7"><span>㎡/L</span></div>
+<span class="hint">缶の表示が「1.6L で 11〜15㎡」なら、11 ÷ 1.6 ≒ 6.9。範囲があるときは<strong>少ない側</strong>を使うと余裕ができます。初期値の 7 は、アサヒペンの水性塗料の表示（下記）の下側にそろえた目安です。</span></div>
+<div class="row2">
+<div class="field"><label for="lcan">または：缶の表示の容量</label><div class="unit"><input type="number" id="lcan" inputmode="decimal" min="0" step="any" value="" placeholder="例：1.6"><span>L</span></div></div>
+<div class="field"><label for="lare">缶の表示の塗り面積</label><div class="unit"><input type="number" id="lare" inputmode="decimal" min="0" step="any" value="" placeholder="例：11"><span>㎡</span></div></div>
+</div>
+<span class="hint">この 2 つを入れると、上の「1L あたり」を置き換えます（範囲の少ない側の値を入れます）。缶の表示が「2回塗りで○㎡」なら、塗り回数は 1 にしてください。</span>
+<div class="field"><label for="loss">ロスの上乗せ</label><div class="unit"><input type="number" id="loss" inputmode="decimal" min="0" step="any" value="10"><span>%</span></div><span class="hint">道具に残る分・塗りムラなどの余裕。10% は目安です。</span></div>
+<div class="field"><label for="can">買う缶の容量</label><div class="unit"><input type="number" id="can" list="can-list" inputmode="decimal" min="0" step="any" value="1.6"><span>L</span></div><datalist id="can-list"></datalist><span class="hint">0.7L・1.6L・5L・10L の例から選べます（メーカーで容量は違います）。実際の缶の表示に合わせてください。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">必要な塗料の量（ロスを含む目安）</p>
+<p class="big"><span id="r-main">—</span> <small>L</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>缶のサイズ別の必要数</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>缶の容量</th><th class="num">缶数</th><th class="num">買う量</th><th class="num">余り</th></tr></thead>
+<tbody id="cans"></tbody>
+</table></div>
+<p class="small">同じサイズの缶だけで買う場合の目安です。小さい缶は 1L あたりの価格が高いことが多いので、大きい缶と小さい缶を組み合わせる方法もあります。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>必要量（L）</strong>は、ロスを含めた目安です。<strong>缶数</strong>は、その量を缶の容量で割って切り上げた数です。</li>
+<li>塗料は、使い切れずに余る分があります。余りが多いときは、小さい缶に変えるか、塗り足し（ドアの枠など）に回せるかを考えます。</li>
+<li>缶の塗り面積の表示は<strong>範囲</strong>になっていることが多く、色や素材、塗り方で変わります。迷うときは、少ない側の値で計算します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">壁の面積（㎡）＝ 幅 × 高さ − 窓・ドアなど<br>必要量（L）＝ 面積 × 塗り回数 ÷ 塗れる面積（㎡/L）× （1 + ロス%）<br>缶数 ＝ 必要量 ÷ 缶の容量 を切り上げ</div>
+<p>例：幅 12m × 高さ 2.4m − 3.6㎡ ＝ 25.2㎡ を 2回塗り、7㎡/L、ロス 10% の場合：25.2 × 2 ÷ 7 ＝ 7.2L、×1.1 で 7.92L。1.6L 缶なら 7.92 ÷ 1.6 ＝ 4.95 で 5 缶です。</p>
+<p>参考：アサヒペンの水性スーパーコートの表示（一般色は1回塗り）は、0.7L で 5.0〜6.6㎡、1.6L で 11〜15㎡、5L で 36〜47㎡。1L あたりに直すと約 6.9〜9.4㎡です。ほかの塗料は、必ずその缶の表示を使ってください。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>塗れる面積は<strong>製品と下地で大きく変わります</strong>。メーカーも、表示の面積は理論値で、下地の凹凸や道具に残る分は含まれないと説明しています（Sherwin-Williams の FAQ）。このツールの結果は目安です。</li>
+<li>壁紙・砂壁・コンクリートなど、塗料を吸い込む面や凹凸の多い面は、表示より多く使います。下塗り材（シーラー等）が必要な製品もあり、その分は別に計算します。</li>
+<li>天井・窓枠・巾木など、塗る面が多いときは、面積に足してください。このツールは壁の幅×高さを基本にしています。</li>
+<li>缶の容量・色・塗り回数は、買う前に商品ページや缶の表示で確認してください。製品により、うすめ方や塗り重ねまでの時間も違います。</li>
+<li>換気をして、塗料の取扱説明書に従って作業してください。残った塗料の処分は、お住まいの自治体の案内に従います。</li>
+</ul>
+</div>
