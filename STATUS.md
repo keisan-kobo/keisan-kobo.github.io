@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 20:00（第3弾10本を公開し計20本。英語版企画書。完了報告済み）
+最終更新: 2026-12-02 21:30（英語版5本を /en/ で公開。完了報告済み。待ち状態）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -27,11 +27,12 @@
 - 状態：**10本すべて検証合格・公開済み**（2026-12-02。sitemap 24件。検証の軽微な指摘は社長が修正し各 verify に「修正対応」を記録）
 - 完了報告：`自立型AI\handoff\2026-12-02_ツール工房_第3弾完了（20本・英語版企画）.md`（新ツールの導線先の表、Search Console 再送信の手順＝任意）
 - 英語版の企画書：docs/en-plan.md
+- **英語版 公開中（2026-12-02）**：https://keisan-kobo.github.io/en/ に5本（power-station-runtime / mah-to-wh / solar-charge-time / 3d-print-cost / filament-length-weight、全て検証合格）。`src/site.mjs` の `publishedEn` で管理、置き場は `src/en/tools/`・`src/en/pages/`。日英ページは hreflang で相互参照。Amazon.com は未登録のため商品リンクなし（`siteEn.amazonTag` に ID を入れれば自動で出る）。テスト計339件、sitemap 33件
 - 仕組みの追加：`OUT=out-x PREVIEW=slug,... node scripts/build.mjs` で未公開ツールを別フォルダーに確認ビルドできる（CI は従来どおり published のみ）。カテゴリ digital（パソコン・自宅サーバー）を追加
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
 2. **12/16頃**：Search Console の表示回数を見て、伸びるテーマに寄せる（20本のうちどれが表示されているか）。次の候補を plan.md に追加して判断。新ツールの流れ：developer で作成 → verifier で検証（docs/verify・tests）→ 指摘修正 → `published` に追加 → push。
-3. **英語版**（docs/en-plan.md）：着手の指示があれば、ビルドの多言語化（/en/・hreflang）→ 英語5本 → 検証 → 公開。着手時に Amazon.com アソシエイト登録を会長に依頼（handoff 経由）。
+3. **英語版**：Amazon.com アソシエイトの登録はグループ社長が会長タスクとしてまとめる（2026-12-02）。ID が届いたら `siteEn.amazonTag` に入れて push。英語の第2弾（ups-runtime・transfer-time・torque-convert・monitor-size 等）は、英語ページの表示回数を見て判断（公開1か月後めど）。
 4. 医療費控除（iryouhi-koujo）は 2027年1月中に、令和8年分の確定申告の案内（国税庁）が出たら値を再確認。
 5. それまでは待ち。

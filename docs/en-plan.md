@@ -57,3 +57,7 @@
 - Prusa “3D printing price calculator” https://blog.prusa3d.com/3d-printing-price-calculator_38905/
 - Omni Calculator “3D printing” https://www.omnicalculator.com/other/3d-printing
 - Anker “mAh to Wh” https://www.anker.com/uk/blogs/power-banks/mah-to-wh
+
+## 実施状況（2026-12-02）
+- グループ社長の指示（Amazon.com 登録を待たずに商品リンクなしで公開）により、最初の5本を `/en/` で公開した：power-station-runtime / mah-to-wh / solar-charge-time / 3d-print-cost / filament-length-weight（すべて検証合格、`docs/verify/en-*.md`）。
+- Amazon の差し込み：`src/site.mjs` の `siteEn.amazonTag` に米国のトラッキングIDを入れて push するだけで、各ページの amazon.com 検索リンク（各 meta.json の `amazon`）・開示文・About/Privacy の該当節が出る。
