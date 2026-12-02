@@ -1,0 +1,61 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your battery</legend>
+<div class="row2">
+<div class="field"><label for="volts">System voltage</label><select id="volts"><option value="12" selected>12 V</option><option value="24">24 V</option><option value="48">48 V</option></select></div>
+<div class="field"><label for="ah">Capacity per battery</label><div class="unit"><input type="number" id="ah" inputmode="decimal" min="1" step="any" value="100"><span>Ah</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="count">Batteries in parallel</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="1"><span>pcs</span></div><span class="hint">Same voltage, wired in parallel, so Ah add up. For a series string, pick the higher system voltage above and leave this at 1.</span></div>
+<div class="field"><label for="type">Battery type</label><select id="type"></select></div>
+</div>
+<div class="field"><label for="dod">Usable share of rated capacity</label><div class="unit"><input type="number" id="dod" inputmode="decimal" min="1" max="100" step="any" value="50"><span>%</span></div><span class="hint">A planning figure, not a limit for every product. Use the depth of discharge in your battery's datasheet if it gives one.</span></div>
+</fieldset>
+<fieldset>
+<legend>2. Your load</legend>
+<div class="field"><label for="kind">Load type</label><select id="kind"><option value="ac">Watts, AC appliance (through an inverter)</option><option value="dc-w">Watts, DC load (direct)</option><option value="dc-a">Amps, DC load (direct, at battery voltage)</option></select></div>
+<div class="row2">
+<div class="field"><label for="load" id="load-label">Load power</label><div class="unit"><input type="number" id="load" inputmode="decimal" min="0" step="any" value="100"><span id="load-unit">W</span></div></div>
+<div class="field" id="inv-field"><label for="inv">Inverter efficiency</label><div class="unit"><input type="number" id="inv" inputmode="decimal" min="1" max="100" step="any" value="85"><span>%</span></div><span class="hint">85% is a common planning figure for AC loads</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. How long do you need it? (optional)</legend>
+<div class="field"><label for="want">Hours to run</label><div class="unit"><input type="number" id="want" inputmode="decimal" min="0" step="any" value="8"><span>hours</span></div><span class="hint">Used to work out how many Ah you need</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated runtime</p>
+<p class="big"><span id="r-hours">—</span> <small>hours</small></p>
+<div id="r-detail"></div>
+</div>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Battery needed for that many hours</p>
+<p class="big"><span id="r-ah">—</span> <small>Ah or more</small></p>
+<div id="r-ah-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Estimated runtime</strong>: hours until the battery reaches the usable limit you chose, at a steady load. It is not the time to a fully empty battery.</li>
+<li><strong>Rated energy</strong>: volts x Ah x batteries, the number on the label turned into watt-hours.</li>
+<li><strong>Power from the battery</strong>: for an AC load this is higher than the appliance's watts, because the inverter loses some energy.</li>
+<li><strong>Ah needed</strong>: the rated capacity at your system voltage that covers the hours you entered, with the same usable share and inverter loss.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Rated energy (Wh) = volts x Ah x batteries in parallel<br>Power from the battery (W) = load W / inverter efficiency (AC loads); load W as is (DC loads)<br>DC load in watts = amps x battery volts<br>Runtime (h) = rated Wh x usable share / power from the battery<br>Ah needed = power from the battery x hours / (volts x usable share)</div>
+<p>Example, "how long will a 12 V 100 Ah battery last?": 12 x 100 = 1,200 Wh. A lead-acid battery used down to 50% gives 600 Wh. Running a 100 W AC appliance through an 85% inverter draws about 118 W, so 600 / 118 is about 5.1 hours. A LiFePO4 battery of the same size at 80% gives 960 Wh, or about 8.2 hours.</p>
+<p>Victron Energy says a lead-acid battery gives only about 50% usable capacity in deep-cycle use, and that LiFePO4 offers 80 to 100%. The 85% inverter figure is the same planning value used in Anker's and EcoFlow's runtime examples. All of these are planning figures. Your battery's datasheet and your inverter's efficiency curve come first.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Capacity changes with discharge rate and temperature. Lead-acid batteries deliver less than their rating at high loads, and cold weather cuts capacity for most chemistries. Add a margin.</li>
+<li>Batteries lose capacity with age, so a worn battery runs shorter than this estimate.</li>
+<li>Many inverters use some power even with nothing plugged in. If the inverter stays on all day, add that idle draw to your load.</li>
+<li>Check that the battery, the inverter, and the fuse and cable are all rated for the current. At 12 V, 1,000 W is over 80 A. Follow the manufacturers' instructions, and ask a qualified person if you are unsure.</li>
+</ul>
+</div>

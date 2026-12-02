@@ -107,4 +107,4 @@ export const categoriesEn = [
 ];
 
 // 公開する英語ツール（src/en/tools/<slug>/）。検証合格したものだけ足す。
-export const publishedEn = ["power-station-runtime", "mah-to-wh", "solar-charge-time", "3d-print-cost", "filament-length-weight", "ups-runtime", "transfer-time", "monitor-size", "torque-converter", "tool-battery-wh"];
+export const publishedEn = ["power-station-runtime", "mah-to-wh", "solar-charge-time", "3d-print-cost", "filament-length-weight", "ups-runtime", "transfer-time", "monitor-size", "torque-converter", "tool-battery-wh", "battery-runtime", "solar-panel-size", "electricity-cost"];

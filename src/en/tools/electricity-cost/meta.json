@@ -1,0 +1,56 @@
+{
+  "ja": "denkidai",
+  "title": "Appliance Electricity Cost Calculator: Cost per Day, Month and Year",
+  "h1": "Appliance Electricity Cost Calculator",
+  "short": "Electricity cost",
+  "cardText": "Watts, hours and your rate to cost per day, month and year, for several appliances at once",
+  "description": "Estimate what an appliance costs to run: watts x hours x your price per kWh, per day, month and year. Add several appliances to see a total. Free, runs in your browser, nothing is sent anywhere.",
+  "lead": "Enter your rate per kWh, then each appliance's watts and hours per day. You get the cost per day, month and year, and a total. The default rate is a national average; use the rate on your bill. These are estimates.",
+  "category": "power",
+  "order": 10,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    {
+      "label": "Plug-in watt meters (measure real appliance draw)",
+      "q": "plug in electricity usage monitor"
+    },
+    {
+      "label": "Smart plugs with energy monitoring",
+      "q": "smart plug energy monitoring"
+    },
+    {
+      "label": "Advanced power strips (cut standby power)",
+      "q": "smart power strip standby power"
+    }
+  ],
+  "related": [
+    "watts-amps",
+    "power-station-runtime",
+    "battery-runtime",
+    "3d-print-cost"
+  ],
+  "faq": [
+    {
+      "q": "How do I calculate what an appliance costs to run?",
+      "a": "Multiply watts by hours of use and divide by 1,000 to get kWh. Then multiply by your price per kWh. For example, a 100 W device used 8 hours a day uses 0.8 kWh a day, which is about $0.14 at 18 cents per kWh."
+    },
+    {
+      "q": "What rate should I enter?",
+      "a": "Use the rate on your own bill: total charges divided by kWh used, or the per-kWh price your plan lists. The default is the U.S. average residential price from the EIA (18.17 cents per kWh for September 2026, preliminary), which is only a starting point. Rates differ by state and utility."
+    },
+    {
+      "q": "How do I find the wattage of an appliance?",
+      "a": "Check the label or manual, but note that it is often the maximum. A plug-in watt meter shows what the appliance really draws, including standby. For a refrigerator, divide the yearly kWh on the EnergyGuide label by 8,760 hours, then multiply by 1,000, to get average watts."
+    }
+  ],
+  "sources": [
+    {
+      "name": "U.S. EIA, Electric Power Monthly, Table 5.6.A (average price of electricity to ultimate customers)",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+      "note": "residential average, 18.17 cents/kWh for September 2026 (preliminary)"
+    }
+  ],
+  "gumroad": "electricity",
+  "gumroadText": "Track appliance kWh and monthly cost in a spreadsheet. The free version covers the basics."
+}

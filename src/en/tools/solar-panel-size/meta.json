@@ -1,0 +1,52 @@
+{
+  "title": "Solar Panel Size Calculator: How Many Watts and Panels Do I Need?",
+  "h1": "Solar Panel Size Calculator",
+  "short": "Solar panel size",
+  "cardText": "How many watts of solar panels and how many 100W, 200W or 400W panels you need, plus a battery estimate",
+  "description": "Estimate how many solar panel watts and how many 100W, 200W or 400W panels you need for your daily energy use, with peak sun hours and system losses. Includes a rough battery size. Free, runs in your browser.",
+  "lead": "Enter your daily energy use in Wh, your peak sun hours and a system efficiency. You get the panel watts and the number of panels, plus a rough battery size for days of backup. These are estimates.",
+  "category": "power",
+  "order": 9,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "Folding solar panels, 100W", "q": "folding solar panel 100W" },
+    { "label": "Solar panels, 200W", "q": "200W solar panel 12V" },
+    { "label": "MPPT solar charge controllers", "q": "MPPT solar charge controller 12V 24V" },
+    { "label": "Plug-in watt meters (find your daily Wh)", "q": "plug in electricity usage monitor" }
+  ],
+  "related": ["solar-charge-time", "battery-runtime", "power-station-runtime", "electricity-cost"],
+  "faq": [
+    {
+      "q": "How many solar panels do I need?",
+      "a": "Divide your daily Wh by peak sun hours and by the system efficiency to get panel watts, then divide by the watts per panel. For example, 1,000 Wh a day at 4 peak sun hours and 80% efficiency needs about 313 W, which is two 200 W panels. Sizing for winter or shade means more panels."
+    },
+    {
+      "q": "What are peak sun hours?",
+      "a": "One peak sun hour is an hour of full-strength sunlight. A day with 5 peak sun hours delivers the same energy as 5 hours of full sun, even though the sunshine is spread across the day. The value at your address is shown as solar resource (kWh/m2/day) in NLR's PVWatts."
+    },
+    {
+      "q": "How big a battery should I add?",
+      "a": "A rough size is daily Wh x days of backup / usable share. Victron Energy gives about 50% usable for lead-acid and 80 to 100% for LiFePO4, so the same energy needs about twice the rated capacity in lead-acid. This is a starting point; check the datasheet of the battery you choose."
+    }
+  ],
+  "sources": [
+    {
+      "name": "BLUETTI: Peak Sun Hours Guide",
+      "url": "https://www.bluettipower.com/blogs/knowledge/peak-sun-hours-guide-how-to-calculate-them",
+      "note": "0.8 system factor, regional peak sun hours (Phoenix about 6.5, Chicago about 4, Seattle about 3.5)"
+    },
+    {
+      "name": "PVWatts Calculator (NLR, formerly NREL)",
+      "url": "https://pvwatts.nlr.gov/",
+      "note": "free tool to estimate solar output and solar resource for a specific address"
+    },
+    {
+      "name": "Victron Energy: Lithium vs AGM batteries",
+      "url": "https://www.victronenergy.com/knowledge-articles/2015/3/30/batteries-lithium-ion-vs-agm",
+      "note": "lead-acid about 50% usable in deep-cycle use; LiFePO4 80-100% usable"
+    }
+  ],
+  "gumroad": "power",
+  "gumroadText": "Plan capacity and runtime for several appliances in a spreadsheet, using the same kind of estimates as this calculator."
+}

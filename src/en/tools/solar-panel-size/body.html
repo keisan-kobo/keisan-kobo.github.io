@@ -1,0 +1,63 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. How much energy do you use per day?</legend>
+<div class="field"><label for="wh">Daily energy use</label><div class="unit"><input type="number" id="wh" inputmode="decimal" min="1" step="any" value="1000"><span>Wh/day</span></div><span class="hint">Use what your devices consume (not what the panels make). Add up watts x hours for each device. Leave blank to use the two fields below.</span></div>
+<div class="row2">
+<div class="field"><label for="watts">Or: average load</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="1" step="any"><span>W</span></div></div>
+<div class="field"><label for="hours">Hours per day</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="any"><span>h</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. Sun and losses</legend>
+<div class="row2">
+<div class="field"><label for="psh">Peak sun hours</label><div class="unit"><input type="number" id="psh" inputmode="decimal" min="0.1" step="any" value="4"><span>h/day</span></div><span class="hint">Yearly average. For year-round use, plan with a winter value.</span></div>
+<div class="field"><label for="psh-pick">Rough guide by region</label><select id="psh-pick" aria-label="Pick a regional peak sun hours example"></select></div>
+</div>
+<div class="field"><label for="eff">System efficiency (after heat, wiring and conversion losses)</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">80% (0.8) is a common planning figure, about 20% lost. For AC loads through an inverter, consider a lower number such as 70%.</span></div>
+</fieldset>
+<fieldset>
+<legend>3. Battery (optional)</legend>
+<div class="row2">
+<div class="field"><label for="days">Days of backup</label><div class="unit"><input type="number" id="days" inputmode="decimal" min="0" step="any" value="2"><span>days</span></div><span class="hint">Cloudy days you want to ride through with no sun</span></div>
+<div class="field"><label for="type">Battery type</label><select id="type"></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="dod">Usable share of rated capacity</label><div class="unit"><input type="number" id="dod" inputmode="decimal" min="1" max="100" step="any" value="50"><span>%</span></div></div>
+<div class="field"><label for="volts">System voltage</label><select id="volts"><option value="12" selected>12 V</option><option value="24">24 V</option><option value="48">48 V</option></select></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated solar panel size</p>
+<p class="big"><span id="r-w">—</span> <small>W of panels (rated)</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>What size panels?</h2>
+<div class="calc">
+<div class="table-wrap"><table><thead><tr><th>Panel size</th><th class="num">Panels</th><th class="num">Total</th><th class="num">Expected per day</th></tr></thead><tbody id="options"></tbody></table></div>
+<p class="small">Panels are rounded up, so the expected output is a little above your need.</p>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Panel watts</strong>: the total rated output (the number on the panel label) that covers your daily energy in an average day.</li>
+<li><strong>Panels</strong>: how many panels of each common size reach that total. Mixing sizes also works if you add up the watts.</li>
+<li><strong>Battery</strong>: stored energy to cover the backup days, as rated Wh and as Ah at your system voltage. It is separate from the panel size.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Panel watts = daily Wh / (peak sun hours x system efficiency)<br>Panels = panel watts / watts per panel, rounded up<br>Battery (Wh) = daily Wh x days of backup / usable share<br>Battery (Ah) = battery Wh / system voltage</div>
+<p>Example: 1,000 Wh a day, 4 peak sun hours and 80% efficiency. 1,000 / (4 x 0.8) = 312.5 W, so two 200 W panels (400 W) or four 100 W panels. For 2 days of backup on lead-acid at 50%: 1,000 x 2 / 0.5 = 4,000 Wh, which is about 333 Ah at 12 V.</p>
+<p>One peak sun hour is an hour of full-strength sun, so 4 peak sun hours means the day delivers as much energy as 4 hours of full sun. The 0.8 efficiency factor and the regional guide come from the same sources as our solar charge time calculator (BLUETTI's guide, checked against PVWatts). They are rounded, not an official table. Use NLR's PVWatts calculator for your address. The battery usable shares are from Victron Energy: about 50% for lead-acid, and 80 to 100% for LiFePO4.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Peak sun hours change a lot with the season. A yearly average can leave you short in winter. If you need power in December, enter the winter value or add panels.</li>
+<li>This sizes the panels for an average day. Shade, dust, heat and a poor panel angle lower the output, so treat the result as an <strong>estimate</strong> and add a margin.</li>
+<li>Check the charge controller or power station: its maximum solar input in watts and its voltage range limit how many panels you can connect, and how they are wired.</li>
+<li>Panels, batteries and wiring carry real current. Follow the manufacturers' instructions, and use a qualified electrician for permanent or roof installations.</li>
+</ul>
+</div>

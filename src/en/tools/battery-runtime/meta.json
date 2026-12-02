@@ -1,0 +1,52 @@
+{
+  "title": "Battery Runtime Calculator: 12V, 24V, 48V Ah to Hours",
+  "h1": "Battery Runtime Calculator (12V / 24V / 48V)",
+  "short": "Battery runtime",
+  "cardText": "How long a 12V 100Ah battery lasts, or how many Ah you need, with usable depth and inverter loss",
+  "description": "Estimate how long a 12V, 24V or 48V battery runs a load, and how many Ah you need for the hours you want. Includes usable capacity for lead-acid and LiFePO4 and inverter efficiency. Free, runs in your browser.",
+  "lead": "Enter the battery's voltage and Ah, then your load in watts or amps. You get the estimated hours, and the Ah you would need for a runtime you choose. These are estimates.",
+  "category": "power",
+  "order": 8,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "amazon": [
+    { "label": "12V 100Ah LiFePO4 batteries", "q": "12V 100Ah LiFePO4 battery" },
+    { "label": "12V deep cycle batteries", "q": "12V 100Ah deep cycle AGM battery" },
+    { "label": "Pure sine wave inverters", "q": "pure sine wave inverter 12V 1000W" },
+    { "label": "Battery monitors (shunt type)", "q": "battery monitor shunt 12V" }
+  ],
+  "related": ["power-station-runtime", "solar-panel-size", "watts-amps", "ups-runtime"],
+  "faq": [
+    {
+      "q": "How long will a 12V 100Ah battery last?",
+      "a": "It depends on the load and the battery type. A 12V 100Ah battery stores 1,200 Wh. At 50% usable (lead-acid) that is 600 Wh, so about 6 hours at 100 W if you ignore inverter loss. At 80% usable (LiFePO4) it is 960 Wh, or about 9.6 hours at 100 W. For AC loads, an 85% inverter makes both a little shorter."
+    },
+    {
+      "q": "Why not use the full rated capacity?",
+      "a": "Deep discharge shortens the life of a lead-acid battery, and Victron Energy describes about 50% as the usable share in deep-cycle use. LiFePO4 batteries can use 80 to 100%, according to the same source. Your battery's datasheet may allow more or less, so enter its figure if you have it."
+    },
+    {
+      "q": "Do I need the inverter efficiency?",
+      "a": "Only for AC appliances run through an inverter. The inverter turns DC from the battery into AC, and some energy is lost on the way. 85% is a common planning figure. For DC loads such as 12V lights or a fridge plugged into a DC socket, the tool skips it."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Victron Energy: Lithium vs AGM batteries",
+      "url": "https://www.victronenergy.com/knowledge-articles/2015/3/30/batteries-lithium-ion-vs-agm",
+      "note": "lead-acid about 50% usable in deep-cycle use; LiFePO4 80-100% usable"
+    },
+    {
+      "name": "Anker SOLIX: Portable Power Station Calculator",
+      "url": "https://www.ankersolix.com/ca/blogs/portable-power-station/portable-power-station-calculator",
+      "note": "runtime formula with an 85% efficiency factor"
+    },
+    {
+      "name": "EcoFlow: How Long Will a 3000-Watt Solar Generator Run?",
+      "url": "https://www.ecoflow.com/us/blog/how-long-will-a-3000-watt-solar-generator-run",
+      "note": "runtime = capacity x inverter efficiency / load; 0.85 as a conservative figure"
+    }
+  ],
+  "gumroad": "power",
+  "gumroadText": "Plan capacity and runtime for several appliances in a spreadsheet, using the same kind of estimates as this calculator."
+}

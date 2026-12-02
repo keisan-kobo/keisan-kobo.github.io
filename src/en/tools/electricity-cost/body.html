@@ -1,0 +1,57 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your electricity rate</legend>
+<div class="field"><label for="rate">Price per kWh</label><div class="unit"><span>$</span><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="0.1817"><span>per kWh</span></div><span class="hint">Default: U.S. average residential price, 18.17 cents/kWh for September 2026 (EIA, preliminary). Your rate depends on your state and plan, so enter the rate from your bill (total charges divided by kWh used).</span></div>
+</fieldset>
+<fieldset>
+<legend>2. What do you run?</legend>
+<div class="field"><select id="preset" aria-label="Add an appliance"></select><span class="hint">Wattages are typical US values, not exact. Overwrite them with the label or a watt meter reading.</span></div>
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>Appliance</th><th>Watts</th><th>Hours/day</th><th>Qty</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-blank" class="sub">+ Add a blank row</button></p>
+<div class="row2">
+<div class="field"><label for="mdays">Days used per month</label><div class="unit"><input type="number" id="mdays" inputmode="numeric" min="1" max="31" step="1" value="30"><span>days</span></div></div>
+<div class="field"><label for="ydays">Days used per year</label><div class="unit"><input type="number" id="ydays" inputmode="numeric" min="1" max="366" step="1" value="365"><span>days</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated total cost per month</p>
+<p class="big"><span id="r-month">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>Cost by appliance</h2>
+<div class="calc">
+<div class="table-wrap"><table><thead><tr><th>Appliance</th><th class="num">kWh/month</th><th class="num">Per month</th><th class="num">Per year</th></tr></thead><tbody id="by-item"></tbody></table></div>
+</div>
+
+<h2>Have a yearly kWh figure?</h2>
+<div class="calc">
+<div class="field"><label for="kwh">Yearly energy use</label><div class="unit"><input type="number" id="kwh" form="calc-form" inputmode="decimal" min="0" step="any" placeholder="e.g. 400"><span>kWh/year</span></div><span class="hint">Appliance labels such as the EnergyGuide on a refrigerator list yearly kWh.</span></div>
+<p id="kwh-result" class="small">Enter a yearly kWh figure to see its cost at the rate above.</p>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Cost per month and per year</strong>: the sum of every row, at the rate you entered and the days you chose.</li>
+<li><strong>By appliance</strong>: shows which items cost the most. Heaters, ovens and other heating appliances at 1,000 W or more usually dominate, even if used only a few hours.</li>
+<li>The rate is the all-in price per kWh, so it includes the parts of your bill that scale with usage. Fixed monthly charges are not included.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">kWh per day = watts x quantity / 1,000 x hours per day<br>Cost = kWh x price per kWh<br>Per month = per day x days per month<br>Per year = per day x days per year<br>Yearly kWh figure: cost = kWh per year x price per kWh</div>
+<p>Example: a 1,500 W space heater running 4 hours a day uses 1.5 x 4 = 6 kWh a day. At 18 cents per kWh that is about $1.08 a day, or $32.40 for 30 days.</p>
+<p>The default price is the U.S. average residential price from the EIA Electric Power Monthly (18.17 cents per kWh, September 2026, preliminary). Prices differ a lot by state and utility, and some plans change by time of day. Replace the default with your own rate.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>The wattage on a label is often the maximum. Thermostat-controlled and motor-driven appliances (heaters, refrigerators, air conditioners) cycle on and off, so their average is lower. A plug-in watt meter shows the real figure.</li>
+<li>Standby power is not in the presets. Many devices draw a little when they look off. To include it, add a row with the measured standby watts and 24 hours a day, or measure the whole power strip.</li>
+<li>Results are estimates. Your bill may add fixed charges, taxes, demand charges or tiered and time-of-use rates.</li>
+</ul>
+</div>
