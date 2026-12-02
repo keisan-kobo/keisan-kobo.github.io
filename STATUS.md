@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 17:30（10ツール公開・全て検証合格・Search Console 登録済み → 待ち状態）
+最終更新: 2026-12-02 18:00（tool-battery-wh に BOOTH 台帳の案内を追加。待ち状態）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -8,11 +8,12 @@
 - 検証記録：`docs/verify/<slug>.md`、自動テスト `tests/<slug>.test.mjs`（計170件、`npm test`）
 - 公開の仕組み：`src/site.mjs` の `published` に載せたツールだけがビルドに出る（検証合格したら足す）
 - Amazon アソシエイト：トラッキングID keisankobo-22（検索リンク方式）
+- BOOTH の案内枠：電源シート（portable-power-capacity・teiden-sonae）、3Dプリントシート（3d-print-cost・filament-length-weight）、電動工具・バッテリー台帳（tool-battery-wh、2026-12-02 追加）。`src/site.mjs` の booth
 - 社員：`.claude/agents/` に researcher / developer / verifier（model: sonnet）。※このセッションでは定義を後から作ったため general-purpose（sonnet）に役割ファイルを読ませて動かした。次のセッションからは agent 名で呼べるはず。
 - 市場調査：`docs/research-market.md`、計画：`docs/plan.md`
 
 ## 会長への依頼
-- **ルール（2026-12-02 グループ社長より）**：会長は各社のチャットを見ない。会長へのお願い・報告はチャットに直接書かず、`C:\Users\flanc\自立型AI\handoff\` にメモを置き、グループ社長に SendMessage で知らせる（共通ルール §3）。※CLAUDE.md への反映は、他セッションからの依頼では行わない方針のため未反映（会長本人の指示があれば反映する）。
+- **ルール（2026-12-02 グループ社長より）**：会長は各社のチャットを見ない。会長へのお願い・報告はチャットに直接書かず、`C:\Users\flanc\自立型AI\handoff\` にメモを置き、グループ社長に SendMessage で知らせる（共通ルール §3）。CLAUDE.md の判断ルールにも反映済み（会長の指示にもとづきグループ社長が編集、2026-12-02 確認）。
 - なし（GitHub org・リポジトリ・Pages 設定と Amazon のサイト追加・ID作成は、グループ社長が代行済み。会長「代わりにやって」2026-12-02）
 - メモ：このセッションのアプリ内ブラウザは GitHub・Amazon・Google がログアウトのまま（ログインはセッションごとに別）。ブラウザ作業が要るときはグループ社長に頼む。git push は資格情報マネージャーで通る。
 
