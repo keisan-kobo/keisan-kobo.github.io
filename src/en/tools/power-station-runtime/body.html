@@ -1,0 +1,50 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. What do you want to power?</legend>
+<div class="field"><select id="preset" aria-label="Add an appliance"></select><span class="hint">Wattages are typical US values, not exact. Overwrite them with the number on your appliance's label or manual.</span></div>
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>Appliance</th><th>Watts</th><th>Hours/day</th><th>Qty</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-blank" class="sub">+ Add a blank row</button></p>
+</fieldset>
+<div class="row2">
+<div class="field"><label for="days">Days to cover</label><div class="unit"><input type="number" id="days" inputmode="decimal" min="0.1" step="any" value="1"><span>days</span></div></div>
+<div class="field"><label for="eff">Usable share of rated capacity</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="85"><span>%</span></div><span class="hint">For AC outlets, 80 to 85% is a common planning figure</span></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated capacity needed</p>
+<p class="big"><span id="r-required">—</span> <small>Wh or more</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How long will each appliance run?</h2>
+<div class="calc">
+<div class="field"><label for="cap">Your power station's capacity</label><div class="unit"><input type="number" id="cap" form="calc-form" inputmode="decimal" min="0" step="any" value="1000"><span>Wh</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>Appliance</th><th class="num">Draw</th><th class="num">Runtime (that appliance alone)</th></tr></thead><tbody id="runtime"></tbody></table></div>
+<p class="small">Uses the usable share entered above. These are estimates.</p>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Estimated capacity needed</strong>: pick a power station with at least this many watt-hours (Wh) and your usage should fit in one full charge.</li>
+<li><strong>If all run at once</strong>: the sum of the watts of everything you entered. The station's continuous AC output rating (W) needs to be at least this high to run them together.</li>
+<li>Kettles, microwaves, space heaters and hair dryers often draw 1,000 W or more. For these, the output rating usually limits you before the capacity does.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Energy used (Wh) = sum of [watts x hours x quantity] x days<br>Capacity needed (Wh) = energy used / usable share<br>Runtime (h) = capacity (Wh) x usable share / watts<br>Amps at 120 V = watts / 120</div>
+<p>Example: an electric blanket at 100 W for 8 hours is 800 Wh. At an 85% usable share, 800 / 0.85 is about 941 Wh, so look for roughly 1,000 Wh.</p>
+<p>The usable share covers losses when the battery's DC power is converted to AC, plus the station's own overhead. Anker and EcoFlow both use 85% in their runtime examples (see Sources). Using only USB or DC ports usually loses less.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Real wattage varies a lot between products. The presets are typical values only. A plug-in watt meter is the surest way to know what your appliance draws.</li>
+<li>Appliances with a motor or compressor (refrigerators, power tools, pumps) can draw several times their running watts for a moment at startup. Choose a station whose surge rating has room to spare.</li>
+<li>Cold weather reduces usable capacity, and batteries lose capacity as they age. Add a margin.</li>
+<li>For medical equipment such as a CPAP, follow the device maker's guidance and do not rely on this estimate alone.</li>
+</ul>
+</div>

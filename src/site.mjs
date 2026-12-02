@@ -65,3 +65,28 @@ export const published = [
   "monitor-size",
   "neko-age",
 ];
+
+// ---------- 英語版（/en/） ----------
+export const siteEn = {
+  name: "Keisan Kobo Calculators",
+  tagline: "Quick, free calculators for power, making and home life",
+  description:
+    "Free calculators for portable power station runtime, 3D print cost, battery capacity and more. Everything runs in your browser; nothing you enter is sent anywhere.",
+  url: "https://keisan-kobo.github.io/en/", // 英語版のトップ（origin は site.url）
+  base: "/en",
+  lang: "en",
+  amazonTag: "", // Amazon.com アソシエイトのトラッキングID。空の間は Amazon セクション・表記を出さない。入ったら amazon.com の検索リンク（rel="sponsored nofollow"）と Associate 表記が出る
+  contactEmail: site.contactEmail,
+  since: "December 2026",
+};
+
+export const categoriesEn = [
+  { key: "power", name: "Power & portable power stations" },
+  { key: "fab", name: "3D printing & making" },
+  { key: "money", name: "Money & taxes" },
+  { key: "digital", name: "Computers & home servers" },
+  { key: "life", name: "Home, health & pets" },
+];
+
+// 公開する英語ツール（src/en/tools/<slug>/）。検証合格したものだけ足す。
+export const publishedEn = [];

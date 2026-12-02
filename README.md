@@ -26,3 +26,15 @@ CSS の部品（`public/styles.css`）：`.calc` `.field` `.row2` `.unit` `.hint
 
 ## 検証
 `docs/verify/<slug>.md`（判定・式・根拠・テスト表）と `tests/<slug>.test.mjs`（`node:test` で calc.js を検算）。
+
+## 英語版ツールを1本足す（/en/）
+英語版は同じリポジトリの `/en/`。日本語ツールの `calc.js` を再利用する。
+1. `src/en/tools/<slug>/` に `meta.json` / `body.html` / `ui.js`（＋米国向けの薄い `calc.js`）。見本は `src/en/tools/power-station-runtime/`。
+   - `meta.json` は日本語版と同じ項目＋ `"ja": "<日本語版の slug>"`（必須。hreflang の相手になる。日本語版が公開済みであること）。
+   - `calc.js` は `import ... from "../../../tools/<ja-slug>/calc.js"` で日本語版の計算を再利用し、米国向けの既定値・プリセット・単位だけ足す（純粋関数。Node から import 可）。`ui.js` は `/assets/common.js` と `./calc.js` を import。
+   - `body.html` の必須の節は **"How it works"**（式は `.formula`）と **"Notes"**（`.box-warn`）。`meta.sources` に URL。
+2. 確認ビルド（未公開のまま）：`OUT=out-d PREVIEW=en/<slug> node scripts/build.mjs`（全部なら `PREVIEW=en/all`。日本語と併用は `PREVIEW=en/<slug>,<ja-slug>`）。
+3. 検証（`docs/verify/en-<slug>.md`、`tests/en-<slug>.test.mjs`）に合格したら `src/site.mjs` の `publishedEn` に slug を足す。
+- `publishedEn` が空で PREVIEW も無いときは `/en/` を一切出さない（日本語の出力は hreflang・言語リンクも付かず従来どおり）。英語ツールがあると、日本語のトップ・固定ページ・対応ツールに hreflang（ja / en / x-default=日本語）と言語切り替えリンクが付く。
+- 英語の固定ページ：`src/en/pages/*.html`（about / privacy / contact）。`<!-- IF_AMAZON -->…<!-- /IF_AMAZON -->` の中は Amazon タグがあるときだけ出る。
+- **Amazon.com の差し込み**：`src/site.mjs` の `siteEn.amazonTag` にトラッキングIDを入れるだけ。入ると、各 meta.json の `amazon`（[{label,q}]）が amazon.com の検索リンク（`rel="sponsored nofollow"`）で出て、フッターに "As an Amazon Associate we earn from qualifying purchases." と、広告表記・About/Privacy の該当節が出る。空の間は一切出ない。
