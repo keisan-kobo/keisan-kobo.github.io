@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 24:00（第4弾に着手：日本語10本・英語5本。開発中）
+最終更新: 2026-12-03 03:00（第4弾公開：日本語30本・英語15本。完了報告済み。12/16 まで待ち状態）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -33,7 +33,10 @@
 ## 第4弾（2026-12-02 夜 着手。グループ社長経由で会長「できることを進めて」、12/16 の待ちを解除）
 - 日本語10本：nenpi / bmi / kiso-taisha / protein / watt-ampere / zeikomi / dojin-profit / booth-fee / tatami-m2 / paint-amount（docs/plan.md 第4弾）
 - 英語5本：watts-amps / paint-calculator / battery-runtime / solar-panel-size / electricity-cost。英語ページに Gumroad の案内枠を追加
-- 状態：開発中（社員3人）→ 検証 → 公開
+- 状態：**15本すべて検証合格・公開済み**（2026-12-03。日本語30本・英語15本、sitemap 53件、テスト544件）
+- 英語ページの Gumroad 案内枠：power-station-runtime・battery-runtime・solar-panel-size（Power Station Runtime Planner）、3d-print-cost（3D Print Cost Calculator）、filament-length-weight（Filament Inventory）、electricity-cost（Electricity Tracker）。`src/site.mjs` の gumroad
+- BOOTH 枠の追加：dojin-profit（同人収支シート）、booth-fee（コミッション台帳）、nenpi（車の維持費記録帳）
+- 完了報告：`自立型AI\handoff\2026-12-03_ツール工房_第4弾完了.md`
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
