@@ -61,15 +61,14 @@ test("缶なし・缶0・負は cans を返さない", () => {
   assert.equal("cans" in paintAmount({ ...base, canL: -4 }), false);
 });
 
-test("缶サイズ別一覧：7.92L → 0.7L 12缶、1.6L 5缶、4L 2缶（余り0.08）、5L 2缶、7L 2缶、10L 1缶", () => {
-  assert.deepEqual(CAN_SIZES, [0.7, 1.6, 4, 5, 7, 10]);
+test("缶サイズ別一覧：7.92L → 0.7L 12缶、1.6L 5缶、5L 2缶、10L 1缶（公式確認済みサイズ）", () => {
+  assert.deepEqual(CAN_SIZES, [0.7, 1.6, 5, 10]);
   const t = cansTable(7.92);
-  assert.deepEqual(t.map((x) => x.cans), [12, 5, 2, 2, 2, 1]);
+  assert.deepEqual(t.map((x) => x.cans), [12, 5, 2, 1]);
   close(t[0].buyL, 8.4);
   close(t[0].leftL, 0.48);
-  assert.equal(t[2].leftL, 0.08);
-  assert.equal(t[5].buyL, 10);
-  close(t[5].leftL, 2.08);
+  assert.equal(t[3].buyL, 10);
+  close(t[3].leftL, 2.08);
   assert.deepEqual(cansTable(0), []);
   assert.deepEqual(cansTable(NaN), []);
 });
