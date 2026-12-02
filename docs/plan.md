@@ -38,6 +38,24 @@
 | 19 | torque-convert | トルク単位換算（N·m⇔kgf·cm 等） | インパクト トルク 換算／N・m kgf・cm | kougu-lab・Amazon | 電動工具のカタログ比較で必要。式が確定的（重力加速度 9.80665） |
 | 20 | pace-speed | ランニング・ルームランナーの速度⇔ペース換算 | 時速 ペース 変換／km/h 分/km | ouchi-gym・Amazon | ルームランナーの表示（km/h）と走るペース（分/km）の行き来。式が確定的 |
 
+## 第4弾（2026-12-02 夜 社長決定。グループ社長経由で会長「できることを進めて」、12/16 の待ちを解除）
+検索需要が大きく、グループ資産（7サイト・BOOTH・Gumroad）と相性の良いものを優先。
+
+| # | slug | ツール | 狙う検索 | 収益導線 |
+|---|---|---|---|---|
+| 21 | nenpi | 燃費・ガソリン代 計算 | 燃費 計算／ガソリン代 計算 距離 | BOOTH 車の維持費・燃費記録帳・はてなブログ（車記事） |
+| 22 | bmi | BMI・適正体重 | BMI 計算／適正体重 | ouchi-gym・Amazon |
+| 23 | kiso-taisha | 基礎代謝 | 基礎代謝 計算 | ouchi-gym・Amazon |
+| 24 | protein | 1日のタンパク質の目安量 | タンパク質 1日 必要量 | ouchi-gym・Amazon |
+| 25 | watt-ampere | W・A・V 換算（100V/200V） | ワット アンペア 換算 | dengen-lab・kougu-lab・Amazon |
+| 26 | zeikomi | 消費税（税込・税抜、8%/10%） | 税込 計算／税抜 計算 | 集客（将来 AdSense） |
+| 27 | dojin-profit | 同人誌・グッズの頒布価格と利益 | 同人誌 利益 計算／頒布価格 | BOOTH 同人イベント収支シート |
+| 28 | booth-fee | BOOTH の手数料・手取り | BOOTH 手数料 計算 | BOOTH コミッション台帳 |
+| 29 | tatami-m2 | 畳⇔平米⇔坪 換算 | 畳 平米 換算／坪 計算 | ouchi-desk-lab・Amazon |
+| 30 | paint-amount | ペンキ・塗料の必要量 | ペンキ 必要量 計算 | kougu-lab・Amazon |
+
+英語版（第3弾、計15本へ）：watts-amps（watts to amps）、paint-calculator、battery-runtime（12V 100Ah how long）、solar-panel-size（how many solar panels / watts）、electricity-cost（appliance electricity cost。料金単価は入力式＝国の制度に依存しない。Gumroad の Electricity Tracker と直結）。英語ページには Gumroad（https://cloudlabouchi.gumroad.com ）の案内枠も付ける。
+
 ## 公開の順番
 - 第1弾（最初に公開）：#1・#2・#3
 - 第2弾：#4〜#10（ここで10本）

@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 23:50（英語版に Amazon.com タグ keisankobo-20 を設定。12/16 まで待ち状態）
+最終更新: 2026-12-02 24:00（第4弾に着手：日本語10本・英語5本。開発中）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -29,6 +29,11 @@
 - 英語版の企画書：docs/en-plan.md
 - **英語版 公開中（2026-12-02）**：https://keisan-kobo.github.io/en/ に10本（power-station-runtime / mah-to-wh / solar-charge-time / 3d-print-cost / filament-length-weight ＋第2弾 ups-runtime / transfer-time / monitor-size / torque-converter / tool-battery-wh、全て検証合格）。`src/site.mjs` の `publishedEn` で管理、置き場は `src/en/tools/`・`src/en/pages/`。日英ページは hreflang で相互参照。Amazon.com アソシエイト：keisankobo-20（2026-12-02 設定。検索リンク方式、開示文 "As an Amazon Associate I earn from qualifying purchases."。180日以内に3件の売上がないと申請取り下げ＝再申請可）。テスト計401件、sitemap 38件
 - 仕組みの追加：`OUT=out-x PREVIEW=slug,... node scripts/build.mjs` で未公開ツールを別フォルダーに確認ビルドできる（CI は従来どおり published のみ）。カテゴリ digital（パソコン・自宅サーバー）を追加
+
+## 第4弾（2026-12-02 夜 着手。グループ社長経由で会長「できることを進めて」、12/16 の待ちを解除）
+- 日本語10本：nenpi / bmi / kiso-taisha / protein / watt-ampere / zeikomi / dojin-profit / booth-fee / tatami-m2 / paint-amount（docs/plan.md 第4弾）
+- 英語5本：watts-amps / paint-calculator / battery-runtime / solar-panel-size / electricity-cost。英語ページに Gumroad の案内枠を追加
+- 状態：開発中（社員3人）→ 検証 → 公開
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
