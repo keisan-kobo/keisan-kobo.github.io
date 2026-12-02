@@ -1,0 +1,13 @@
+{
+  "name": "keisan-kobo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "けいさん工房：暮らしとモノづくりの無料計算ツール（静的サイト・依存なし）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test tests/"
+  }
+}

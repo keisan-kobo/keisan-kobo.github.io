@@ -1,0 +1,39 @@
+// サイト全体の設定。公開URLやアフィリエイトIDはここだけを書き換える。
+export const site = {
+  name: "けいさん工房",
+  tagline: "暮らしとモノづくりの、すぐ使える計算ツール",
+  description:
+    "ポータブル電源の容量、家電の電気代、3Dプリントの原価、医療費控除の目安など、暮らしとモノづくりの計算を無料でできるツール集。入力した値はブラウザの外に送りません。",
+  url: "https://keisan-kobo.github.io",
+  lang: "ja",
+  amazonTag: "", // AmazonアソシエイトのトラッキングID（例: keisankobo-22）。空ならAmazonリンクは検索ページへの通常リンク
+  contactEmail: "ouchicloudlab@gmail.com",
+  since: "2026年12月",
+  gscVerification: "googlefed2adf3564b3f1f.html", // public/ に置く Search Console 確認ファイル（グループ共通）
+};
+
+// カテゴリ（トップページの並び順）
+export const categories = [
+  { key: "power", name: "電気・ポータブル電源" },
+  { key: "fab", name: "3Dプリント・ものづくり" },
+  { key: "money", name: "税金・家計" },
+  { key: "life", name: "暮らし・健康・ペット" },
+];
+
+// グループの関連サイト（ページ下の「関連サイト」で使う）
+export const groupSites = {
+  dengen: { name: "でんげんラボ（ポータブル電源の比較）", url: "https://dengen-lab.github.io/" },
+  fab: { name: "おうちファブ Lab（3Dプリンターの比較）", url: "https://ouchi-fab-lab.github.io/" },
+  gym: { name: "おうちジム比較室（家庭用フィットネス）", url: "https://ouchi-gym.github.io/" },
+  kougu: { name: "こうぐラボ（電動工具の比較）", url: "https://kougu-lab.github.io/" },
+  desk: { name: "おうちデスク研究室（昇降デスク・モニターアーム）", url: "https://ouchi-desk-lab.github.io/" },
+  neko: { name: "ねこ家電ラボ（猫の自動トイレ・給餌器）", url: "https://neko-kaden-lab.github.io/" },
+  cloud: { name: "おうちクラウド Lab（自宅サーバー）", url: "https://ouchicloudlab.github.io/" },
+};
+
+// BOOTH 収支ラボ（自作の有料 Excel。無料お試し版を優先して案内する）
+export const booth = {
+  power: { name: "ポータブル電源 必要容量計算＆機種比較シート", price: "880円", free: "https://shushi-labo.booth.pm/items/9274399", paid: "https://shushi-labo.booth.pm/items/9274379" },
+  print3d: { name: "3Dプリント 原価計算・見積・在庫管理シート", price: "980円", free: "https://shushi-labo.booth.pm/items/9274409", paid: "https://shushi-labo.booth.pm/items/9274393" },
+  kanpu: { name: "医療費控除・ふるさと納税 還付チェックシート（2026年分）", price: "680円", free: "https://shushi-labo.booth.pm/items/9274406", paid: "https://shushi-labo.booth.pm/items/9274391" },
+};

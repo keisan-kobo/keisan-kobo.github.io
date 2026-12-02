@@ -1,0 +1,50 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 使う家電</legend>
+<div class="field"><select id="preset" aria-label="家電を選んで追加"></select><span class="hint">消費電力は目安です。お手持ちの家電の表示（本体のラベル・説明書）の値に書き換えてください。</span></div>
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>家電</th><th>W</th><th>時間/日</th><th>台</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-blank" class="sub">＋ 空の行を追加</button></p>
+</fieldset>
+<div class="row2">
+<div class="field"><label for="days">何日分</label><div class="unit"><input type="number" id="days" inputmode="decimal" min="0.1" step="any" value="1"><span>日</span></div></div>
+<div class="field"><label for="eff">使える割合（変換ロス）</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">AC（コンセント）で使うなら 80% 前後が目安</span></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">必要な容量の目安</p>
+<p class="big"><span id="r-required">—</span> <small>Wh 以上</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>手持ちの容量で何時間使える？</h2>
+<div class="calc">
+<div class="field"><label for="cap">ポータブル電源の容量</label><div class="unit"><input type="number" id="cap" form="calc-form" inputmode="decimal" min="0" step="any" value="1000"><span>Wh</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>家電</th><th class="num">消費電力</th><th class="num">使える時間（1台だけ使う場合）</th></tr></thead><tbody id="runtime"></tbody></table></div>
+<p class="small">上の「使える割合」を掛けて計算しています。</p>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>必要な容量</strong>：この数字以上の容量（Wh）のポータブル電源を選ぶと、入力した使い方を1回の満充電でまかなえる目安です。</li>
+<li><strong>定格出力</strong>：入力した家電を全部同時に使うときの合計です。ポータブル電源の「定格出力（W）」がこれを下回ると、同時には使えません。</li>
+<li>電気ケトル・電子レンジ・ドライヤーなど 1,000W を超える家電は、容量より<strong>定格出力</strong>が足りるかどうかが先に問題になります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">家電が使う電力量（Wh）＝ 消費電力（W）× 使用時間（h）× 台数 の合計 × 日数<br>必要な容量（Wh）＝ 家電が使う電力量 ÷ 使える割合<br>使える時間（h）＝ 容量（Wh）× 使える割合 ÷ 消費電力（W）</div>
+<p>例：電気毛布 55W を 8時間なら 440Wh。使える割合 80% で割ると 550Wh なので、550Wh 以上の容量が目安です。</p>
+<p>「使える割合」は、電池の直流を家庭用の交流に変える際のロスや、機器自身が使う電力の分です。メーカーは表示容量の 8割前後を実際に使える量の目安としています。USB や DC 出力だけで使う場合はロスが小さめになります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>消費電力は製品ごとに大きく違います。プリセットの値は目安なので、手持ちの家電の表示に書き換えてください。正確に知りたいときはワットチェッカーで測るのが確実です。</li>
+<li>冷蔵庫・電子レンジ・電動工具など<strong>モーターや圧縮機のある家電は、起動の瞬間に大きな電力</strong>が流れることがあります。定格出力・瞬間最大出力に余裕のある機種を選んでください。</li>
+<li>寒い場所では電池の性能が下がり、使える量が減ります。使ううちに電池も劣化するので、容量は少し余裕をもって選ぶのがおすすめです。</li>
+<li>医療機器など止まると困るものへの使用は、機器メーカーの案内に従ってください。</li>
+</ul>
+</div>
