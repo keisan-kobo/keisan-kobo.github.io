@@ -53,4 +53,7 @@ export const published = [
   "cat-calorie",
   "tool-battery-wh",
   "desk-height",
+  // 第3弾（2026-12-02〜）
+  "iryouhi-koujo",
+  "torque-convert",
 ];

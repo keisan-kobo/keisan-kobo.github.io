@@ -1,0 +1,39 @@
+{
+  "title": "トルク単位換算｜N·m・kgf·m・kgf·cm・lbf·ft・lbf·in の変換（インパクトの N·m は何 kgf·cm？）",
+  "h1": "トルク単位換算ツール（N·m ⇔ kgf·cm ⇔ lbf·ft）",
+  "short": "トルク単位換算",
+  "cardText": "N·m・N·cm・kgf·m・kgf·cm・lbf·ft・lbf·in を相互に換算。インパクトドライバーのカタログ値の比較にも",
+  "description": "トルクの単位を換算します。N·m、N·cm、kgf·m、kgf·cm、lbf·ft（ft·lb）、lbf·in（in·lb）を相互に変換。180 N·m は何 kgf·m？何 lbf·ft？インパクトドライバーなどのカタログのトルクを N·m にそろえて比べられます。無料・登録不要。",
+  "lead": "トルクの値と単位を入れると、N·m・kgf·m・kgf·cm・lbf·ft などに一度に換算します。単位がばらばらのカタログ値を、N·m にそろえて比べることもできます。",
+  "category": "fab",
+  "order": 19,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "group": ["kougu"],
+  "amazon": [
+    { "label": "トルクレンチ（プリセット型）を探す", "q": "トルクレンチ プリセット型" },
+    { "label": "インパクトドライバー 18V を探す", "q": "インパクトドライバー 18V" }
+  ],
+  "related": ["tool-battery-wh"],
+  "faq": [
+    {
+      "q": "180 N·m は何 kgf·m ですか？",
+      "a": "1 kgf·m ＝ 9.80665 N·m なので、180 ÷ 9.80665 ≒ 18.35 kgf·m です。kgf·cm にすると約 1,835 kgf·cm、lbf·ft にすると約 132.76 lbf·ft です。"
+    },
+    {
+      "q": "1 kgf = 9.80665 N は、概算ではなく正確な値ですか？",
+      "a": "標準重力加速度を 9.80665 m/s² と定めたことによる定義値です。NIST の換算表でも kgf·m から N·m への係数 9.80665 は exact（正確な値）とされています。lbf の係数は、1 lb ＝ 0.45359237 kg と標準重力加速度から導いた 4.4482216152605 N です。"
+    },
+    {
+      "q": "lbf·ft と ft·lb は同じですか？",
+      "a": "同じ意味で使われます。どちらも「1ポンド重の力で、1フィートの腕を回す大きさ」を表します。lbf·in と in·lb も同様です。1 lbf·ft は 12 lbf·in です。"
+    }
+  ],
+  "sources": [
+    {
+      "name": "NIST Special Publication 811, Appendix B.8 Conversion factors（トルクの換算係数）",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "note": "kgf·m→N·m は 9.80665（exact）、lbf·ft→N·m は 1.355818、lbf·in→N·m は 0.1129848、lbf→N は 4.448222"
+    }
+  ]
+}

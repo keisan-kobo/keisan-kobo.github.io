@@ -1,0 +1,51 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 換算したいトルク</legend>
+<div class="row2">
+<div class="field"><label for="value">トルクの値</label><input type="number" id="value" inputmode="decimal" min="0" step="any" value="180"></div>
+<div class="field"><label for="unit">単位</label><select id="unit"></select></div>
+</div>
+<p class="hint">インパクトドライバーのカタログの最大トルクは N·m で書かれることが多く、昔の資料や海外の工具は kgf·cm や lbf·ft（ft·lb）のことがあります。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">換算結果</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit">N·m</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>カタログのトルクをそろえて比べる</h2>
+<p>単位が違うトルクは、N·m にそろえると比べられます。名前と値と単位を入れてください（初期値は計算の例で、実際の製品の値ではありません）。</p>
+<form id="cmp-form" class="calc" autocomplete="off">
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>名前</th><th>値</th><th>単位</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-row" class="sub">＋ 行を追加</button></p>
+</form>
+<div class="table-wrap"><table>
+<thead><tr><th>名前</th><th class="num">N·m に直すと</th><th class="num">最大を100%</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>N·m（ニュートンメートル）</strong>は国際単位（SI）のトルクです。現在の電動工具のカタログは N·m で書かれるのが一般的です。</li>
+<li><strong>kgf·m・kgf·cm</strong>は、1kgf（重さ1kgの物にかかる重力と同じ大きさの力）で、1m または 1cm の腕を回す大きさです。古い資料や、国産の締付トルクの表に残っています。</li>
+<li><strong>lbf·ft（ft·lb）・lbf·in（in·lb）</strong>は米国の単位です。海外製の工具や整備書で見かけます。1 lbf·ft は 12 lbf·in です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1 kgf ＝ 9.80665 N（定義値）　1 lbf ＝ 4.4482216152605 N　1 ft ＝ 0.3048 m　1 in ＝ 0.0254 m<br>1 kgf·m ＝ 9.80665 N·m　1 kgf·cm ＝ 0.0980665 N·m　1 N·cm ＝ 0.01 N·m<br>1 lbf·ft ＝ 4.4482216152605 × 0.3048 ≒ 1.355818 N·m　1 lbf·in ＝ 4.4482216152605 × 0.0254 ≒ 0.112985 N·m<br>変換後の値 ＝ 元の値 × 元の単位の N·m 換算値 ÷ 変換先の単位の N·m 換算値</div>
+<p>例：180 N·m は 180 ÷ 9.80665 ≒ 18.35 kgf·m、約 1,835 kgf·cm、180 ÷ 1.355818 ≒ 132.76 lbf·ft です。「N·m を約10で割ると kgf·m」という覚え方もありますが、正確には 9.80665 で割ります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>単位の換算だけを行うツールです。ボルトの<strong>締付トルクの正しい値</strong>は、部品や工具の取扱説明書・整備書で確認してください。</li>
+<li>カタログの「最大トルク」は、工具が出せる最大の値です。実際に使うモードや電池の残量などの設定で、締め付ける強さは変わります。</li>
+<li>インパクトドライバーは回転と打撃でねじを締めるため、締め付けの強さはカタログのトルクだけでは決まりません。トルクの管理が必要な作業にはトルクレンチを使ってください。</li>
+<li>kgf は力の単位で、質量の kg とは別です。lbf も力の単位で、質量の lb とは別です。</li>
+</ul>
+</div>
