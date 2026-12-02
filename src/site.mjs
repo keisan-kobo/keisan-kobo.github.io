@@ -46,4 +46,6 @@ export const published = [
   "3d-print-cost",
   "filament-length-weight",
   "denkidai",
+  "teiden-sonae",
+  "solar-charge-time",
 ];
