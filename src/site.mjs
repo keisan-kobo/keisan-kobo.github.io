@@ -56,4 +56,8 @@ export const published = [
   // 第3弾（2026-12-02〜）
   "iryouhi-koujo",
   "torque-convert",
+  "nas-raid",
+  "ups-runtime",
+  "transfer-time",
+  "power-strip",
 ];

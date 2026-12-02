@@ -1,0 +1,60 @@
+{
+  "title": "NAS の RAID 実効容量計算｜RAID 5・6・10 の容量と電気代",
+  "h1": "NAS の RAID 実効容量・電気代 計算ツール",
+  "short": "NAS RAID 実効容量・電気代",
+  "cardText": "台数と1台の容量から RAID 0/1/5/6/10 の使える容量を計算。TB と OS 表示（TiB）の差、24時間稼働の電気代も",
+  "description": "NAS の台数と1台あたりの容量から、RAID 0・1・5・6・10 で実際に使える容量を計算します。4TB が約3.6TiB と表示される理由、故障に耐えられる台数、24時間つけっぱなしの電気代（月・年）の目安もわかります。無料・登録不要。",
+  "lead": "ドライブの台数と1台の容量を入れると、RAID の種類ごとに使える容量が出ます。24時間稼働の電気代の目安も一緒に確認できます。",
+  "category": "digital",
+  "order": 1,
+  "updated": "2026-12-02",
+  "checked": "2026-12-02",
+  "group": ["cloud"],
+  "amazon": [
+    { "label": "NAS 4ベイ を探す", "q": "NAS 4ベイ" },
+    { "label": "NAS 向け HDD 8TB を探す", "q": "NAS 向け HDD 8TB" },
+    { "label": "UPS 無停電電源装置 を探す", "q": "UPS 無停電電源装置 家庭用" }
+  ],
+  "related": ["ups-runtime", "transfer-time", "denkidai"],
+  "faq": [
+    {
+      "q": "4TB のドライブを4台で RAID 5 にすると、何TB 使えますか？",
+      "a": "RAID 5 は1台分をパリティ（復旧用の情報）に使うので、（4−1）×4TB ＝ 12TB です。OS の表示は 2進の TiB なので、約 10.9TiB と表示されます。RAID 6 なら（4−2）×4TB ＝ 8TB です。"
+    },
+    {
+      "q": "RAID 1 や RAID 5 はバックアップの代わりになりますか？",
+      "a": "なりません。RAID はドライブの故障に備える仕組みで、誤って消したファイルや、ランサムウェア、火災・盗難などからは守れません。大切なデータは、別の場所にもコピーを持つ（バックアップ）のが基本です。"
+    },
+    {
+      "q": "ドライブの容量が違うものを混ぜるとどうなりますか？",
+      "a": "一般に RAID は一番小さいドライブの容量に合わせて使うため、大きいドライブの余りは使えません。このツールは同じ容量のドライブだけを前提にしています。容量が違うドライブを混ぜたい場合に便利な Synology の SHR などは、このツールでは計算しません。"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia「Standard RAID levels」",
+      "url": "https://en.wikipedia.org/wiki/Standard_RAID_levels",
+      "note": "RAID 0/1/5/6 の容量効率（RAID 5 は 1−1/n、RAID 6 は 1−2/n、RAID 1 はミラー）"
+    },
+    {
+      "name": "Wikipedia「Nested RAID levels」",
+      "url": "https://en.wikipedia.org/wiki/Nested_RAID_levels",
+      "note": "RAID 10 はミラーのストライプで、2重ミラーなら容量は半分"
+    },
+    {
+      "name": "Wikipedia「Binary prefix」",
+      "url": "https://en.wikipedia.org/wiki/Binary_prefix",
+      "note": "GB＝10^9 バイト、GiB＝2^30 バイト。1TB のドライブが約 931GiB と表示される理由"
+    },
+    {
+      "name": "Synology RAID 計算機",
+      "url": "https://www.synology.com/ja-jp/support/RAID_calculator",
+      "note": "実際の使用可能容量はボリュームのメタデータ用に Btrfs 4%・ext4 2% が差し引かれる。容量の違うドライブには SHR を勧める案内"
+    },
+    {
+      "name": "全国家庭電気製品公正取引協議会「よくある質問」（電力料金の目安単価）",
+      "url": "https://www.eftc.or.jp/qa/",
+      "note": "目安単価 31円/kWh（税込、令和4年7月22日改定）"
+    }
+  ]
+}

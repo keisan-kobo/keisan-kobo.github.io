@@ -1,0 +1,47 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 同じタップにつなぐ家電</legend>
+<div class="field"><select id="preset" aria-label="家電を選んで追加"></select><span class="hint">消費電力は代表的な値の目安です。お手持ちの家電の本体ラベル・説明書の値に書き換えてください。強弱で大きく変わるものは、最大の値を入れると安全側になります。</span></div>
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>家電</th><th>W</th><th>台</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-blank" class="sub">＋ 空の行を追加</button></p>
+</fieldset>
+<fieldset>
+<legend>2. タップ・延長コードの定格</legend>
+<div class="field"><label for="amps">定格電流</label>
+<select id="amps"></select>
+<span class="hint">タップや延長コードの本体・プラグ付近に「15A 125V」「合計1500Wまで」などの表示があります。家庭のコンセントは 100V なので、A × 100V で計算します。</span></div>
+<div class="field"><label for="labelw">「合計○○Wまで」の表示がある場合</label><div class="unit"><input type="number" id="labelw" inputmode="decimal" min="0" step="any" value="" placeholder="例：1200"><span>W</span></div><span class="hint">入れると、上の定格電流より優先します。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">合計の消費電力</p>
+<p class="big"><span id="r-main">—</span> <small>W</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>合計 W</strong>が、タップの上限 W 以下かを見ます。差込口の数ではなく、<strong>つないだ機器の W の合計</strong>で判断します。</li>
+<li><strong>80% 未満</strong>なら余裕あり、<strong>80% 以上</strong>は上限が近いので注意、<strong>100% 超</strong>は超過です。80% という線は、このツールが余裕を見るために置いた目安で、公的な基準ではありません。</li>
+<li>暖房器具やドライヤー、電子レンジ、電気ケトルなど、1000W 前後の機器は<strong>1台だけでも上限の大半</strong>を使います。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">タップの上限（W）＝ 定格電流（A）× 100V　（表示の「合計○○W」があればそちら）<br>合計 W ＝ 各機器の W × 台数 の合計<br>割合 ＝ 合計 W ÷ 上限 W</div>
+<p>例：15A のタップの上限は 15 × 100 ＝ 1500W。ヘアドライヤー 1200W とこたつ 300W を同じタップにつなぐと合計 1500W で、上限ちょうど（100%）です。そこに電気ケトル 1200W を足すと 2700W で、約 180% の超過です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>家電の消費電力は、機種や強弱の設定で大きく違います。<strong>表示の値を優先</strong>してください。このツールの初期値は代表的な目安です。</li>
+<li>NITE（製品評価技術基盤機構）は、タップ・延長コードが接続可能な最大消費電力を超えて事故になることを注意喚起しています。<strong>定格を超えて使わない</strong>でください。</li>
+<li><strong>コードを巻いたまま、束ねたまま使わない</strong>でください。NITE の資料では、束ねたコードに大きな電流を流すと発火するおそれがあるとされています。リール式の延長コードも、全部引き出して使います。</li>
+<li>消費電力の大きい機器は、延長コードやタップを使わず、壁のコンセントに直接つなぐのが基本です（NITE の呼びかけ）。</li>
+<li>タップにタップをつなぐ「連結」は避けてください。また、同じ壁のコンセントや同じ回路のブレーカーの容量も別に決まっています。このツールは、タップ1本の定格だけを確認します。</li>
+<li>プラグ周りにほこりがたまると発熱の原因になります。コードやプラグが熱い、焦げ臭いときは、すぐに使うのをやめてください。</li>
+</ul>
+</div>

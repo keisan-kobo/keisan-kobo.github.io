@@ -1,0 +1,65 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. ファイルのサイズ</legend>
+<div class="row2">
+<div class="field"><label for="size">サイズ</label><input type="number" id="size" inputmode="decimal" min="0" step="any" value="100"></div>
+<div class="field"><label for="size-unit">単位</label><select id="size-unit"></select></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 回線の速さ</legend>
+<div class="row2">
+<div class="field"><label for="speed">回線速度</label><input type="number" id="speed" inputmode="decimal" min="0" step="any" value="1"></div>
+<div class="field"><label for="speed-unit">単位</label><select id="speed-unit"></select></div>
+</div>
+<div class="field"><label for="eff">実効率（実際に出る速さの割合）</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="60"><span>%</span></div>
+<span class="hint">表示の速度のうち、実際に出る割合です。60% は控えめな仮の目安で、回線・機器・Wi-Fi・相手先で大きく変わります。</span></div>
+<div class="field"><label for="preset">実効率の目安を選ぶ</label><select id="preset">
+<option value="">選ぶと上の実効率が変わります</option>
+<option value="90">家の中の有線 LAN（NAS など）… 90%</option>
+<option value="60">インターネット回線（有線）… 60%</option>
+<option value="40">Wi-Fi 経由 … 40%</option>
+<option value="100">理論値（上限）… 100%</option>
+</select><span class="hint">どれも仮の目安で、測定した値ではありません。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">所要時間の目安</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>この時間で送るには、何 Mbps 必要？</h2>
+<form id="r-form" class="calc" autocomplete="off">
+<div class="row2">
+<div class="field"><label for="hh">時間</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="0"><span>時間</span></div></div>
+<div class="field"><label for="mm">分</label><div class="unit"><input type="number" id="mm" inputmode="numeric" min="0" step="1" value="10"><span>分</span></div></div>
+</div>
+<p class="hint">上のサイズと実効率で計算します。</p>
+</form>
+<div class="result" aria-live="polite"><div id="rev-detail"></div></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>理論値</strong>は、表示の回線速度がそのまま出た場合の時間です。これより速くはなりません。</li>
+<li><strong>実効率を見込んだ時間</strong>が、実際の目安です。回線の混雑、機器、ケーブル、Wi-Fi、相手サーバーの速さなどで、表示の速度が出ないのは普通です。</li>
+<li><strong>実際の速さ（MB/s）</strong>は、ダウンロード画面などに出る数字と比べるときに使えます。</li>
+</ul>
+
+<h2>ビット（bit）とバイト（byte）</h2>
+<p>回線速度の Mbps は「1秒に何メガ<strong>ビット</strong>」、ファイルの MB は「メガ<strong>バイト</strong>」です。<strong>8ビット ＝ 1バイト</strong>なので、1Gbps（＝1000Mbps）は、1秒に 125MB（1000 ÷ 8）が理論上の上限です。「1Gbps の回線なら 1GB が 1秒」ではなく、約 8 秒かかります。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">所要時間（秒）＝ サイズ（バイト）× 8 ÷ （回線速度（bps）× 実効率）<br>必要な速度（Mbps）＝ サイズ（バイト）× 8 ÷ 秒数 ÷ 実効率 ÷ 1,000,000</div>
+<p>例：100GB を 1Gbps、実効率 60% で送る場合。100 × 10⁹ × 8 ÷ （10⁹ × 0.6）＝ 約 1,333 秒で、約 22 分です。理論値（100%）なら 800 秒（約 13 分）です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>MB・GB・TB は 1000 を単位とする10進、MiB・GiB・TiB は 1024 を単位とする2進です。OS やアプリの表示がどちらかは確認してください。選んだ単位どおりに計算しています。</li>
+<li>インターネット回線の速度は、多くが「最大」「ベストエフォート」で、保証された値ではありません。総務省も、固定ブロードバンドの速度は最大値でベストエフォート型であることを案内しています。</li>
+<li>小さいファイルを大量に送るときは、1つずつの手続きに時間がかかるので、同じ合計サイズでも遅くなります。ここでは、大きなファイルを1つ送る場合の目安です。</li>
+<li>HDD の読み書きの速さ、NAS やパソコンの処理能力が回線より遅いと、そちらが上限になります。</li>
+</ul>
+</div>

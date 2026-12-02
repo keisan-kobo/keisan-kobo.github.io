@@ -1,0 +1,68 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. UPS の定格出力</legend>
+<div class="field"><label for="rated-mode">定格の入れ方</label>
+<select id="rated-mode"><option value="w">定格出力（W）をそのまま入れる</option><option value="va">VA と力率から求める</option></select></div>
+<div id="mode-w" class="field"><label for="ratedw">定格出力</label><div class="unit"><input type="number" id="ratedw" inputmode="decimal" min="0" step="any" value="450"><span>W</span></div><span class="hint">仕様表の「定格出力」「最大出力」の W。450W は仮の値です。</span></div>
+<div id="mode-va" class="row2" hidden>
+<div class="field"><label for="va">容量</label><div class="unit"><input type="number" id="va" inputmode="decimal" min="0" step="any" value="750"><span>VA</span></div></div>
+<div class="field"><label for="pf">力率</label><div class="unit"><input type="number" id="pf" inputmode="decimal" min="0.1" max="1" step="any" value="0.6"><span></span></div><span class="hint">仕様表に W が載っていれば W÷VA。不明なら 0.6 が目安（オムロンの選定ガイドの値）。</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. バッテリー容量</legend>
+<div class="field"><label for="bwh">容量（Wh）を直接入れる</label><div class="unit"><input type="number" id="bwh" inputmode="decimal" min="0" step="any" value="" placeholder="例：100"><span>Wh</span></div><span class="hint">わかるときはこちら。入れると下の V×Ah より優先します。</span></div>
+<div class="row2">
+<div class="field"><label for="bv">電圧</label><div class="unit"><input type="number" id="bv" inputmode="decimal" min="0" step="any" value="12"><span>V</span></div></div>
+<div class="field"><label for="bah">容量</label><div class="unit"><input type="number" id="bah" inputmode="decimal" min="0" step="any" value="9"><span>Ah</span></div></div>
+</div>
+<div class="field"><label for="bc">バッテリーの個数</label><div class="unit"><input type="number" id="bc" inputmode="numeric" min="1" step="1" value="1"><span>個</span></div><span class="hint">9Ah × 12V × 1個 ＝ 108Wh は仮の値です。電池や UPS の仕様表で確認してください。</span></div>
+</fieldset>
+<fieldset>
+<legend>3. つなぐ機器と係数</legend>
+<div class="row2">
+<div class="field"><label for="load">接続機器の合計</label><div class="unit"><input type="number" id="load" inputmode="decimal" min="0" step="any" value="100"><span>W</span></div><span class="hint">機器の消費電力（W）の合計。ワットチェッカーでの実測が確実です。</span></div>
+<div class="field"><label for="health">バッテリーの状態</label><select id="health"><option value="100">新品（100%）</option><option value="75">少し劣化（75%）</option><option value="50">劣化（約半分）</option></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="eff">インバーター効率</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="85"><span>%</span></div><span class="hint">直流を交流に変えるときのロス。85% は仮の目安。</span></div>
+<div class="field"><label for="usable">使える割合</label><div class="unit"><input type="number" id="usable" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">電池を使い切らずに止める分。80% は仮の目安。</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">バックアップ時間の目安</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>この時間に必要なバッテリー容量</h2>
+<form id="t-form" class="calc" autocomplete="off">
+<div class="field"><label for="target">持たせたい時間</label><div class="unit"><input type="number" id="target" inputmode="decimal" min="0" step="any" value="10"><span>分</span></div><span class="hint">NAS やパソコンを安全に終了させるのに必要な時間。オムロンは必要時間の2倍以上の確保を勧めています。</span></div>
+</form>
+<div class="result" aria-live="polite"><div id="t-detail"></div></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>バックアップ時間</strong>は、停電してから UPS のバッテリーが尽きるまでの長さの目安です。多くの UPS は、停電中に何時間も動かすためではなく、機器を<strong>安全にシャットダウンする時間を確保する</strong>ためのものです。</li>
+<li><strong>定格 W</strong>は、UPS が出せる電力の上限です。接続機器の合計がこれを超えると、UPS が止まったり警告音が鳴ったりします。</li>
+<li><strong>負荷の割合</strong>が高いほどバックアップ時間は短くなります。</li>
+</ul>
+
+<h2>VA と W の違い</h2>
+<p>UPS の容量は VA（ボルトアンペア）で書かれることが多いですが、機器が実際に使うのは W（ワット）です。W ＝ VA × 力率 の関係で、パソコンなどの機器では力率は 0.6〜1.0 ほどです。VA の数字だけで選ぶと、W が足りないことがあります。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">定格 W ＝ VA × 力率<br>バッテリー Wh ＝ 電圧 V × 容量 Ah × 個数<br>時間（分）＝ Wh × 使える割合 × インバーター効率 × 状態 ÷ 負荷 W × 60</div>
+<p>例：108Wh のバッテリー、使える割合 80%、効率 85%、新品、負荷 100W なら 108 × 0.8 × 0.85 ÷ 100 × 60 ≒ 44分です。バッテリーが半分に劣化していれば約22分になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>この計算は<strong>目安</strong>です。いちばん正確なのは、メーカーが機種ごとに公開している<strong>バックアップ時間表（ランタイム表）</strong>です。APC は新品時の期待値を表にしており、実際は充電状態・温度・使用年数でも変わると案内しています。</li>
+<li>負荷が重いと、鉛バッテリーは取り出せる容量が減り、このツールの式より短くなりがちです。重い負荷ほど余裕を見てください。</li>
+<li>バッテリーは劣化します。APC もオムロンも、劣化すると新品時の約半分（以下）になると案内しています。定期的な交換が必要です。</li>
+<li>定格 W を超える機器はつながないでください。起動時に大きな電力が流れる機器をつないでよいかは、UPS の取扱説明書で確認してください。</li>
+</ul>
+</div>

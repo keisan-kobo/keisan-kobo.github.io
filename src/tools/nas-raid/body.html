@@ -1,0 +1,60 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. ドライブの構成</legend>
+<div class="field"><label for="level">RAID の種類</label>
+<select id="level"></select></div>
+<div class="row2">
+<div class="field"><label for="n">ドライブの台数</label><div class="unit"><input type="number" id="n" inputmode="numeric" min="1" step="1" value="4"><span>台</span></div></div>
+<div class="field"><label for="tb">1台の容量</label><div class="unit"><input type="number" id="tb" inputmode="decimal" min="0" step="any" value="8"><span>TB</span></div><span class="hint">箱に書かれた容量（10進）を入れます。</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 電気代（24時間つけっぱなし）</legend>
+<div class="row2">
+<div class="field"><label for="w">NAS 全体の消費電力</label><div class="unit"><input type="number" id="w" inputmode="decimal" min="0" step="any" value="30"><span>W</span></div><span class="hint">仕様表の「アクセス時」「ディスク休止時」などの値、またはワットチェッカーの実測値。30W は仮の値です。</span></div>
+<div class="field"><label for="price">電気料金の単価</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">既定は目安単価の 31円/kWh。契約の単価に変えられます。</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">使える容量（実効容量）</p>
+<p class="big"><span id="r-main">—</span> <small>TB</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>24時間稼働の電気代</h2>
+<div class="result" aria-live="polite"><div id="r-power"></div></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>実効容量（TB）</strong>は、ドライブの合計から、故障に備える分（パリティやミラー）を引いた容量です。</li>
+<li><strong>OS の表示（TiB）</strong>は、同じ容量を 1024 を単位に表したものです。ドライブの表示（TB、1000 を単位）より小さい数字になるのは、単位の違いで、容量が消えたわけではありません。</li>
+<li><strong>耐えられる故障</strong>は、同時に壊れてもデータが残る台数の目安です。RAID 10 は、壊れたドライブがどの組かで変わります。</li>
+</ul>
+
+<h2>RAID の種類ごとの違い</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>種類</th><th class="num">必要な台数</th><th>使える容量</th><th>特徴</th></tr></thead>
+<tbody>
+<tr><td>RAID 0</td><td class="num">2台〜</td><td>全部</td><td>速いが冗長性なし。1台壊れると全部失う</td></tr>
+<tr><td>RAID 1</td><td class="num">2台〜</td><td>1台分</td><td>ミラー。1台が生きていれば残る</td></tr>
+<tr><td>RAID 5</td><td class="num">3台〜</td><td>（台数−1）台分</td><td>1台の故障まで耐える</td></tr>
+<tr><td>RAID 6</td><td class="num">4台〜</td><td>（台数−2）台分</td><td>2台の故障まで耐える</td></tr>
+<tr><td>RAID 10</td><td class="num">4台〜（偶数）</td><td>半分</td><td>ミラーを並べて速度も確保</td></tr>
+</tbody></table></div>
+<p class="small">Synology の SHR のように、容量の違うドライブを混ぜて使える独自方式もありますが、このツールでは計算しません。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">RAID 5 の実効容量 ＝ （台数 − 1）× 1台の容量<br>RAID 6 の実効容量 ＝ （台数 − 2）× 1台の容量<br>RAID 10 の実効容量 ＝ 台数 ÷ 2 × 1台の容量<br>TiB ＝ TB × 10¹² ÷ 2⁴⁰（約 TB × 0.909）<br>電気代 ＝ W × 24時間 × 日数 ÷ 1000 × 単価（月は30日、年は365日で計算）</div>
+<p>例：8TB のドライブ4台で RAID 5 なら（4−1）×8 ＝ 24TB。OS では 24 × 0.909 ≒ 21.8TiB と表示されます。30W を月30日つけっぱなしにすると 30 × 24 × 30 ÷ 1000 ＝ 21.6kWh で、31円/kWh なら約 670円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>実際に使える容量は、ファイルシステムの管理領域などで、ここで出した値よりさらに少なくなります（Synology の計算機では Btrfs で 4%、ext4 で 2% がボリュームの管理用に差し引かれると案内されています）。</li>
+<li>RAID はドライブの故障に備える仕組みで、<strong>バックアップではありません</strong>。誤って消したファイルや、ウイルス、火災・盗難には役に立ちません。</li>
+<li>容量の違うドライブを混ぜると、通常は一番小さいドライブに合わせて使います。ここでは同じ容量のドライブだけを前提にしています。</li>
+<li>消費電力はドライブの台数や動作状態（アクセス中か休止中か）で変わります。入力した W は目安として使ってください。</li>
+</ul>
+</div>
