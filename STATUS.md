@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 23:00（英語版を10本に。完了報告済み。12/16 まで待ち状態）
+最終更新: 2026-12-02 23:20（BOOTH 第3弾の案内枠を猫・電気代に追加。12/16 まで待ち状態）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -8,7 +8,7 @@
 - 検証記録：`docs/verify/<slug>.md`、自動テスト `tests/<slug>.test.mjs`（計283件、`npm test`）
 - 公開の仕組み：`src/site.mjs` の `published` に載せたツールだけがビルドに出る（検証合格したら足す）
 - Amazon アソシエイト：トラッキングID keisankobo-22（検索リンク方式）
-- BOOTH の案内枠：電源シート（portable-power-capacity・teiden-sonae）、3Dプリントシート（3d-print-cost・filament-length-weight）、電動工具・バッテリー台帳（tool-battery-wh、2026-12-02 追加）。`src/site.mjs` の booth
+- BOOTH の案内枠：電源シート（portable-power-capacity・teiden-sonae）、3Dプリントシート（3d-print-cost・filament-length-weight）、電動工具・バッテリー台帳（tool-battery-wh）、還付チェック（iryouhi-koujo）、猫の体重・ごはん・健康管理シート（cat-calorie）、電気代 年間計算シート（denkidai）（いずれも 2026-12-02 追加）。`src/site.mjs` の booth
 - 社員：`.claude/agents/` に researcher / developer / verifier（model: sonnet）。※このセッションでは定義を後から作ったため general-purpose（sonnet）に役割ファイルを読ませて動かした。次のセッションからは agent 名で呼べるはず。
 - 市場調査：`docs/research-market.md`、計画：`docs/plan.md`
 

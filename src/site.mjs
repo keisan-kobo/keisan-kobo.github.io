@@ -37,6 +37,8 @@ export const booth = {
   power: { name: "ポータブル電源 必要容量計算＆機種比較シート", price: "880円", free: "https://shushi-labo.booth.pm/items/9274399", paid: "https://shushi-labo.booth.pm/items/9274379" },
   print3d: { name: "3Dプリント 原価計算・見積・在庫管理シート", price: "980円", free: "https://shushi-labo.booth.pm/items/9274409", paid: "https://shushi-labo.booth.pm/items/9274393" },
   toolLedger: { name: "電動工具・バッテリー台帳（互換表・保証期限・充電回数）", price: "680円", free: "https://shushi-labo.booth.pm/items/9275333", paid: "https://shushi-labo.booth.pm/items/9275300" },
+  catLog: { name: "猫の体重・ごはん・健康管理シート（多頭飼い対応）", price: "680円", free: "https://shushi-labo.booth.pm/items/9278003", paid: "https://shushi-labo.booth.pm/items/9277947" },
+  denkiYear: { name: "家電の電気代 年間計算＆買い替え比較シート", price: "680円", free: "https://shushi-labo.booth.pm/items/9278013", paid: "https://shushi-labo.booth.pm/items/9277964" },
   kanpu: { name: "医療費控除・ふるさと納税 還付チェックシート（2026年分）", price: "680円", free: "https://shushi-labo.booth.pm/items/9274406", paid: "https://shushi-labo.booth.pm/items/9274391" },
 };
 

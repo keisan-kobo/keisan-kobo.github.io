@@ -8,25 +8,75 @@
   "category": "power",
   "order": 3,
   "updated": "2026-12-02",
-  "group": ["dengen"],
-  "amazon": [
-    { "label": "ワットチェッカー（消費電力・電気代を測る）を探す", "q": "ワットチェッカー" },
-    { "label": "電気毛布 敷毛布を探す", "q": "電気毛布 敷き毛布" },
-    { "label": "サーキュレーターを探す", "q": "サーキュレーター" }
+  "booth": "denkiYear",
+  "boothText": "このツールと同じ式（目安単価31円/kWh）で家電ごとの年間電気代をまとめ、買い替え前後の比較までできる Excel シートです。",
+  "group": [
+    "dengen"
   ],
-  "related": ["portable-power-capacity", "teiden-sonae", "nas-raid"],
+  "amazon": [
+    {
+      "label": "ワットチェッカー（消費電力・電気代を測る）を探す",
+      "q": "ワットチェッカー"
+    },
+    {
+      "label": "電気毛布 敷毛布を探す",
+      "q": "電気毛布 敷き毛布"
+    },
+    {
+      "label": "サーキュレーターを探す",
+      "q": "サーキュレーター"
+    }
+  ],
+  "related": [
+    "portable-power-capacity",
+    "teiden-sonae",
+    "nas-raid"
+  ],
   "faq": [
-    { "q": "電気料金の単価 31円/kWh は何ですか？", "a": "全国家庭電気製品公正取引協議会が、家電製品のカタログなどで電気代を表示するときに使う目安単価で、令和4年7月22日に改定された31円/kWh（税込）です。実際の単価は契約するプランや地域、燃料費調整などで変わるので、検針票の単価に書き換えるとより正確になります。" },
-    { "q": "エアコンの電気代はどう見ればいいですか？", "a": "エアコンは部屋の広さ・外の気温・設定温度で消費電力が大きく変わるため、W数に時間を掛ける方法では誤差が大きくなります。カタログの「期間消費電力量（kWh）」に電気料金単価を掛けると、決まった条件での年間の目安がわかります。実際の使用量は電力会社の使用量の見える化サービスやスマートメーターで確認できます。" },
-    { "q": "電気毛布やこたつは、なぜカタログのW数どおりに電気を使わないのですか？", "a": "電気毛布・こたつ・ホットカーペットは温度を保つために、設定温度に達するとヒーターが入り切りします。W数は最大のときの値なので、暖まったあとの平均はそれより小さくなります。逆に寒い部屋で使い始めの間は最大に近い電力が流れます。表のW数は幅のある目安として使ってください。" }
+    {
+      "q": "電気料金の単価 31円/kWh は何ですか？",
+      "a": "全国家庭電気製品公正取引協議会が、家電製品のカタログなどで電気代を表示するときに使う目安単価で、令和4年7月22日に改定された31円/kWh（税込）です。実際の単価は契約するプランや地域、燃料費調整などで変わるので、検針票の単価に書き換えるとより正確になります。"
+    },
+    {
+      "q": "エアコンの電気代はどう見ればいいですか？",
+      "a": "エアコンは部屋の広さ・外の気温・設定温度で消費電力が大きく変わるため、W数に時間を掛ける方法では誤差が大きくなります。カタログの「期間消費電力量（kWh）」に電気料金単価を掛けると、決まった条件での年間の目安がわかります。実際の使用量は電力会社の使用量の見える化サービスやスマートメーターで確認できます。"
+    },
+    {
+      "q": "電気毛布やこたつは、なぜカタログのW数どおりに電気を使わないのですか？",
+      "a": "電気毛布・こたつ・ホットカーペットは温度を保つために、設定温度に達するとヒーターが入り切りします。W数は最大のときの値なので、暖まったあとの平均はそれより小さくなります。逆に寒い部屋で使い始めの間は最大に近い電力が流れます。表のW数は幅のある目安として使ってください。"
+    }
   ],
   "sources": [
-    { "name": "全国家庭電気製品公正取引協議会「よくある質問」（電力料金の目安単価）", "url": "https://www.eftc.or.jp/qa/", "note": "目安単価 31円/kWh（税込、令和4年7月22日改定）" },
-    { "name": "Panasonic 電気しき毛布 DB-U13T 仕様", "url": "https://panasonic.jp/danbo/products/DB-U13T/spec.html", "note": "定格消費電力 54W、1時間の電気代は強 約1.0円・3 約0.6円（31円/kWh、室温10℃）" },
-    { "name": "Panasonic 電気カーペット DC-2KM 仕様", "url": "https://panasonic.jp/danbo/products/DC-2KM/spec.html", "note": "2畳で消費電力 580W" },
-    { "name": "デロンギ オイルヒーター（RHJ65Lシリーズ）電力レベルの設定", "url": "https://www.delonghi.com/ja-jp/faqs/【オイルヒーター】（RHJ65Lシリーズ）電力レベルの設定/a/252267", "note": "RHJ65L0712 は 弱 0〜約500W・中 0〜約700W・強 0〜約1200W（自動調整）" },
-    { "name": "アイリスオーヤマ 大風量セラミックファンヒーター（首振り）", "url": "https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/ceramic-fan-heater/large-air-volume/large-air-volume-ceramic-fan-heater-swing", "note": "定格消費電力 1200W・600W の2段階（製品の一例）" },
-    { "name": "Panasonic エアコン「暖房の電気代はいくら？」", "url": "https://panasonic.jp/aircon/contents/cost-heating.html", "note": "期間消費電力量（kWh）× 電気料金目安単価（円/kWh）で年間の目安電気料金を出す考え方" }
+    {
+      "name": "全国家庭電気製品公正取引協議会「よくある質問」（電力料金の目安単価）",
+      "url": "https://www.eftc.or.jp/qa/",
+      "note": "目安単価 31円/kWh（税込、令和4年7月22日改定）"
+    },
+    {
+      "name": "Panasonic 電気しき毛布 DB-U13T 仕様",
+      "url": "https://panasonic.jp/danbo/products/DB-U13T/spec.html",
+      "note": "定格消費電力 54W、1時間の電気代は強 約1.0円・3 約0.6円（31円/kWh、室温10℃）"
+    },
+    {
+      "name": "Panasonic 電気カーペット DC-2KM 仕様",
+      "url": "https://panasonic.jp/danbo/products/DC-2KM/spec.html",
+      "note": "2畳で消費電力 580W"
+    },
+    {
+      "name": "デロンギ オイルヒーター（RHJ65Lシリーズ）電力レベルの設定",
+      "url": "https://www.delonghi.com/ja-jp/faqs/【オイルヒーター】（RHJ65Lシリーズ）電力レベルの設定/a/252267",
+      "note": "RHJ65L0712 は 弱 0〜約500W・中 0〜約700W・強 0〜約1200W（自動調整）"
+    },
+    {
+      "name": "アイリスオーヤマ 大風量セラミックファンヒーター（首振り）",
+      "url": "https://www.irisohyama.co.jp/products/electrical-appliances/seasonal-appliances/ceramic-fan-heater/large-air-volume/large-air-volume-ceramic-fan-heater-swing",
+      "note": "定格消費電力 1200W・600W の2段階（製品の一例）"
+    },
+    {
+      "name": "Panasonic エアコン「暖房の電気代はいくら？」",
+      "url": "https://panasonic.jp/aircon/contents/cost-heating.html",
+      "note": "期間消費電力量（kWh）× 電気料金目安単価（円/kWh）で年間の目安電気料金を出す考え方"
+    }
   ],
   "checked": "2026-12-02"
 }
