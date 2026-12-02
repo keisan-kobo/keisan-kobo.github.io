@@ -1,0 +1,51 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 入れる値</legend>
+<div class="field"><label for="mode">どれを入れますか</label><select id="mode"><option value="kmh" selected>速度（km/h）：ルームランナーの表示</option><option value="mph">速度（mph）：マイル表示の機器</option><option value="pace">ペース（分/km）：走るペース</option></select></div>
+<div class="field" id="f-kmh"><label for="kmh">速度</label><div class="unit"><input type="number" id="kmh" inputmode="decimal" min="0.5" max="40" step="any" value="10"><span>km/h</span></div></div>
+<div class="field" id="f-mph" style="display:none"><label for="mph">速度</label><div class="unit"><input type="number" id="mph" inputmode="decimal" min="0.32" step="any" value="6"><span>mph</span></div></div>
+<div class="field" id="f-pace" style="display:none"><label for="pmin">ペース（1km あたり）</label><div class="row2"><div class="unit"><input type="number" id="pmin" inputmode="numeric" min="0" step="1" value="6"><span>分</span></div><div class="unit"><input type="number" id="psec" inputmode="numeric" min="0" max="59" step="1" value="0"><span>秒</span></div></div></div>
+<div class="field"><label for="dist">距離を指定して所要時間を見る（任意）</label><div class="unit"><input type="number" id="dist" inputmode="decimal" min="0" step="any" placeholder="例：3.5"><span>km</span></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">1km あたりのペース</p>
+<p class="big"><span id="r-main">—</span> <small>分/km</small></p>
+<div id="r-detail"></div>
+<p id="r-dist" style="margin:.6em 0 0"></p>
+</div>
+
+<h2>このペースでの所要時間</h2>
+<div class="table-wrap" id="r-table"></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li>ペースの「6:00」は、1km を 6 分 0 秒で進むという意味です。時速では 10km/h にあたります。</li>
+<li>ルームランナーの表示が km/h のときは「速度（km/h）」、マイル表示の機器は「速度（mph）」を選びます。</li>
+<li>所要時間の表は、そのペースを最後まで保ったときの単純計算です。実際のレースでは後半に落ちることが多く、この表より遅くなるのが普通です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">ペース(秒/km) ＝ 3600 ÷ 速度(km/h)<br>速度(km/h) ＝ 3600 ÷ ペース(秒/km)<br>1mph ＝ 1.609344 km/h<br>所要時間 ＝ 距離(km) × ペース</div>
+<p>例：時速 10km/h なら 3600 ÷ 10 ＝ 360 秒、つまり 6:00/km。この速さで 5km 走ると 6 分 × 5 ＝ 30 分、10km で 60 分です。</p>
+<p>1マイルは 1609.344m（定義値）です。5km・10km、ハーフマラソンは 21.0975km、フルマラソンは 42.195km で計算しています。</p>
+<table>
+<thead><tr><th class="num">速度 km/h</th><th class="num">ペース 分/km</th></tr></thead>
+<tbody>
+<tr><td class="num">6</td><td class="num">10:00</td></tr>
+<tr><td class="num">8</td><td class="num">7:30</td></tr>
+<tr><td class="num">10</td><td class="num">6:00</td></tr>
+<tr><td class="num">12</td><td class="num">5:00</td></tr>
+<tr><td class="num">15</td><td class="num">4:00</td></tr>
+</tbody>
+</table>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>ルームランナーの表示速度は、機器の個体差や使用状況で実際の速さとずれることがあります。</li>
+<li>分/km は秒単位に四捨五入して表示しています（例：9.7km/h は 6:11/km）。</li>
+<li>このツールは速度やペースの換算だけを行います。運動の強さや安全性の判断には使えません。</li>
+</ul>
+</div>

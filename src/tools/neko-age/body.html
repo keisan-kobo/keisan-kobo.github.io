@@ -1,0 +1,60 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 猫の年齢</legend>
+<div class="row2">
+<div class="field"><label for="years">年</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="0" max="30" step="1" value="3"><span>歳</span></div></div>
+<div class="field"><label for="months">か月</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月</span></div><span class="hint">0〜11。子猫は「0歳 6か月」のように。</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">人間の年齢に換算すると</p>
+<p class="big">約 <span id="r-main">—</span> <small>歳</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li>換算は環境省のパンフレットの表（小・中型犬、猫の列）に合わせています。1歳が 15歳、2歳が 24歳で、その後は 1年で 4歳ぶん年を取る、という考え方です。</li>
+<li>「人間の何歳くらいの成長・老化の段階か」の目安で、健康状態や寿命を言い当てるものではありません。</li>
+<li>ライフステージは、AAHA/AAFP（米国動物病院協会・米国猫臨床医協会）の 2021 年のガイドラインの区分です。区分は連続的な変化の目印として決められたものです。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1歳 ＝ 15歳、2歳 ＝ 24歳<br>2歳以降：人間の年齢 ＝ 24 ＋ 4 ×（猫の年齢 − 2）<br>1歳未満：人間の年齢 ＝ 15 × 月数 ÷ 12（概算）</div>
+<p>例：猫が 10歳なら 24 ＋ 4 ×（10 − 2）＝ 56歳。表のとおりです。</p>
+<table>
+<thead><tr><th>猫</th><th class="num">人間</th><th>猫</th><th class="num">人間</th><th>猫</th><th class="num">人間</th></tr></thead>
+<tbody>
+<tr><td>1歳</td><td class="num">15歳</td><td>7歳</td><td class="num">44歳</td><td>13歳</td><td class="num">68歳</td></tr>
+<tr><td>2歳</td><td class="num">24歳</td><td>8歳</td><td class="num">48歳</td><td>14歳</td><td class="num">72歳</td></tr>
+<tr><td>3歳</td><td class="num">28歳</td><td>9歳</td><td class="num">52歳</td><td>15歳</td><td class="num">76歳</td></tr>
+<tr><td>4歳</td><td class="num">32歳</td><td>10歳</td><td class="num">56歳</td><td>16歳</td><td class="num">80歳</td></tr>
+<tr><td>5歳</td><td class="num">36歳</td><td>11歳</td><td class="num">60歳</td><td>17歳</td><td class="num">84歳</td></tr>
+<tr><td>6歳</td><td class="num">40歳</td><td>12歳</td><td class="num">64歳</td><td></td><td></td></tr>
+</tbody>
+</table>
+<p class="small">出典：環境省 動物愛護管理 パンフレット（7ページ「ペットも歳をとります」）の表（小・中型犬・猫の列）。</p>
+
+<h3>ライフステージ（AAHA/AAFP 2021）</h3>
+<table>
+<thead><tr><th>区分</th><th>年齢</th></tr></thead>
+<tbody>
+<tr><td>子猫（キトン）</td><td>生後〜1歳未満</td></tr>
+<tr><td>若い成猫（ヤングアダルト）</td><td>1歳〜6歳</td></tr>
+<tr><td>成猫（マチュアアダルト）</td><td>7歳〜9歳（10歳はこのツールではシニア）</td></tr>
+<tr><td>高齢猫（シニア）</td><td>10歳以上</td></tr>
+</tbody>
+</table>
+<p class="small">資料では 10歳が成猫と高齢猫の両方に重なっています。このツールでは 10歳以上をシニアとして表示します。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>目安です。</strong>環境省の表にも「品種や飼育環境等によって違ってきます」と注記があります。</li>
+<li>1歳未満（月齢）は、資料に表がなかったため、このツールが 15歳までを直線でつないだ概算です。子猫の成長は個体差も大きく、実際とは違うことがあります。</li>
+<li>表は 17歳までです。それより上は「1年＝4歳」を延ばした概算です。</li>
+<li>猫の健康や食事・病気については、かかりつけの獣医師に相談してください。</li>
+</ul>
+</div>

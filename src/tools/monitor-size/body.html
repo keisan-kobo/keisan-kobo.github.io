@@ -1,0 +1,52 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 画面のサイズ</legend>
+<div class="row2">
+<div class="field"><label for="diag">対角の長さ</label><div class="unit"><input type="number" id="diag" inputmode="decimal" min="1" step="any" value="27"></div></div>
+<div class="field"><label for="unit">単位</label><select id="unit"><option value="inch" selected>インチ</option><option value="cm">cm</option></select></div>
+</div>
+<div class="field"><label for="aspect">アスペクト比（横：縦）</label><select id="aspect"></select><span class="hint">製品の仕様に画面の寸法（幅 × 高さ）が書いてあれば、そちらを優先してください。</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 解像度（画素密度を知りたいとき）</legend>
+<div class="row2">
+<div class="field"><label for="resw">横の画素数</label><div class="unit"><input type="number" id="resw" inputmode="numeric" min="1" step="1" value="2560"><span>px</span></div></div>
+<div class="field"><label for="resh">縦の画素数</label><div class="unit"><input type="number" id="resh" inputmode="numeric" min="1" step="1" value="1440"><span>px</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">画面の幅 × 高さ（cm）</p>
+<p class="big"><span id="r-main">—</span> <small>cm</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>幅 × 高さ</strong>は、映像が表示される部分の大きさです。机の奥行きや、並べて置けるかの検討に使えます（本体の幅は外枠の分だけ大きくなります）。</li>
+<li><strong>画素密度（ppi）</strong>は、1インチあたりの画素数です。数値が大きいほど細かく表示され、ドットピッチ（画素の間隔）は小さくなります。</li>
+<li><strong>視距離</strong>は、厚生労働省のガイドラインの解説が、ディスプレイと眼の距離をおおむね 40cm 以上とするよう求めています。画面の大きさ別の推奨距離としては、このツールでは確認できた公的な資料がないため、出していません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1インチ ＝ 2.54cm<br>幅 ＝ 対角 × 比の横 ÷ √(横² ＋ 縦²)　高さ ＝ 対角 × 比の縦 ÷ √(横² ＋ 縦²)<br>画素密度(ppi) ＝ √(横画素² ＋ 縦画素²) ÷ 対角(インチ)</div>
+<p>例：27インチ・16:9 の場合。対角 27 × 2.54 ＝ 68.58cm、√(16² ＋ 9²) ＝ 約 18.36 なので、幅 ＝ 68.58 × 16 ÷ 18.36 ＝ 約 59.8cm、高さ ＝ 約 33.6cm。2560×1440 なら、√(2560² ＋ 1440²) ＝ 約 2937.2 を 27 で割って約 109 ppi です。</p>
+<table>
+<thead><tr><th>対角（16:9）</th><th class="num">幅 cm</th><th class="num">高さ cm</th></tr></thead>
+<tbody>
+<tr><td>24インチ</td><td class="num">53.1</td><td class="num">29.9</td></tr>
+<tr><td>27インチ</td><td class="num">59.8</td><td class="num">33.6</td></tr>
+<tr><td>32インチ</td><td class="num">70.8</td><td class="num">39.8</td></tr>
+</tbody>
+</table>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>外枠（ベゼル）やスタンドを含む本体の幅・高さではありません。</strong>机やモニターアームに置く前に、製品ページの「外形寸法」を確認してください。</li>
+<li>「21:9」「32:9」と呼ばれる製品は、実際の比率が少し違うことがあります（2560×1080 など）。解像度から比率を出す選択肢を使うか、製品の仕様を確認してください。</li>
+<li>製品の「○○インチ」は、四捨五入した呼び名で、実際の対角と少しずれることがあります。曲面ディスプレイは、画面の曲がりに沿った長さの場合があります。</li>
+<li>画素密度の計算は、画素が正方形であることを前提にしています。</li>
+</ul>
+</div>

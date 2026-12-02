@@ -60,4 +60,8 @@ export const published = [
   "ups-runtime",
   "transfer-time",
   "power-strip",
+  "exercise-calorie",
+  "pace-speed",
+  "monitor-size",
+  "neko-age",
 ];

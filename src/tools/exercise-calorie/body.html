@@ -1,0 +1,41 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 運動と体重</legend>
+<div class="field"><label for="act">機器と強度</label><select id="act"></select><span class="hint">バイクはペダルの負荷（ワット）の表示、ルームランナーは速度（km/h）に合わせて選びます。</span></div>
+<div class="row2">
+<div class="field"><label for="kg">体重</label><div class="unit"><input type="number" id="kg" inputmode="decimal" min="20" max="300" step="any" value="60"><span>kg</span></div></div>
+<div class="field"><label for="min">運動時間</label><div class="unit"><input type="number" id="min" inputmode="decimal" min="1" max="600" step="any" value="30"><span>分</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">消費カロリーの目安</p>
+<p class="big"><span id="r-main">—</span> <small>kcal</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>機器・強度ごとの比較</h2>
+<div class="table-wrap" id="r-table"></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>消費 kcal</strong>は、運動中に使うエネルギーの合計（安静にしていても使う分を含む）の目安です。<strong>正味</strong>は、そのうち安静時の分（1 METs）を除いた、運動で上乗せされた分です。</li>
+<li>メッツ（METs）は、安静にしているときを 1 としたときの運動の強さです。同じ運動でも、強度の選び方で値は大きく変わります。</li>
+<li>機器の画面に出る消費カロリーとは一致しないことがあります。機器ごとに計算の方法が違うためです。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">消費カロリー(kcal) ＝ METs × 体重(kg) × 時間(h) × 1.05<br>正味の消費(kcal) ＝ (METs − 1) × 体重(kg) × 時間(h) × 1.05</div>
+<p>例：体重 60kg の人が、51〜89W（4.8 METs）でエアロバイクを 30 分こぐと、4.8 × 60 × 0.5 × 1.05 ＝ 約 151kcal、正味は 3.8 × 60 × 0.5 × 1.05 ＝ 約 120kcal です。</p>
+<p>METs の値は、国立健康・栄養研究所の「改訂版『身体活動のメッツ（METs）表』」（2012年4月11日更新）に載っている値をそのまま使っています。表の斜体のコードは推定のメッツ値で、このツールでは「推定」と表示します。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>あくまで目安です。</strong>METs 表の値は集団の平均で、年齢・性別・体力・フォームによって実際の消費量は変わります。</li>
+<li>メッツ表の「ステアートレッドミル」「ローイング」「バイクの全般」などは推定値です。家庭用のステッパーは負荷や踏み幅が機器ごとに違うため、実際の消費は表の値より小さいことがあります。</li>
+<li>ルームランナーの歩行・走行の値は、平らで固い地面を前提にした速度別の値です。傾斜をつけると上がります（このツールでは傾斜は扱いません）。</li>
+<li>持病のある方、運動を始めたばかりの方、強い運動をする方は、医師などに相談してから行ってください。このツールは運動の可否や安全性を判断するものではありません。</li>
+</ul>
+</div>
