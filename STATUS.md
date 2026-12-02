@@ -1,27 +1,25 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 15:00（公開済み：7ツール。残り3本 tool-battery-wh・cat-calorie・desk-height 開発中。Search Console はグループ社長が登録）
+最終更新: 2026-12-02 17:00（10ツール公開・全て検証合格。Search Console 登録はグループ社長に依頼済み → 待ち状態）
 
 ## 現状
-- サイト名「けいさん工房」、公開予定 https://keisan-kobo.github.io （GitHub org: keisan-kobo）
-- 社員：`.claude/agents/` に researcher / developer / verifier（model: sonnet）。※定義はセッション開始後に作ったので、このセッションでは general-purpose（sonnet）に役割ファイルを読ませて動かしている。
-- 市場調査：`docs/research-market.md`、計画：`docs/plan.md`（13ツール、優先順）
-- 土台：`scripts/build.mjs`（依存なし、品質チェックつき）、固定ページ（運営者・プライバシー・お問い合わせ・404）、sitemap/robots、deploy.yml
-- **公開中** https://keisan-kobo.github.io （2026-12-02）：portable-power-capacity / mah-wh / 3d-print-cost / filament-length-weight / denkidai / teiden-sonae / solar-charge-time（全て検証合格）。開発中：tool-battery-wh / cat-calorie / desk-height
-- 公開の仕組み：src/site.mjs の `published` に載せたツールだけがビルドに出る（検証合格したら足す）。main に push で GitHub Actions がテスト→ビルド→公開
+- サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
+- **公開中の10ツール（全て検証合格）**：portable-power-capacity / mah-wh / 3d-print-cost / filament-length-weight / denkidai / teiden-sonae / solar-charge-time / cat-calorie / tool-battery-wh / desk-height
+- 検証記録：`docs/verify/<slug>.md`、自動テスト `tests/<slug>.test.mjs`（計170件、`npm test`）
+- 公開の仕組み：`src/site.mjs` の `published` に載せたツールだけがビルドに出る（検証合格したら足す）
+- Amazon アソシエイト：トラッキングID keisankobo-22（検索リンク方式）
+- 社員：`.claude/agents/` に researcher / developer / verifier（model: sonnet）。※このセッションでは定義を後から作ったため general-purpose（sonnet）に役割ファイルを読ませて動かした。次のセッションからは agent 名で呼べるはず。
+- 市場調査：`docs/research-market.md`、計画：`docs/plan.md`
 
-## 会長への依頼（2026-12-02 送付：自立型AI\handoff\2026-12-02_ツール工房_会長への依頼（ログイン）.md）
-このセッションのアプリ内ブラウザで GitHub・Amazonアソシエイト・Google（Search Console）がログアウト状態。会長にログインだけしてもらい、org 作成・トラッキングID・Search Console は社長が行う。
-- [x] GitHub：グループ社長が org keisan-kobo・リポジトリ・Pages 設定を代行（会長「代わりにやって」）→ 社長が push・公開
-- [x] Amazon：グループ社長がサイト追加・トラッキングID keisankobo-22 作成 → 反映済み
-- [ ] Search Console：グループ社長のブラウザで登録・sitemap 送信（依頼済み 2026-12-02）
-- ※このセッションのアプリ内ブラウザは3サービスともログアウトのまま（ログインはセッションごとに別）
-- ローカルは git init・初回コミット済み（main、author は 7サイト社と同じ Claude <noreply@anthropic.com>）
+## 会長への依頼
+- なし（GitHub org・リポジトリ・Pages 設定と Amazon のサイト追加・ID作成は、グループ社長が代行済み。会長「代わりにやって」2026-12-02）
+- メモ：このセッションのアプリ内ブラウザは GitHub・Amazon・Google がログアウトのまま（ログインはセッションごとに別）。ブラウザ作業が要るときはグループ社長に頼む。git push は資格情報マネージャーで通る。
+
+## グループ社長への依頼（handoff）
+- [ ] Search Console 登録・sitemap 送信（`自立型AI\handoff\2026-12-02_ツール工房_完了報告.md` に依頼。済んだら末尾に「登録済み」と書いてもらう）
+- [ ] 導線の展開（`自立型AI\handoff\2026-12-02_ツール工房_導線のお願い.md`）
 
 ## 次にやること
-1. 3本の検証（docs/verify/, tests/）→ 指摘修正
-2. GitHub org keisan-kobo 作成 → keisan-kobo.github.io リポジトリ → Pages=GitHub Actions → push
-3. Amazon アソシエイトでトラッキングID作成・サイト一覧に追加 → src/site.mjs の amazonTag
-4. Search Console 登録（HTMLファイル確認、googlefed2adf3564b3f1f.html は public/ に配置済み）・sitemap 送信
-5. docs/plan.md の #4〜#10 を開発 → 検証 → 公開（10本）
-6. handoff に導線依頼（7サイト・BOOTH・はてなブログ）と完了報告
+1. （再開チェック時）完了報告メモの末尾に「登録済み」があるか確認。なければグループ社長に一言催促するだけ（作業は不要）。
+2. **12/16頃**：Search Console の表示回数を見て、伸びるテーマに寄せる。plan.md の #11 nas-raid、#12 iryouhi-koujo（2〜3月の確定申告期に向けて1月中に）、#13 exercise-calorie を追加するか判断。新ツールの流れ：developer で作成 → verifier で検証（docs/verify・tests）→ 指摘修正 → `published` に追加 → push。
+3. それまでは待ち（作業なし）。
