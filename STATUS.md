@@ -1,13 +1,13 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 11:00（portable-power-capacity 検証合格。3d-print-cost 検証中、mah-wh 開発中、filament・denkidai 開発中。ログイン依頼の返事待ち）
+最終更新: 2026-12-02 12:00（検証合格：portable-power-capacity・3d-print-cost。mah-wh 検証中。filament・denkidai、teiden-sonae・solar-charge-time 開発中。ログイン依頼の返事待ち）
 
 ## 現状
 - サイト名「けいさん工房」、公開予定 https://keisan-kobo.github.io （GitHub org: keisan-kobo）
 - 社員：`.claude/agents/` に researcher / developer / verifier（model: sonnet）。※定義はセッション開始後に作ったので、このセッションでは general-purpose（sonnet）に役割ファイルを読ませて動かしている。
 - 市場調査：`docs/research-market.md`、計画：`docs/plan.md`（13ツール、優先順）
 - 土台：`scripts/build.mjs`（依存なし、品質チェックつき）、固定ページ（運営者・プライバシー・お問い合わせ・404）、sitemap/robots、deploy.yml
-- ツール：portable-power-capacity（完成・検証中）、mah-wh（開発中）、3d-print-cost（開発中）
+- ツール：portable-power-capacity（合格）、3d-print-cost（合格）、mah-wh（検証中）、filament-length-weight・denkidai・teiden-sonae・solar-charge-time（開発中）
 
 ## 会長への依頼（2026-12-02 送付：自立型AI\handoff\2026-12-02_ツール工房_会長への依頼（ログイン）.md）
 このセッションのアプリ内ブラウザで GitHub・Amazonアソシエイト・Google（Search Console）がログアウト状態。会長にログインだけしてもらい、org 作成・トラッキングID・Search Console は社長が行う。

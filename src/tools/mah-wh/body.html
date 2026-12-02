@@ -1,0 +1,70 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>換算の向き</legend>
+<div class="choices">
+<label><input type="radio" name="mode" value="mah" checked> mAh から Wh を求める</label>
+<label><input type="radio" name="mode" value="wh"> Wh から mAh を求める</label>
+</div>
+</fieldset>
+<div class="row2">
+<div class="field"><label for="val" id="val-label">容量（mAh）</label><div class="unit"><input type="number" id="val" inputmode="decimal" min="0" step="any" value="10000"><span id="val-unit">mAh</span></div></div>
+<div class="field"><label for="volt">電圧</label><div class="unit"><input type="number" id="volt" inputmode="decimal" min="0.1" step="any" value="3.7"><span>V</span></div><span class="hint">モバイルバッテリーは 3.7V が一般的な目安。ラベルに書いてあればその値に。</span></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">換算結果</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">Wh</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>飛行機に持ち込める？（機内持ち込みの区分）</h2>
+<div class="result" aria-live="polite">
+<p class="big" style="font-size:1.4em"><span id="f-label">—</span></p>
+<div id="f-detail"></div>
+</div>
+<ul>
+<li><strong>100Wh 以下</strong>：機内に持ち込めます。個数は1人2個までです。</li>
+<li><strong>100Wh 超〜160Wh 以下</strong>：機内に持ち込めますが、予備の電池として扱われ、ほかのバッテリーとあわせて1人2個までです。</li>
+<li><strong>160Wh 超</strong>：持ち込めません。</li>
+<li>どの区分でも、<strong>預け入れ（受託）手荷物に入れることはできません</strong>。</li>
+</ul>
+<p class="small">100Wh ちょうど・160Wh ちょうどは「以下」の区分です。</p>
+
+<h2>2026年4月24日からの国内のルール（要点）</h2>
+<ul>
+<li>機内に持ち込めるモバイルバッテリーは<strong>1人2個まで</strong>、1個あたり<strong>160Wh 以下</strong>。</li>
+<li>機内で、モバイルバッテリー本体への<strong>充電はできません</strong>（機内の電源などから）。</li>
+<li>機内で、モバイルバッテリーからスマホなど<strong>ほかの機器への充電もできません</strong>。</li>
+<li>預け入れ手荷物には入れられません。端子にテープを貼る、個別の袋に入れるなど、ショートを防いでください。</li>
+<li>国土交通省の資料では、座席上の収納棚には入れず、お手元で保管するよう案内されています。</li>
+</ul>
+
+<h2>容量の早見表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th class="num">表示容量</th><th class="num">Wh（<span id="q-volt">3.7</span>V）</th><th>機内持ち込みの区分</th></tr></thead>
+<tbody id="quick"></tbody>
+</table></div>
+<p class="small">上の「電圧」の値で計算しています。実際の製品は、本体ラベルの定格容量・Wh の表記で確認してください。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>Wh（ワット時）</strong>は電池にためられる電気の量そのものです。mAh は電圧が決まって初めて電気の量になるので、電圧の違う電池どうしは Wh で比べます。</li>
+<li>モバイルバッテリーの表示容量（mAh）は、中の電池（セル）の電圧、つまり 3.7V 前後を基準にした値が一般的です。USB 出力の 5V 基準ではないため、5V で計算すると Wh が大きく出すぎます。</li>
+<li>機内持ち込みの判定は、本体ラベルの Wh 表記があればそれが優先です。表記がないときに、このツールのように mAh × V ÷ 1000 で計算します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">Wh ＝ mAh × V ÷ 1000<br>mAh ＝ Wh × 1000 ÷ V</div>
+<p>例：10,000mAh・3.7V なら 10,000 × 3.7 ÷ 1000 ＝ 37Wh。27,000mAh・3.7V なら 99.9Wh で、100Wh 以下の区分です。</p>
+<p>国土交通省の資料にも、Wh ＝ 定格容量（mAh）× 定格電圧（V）÷ 1,000 と書かれています。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>ここに書いたルールは、国土交通省・羽田空港の公式情報（2026年12月に確認）をもとにした要点です。<strong>最終的には、搭乗する航空会社の案内で確認してください。</strong>航空会社や路線（国際線・外国の航空会社）によって取り扱いが異なる場合があります。</li>
+<li>定格電圧は製品によって 3.6V・3.7V・3.85V などがあります。100Wh や 160Wh に近い容量のものは、必ず本体ラベルの Wh を確認してください。</li>
+<li>ラベルの Wh を見ずに、電圧を 5V として計算するのは誤りです。</li>
+<li>このツールの判定は目安です。実際の持ち込みの可否は、空港の保安検査や航空会社の判断によります。</li>
+</ul>
+</div>

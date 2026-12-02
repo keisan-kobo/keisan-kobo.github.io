@@ -1,0 +1,33 @@
+{
+  "title": "フィラメントの長さ⇔重さ換算｜1kgは何m？残り何gで何mかもわかる",
+  "h1": "フィラメントの長さ⇔重さ換算ツール（1.75mm / 2.85mm）",
+  "short": "フィラメントの長さ⇔重さ換算",
+  "cardText": "フィラメントの長さ（m）と重さ（g）を相互に換算。1kg巻は何m、スプールの残りで何mかもわかる",
+  "description": "3Dプリンター用フィラメントの長さ（m）と重さ（g）を、直径と素材の密度から相互に換算します。1kg巻は何メートルか、スプール込みの重さから残りの長さも計算。PLA・PETG・ABS・TPUなどの密度つき。無料・登録不要。",
+  "lead": "直径と素材を選んで、長さか重さを入れるだけ。1kg巻が何メートルか、スプールにあと何m残っているかもすぐわかります。",
+  "category": "fab",
+  "order": 2,
+  "updated": "2026-12-02",
+  "booth": "print3d",
+  "boothText": "造形ごとのフィラメント使用量の記録や在庫管理、原価・見積の計算までまとめてできる Excel シートです。",
+  "group": ["fab"],
+  "amazon": [
+    { "label": "PLAフィラメント 1.75mm 1kg を探す", "q": "PLAフィラメント 1.75mm 1kg" },
+    { "label": "フィラメント スプールホルダーを探す", "q": "フィラメント スプールホルダー" },
+    { "label": "デジタルスケール（0.1g単位）を探す", "q": "デジタルスケール 0.1g" }
+  ],
+  "related": ["3d-print-cost"],
+  "faq": [
+    { "q": "1.75mm の PLA、1kg 巻は何メートルですか？", "a": "密度を 1.24g/cm³ とすると 1m あたり約 2.98g なので、1kg で約 335m です。PETG（1.27）なら約 327m、ABS（1.04）なら約 400m です。素材の密度が違うと同じ 1kg でも長さが変わります。" },
+    { "q": "残りの長さを知るために、スプールの重さを測る必要がありますか？", "a": "はい。スプール込みの重さを量り、空スプールの重さを引いたものがフィラメントの残りです。空スプールの重さはメーカーやロットで違い、おおむね 100〜250g 前後の幅があるので、使い切った空スプールを量っておくのが確実です（目安）。" },
+    { "q": "計算した長さが、スライサーの表示と少し違うのはなぜですか？", "a": "実際の直径は 1.75mm ちょうどではなく、±0.02〜0.05mm 程度の公差があります。素材の密度も色やメーカーで変わります。そのため数％ほどのずれは出ます。パッケージに密度や長さの記載があれば、その値を入力してください。" }
+  ],
+  "sources": [
+    { "name": "Bambu Lab PLA Basic Technical Data Sheet", "url": "https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf", "note": "PLA の密度 1.24 g/cm³（ISO 1183）" },
+    { "name": "Polymaker「Technical Data at a Glance」", "url": "https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance", "note": "PETG 1.25、ABS 1.04、ASA 1.13、PC 1.19、TPU95 1.22、PolyMide CoPA 1.12 など（製品ごとの代表値）" },
+    { "name": "eSUN PETG-Basic TDS", "url": "https://www.esun3d.com/uploads/PETG-Basic-TDS21.pdf", "note": "PETG の密度 1.27 g/cm³" },
+    { "name": "Prusament PETG V0 Technical Data Sheet", "url": "https://cdn.shopify.com/s/files/1/1745/6181/files/prusament-petg-v0-technical-data-sheet.pdf", "note": "PETG V0 の密度 1.27 g/cm³（ISO 1183）" },
+    { "name": "eSUN TPU 64D TDS", "url": "https://www.esun3d.com/uploads/TPU-64D-TDS.pdf", "note": "TPU の密度 1.21 g/cm³" }
+  ],
+  "checked": "2026-12-02"
+}

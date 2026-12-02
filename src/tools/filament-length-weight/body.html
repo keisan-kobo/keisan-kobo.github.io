@@ -1,0 +1,61 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. フィラメントの種類</legend>
+<div class="field"><label>直径</label>
+<div class="choices" role="radiogroup" aria-label="フィラメントの直径">
+<label><input type="radio" name="dia" value="1.75" checked> 1.75mm</label>
+<label><input type="radio" name="dia" value="2.85"> 2.85mm（3mm）</label>
+<label><input type="radio" name="dia" value="custom"> 入力する</label>
+</div>
+<div class="unit" id="dia-custom-wrap" style="display:none"><input type="number" id="dia-custom" inputmode="decimal" min="0" step="any" placeholder="例 1.75" aria-label="直径（mm）"><span>mm</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="mat">素材</label><select id="mat"></select></div>
+<div class="field"><label for="density">密度</label><div class="unit"><input type="number" id="density" inputmode="decimal" min="0" step="any" value="1.24"><span>g/cm³</span></div><span class="hint" id="mat-note">素材を選ぶと目安の密度が入ります。パッケージや製品ページに密度があれば、その値に書き換えてください。</span></div>
+</div>
+<p class="small" id="gpm-line"></p>
+</fieldset>
+
+<fieldset>
+<legend>2. 長さ → 重さ</legend>
+<div class="field"><label for="len">長さ</label><div class="unit"><input type="number" id="len" inputmode="decimal" min="0" step="any" value="10"><span>m</span></div></div>
+<p style="font-size:1.2rem;margin:.4rem 0" id="r-weight" aria-live="polite">—</p>
+</fieldset>
+
+<fieldset>
+<legend>3. 重さ → 長さ</legend>
+<div class="field"><label for="wt">重さ</label><div class="unit"><input type="number" id="wt" inputmode="decimal" min="0" step="any" value="1000"><span>g</span></div><span class="hint">1kg 巻なら 1000</span></div>
+<p style="font-size:1.2rem;margin:.4rem 0" id="r-length" aria-live="polite">—</p>
+</fieldset>
+
+<fieldset>
+<legend>4. スプールの残り（重さを量って長さを知る）</legend>
+<div class="row2">
+<div class="field"><label for="gross">スプール込みの重さ</label><div class="unit"><input type="number" id="gross" inputmode="decimal" min="0" step="any" placeholder="例 640"><span>g</span></div><span class="hint">キッチンスケールなどで量ります</span></div>
+<div class="field"><label for="spool">空スプールの重さ</label><div class="unit"><input type="number" id="spool" inputmode="decimal" min="0" step="any" placeholder="例 200"><span>g</span></div><span class="hint">空欄なら 0g（スプールなしで量った場合）</span></div>
+</div>
+<p style="font-size:1.2rem;margin:.4rem 0" id="r-remain" aria-live="polite">—</p>
+</fieldset>
+</form>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>長さ → 重さ</strong>：スライサーが表示する「使用する長さ（m）」から、フィラメントの重さ（g）を出します。</li>
+<li><strong>重さ → 長さ</strong>：「1kg 巻は何m？」など、重さから長さを知りたいときに使います。</li>
+<li><strong>スプールの残り</strong>：スプール込みの重さから空スプールの重さを引いた分が、フィラメントの重さです。そこから残りの長さを出します。これから印刷する造形の使用量（スライサーの m や g）と比べると、足りるかどうかの目安になります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">断面積（cm²）＝ π × （直径 ÷ 2）²　※直径は mm を 10 で割って cm にする<br>1m あたりの重さ（g/m）＝ 密度（g/cm³）× 断面積（cm²）× 100<br>重さ（g）＝ 1m あたりの重さ × 長さ（m）<br>長さ（m）＝ 重さ（g）÷ 1m あたりの重さ</div>
+<p>例：1.75mm・PLA（密度 1.24）の場合、断面積は π × 0.0875² ＝ 約 0.02405cm²、1m あたり 1.24 × 0.02405 × 100 ＝ 約 2.98g です。1kg なら 1000 ÷ 2.98 ＝ 約 335m になります。2.85mm なら断面積が約 2.65 倍になるので、1m あたり約 7.9g、1kg で約 126m です。</p>
+<p>同じ 1kg 巻でも、密度が小さい素材ほど長くなります。ABS（約 1.04）は PLA より約 2 割長く、1.75mm で約 400m です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>密度はメーカー・色・グレードで変わります。表の素材の値は、メーカーの技術データシート（TDS）にある代表値をもとにした<strong>目安</strong>です。ナイロンはグレードによる差が大きく、ガラス繊維や炭素繊維入りの素材は密度が高くなります。お手元の製品の値が分かるときはそちらを入力してください。</li>
+<li>実際のフィラメント径には公差（±0.02〜0.05mm 程度）があります。径が 1% ずれると、長さは約 2% 変わります。数％のずれは出るものとして使ってください。</li>
+<li>空スプールの重さは製品やロットで異なります。残りの長さを正確に知りたいときは、使い切った同じ製品の空スプールを量っておくのが確実です。</li>
+<li>スライサーの表示にはサポート材や捨て材も含まれるのが一般的ですが、ソフトによって異なります。最後は少し余裕を見て残量を判断してください。</li>
+</ul>
+</div>

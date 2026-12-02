@@ -15,7 +15,7 @@
 <legend>2. プリント時間と電気代</legend>
 <div class="row2">
 <div class="field"><label for="hh">プリント時間（1個分）</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="3" aria-label="時間"><span>時間</span><input type="number" id="mm" inputmode="numeric" min="0" step="any" value="30" aria-label="分"><span>分</span></div><span class="hint">スライサーの予想時間</span></div>
-<div class="field"><label for="watts">プリンターの平均消費電力</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="120"><span>W</span></div><span class="hint">FDM は 100〜150W 前後が目安（機種・素材で変わります）。測れるならワットチェッカーで</span></div>
+<div class="field"><label for="watts">プリンターの平均消費電力</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="120"><span>W</span></div><span class="hint">機種・素材・ベッド温度で大きく変わります。メーカーの公表値は最大電力のことが多く、平均はそれより低めです。正確にはワットチェッカーで</span></div>
 </div>
 <div class="field"><label for="tariff">電気料金の単価</label><div class="unit"><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">31円は全国家庭電気製品公正取引協議会の目安単価（税込）。検針票の単価に変えると正確です</span></div>
 </fieldset>
@@ -37,7 +37,7 @@
 <legend>4. 任意：販売価格の目安</legend>
 <div class="row2">
 <div class="field"><label for="margin">目標の利益率</label><div class="unit"><input type="number" id="margin" inputmode="decimal" min="0" max="99" step="any" placeholder="例 30"><span>%</span></div><span class="hint">販売価格に対する利益の割合。空欄なら出しません</span></div>
-<div class="field"><label for="fee">販売サイトの手数料率</label><div class="unit"><input type="number" id="fee" inputmode="decimal" min="0" max="99" step="any" placeholder="例 10"><span>%</span></div><span class="hint">各サイトの公式案内で確認して入れます</span></div>
+<div class="field"><label for="fee">販売サイトの手数料率</label><div class="unit"><input type="number" id="fee" inputmode="decimal" min="0" max="99" step="any" placeholder="例 10"><span>%</span></div><span class="hint">各サイトの公式案内で確認して入れます。販売価格の目安は、下の利益率も入れると表示されます</span></div>
 </div>
 </fieldset>
 </form>
@@ -65,7 +65,7 @@
 <p>スライサー（Bambu Studio・Cura・PrusaSlicer など）は、スライス後に使用するフィラメントの重さ（g）と長さ、予想時間を表示します。サポート材やブリム、色替え時の捨て材（パージ）も含まれるのが一般的ですが、表示の内訳はソフトによって違います。表示値をそのまま「使用量」に入れてください。複数個を同じプレートに並べたときは、全体の値を個数で割って1個分にします。</p>
 
 <h3>ロス率の考え方</h3>
-<p>失敗した造形や、試し刷りで使った材料も、結局は売れる品物の原価になります。ロス率 5% は「100個作るうち5個分は無駄になる」というより、「1個を作るのに、平均して5%分余計にかかる」という近似です。よく失敗する造形や、初めて使う素材では大きめに、安定している造形では小さくします。0% にすれば上乗せなしの純粋な材料・電気代だけの値になります。上限は 90% です。</p>
+<p>失敗した造形や、試し刷りで使った材料も、結局は売れる品物の原価になります。ロス率 5% は「作ったうちの5%が失敗して売れない」という考え方で、原価を（1−0.05）で割るので、失敗なしの場合より約5.3%高くなります。よく失敗する造形や、初めて使う素材では大きめに、安定している造形では小さくします。0% にすれば失敗分の上乗せなしの値になります（償却費・消耗品費・梱包材は入ります）。上限は 90% です。</p>
 
 <h2>注意点</h2>
 <div class="box-warn">
