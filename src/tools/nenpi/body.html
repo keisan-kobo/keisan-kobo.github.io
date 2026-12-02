@@ -1,0 +1,58 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>知りたいこと</label>
+<div class="choices" role="radiogroup" aria-label="知りたいこと">
+<label><input type="radio" name="mode" value="eco" checked> 燃費を出す（満タン法）</label>
+<label><input type="radio" name="mode" value="cost"> ガソリン代を出す</label>
+</div></div>
+
+<div id="mode-eco">
+<fieldset>
+<legend>1. 満タン給油の記録</legend>
+<div class="row2">
+<div class="field"><label for="d1">前回の満タンからの走行距離</label><div class="unit"><input type="number" id="d1" inputmode="decimal" min="0" step="any" value="420"><span>km</span></div><span class="hint">トリップメーターの値</span></div>
+<div class="field"><label for="l1">今回の給油量（満タン）</label><div class="unit"><input type="number" id="l1" inputmode="decimal" min="0" step="any" value="30"><span>L</span></div></div>
+</div>
+</fieldset>
+</div>
+
+<div id="mode-cost" style="display:none">
+<fieldset>
+<legend>1. 走る距離と燃費</legend>
+<div class="row2">
+<div class="field"><label for="d2">距離（片道）</label><div class="unit"><input type="number" id="d2" inputmode="decimal" min="0" step="any" value="30"><span>km</span></div></div>
+<div class="field"><label for="k2">燃費</label><div class="unit"><input type="number" id="k2" inputmode="decimal" min="0" step="any" value="14"><span>km/L</span></div><span class="hint">満タン法の結果か、実際の体感値で</span></div>
+</div>
+<div class="choices"><label><input type="checkbox" id="rt" checked> 往復で計算する（距離を2倍）</label></div>
+<div class="field"><label for="tpm">1か月に走る回数</label><div class="unit"><input type="number" id="tpm" inputmode="numeric" min="0" step="1" value="20"><span>回</span></div><span class="hint">空欄なら1回ぶんだけ表示。年は12か月で計算</span></div>
+</fieldset>
+</div>
+
+<div class="field"><label for="price">ガソリン単価</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" step="any" value="170"><span>円/L</span></div><span class="hint">初期値 170円は仮の目安です。給油のレシートか、資源エネルギー庁の最新の調査で確認して書き換えてください</span></div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">燃費の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">km/L</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>燃費（km/L）</strong>：1リットルで走れる距離です。大きいほど経済的です。1回の記録ではぶれるので、数回の平均で見ると安定します。</li>
+<li><strong>ガソリン代</strong>：距離と燃費から必要なガソリン量を出し、単価を掛けた額です。月・年は、同じ走り方を続けた場合の目安です。</li>
+<li><strong>1kmあたりの費用</strong>：ガソリン単価 ÷ 燃費です。走行距離に掛けると、ガソリン代がわかります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">燃費（km/L）＝ 走行距離（km）÷ 給油量（L）<br>必要なガソリン（L）＝ 距離（km）÷ 燃費（km/L）<br>ガソリン代（円）＝ 必要なガソリン（L）× 単価（円/L）　／　1kmあたり ＝ 単価 ÷ 燃費<br>月 ＝ 1回の費用 × 月の回数　／　年 ＝ 月 × 12</div>
+<p>例：420km 走って 30L 給油したなら、燃費は 14km/L。単価 170円/L なら 1kmあたり約 12.1円で、往復 60km は 約 729円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。渋滞・短距離・エアコン・積載・タイヤの空気圧・季節で燃費は変わります。</li>
+<li>満タン法は、毎回「満タン」まで同じ給油口の止まり方で入れないと誤差が出ます。給油機の自動停止を基準にそろえてください。</li>
+<li>ガソリン単価は地域・店舗・週で変わります。初期値は仮の目安で、最新の全国平均は資源エネルギー庁の調査で確認できます。</li>
+<li>高速道路料金・駐車場・保険・税金などの維持費は含みません。</li>
+</ul>
+</div>

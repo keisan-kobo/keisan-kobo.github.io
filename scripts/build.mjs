@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, siteEn, categories, categoriesEn, groupSites, booth, published, publishedEn } from "../src/site.mjs";
+import { site, siteEn, categories, categoriesEn, groupSites, booth, gumroad, published, publishedEn } from "../src/site.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // OUT=フォルダー名 で出力先を変えられる（社員が並行して確認ビルドするとき用）
@@ -159,7 +159,7 @@ function loadTools(L) {
       for (const f of ["body.html", "ui.js"].concat(L.code === "ja" ? ["calc.js"] : [])) {
         if (!fs.existsSync(path.join(dir, f))) errors.push(`${tag}${e.name}: ${f} がありません`);
       }
-      const need = ["title", "h1", "description", "category", "updated"].concat(L.code === "en" ? ["ja", "short", "lead"] : []);
+      const need = ["title", "h1", "description", "category", "updated"].concat(L.code === "en" ? ["short", "lead"] : []);
       for (const k of need) {
         if (!meta[k]) errors.push(`${tag}${e.name}: meta.json に ${k} がありません`);
       }
@@ -181,7 +181,7 @@ const enBuilt = enTools.length > 0;
 const enPageNames = fs.existsSync(LANGS.en.pagesDir)
   ? fs.readdirSync(LANGS.en.pagesDir).filter((f) => f.endsWith(".html")).map((f) => f.replace(/\.html$/, ""))
   : [];
-const enByJa = Object.fromEntries(enTools.map((t) => [t.meta.ja, t]));
+const enByJa = Object.fromEntries(enTools.filter((t) => t.meta.ja).map((t) => [t.meta.ja, t]));
 const jaBySlug = Object.fromEntries(jaTools.map((t) => [t.slug, t]));
 for (const t of enTools) {
   if (t.meta.ja && !jaBySlug[t.meta.ja]) errors.push(`[en] ${t.slug}: ja "${t.meta.ja}" の日本語ツールがビルドされていません（hreflang の相手がありません）`);
@@ -333,6 +333,18 @@ function buildLang(L, tools) {
       else
         extra.push(`<aside class="promo"><p class="promo-label">Excel 版もあります（自作のシートです）</p><p><strong>${esc(b.name)}</strong></p><p>${esc(m.boothText || "このツールの計算をもとに、比較や記録まで Excel でできるシートを BOOTH で配布しています。まず無料お試し版で使い勝手を確かめられます。")}</p><p><a class="btn" href="${b.free}" rel="noopener" target="_blank">無料お試し版を見る（BOOTH）</a> <a href="${b.paid}" rel="noopener" target="_blank">製品版（${esc(b.price)}）</a></p></aside>`);
     }
+    // Gumroad（英語のみ。BOOTH 枠と同じ位置・見た目）
+    if (m.gumroad && isEn) {
+      const g = gumroad[m.gumroad];
+      if (!g) errors.push(`[en] ${tool.slug}: 不明な gumroad "${m.gumroad}"`);
+      else {
+        const text = m.gumroadText || "A spreadsheet version of this calculation, for comparing options and keeping records.";
+        const main = g.free
+          ? `<a class="btn" href="${esc(g.free)}" rel="noopener" target="_blank">Try the free version (Gumroad)</a> <a href="${esc(g.url)}" rel="noopener" target="_blank">Full version (${esc(g.price)})</a>`
+          : `<a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">See it on Gumroad (${esc(g.price)})</a>`;
+        extra.push(`<aside class="promo"><p class="promo-label">Spreadsheet version (made by us)</p><p><strong>${esc(g.name)}</strong></p><p>${esc(text)}</p><p>${main}</p></aside>`);
+      }
+    } else if (m.gumroad && !isEn) errors.push(`${tool.slug}: gumroad は英語ツールのみ`);
     // Amazon（検索リンク）。英語は amazonTag が入るまで出さない
     const hasAmazon = m.amazon?.length && showAmazon(L);
     if (hasAmazon) {
@@ -387,10 +399,13 @@ function buildLang(L, tools) {
     let alternates = [];
     let langSwitch = null;
     if (enBuilt) {
-      if (isEn) {
+      if (isEn && m.ja) {
         const jaP = `/tools/${m.ja}/`;
         alternates = altSet(jaP, p);
         langSwitch = switchTo("ja", jaP);
+      } else if (isEn) {
+        // 日本語版の無い英語ツール：hreflang は出さず、切り替えは日本語トップへ
+        langSwitch = switchTo("ja", "/");
       } else if (enByJa[tool.slug]) {
         const enP = `${LANGS.en.base}/tools/${enByJa[tool.slug].slug}/`;
         alternates = altSet(p, enP);

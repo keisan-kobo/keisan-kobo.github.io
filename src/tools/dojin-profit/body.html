@@ -1,0 +1,62 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 印刷費</legend>
+<div class="row2">
+<div class="field"><label for="copies">刷った部数</label><div class="unit"><input type="number" id="copies" inputmode="numeric" min="1" step="1" value="100"><span>部</span></div></div>
+<div class="field"><label>印刷費の入れ方</label>
+<div class="choices" role="radiogroup" aria-label="印刷費の入れ方">
+<label><input type="radio" name="pm" value="total" checked> 総額</label>
+<label><input type="radio" name="pm" value="unit"> 1部あたり</label>
+</div></div>
+</div>
+<div class="field"><label for="print" id="print-label">印刷費（総額）</label><div class="unit"><input type="number" id="print" inputmode="decimal" min="0" step="any" value="30000"><span>円</span></div><span class="hint">表紙・本文・オプション加工・送料をまとめた請求額など</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. その他の経費（空欄は 0 円）</legend>
+<div class="row2">
+<div class="field"><label for="e0">参加費・スペース代</label><div class="unit"><input type="number" id="e0" inputmode="decimal" min="0" step="any" value="5000"><span>円</span></div></div>
+<div class="field"><label for="e1">交通費・宿泊費</label><div class="unit"><input type="number" id="e1" inputmode="decimal" min="0" step="any" value="2000"><span>円</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="e2">送料・梱包材</label><div class="unit"><input type="number" id="e2" inputmode="decimal" min="0" step="any"><span>円</span></div></div>
+<div class="field"><label for="e3">その他（ポスター・釣り銭など）</label><div class="unit"><input type="number" id="e3" inputmode="decimal" min="0" step="any"><span>円</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. 頒布価格と頒布数</legend>
+<div class="row2">
+<div class="field"><label for="price">頒布価格（1部）</label><div class="unit"><input type="number" id="price" inputmode="numeric" min="0" step="1" value="800"><span>円</span></div></div>
+<div class="field"><label for="hand">イベント等の手売り</label><div class="unit"><input type="number" id="hand" inputmode="numeric" min="0" step="1" value="50"><span>部</span></div></div>
+</div>
+<div class="field"><label for="booth">BOOTH 通販</label><div class="unit"><input type="number" id="booth" inputmode="numeric" min="0" step="1" value="20"><span>部</span></div><span class="hint">通販の分だけ、BOOTH の手数料（5.6%＋45円）を引きます</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">利益の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>利益</strong>：売上から BOOTH の手数料を引き、かかった費用（印刷費＋その他経費）を引いた額です。マイナスなら赤字です。</li>
+<li><strong>損益分岐部数</strong>：この部数を頒布すると、費用がちょうど回収できる目安です。通販の割合が高いほど、1部あたりの手取りが減るため、部数は増えます。</li>
+<li><strong>1部あたり原価</strong>：費用の合計を刷った部数で割った額です。頒布価格がこれを下回ると、全部売り切っても赤字になります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">費用 ＝ 印刷費 ＋ その他経費（印刷費を1部あたりで入れたときは 単価 × 刷った部数）<br>BOOTH 手数料 ＝（価格 × 5.6% ＋ 45円、小数点以下切り上げ）× 通販の頒布数<br>利益 ＝ 頒布価格 × 頒布数 − BOOTH 手数料 − 費用<br>1部あたり原価 ＝ 費用 ÷ 刷った部数<br>損益分岐部数 ＝ 費用 ÷（価格 − 通販の割合 × 1件の手数料）→ 切り上げ</div>
+<p>例：印刷 30,000円・経費 7,000円（計 37,000円）、価格 800円、手売り50部・通販20部。通販の手数料は 1件90円×20＝1,800円で、売上 56,000円 − 1,800円 − 37,000円 ＝ 利益 17,200円。1部あたり原価は 370円、損益分岐は約 48部です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。印刷所の見積もりや、会場の釣り銭・値引き、委託販売の手数料などは個別に確認してください。</li>
+<li>BOOTH の手数料は 2026年12月2日確認の式です。料率の変更や送料の扱いは、BOOTH の公式ページで確認してください。振込手数料は含みません。送料を買い手が払う通販や、まとめ買いの注文では手数料の出方が変わることがあります。</li>
+<li>売れ残りは在庫として残ります。次回のイベントで売れれば、その分は後から回収できます。</li>
+<li>利益が出た場合は、所得として確定申告が必要になることがあります。税の扱いはこのツールでは計算しません。国税庁の案内や専門家に確認してください。</li>
+</ul>
+</div>

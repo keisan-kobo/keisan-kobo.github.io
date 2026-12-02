@@ -1,0 +1,66 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 計算のしかた</legend>
+<div class="field"><label>入れる金額</label>
+<div class="choices" role="radiogroup" aria-label="入れる金額">
+<label><input type="radio" name="dir" value="excl" checked> 税抜 → 税込</label>
+<label><input type="radio" name="dir" value="incl"> 税込 → 税抜</label>
+</div></div>
+<div class="field"><label>端数処理</label>
+<div class="choices" role="radiogroup" aria-label="端数処理">
+<label><input type="radio" name="mode" value="floor" checked> 切り捨て</label>
+<label><input type="radio" name="mode" value="round"> 四捨五入</label>
+<label><input type="radio" name="mode" value="ceil"> 切り上げ</label>
+</div></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 1件の金額</legend>
+<div class="row2">
+<div class="field"><label for="amount" id="amount-label">税抜の金額</label><div class="unit"><input type="number" id="amount" inputmode="decimal" min="0" step="any" value="1980"><span>円</span></div></div>
+<div class="field"><label>税率</label>
+<div class="choices" role="radiogroup" aria-label="税率">
+<label><input type="radio" name="rate" value="10" checked> 10%</label>
+<label><input type="radio" name="rate" value="8"> 8%（軽減）</label>
+</div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">税込金額</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<form id="lines-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>3. 複数行の合計（任意）</legend>
+<p class="small">上で選んだ「税抜／税込」「端数処理」で計算します。使わない行は空欄のままにしてください。</p>
+<div id="lines"></div>
+</fieldset>
+</form>
+<div class="result" aria-live="polite"><div id="r-lines">金額を入れると合計が出ます。</div></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>税抜 → 税込</strong>：税抜金額に消費税額を足した金額です。</li>
+<li><strong>税込 → 税抜</strong>：税込金額に含まれる消費税額を引いた金額です。税額の端数処理しだいで1円変わることがあります。</li>
+<li><strong>複数行</strong>：「税率ごとに合計」は、同じ税率の行をまとめて税額を1回だけ計算した結果です。「1行ごと」は行ごとに端数処理して足した結果で、差が出た場合は差額を表示します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">税抜 → 税込：消費税額 ＝ 税抜 × 税率（10% または 8%）→ 端数処理、税込 ＝ 税抜 ＋ 消費税額<br>税込 → 税抜：消費税額 ＝ 税込 × 税率 ÷（100 ＋ 税率）→ 端数処理、税抜 ＝ 税込 − 消費税額</div>
+<p>例：税抜 1,980円・10%・切り捨て → 税額 198円、税込 2,178円。税込 1,100円・10% → 税額 100円、税抜 1,000円。</p>
+<p>税率の 10%・8% は、国税（消費税）と地方税（地方消費税）を合わせた税率です。軽減税率 8% は、飲食料品（酒類・外食を除く）や定期購読の新聞などが対象です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>端数の処理方法は、国税庁の資料では切り捨て・四捨五入・切り上げのいずれも認められています。請求書・帳簿では取引先との取り決めや自社の運用に合わせてください。</li>
+<li>国税庁の案内では、令和9年4月1日から令和11年3月31日まで飲食料品の税率を引き下げる予定とされています。このツールは 10%・8% のみに対応しています。最新の税率は国税庁で確認してください。</li>
+<li>インボイス（適格請求書）では、税率ごとに1回の端数処理とされています。実際の書類は税務の専門家や国税庁の案内で確認してください。</li>
+<li>軽減税率の対象かどうかは、商品や売り方で変わります（例：外食やテイクアウト）。迷うときは国税庁の案内を確認してください。</li>
+<li>このツールは金額を円単位で計算する目安用です。申告や経理の最終判断には使わないでください。</li>
+</ul>
+</div>

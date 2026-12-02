@@ -40,6 +40,17 @@ export const booth = {
   catLog: { name: "猫の体重・ごはん・健康管理シート（多頭飼い対応）", price: "680円", free: "https://shushi-labo.booth.pm/items/9278003", paid: "https://shushi-labo.booth.pm/items/9277947" },
   denkiYear: { name: "家電の電気代 年間計算＆買い替え比較シート", price: "680円", free: "https://shushi-labo.booth.pm/items/9278013", paid: "https://shushi-labo.booth.pm/items/9277964" },
   kanpu: { name: "医療費控除・ふるさと納税 還付チェックシート（2026年分）", price: "680円", free: "https://shushi-labo.booth.pm/items/9274406", paid: "https://shushi-labo.booth.pm/items/9274391" },
+  dojin: { name: "同人イベント・通販の頒布数／在庫／収支シート", price: "680円", free: "https://shushi-labo.booth.pm/items/9278459", paid: "https://shushi-labo.booth.pm/items/9278416" },
+  commission: { name: "コミッション（有償依頼）台帳", price: "580円", free: "https://shushi-labo.booth.pm/items/9278446", paid: "https://shushi-labo.booth.pm/items/9278388" },
+  car: { name: "車の維持費・燃費・メンテナンス記録帳", price: "780円", free: "https://shushi-labo.booth.pm/items/9277988", paid: "https://shushi-labo.booth.pm/items/9277913" },
+};
+
+// Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
+export const gumroad = {
+  power: { name: "Power Station Runtime Planner", price: "$7", url: "https://cloudlabouchi.gumroad.com/l/power-station-runtime-planner" },
+  print3d: { name: "3D Print Cost Calculator", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/3d-print-cost-calculator", free: "https://cloudlabouchi.gumroad.com/l/3d-print-cost-calculator-free" },
+  filament: { name: "3D Printer Filament Inventory & Print Job Log", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/filament-inventory-job-log" },
+  electricity: { name: "Home Electricity Cost & Appliance kWh Tracker", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/electricity-cost-tracker", free: "https://cloudlabouchi.gumroad.com/l/electricity-cost-tracker-free" },
 };
 
 // 公開するツール（検証担当の判定が「合格」になったものだけをここに足す）。
@@ -66,6 +77,11 @@ export const published = [
   "pace-speed",
   "monitor-size",
   "neko-age",
+  // 第4弾（2026-12-03〜）
+  "zeikomi",
+  "booth-fee",
+  "dojin-profit",
+  "nenpi",
 ];
 
 // ---------- 英語版（/en/） ----------

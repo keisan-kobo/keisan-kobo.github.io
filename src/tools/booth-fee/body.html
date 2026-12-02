@@ -1,0 +1,42 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>知りたいこと</label>
+<div class="choices" role="radiogroup" aria-label="知りたいこと">
+<label><input type="radio" name="mode" value="fwd" checked> 価格から手取りを出す</label>
+<label><input type="radio" name="mode" value="rev"> 手取りから価格を出す</label>
+</div></div>
+
+<div id="mode-fwd">
+<div class="field"><label for="price">販売価格（1件）</label><div class="unit"><input type="number" id="price" inputmode="numeric" min="0" step="1" value="1000"><span>円</span></div><span class="hint">ダウンロード商品は商品の価格。配送商品は送料を含む金額を入れる扱いかを、BOOTH のヘルプで確認してください</span></div>
+</div>
+<div id="mode-rev" style="display:none">
+<div class="field"><label for="target">受け取りたい額（1件）</label><div class="unit"><input type="number" id="target" inputmode="numeric" min="0" step="1" value="1000"><span>円</span></div><span class="hint">手数料を引いたあとに残したい金額</span></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">手取り額の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>手数料</strong>：BOOTH に支払うサービス利用料です。価格が低いほど、固定の45円の割合が大きくなります。</li>
+<li><strong>手取り額</strong>：価格から手数料を引いた金額です。振込手数料などは含みません。</li>
+<li><strong>逆算</strong>：手取りが指定額以上になる、いちばん安い価格を出します。100円単位などに丸めて価格を決める場合は、手取りがその分変わります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">手数料 ＝ 価格 × 5.6% ＋ 45円（小数点以下は切り上げ）<br>手取り ＝ 価格 − 手数料</div>
+<p>例：1,000円なら 56円＋45円＝101円、手取り 899円。逆算は、価格を少しずつ上げて手取りが目標額に届く最小の価格を探しています（目標 1,000円 → 価格 1,107円、手数料 107円）。</p>
+<p>料率は、2026年12月2日に確認した BOOTH の公式お知らせ（サービス利用料改定のお知らせ）にもとづきます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>料率は変わることがあります。</strong>この表示は 2026年12月2日の確認時点のもので、改定のお知らせが出ていないか、BOOTH の公式ページで最新情報を確認してください。</li>
+<li>配送商品で送料を含めて手数料がかかるかなど、商品の種類ごとの扱いは公式ヘルプの説明を優先してください。このツールは、入力した金額に 5.6%＋45円を掛けるだけです。</li>
+<li>売上金を銀行口座などへ振り込む際の振込手数料は、公式の金額を確認できなかったため含めていません。</li>
+<li>支払い方法による別の手数料、倉庫発送の手数料、消費税や所得税などは計算に含みません。手取り＝利益ではないので、原価や経費は別に考えてください。</li>
+</ul>
+</div>

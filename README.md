@@ -38,3 +38,6 @@ CSS の部品（`public/styles.css`）：`.calc` `.field` `.row2` `.unit` `.hint
 - `publishedEn` が空で PREVIEW も無いときは `/en/` を一切出さない（日本語の出力は hreflang・言語リンクも付かず従来どおり）。英語ツールがあると、日本語のトップ・固定ページ・対応ツールに hreflang（ja / en / x-default=日本語）と言語切り替えリンクが付く。
 - 英語の固定ページ：`src/en/pages/*.html`（about / privacy / contact）。`<!-- IF_AMAZON -->…<!-- /IF_AMAZON -->` の中は Amazon タグがあるときだけ出る。
 - **Amazon.com の差し込み**：`src/site.mjs` の `siteEn.amazonTag` にトラッキングIDを入れるだけ。入ると、各 meta.json の `amazon`（[{label,q}]）が amazon.com の検索リンク（`rel="sponsored nofollow"`）で出て、フッターに "As an Amazon Associate we earn from qualifying purchases." と、広告表記・About/Privacy の該当節が出る。空の間は一切出ない。
+
+## Gumroad の案内枠（英語ページ）
+`src/site.mjs` の `gumroad`（キー: power / print3d / filament / electricity。`name`・`price`・`url`、あれば `free`）を、英語の `meta.json` の `"gumroad": "<key>"` で指定すると、日本語版の BOOTH 枠と同じ位置・見た目で出る（ラベル "Spreadsheet version (made by us)"。`free` があれば無料版が主ボタン、製品版を併記）。説明文は任意の `"gumroadText"`。未知のキーはビルドエラー。日本語ツールには付けられない（BOOTH 枠を使う）。BOOTH の `booth` には `dojin` / `commission` / `car` も追加済み。

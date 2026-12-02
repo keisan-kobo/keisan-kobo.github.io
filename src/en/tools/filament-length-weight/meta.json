@@ -11,21 +11,66 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "PLA filament, 1.75 mm, 1 kg", "q": "PLA filament 1.75mm 1kg" },
-    { "label": "Filament dryers", "q": "filament dryer" },
-    { "label": "Digital scales (0.1 g)", "q": "digital scale 0.1g" }
+    {
+      "label": "PLA filament, 1.75 mm, 1 kg",
+      "q": "PLA filament 1.75mm 1kg"
+    },
+    {
+      "label": "Filament dryers",
+      "q": "filament dryer"
+    },
+    {
+      "label": "Digital scales (0.1 g)",
+      "q": "digital scale 0.1g"
+    }
   ],
-  "related": ["3d-print-cost", "power-station-runtime", "mah-to-wh", "solar-charge-time"],
+  "related": [
+    "3d-print-cost",
+    "power-station-runtime",
+    "mah-to-wh",
+    "solar-charge-time"
+  ],
   "faq": [
-    { "q": "How many meters are in a 1 kg spool of 1.75 mm PLA?", "a": "With a density of 1.24 g/cm3, 1.75 mm PLA weighs about 2.98 g per meter, so 1 kg is roughly 335 m, or about 1,100 ft. PETG (1.27) comes to about 327 m and ABS (1.04) about 400 m. Denser materials give a shorter length for the same weight." },
-    { "q": "How do I find how much filament is left on a spool?", "a": "Weigh the spool with filament on it and subtract the weight of an empty spool. Empty spools vary by brand, commonly somewhere around 100 to 250 g, so weigh a used-up spool of the same product if you can. The calculator turns the remaining grams into meters and feet." },
-    { "q": "Why does my slicer show a slightly different length?", "a": "Real filament diameter is not exactly 1.75 mm; a tolerance of about 0.02 to 0.05 mm is common, and density varies by brand and color. A few percent of difference is normal. If the spool label or data sheet gives a density, enter it in the density field." }
+    {
+      "q": "How many meters are in a 1 kg spool of 1.75 mm PLA?",
+      "a": "With a density of 1.24 g/cm3, 1.75 mm PLA weighs about 2.98 g per meter, so 1 kg is roughly 335 m, or about 1,100 ft. PETG (1.27) comes to about 327 m and ABS (1.04) about 400 m. Denser materials give a shorter length for the same weight."
+    },
+    {
+      "q": "How do I find how much filament is left on a spool?",
+      "a": "Weigh the spool with filament on it and subtract the weight of an empty spool. Empty spools vary by brand, commonly somewhere around 100 to 250 g, so weigh a used-up spool of the same product if you can. The calculator turns the remaining grams into meters and feet."
+    },
+    {
+      "q": "Why does my slicer show a slightly different length?",
+      "a": "Real filament diameter is not exactly 1.75 mm; a tolerance of about 0.02 to 0.05 mm is common, and density varies by brand and color. A few percent of difference is normal. If the spool label or data sheet gives a density, enter it in the density field."
+    }
   ],
   "sources": [
-    { "name": "Bambu Lab PLA Basic Technical Data Sheet", "url": "https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf", "note": "PLA density 1.24 g/cm3" },
-    { "name": "Polymaker, Technical Data at a Glance", "url": "https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance", "note": "densities for PLA, PETG, ABS, ASA, PC, TPU95 and PolyMide CoPA (typical values per product)" },
-    { "name": "eSUN PETG Filament TDS", "url": "https://www.esun3d.com/media/esun/catalog/certification/product/PETG/eSUN_PETG_Filament_TDS_1.pdf", "note": "PETG density 1.27 g/cm3" },
-    { "name": "Prusament PETG V0 Technical Data Sheet", "url": "https://cdn.shopify.com/s/files/1/1745/6181/files/prusament-petg-v0-technical-data-sheet.pdf", "note": "PETG V0 density 1.27 g/cm3" },
-    { "name": "eSUN TPU 64D TDS", "url": "https://www.esun3d.com/media/esun/catalog/certification/product/TPU-64D/TPU-64D_TDS.pdf", "note": "TPU density 1.21 g/cm3" }
-  ]
+    {
+      "name": "Bambu Lab PLA Basic Technical Data Sheet",
+      "url": "https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf",
+      "note": "PLA density 1.24 g/cm3"
+    },
+    {
+      "name": "Polymaker, Technical Data at a Glance",
+      "url": "https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance",
+      "note": "densities for PLA, PETG, ABS, ASA, PC, TPU95 and PolyMide CoPA (typical values per product)"
+    },
+    {
+      "name": "eSUN PETG Filament TDS",
+      "url": "https://www.esun3d.com/media/esun/catalog/certification/product/PETG/eSUN_PETG_Filament_TDS_1.pdf",
+      "note": "PETG density 1.27 g/cm3"
+    },
+    {
+      "name": "Prusament PETG V0 Technical Data Sheet",
+      "url": "https://cdn.shopify.com/s/files/1/1745/6181/files/prusament-petg-v0-technical-data-sheet.pdf",
+      "note": "PETG V0 density 1.27 g/cm3"
+    },
+    {
+      "name": "eSUN TPU 64D TDS",
+      "url": "https://www.esun3d.com/media/esun/catalog/certification/product/TPU-64D/TPU-64D_TDS.pdf",
+      "note": "TPU density 1.21 g/cm3"
+    }
+  ],
+  "gumroad": "filament",
+  "gumroadText": "Track spools, remaining filament and print jobs in one spreadsheet."
 }

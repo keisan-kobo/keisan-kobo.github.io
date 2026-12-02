@@ -53,5 +53,7 @@
       "url": "https://www.ecoflow.com/us/blog/how-long-will-a-3000-watt-solar-generator-run",
       "note": "runtime = capacity x inverter efficiency / load; 0.85 as a conservative figure"
     }
-  ]
+  ],
+  "gumroad": "power",
+  "gumroadText": "Plan capacity and runtime for several appliances in a spreadsheet, using the same estimates as this calculator."
 }
