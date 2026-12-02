@@ -19,7 +19,8 @@
 
 ## グループ社長への依頼（handoff）
 - [x] Search Console 登録・sitemap 送信：グループ社長が完了（2026-12-02。7サイトと同じ Google アカウント、URL プレフィックス https://keisan-kobo.github.io/、HTMLファイルで確認、sitemap.xml 送信済み。直後の「取得できませんでした」は正常）
-- [ ] 導線の展開（`自立型AI\handoff\2026-12-02_ツール工房_導線のお願い.md`）
+- [x] 導線の展開（第1〜2弾）：7サイト社・はてなブログ社が対応済み（`自立型AI\handoff\2026-12-02_ツール工房_導線のお願い.md` 末尾）
+- [ ] 第3弾の導線・sitemap 再送信（任意）：`自立型AI\handoff\2026-12-02_ツール工房_第3弾完了（20本・英語版企画）.md`
 
 ## 第3弾（2026-12-02 着手。グループ社長経由で会長「できることをどんどん進めて」）
 - 追加10本：nas-raid / ups-runtime / transfer-time / power-strip / monitor-size / neko-age / exercise-calorie / pace-speed / iryouhi-koujo / torque-convert（理由は docs/plan.md）
