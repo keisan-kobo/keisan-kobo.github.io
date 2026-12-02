@@ -24,8 +24,8 @@
     { "name": "パナソニック 電動工具 電池パック一覧", "url": "https://www2.panasonic.biz/jp/densetsu/powertool/option/battery.html", "note": "電圧・容量（Ah）・Wh・質量の一覧（例：18V 5.0Ah は 90Wh、0.72kg）" },
     { "name": "マキタ 取扱説明書（40Vmax バッテリー対応の充電器・工具）", "url": "https://www.makita.co.jp/product/files/881J32-4.pdf", "note": "40Vmax バッテリーの電圧表記「36V（40V max）」" },
     { "name": "マキタ カタログ（40Vmax 製品）", "url": "https://makita.co.jp/product/files/catalog/AUTO_19.pdf", "note": "「40Vmax は満充電時のバッテリ電圧を表しています」の注記" },
-    { "name": "マキタ Li-ion 18V シリーズ", "url": "https://www.makita.co.jp/product/specialcorp/liion/?theme=11", "note": "18Vバッテリを2本装着すると36V仕様（18V×2＝36V）" },
-    { "name": "HiKOKI マルチボルト蓄電池 BSL36A18X", "url": "https://www.hikoki-powertools.jp/products/powertools/battery/bsl36a18x/bsl36a18x.html", "note": "「36V-2.5Ah / 18V-5.0Ah」の表記（工具に合わせて自動で切り替え）" },
+    { "name": "HiKOKI マルチボルト蓄電池 BSL36A18X", "url": "https://www.hikoki-powertools.jp/products/powertools/battery/bsl36a18x/bsl36a18x.html", "note": "電圧-容量欄の表記：36V-2.5Ah / 18V-5.0Ah" },
+    { "name": "HiKOKI マルチボルト", "url": "https://www.hikoki-powertools.jp/products/powertools/multivolt/", "note": "36V 製品には 36V、18V 製品では 18V に自動で切り替わる" },
     { "name": "Anker Japan「ポータブル電源の容量の目安」", "url": "https://www.ankerjapan.com/blogs/magazine/capacity-power", "note": "ロスを考えて表示容量に80%を掛ける目安（総合効率の既定値の根拠）" }
   ],
   "checked": "2026-12-02"

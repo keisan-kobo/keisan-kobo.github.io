@@ -49,4 +49,6 @@ export const published = [
   "teiden-sonae",
   "solar-charge-time",
   "cat-calorie",
+  "tool-battery-wh",
+  "desk-height",
 ];
