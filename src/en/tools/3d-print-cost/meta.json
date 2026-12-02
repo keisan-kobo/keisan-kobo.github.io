@@ -14,7 +14,7 @@
     { "label": "PLA filament, 1 kg spool", "q": "PLA filament 1.75mm 1kg" },
     { "label": "PETG filament, 1 kg spool", "q": "PETG filament 1.75mm 1kg" },
     { "label": "Filament dryers", "q": "filament dryer" },
-    { "label": "Plug-in watt meters (measure real printer draw)", "q": "kill a watt electricity usage monitor" }
+    { "label": "Plug-in watt meters (measure real printer draw)", "q": "plug in electricity usage monitor" }
   ],
   "related": ["filament-length-weight", "power-station-runtime", "mah-to-wh", "solar-charge-time"],
   "faq": [

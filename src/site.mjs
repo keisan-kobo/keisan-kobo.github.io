@@ -77,7 +77,7 @@ export const siteEn = {
   url: "https://keisan-kobo.github.io/en/", // 英語版のトップ（origin は site.url）
   base: "/en",
   lang: "en",
-  amazonTag: "", // Amazon.com アソシエイトのトラッキングID。空の間は Amazon セクション・表記を出さない。入ったら amazon.com の検索リンク（rel="sponsored nofollow"）と Associate 表記が出る
+  amazonTag: "keisankobo-20", // Amazon.com アソシエイトのトラッキングID。空の間は Amazon セクション・表記を出さない。入ったら amazon.com の検索リンク（rel="sponsored nofollow"）と Associate 表記が出る
   contactEmail: site.contactEmail,
   since: "December 2026",
 };

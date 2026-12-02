@@ -104,7 +104,7 @@ const LANGS = {
       navTools: "Tools",
       navAbout: "About",
       footPrivacy: "Everything you enter stays in your browser; nothing is sent to a server. Results are estimates. Check official information or a professional before important decisions.",
-      footAmazon: "As an Amazon Associate we earn from qualifying purchases.",
+      footAmazon: "As an Amazon Associate I earn from qualifying purchases.",
       footOperator: "Run by an independent, individually operated group based in Japan.",
       footNav: [["", "Home"], ["about/", "About"], ["privacy/", "Privacy Policy"], ["contact/", "Contact"]],
       sources: "Sources",
@@ -337,7 +337,7 @@ function buildLang(L, tools) {
     const hasAmazon = m.amazon?.length && showAmazon(L);
     if (hasAmazon) {
       const rel = isEn ? "sponsored nofollow noopener" : "sponsored noopener";
-      const lines = isEn ? `<p class="small">${esc(siteEn.amazonTag ? "As an Amazon Associate we earn from qualifying purchases. " : "")}${esc(t.amazonNotice)}</p>` : `<p class="small">${t.amazonNotice}</p>`;
+      const lines = isEn ? `<p class="small">${esc(siteEn.amazonTag ? "As an Amazon Associate I earn from qualifying purchases. " : "")}${esc(t.amazonNotice)}</p>` : `<p class="small">${t.amazonNotice}</p>`;
       extra.push(`<aside class="shop"><h2>${esc(m.amazonTitle || t.amazonTitle)}</h2><ul>${m.amazon
         .map((a) => `<li><a href="${esc(amazonUrl(L, a.q))}" rel="${rel}" target="_blank">${esc(t.amazonItem(a.label))}</a></li>`)
         .join("")}</ul>${lines}</aside>`);
