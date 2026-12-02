@@ -19,12 +19,12 @@
   "related": ["teiden-sonae", "solar-charge-time", "mah-wh", "denkidai"],
   "faq": [
     { "q": "容量（Wh）と出力（W）の違いは？", "a": "容量（Wh）は電気をためておける量、出力（W）は一度に流せる電気の大きさです。容量が足りないと途中で止まり、出力が足りないと家電がそもそも動きません。両方を確認します。" },
-    { "q": "なぜ容量を割り増しするのですか？", "a": "家庭用コンセント（AC）で使うときは、電池の直流を交流に変換するロスなどで、表示容量の全部は使えないためです。メーカーも表示容量の8割前後を使える量の目安として案内しています。" },
+    { "q": "なぜ容量を割り増しするのですか？", "a": "家庭用コンセント（AC）で使うときは、電池の直流を交流に変換するロスなどで、表示容量の全部は使えないためです。Anker などのメーカーも、表示容量の8割前後を使える量の目安として案内しています。" },
     { "q": "冷蔵庫の消費電力はどう入れればいいですか？", "a": "冷蔵庫はずっと同じ電力を使うわけではないので、カタログの年間消費電力量（kWh/年）を 8,760（1年の時間数）で割り、1,000 を掛けると平均の消費電力（W）の目安になります。例：300kWh/年なら約34W。ただし起動時は大きな電力が流れるので、定格出力には余裕をみてください。" }
   ],
   "sources": [
-    { "name": "Jackery Japan「ポータブル電源の容量の選び方」", "url": "https://www.jackery.jp/blogs/power-station/portable-power-capacity", "note": "使える容量の目安（変換ロス）" },
-    { "name": "Anker Japan「ポータブル電源の容量の目安」", "url": "https://www.ankerjapan.com/blogs/magazine/capacity-power", "note": "使える容量の目安" }
+    { "name": "Jackery Japan「ポータブル電源の容量の選び方」", "url": "https://www.jackery.jp/blogs/power-station/portable-power-capacity", "note": "家電ごとの容量の選び方" },
+    { "name": "Anker Japan「ポータブル電源の容量の目安」", "url": "https://www.ankerjapan.com/blogs/magazine/capacity-power", "note": "ロスを考えて表示容量に80%を掛ける目安" }
   ],
   "checked": "2026-12-02"
 }

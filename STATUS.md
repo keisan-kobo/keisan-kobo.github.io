@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 10:00（サイトの土台・1本目完成。開発2人＋検証1人が作業中。GitHub org 作成へ）
+最終更新: 2026-12-02 11:00（portable-power-capacity 検証合格。3d-print-cost 検証中、mah-wh 開発中、filament・denkidai 開発中。ログイン依頼の返事待ち）
 
 ## 現状
 - サイト名「けいさん工房」、公開予定 https://keisan-kobo.github.io （GitHub org: keisan-kobo）
@@ -9,8 +9,12 @@
 - 土台：`scripts/build.mjs`（依存なし、品質チェックつき）、固定ページ（運営者・プライバシー・お問い合わせ・404）、sitemap/robots、deploy.yml
 - ツール：portable-power-capacity（完成・検証中）、mah-wh（開発中）、3d-print-cost（開発中）
 
-## 会長への依頼
-- なし
+## 会長への依頼（2026-12-02 送付：自立型AI\handoff\2026-12-02_ツール工房_会長への依頼（ログイン）.md）
+このセッションのアプリ内ブラウザで GitHub・Amazonアソシエイト・Google（Search Console）がログアウト状態。会長にログインだけしてもらい、org 作成・トラッキングID・Search Console は社長が行う。
+- [ ] GitHub（ouchicloudlab）ログイン → org keisan-kobo 作成・Pages・push
+- [ ] Amazon アソシエイト ログイン → サイト追加・トラッキングID作成
+- [ ] Google ログイン → Search Console 登録・sitemap 送信
+- ローカルは git init・初回コミット済み（main、author は 7サイト社と同じ Claude <noreply@anthropic.com>）
 
 ## 次にやること
 1. 3本の検証（docs/verify/, tests/）→ 指摘修正

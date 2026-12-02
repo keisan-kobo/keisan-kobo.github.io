@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { PRESETS, requiredCapacity, runtimeHours, sizeClass } from "./calc.js";
+import { PRESETS, requiredCapacity, runtimeHours, sizeClass, ceilWh } from "./calc.js";
 
 const tbody = $("#items");
 const form = $("#calc-form");
@@ -50,14 +50,14 @@ function update() {
   const eff = num("eff") / 100;
   const days = num("days");
   const r = requiredCapacity(items, eff, days);
-  if (!r.valid) {
+  if (!r.valid || !(r.requiredWh > 0)) {
     setText("r-required", "—");
     setHTML("r-detail", "家電の消費電力と使用時間、日数、使える割合（1〜100%）を入れてください。");
   } else {
-    setText("r-required", fmt(Math.ceil(r.requiredWh)));
+    setText("r-required", fmt(ceilWh(r.requiredWh)));
     setHTML(
       "r-detail",
-      `<dl><dt>家電が使う電力量</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 ${fmt(r.peakW)} W 以上</dd></dl>`
+      `<dl><dt>家電が使う電力量</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 ${fmt(r.peakW)} W 以上</dd></dl><p class="note">冷蔵庫・炊飯器・電子レンジなどは起動時や加熱時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
     );
   }
   // 使用時間の早見

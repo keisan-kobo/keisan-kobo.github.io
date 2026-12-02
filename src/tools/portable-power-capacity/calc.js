@@ -5,7 +5,7 @@ export const PRESETS = [
   { name: "スマートフォンの充電", w: 15, hours: 2 },
   { name: "ノートパソコン", w: 60, hours: 3 },
   { name: "LED照明（ランタン・電球）", w: 10, hours: 5 },
-  { name: "扇風機", w: 30, hours: 8 },
+  { name: "扇風機（弱。強は50W前後）", w: 30, hours: 8 },
   { name: "電気毛布（中〜強）", w: 55, hours: 8 },
   { name: "冷蔵庫（平均の消費電力）", w: 35, hours: 24 },
   { name: "テレビ（32型前後）", w: 60, hours: 3 },
@@ -58,8 +58,14 @@ export function runtimeHours(capacityWh, w, efficiency = 0.8) {
 export function sizeClass(requiredWh) {
   if (!(requiredWh > 0)) return "";
   if (requiredWh <= 300) return "300Wh クラス以下（小型）";
+  if (requiredWh <= 500) return "500Wh クラス（中型）";
   if (requiredWh <= 700) return "500〜700Wh クラス（中型）";
   if (requiredWh <= 1100) return "1,000Wh クラス";
   if (requiredWh <= 2200) return "2,000Wh クラス（大型）";
   return "2,000Wh を超える（大型機＋増設バッテリー、または複数台）";
+}
+
+// 表示用の切り上げ（浮動小数点の誤差で 30.000000000000004 → 31 にならないよう、先に丸める）
+export function ceilWh(wh) {
+  return Math.ceil(Math.round(wh * 1e6) / 1e6);
 }

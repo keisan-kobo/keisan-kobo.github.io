@@ -1,0 +1,79 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 材料（フィラメント）</legend>
+<div class="row2">
+<div class="field"><label for="price">1巻の価格</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" step="any" value="2200"><span>円</span></div></div>
+<div class="field"><label for="spool">1巻の重さ</label><div class="unit"><input type="number" id="spool" inputmode="decimal" min="0" step="any" value="1000"><span>g</span></div><span class="hint">多くは 1kg（1000g）。パッケージの表示を入れてください</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="used">1個あたりの使用量</label><div class="unit"><input type="number" id="used" inputmode="decimal" min="0" step="any" value="45"><span>g</span></div><span class="hint">スライサーに表示される重さ（サポート・ブリムを含めた値）</span></div>
+<div class="field"><label for="loss">失敗・ロスの割合</label><div class="unit"><input type="number" id="loss" inputmode="decimal" min="0" max="90" step="any" value="5"><span>%</span></div><span class="hint">失敗して作り直す分の見込み。0 でもかまいません</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. プリント時間と電気代</legend>
+<div class="row2">
+<div class="field"><label for="hh">プリント時間（1個分）</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="3" aria-label="時間"><span>時間</span><input type="number" id="mm" inputmode="numeric" min="0" step="any" value="30" aria-label="分"><span>分</span></div><span class="hint">スライサーの予想時間</span></div>
+<div class="field"><label for="watts">プリンターの平均消費電力</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="120"><span>W</span></div><span class="hint">FDM は 100〜150W 前後が目安（機種・素材で変わります）。測れるならワットチェッカーで</span></div>
+</div>
+<div class="field"><label for="tariff">電気料金の単価</label><div class="unit"><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">31円は全国家庭電気製品公正取引協議会の目安単価（税込）。検針票の単価に変えると正確です</span></div>
+</fieldset>
+
+<fieldset>
+<legend>3. 任意：プリンター代・消耗品・梱包</legend>
+<div class="row2">
+<div class="field"><label for="mprice">プリンター本体の価格</label><div class="unit"><input type="number" id="mprice" inputmode="decimal" min="0" step="any" placeholder="例 50000"><span>円</span></div></div>
+<div class="field"><label for="mlife">本体を使う想定時間</label><div class="unit"><input type="number" id="mlife" inputmode="decimal" min="0" step="any" placeholder="例 3000"><span>時間</span></div><span class="hint">本体価格を入れたら一緒に入れます</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="consum">ノズル等の消耗品費</label><div class="unit"><input type="number" id="consum" inputmode="decimal" min="0" step="any" placeholder="例 5"><span>円/時間</span></div><span class="hint">交換部品の価格÷交換までの時間</span></div>
+<div class="field"><label for="pack">梱包材など（1個あたり）</label><div class="unit"><input type="number" id="pack" inputmode="decimal" min="0" step="any" placeholder="例 30"><span>円</span></div></div>
+</div>
+<div class="field"><label for="qty">個数</label><div class="unit"><input type="number" id="qty" inputmode="numeric" min="1" step="1" value="1"><span>個</span></div><span class="hint">個数を入れると総額も出ます（使用量・時間は1個分）</span></div>
+</fieldset>
+
+<fieldset>
+<legend>4. 任意：販売価格の目安</legend>
+<div class="row2">
+<div class="field"><label for="margin">目標の利益率</label><div class="unit"><input type="number" id="margin" inputmode="decimal" min="0" max="99" step="any" placeholder="例 30"><span>%</span></div><span class="hint">販売価格に対する利益の割合。空欄なら出しません</span></div>
+<div class="field"><label for="fee">販売サイトの手数料率</label><div class="unit"><input type="number" id="fee" inputmode="decimal" min="0" max="99" step="any" placeholder="例 10"><span>%</span></div><span class="hint">各サイトの公式案内で確認して入れます</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">1個あたりの原価（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+<div id="r-price"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>材料費</strong>：使用量（g）× 1gあたりの単価。ほとんどの場合、原価の中心はここです。</li>
+<li><strong>電気代・償却費・消耗品費</strong>：プリント時間に比例します。長時間の造形ほど、材料以外の割合が増えます。</li>
+<li><strong>失敗・ロスの上乗せ</strong>：失敗して作り直す分を、全体に平均して上乗せした金額です。</li>
+<li><strong>販売価格の目安</strong>：原価に加えて、手数料と利益を確保できる価格です。作業時間（後加工・撮影・発送）の手間賃は含まれていません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1gあたりの単価（円）＝ 1巻の価格 ÷ 1巻の重さ（g）<br>材料費 ＝ 使用量（g）× 1gあたりの単価<br>電気代 ＝ 消費電力（W）× プリント時間（h）÷ 1,000 × 電気料金単価（円/kWh）<br>償却費 ＝ 本体価格 ÷ 想定稼働時間（h）× プリント時間（h）<br>消耗品費 ＝ 消耗品費（円/h）× プリント時間（h）<br>1個の原価 ＝ （材料費＋電気代＋償却費＋消耗品費）÷（1 − ロス率）＋ 梱包材<br>販売価格 ＝ 1個の原価 ÷（1 − 手数料率 − 利益率）</div>
+<p>例：2,200円・1,000gのフィラメントなら 2.2円/g。45g使うと材料費は 99円。120Wで3.5時間なら 0.42kWh で、31円/kWh をかけると電気代は約 13円です。ロス率を 5% とすると、（99＋13）÷0.95 で約 118円。小さな造形では、電気代より材料費のほうがずっと大きいことがわかります。</p>
+
+<h3>スライサーの使用量（g）の見方</h3>
+<p>スライサー（Bambu Studio・Cura・PrusaSlicer など）は、スライス後に使用するフィラメントの重さ（g）と長さ、予想時間を表示します。サポート材やブリム、色替え時の捨て材（パージ）も含まれるのが一般的ですが、表示の内訳はソフトによって違います。表示値をそのまま「使用量」に入れてください。複数個を同じプレートに並べたときは、全体の値を個数で割って1個分にします。</p>
+
+<h3>ロス率の考え方</h3>
+<p>失敗した造形や、試し刷りで使った材料も、結局は売れる品物の原価になります。ロス率 5% は「100個作るうち5個分は無駄になる」というより、「1個を作るのに、平均して5%分余計にかかる」という近似です。よく失敗する造形や、初めて使う素材では大きめに、安定している造形では小さくします。0% にすれば上乗せなしの純粋な材料・電気代だけの値になります。上限は 90% です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>プリンターの消費電力は、加熱中と動作中で大きく変わります。メーカー公表の「最大電力」は、ヒーターが全開のときの数値で、平均はそれより低いのがふつうです。平均消費電力は目安として入れ、気になるときはワットチェッカーで測ってください。</li>
+<li>電気料金は契約やプランで変わります。31円/kWh は全国家庭電気製品公正取引協議会の目安単価です。実際の請求の単価（燃料費調整・再エネ賦課金などの扱いは別）を確認してください。</li>
+<li>償却費は、原価を把握するための目安です。税務上の減価償却とは別のものです。</li>
+<li>販売価格には、後加工やサポート除去の作業時間、撮影・発送の手間賃、送料、販売サイトの固定手数料は含まれていません。必要に応じて「梱包材など」に足してください。</li>
+<li>レジン（光造形）でも、材料費の考え方は同じです。ただし洗浄用アルコールや手袋などの消耗品が別にかかります。</li>
+</ul>
+</div>
