@@ -84,6 +84,10 @@ export const published = [
   "nenpi",
   "watt-ampere",
   "paint-amount",
+  "bmi",
+  "kiso-taisha",
+  "protein",
+  "tatami-m2",
 ];
 
 // ---------- 英語版（/en/） ----------

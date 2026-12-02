@@ -1,0 +1,63 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. あなたの情報（18歳以上の方向け）</legend>
+<div class="field"><label>性別</label>
+<div class="choices" role="radiogroup" aria-label="性別">
+<label><input type="radio" name="sex" value="male" checked> 男性</label>
+<label><input type="radio" name="sex" value="female"> 女性</label>
+</div></div>
+<div class="row2">
+<div class="field"><label for="age">年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="18" max="120" step="1" value="35"><span>歳</span></div></div>
+<div class="field"><label for="kg">体重</label><div class="unit"><input type="number" id="kg" inputmode="decimal" min="20" max="300" step="any" value="65"><span>kg</span></div></div>
+</div>
+<div class="field"><label for="pal">身体活動レベル（目標量の計算に使います）</label><select id="pal"><option value="low">低い</option><option value="normal" selected>ふつう</option><option value="high">高い</option></select><span class="hint">食事摂取基準の区分です。「ふつう」は自立して生活している人、「低い」は自宅にいてほとんど外出しない人に相当します。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">たんぱく質の推奨量（食事摂取基準 2025年版）</p>
+<p class="big"><span id="r-main">—</span> <small>g / 日</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>基準ごとの量</h2>
+<div class="table-wrap" id="r-table"></div>
+
+<h2>体重あたりで見ると</h2>
+<div class="table-wrap" id="r-kg"></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>推定平均必要量</strong>は、半数の人が必要量を満たす量です。<strong>推奨量</strong>は、ほとんどの人が必要量を満たすように設定された量で、普段の目安にはこちらを使います。</li>
+<li><strong>目標量</strong>は、たんぱく質が総エネルギーのうち何%になるのがよいかの範囲です。範囲の下の端は、基本的には推奨量以上になるように設定されています。上の端（20%）は、十分な科学的根拠はまだ得られていないものの、代謝への影響や高齢者の健康障害の可能性などの観点から設定された、と説明されています。1日のエネルギーに当てはめたグラム数も出しています。</li>
+<li>資料は、たんぱく質の<strong>耐容上限量</strong>（これ以上は避ける量）を、根拠が十分でないため設定していません。「上限がない」ことは、たくさん摂ってよいという意味ではありません。</li>
+<li>表の g/日は、性・年齢区分ごとの値です。体重を入れても、推奨量そのものは変わりません。「体重あたりで見ると」の欄は、算定の途中で使われた考え方（体重 1kg あたり）に体重を掛けた参考値です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">たんぱく質維持必要量 ＝ 0.66 g/kg 体重/日（良質な動物性たんぱく質）<br>日常の食事では、利用効率 90% で割る ＝ 0.66 ÷ 0.9 ＝ 約 0.73 g/kg 体重/日<br>目標量(g/日) ＝ 推定エネルギー必要量(kcal/日) × 目標量(%) ÷ 100 ÷ 4</div>
+<p>例：35歳・男性・身体活動レベル「ふつう」。推定エネルギー必要量は 2,750kcal/日、目標量は 13〜20% です。2,750 × 0.13 ÷ 4 ＝ 約 89g、2,750 × 0.20 ÷ 4 ＝ 約 138g が目標量の範囲です。推奨量は 65g/日です。</p>
+<p>たんぱく質 1g のエネルギーは 4kcal として換算しています。推定エネルギー必要量は、食事摂取基準の表の値（参照体重の人の値）をそのまま使っています。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>年齢</th><th class="num">男性 推奨量</th><th class="num">女性 推奨量</th><th class="num">目標量（%エネルギー）</th></tr></thead>
+<tbody>
+<tr><td>18〜29歳</td><td class="num">65</td><td class="num">50</td><td class="num">13〜20</td></tr>
+<tr><td>30〜49歳</td><td class="num">65</td><td class="num">50</td><td class="num">13〜20</td></tr>
+<tr><td>50〜64歳</td><td class="num">65</td><td class="num">50</td><td class="num">14〜20</td></tr>
+<tr><td>65〜74歳</td><td class="num">60</td><td class="num">50</td><td class="num">15〜20</td></tr>
+<tr><td>75歳以上</td><td class="num">60</td><td class="num">50</td><td class="num">15〜20</td></tr>
+</tbody>
+</table></div>
+<p class="small">推奨量の単位は g/日。日本人の食事摂取基準（2025年版）の表の値です（推定平均必要量は男性 50、女性 40 g/日）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>これは健康な人の目安で、治療の指示ではありません。</strong>腎臓の病気（慢性腎臓病など）や肝臓の病気、糖尿病などの持病がある方、医師や管理栄養士からたんぱく質の量を指示されている方は、その指示を優先してください。自己判断で増やしたり減らしたりしないでください。</li>
+<li>食事摂取基準の表は、運動をする人・しない人で分けた量ではありません。筋力トレーニングをしている人向けとして、体重 1kg あたりの量などの数字がインターネットなどで紹介されていますが、これらは食事摂取基準の値ではないので、このツールでは使いません。気になる場合は、医師や管理栄養士に相談してください。</li>
+<li>高齢の方（65歳以上）は、食事摂取基準でも、体格や活動量が小さい人など必要量が低い人では、目標量の下限が推奨量を下回る場合があり得ると注記されています。やせや筋力低下（フレイル）が心配な場合は、医療機関や自治体の相談窓口に相談してください。</li>
+<li>妊娠中・授乳中の方は、推奨量に付加量がつきます。このツールでは扱いません。</li>
+<li>プロテインなどのサプリメントで摂る場合も、食事全体の量で考えます。たんぱく質の量は、食品の栄養成分表示で確認できます。</li>
+</ul>
+</div>

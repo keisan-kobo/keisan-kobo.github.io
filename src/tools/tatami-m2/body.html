@@ -1,0 +1,53 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 換算する広さ</legend>
+<div class="row2">
+<div class="field"><label for="val">数値</label><input type="number" id="val" inputmode="decimal" min="0.01" step="any" value="6"></div>
+<div class="field"><label for="unit">単位</label><select id="unit"></select></div>
+</div>
+<div class="field"><label for="basis">畳の大きさの基準</label><select id="basis"></select><span class="hint">単位が「畳」のときは、この基準で面積にします。「m²」「坪」から畳にするときも、この基準で割ります。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">換算結果</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>畳の大きさ別の比較</h2>
+<div class="table-wrap" id="r-table"></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>1畳の広さは決まっていません。</strong>地域や住宅の種類によって畳のサイズが違い、同じ「6畳」でも、京間と団地間では約 2m² 違います。まず「畳の大きさの基準」を選んでください。</li>
+<li><strong>不動産広告の基準</strong>は、1畳を 1.62m² として扱います。広告で「6畳」と書いてあるときは、その部屋の壁心面積が 1畳あたり 1.62m² 以上あるという意味です（6畳なら 9.72m² 以上）。実際の畳のサイズとは別の、表示のルールです。</li>
+<li><strong>坪</strong>は、1坪＝約 3.3058m²（400/121 m²）です。このツールは分数のまま計算しています。</li>
+<li>「広告で書ける畳数の上限」は、面積を 1.62 で割って、小数第1位まで切り捨てた値です。実際の広告で何畳と書くかは、各社の判断によります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1坪 ＝ 400 ÷ 121 m² ≒ 3.3058 m²<br>面積(m²) ＝ 畳数 × 1畳の面積(m²)<br>坪 ＝ 面積(m²) × 121 ÷ 400</div>
+<p>坪は、1間（けん）四方の広さです。1間＝6尺、1尺＝10/33m なので、1坪＝（6 × 10/33）² ＝ 400/121 m² になります。</p>
+<p>例：6畳（不動産広告の基準）＝ 6 × 1.62 ＝ 9.72m² ＝ 約 2.94坪。同じ 9.72m² を江戸間（約 1.5488m²）で割ると約 6.3畳、京間（約 1.8240m²）なら約 5.3畳です。</p>
+
+<table>
+<thead><tr><th>名称</th><th>寸法（目安）</th><th class="num">1畳の面積</th><th>主に使われる地域（目安）</th></tr></thead>
+<tbody>
+<tr><td>京間（本間）</td><td>955×1910mm</td><td class="num">約 1.824m²</td><td>関西・中国・四国・九州の一部</td></tr>
+<tr><td>中京間</td><td>910×1820mm</td><td class="num">約 1.656m²</td><td>東海地方など</td></tr>
+<tr><td>江戸間</td><td>880×1760mm</td><td class="num">約 1.549m²</td><td>関東など</td></tr>
+<tr><td>団地間</td><td>850×1700mm</td><td class="num">約 1.445m²</td><td>公団住宅・賃貸物件など</td></tr>
+</tbody>
+</table>
+<p class="small">寸法と地域は、一般的によく紹介されている目安です。公的な規格ではなく、同じ名称でも家や畳店によって数mm〜数cm 違うことがあります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>畳数は目安です。</strong>不動産広告の「◯畳」は、1畳 1.62m² 以上で換算した表示のルールで、実際の畳のサイズや、畳が何枚敷けるかとは一致しないことがあります。部屋の広さを正確に知りたいときは、面積（m²）で確認してください。</li>
+<li>広告の畳数の計算に使うのは、壁の中心線で測る「壁心面積」です。壁の内側で測る「内法面積」より広く出るので、畳が実際に敷ける広さとは差があります。</li>
+<li>不動産広告の面積は、メートル法で表示することになっています。坪は、メートル法に直した面積と並べて見るための参考としてお使いください。</li>
+<li>畳の寸法は、畳を新しく買う・張り替えるときの注文用には使わないでください。部屋を実際に測って、畳店に確認するのが確実です。</li>
+</ul>
+</div>

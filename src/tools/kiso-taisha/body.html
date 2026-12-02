@@ -1,0 +1,64 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. あなたの情報（18歳以上の方向け）</legend>
+<div class="field"><label>性別</label>
+<div class="choices" role="radiogroup" aria-label="性別">
+<label><input type="radio" name="sex" value="male" checked> 男性</label>
+<label><input type="radio" name="sex" value="female"> 女性</label>
+</div></div>
+<div class="row2">
+<div class="field"><label for="age">年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="18" max="120" step="1" value="35"><span>歳</span></div></div>
+<div class="field"><label for="cm">身長</label><div class="unit"><input type="number" id="cm" inputmode="decimal" min="100" max="250" step="any" value="170"><span>cm</span></div></div>
+</div>
+<div class="field"><label for="kg">体重</label><div class="unit"><input type="number" id="kg" inputmode="decimal" min="20" max="300" step="any" value="65"><span>kg</span></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">基礎代謝量の目安（食事摂取基準の基準値による）</p>
+<p class="big"><span id="r-main">—</span> <small>kcal / 日</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>2つの方法の比較</h2>
+<div class="table-wrap" id="r-table"></div>
+<p class="small" id="r-why"></p>
+
+<h2>推定エネルギー必要量（基礎代謝量 × 身体活動レベル）</h2>
+<div class="table-wrap" id="r-eer"></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>基礎代謝量</strong>は、目が覚めた状態で、じっと横になっていても使うエネルギーです。1日の消費エネルギーの中心になる部分ですが、すべてではありません。</li>
+<li><strong>方法A（食事摂取基準の基準値）</strong>は、性・年齢区分ごとに決まった「体重 1kg あたりの基礎代謝量」に体重を掛けます。身長は使いません。</li>
+<li><strong>方法B（国立健康・栄養研究所の式）</strong>は、体重・身長・年齢・性別から計算します。身長が反映されるので、同じ体重でも体格によって方法Aと差が出ます。</li>
+<li><strong>推定エネルギー必要量</strong>は、基礎代謝量に身体活動レベルの係数を掛けた値です。食事摂取基準では、これを「その人にとってのエネルギー必要量の推定値」としています。表の最後の列は、食事摂取基準の表そのままの値（参照体重の人の値）です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">方法A：基礎代謝量(kcal/日) ＝ 基礎代謝基準値(kcal/kg/日) × 体重(kg)<br>方法B（男性）：(0.0481×体重 ＋ 0.0234×身長 − 0.0138×年齢 − 0.4235) × 1000 ÷ 4.186<br>方法B（女性）：(0.0481×体重 ＋ 0.0234×身長 − 0.0138×年齢 − 0.9708) × 1000 ÷ 4.186<br>推定エネルギー必要量(kcal/日) ＝ 基礎代謝量 × 身体活動レベル</div>
+<p>方法Bの式の体重は kg、身長は cm、年齢は歳です。式の結果は MJ/日なので、1000 を掛けて 4.186 で割り、kcal に直しています。</p>
+<p>例：35歳・男性・身長 170cm・体重 65kg。方法A は 22.5 × 65 ＝ 約 1,463kcal。方法B は (0.0481×65 ＋ 0.0234×170 − 0.0138×35 − 0.4235) × 1000 ÷ 4.186 ＝ 約 1,481kcal。身体活動レベル「ふつう」（1.75）なら、方法A で約 2,559kcal、方法B で約 2,591kcal です。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>年齢</th><th class="num">男性 基準値</th><th class="num">女性 基準値</th><th class="num">低い</th><th class="num">ふつう</th><th class="num">高い</th></tr></thead>
+<tbody>
+<tr><td>18〜29歳</td><td class="num">23.7</td><td class="num">22.1</td><td class="num">1.50</td><td class="num">1.75</td><td class="num">2.00</td></tr>
+<tr><td>30〜49歳</td><td class="num">22.5</td><td class="num">21.9</td><td class="num">1.50</td><td class="num">1.75</td><td class="num">2.00</td></tr>
+<tr><td>50〜64歳</td><td class="num">21.8</td><td class="num">20.7</td><td class="num">1.50</td><td class="num">1.75</td><td class="num">2.00</td></tr>
+<tr><td>65〜74歳</td><td class="num">21.6</td><td class="num">20.7</td><td class="num">1.50</td><td class="num">1.70</td><td class="num">1.90</td></tr>
+<tr><td>75歳以上</td><td class="num">21.5</td><td class="num">20.7</td><td class="num">1.40</td><td class="num">1.70</td><td class="num">—</td></tr>
+</tbody>
+</table></div>
+<p class="small">基準値は kcal/kg 体重/日。右の3列は身体活動レベル（低い・ふつう・高い）の係数で、男女共通です。いずれも日本人の食事摂取基準（2025年版）の表の値です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>どちらの値も、あくまで目安です。</strong>基礎代謝量は、筋肉量・体脂肪・体質・体調などで個人差があります。食事摂取基準も、エネルギー必要量を正しく推定することは難しいとしています。</li>
+<li>食事摂取基準は、エネルギーが足りているかどうかの判断には、推定エネルギー必要量ではなく、<strong>体重の変化</strong>（一度しか測れないときは BMI などの体格指数）を使うことが望ましいとしています。このツールの値は、食事量を決める目標値ではありません。</li>
+<li>方法Aは「参照体重」（その年齢・性別の日本人の平均的な体重）の人を想定した基準値です。体重がこれから大きく離れている場合は、注意が必要とされています。方法Bの式の対象は 20〜74歳（妥当性が確認されているのは 18〜79歳）で、範囲外の年齢では参考程度にしてください。</li>
+<li>身体活動レベルの区分は、判断が難しいものです。資料は、「ふつう」は自立している人、「低い」は自宅にいてほとんど外出しない人に相当するとしています。食事摂取基準でも、「低い」に当たる場合は、身体活動量を増やす必要があるとしています。</li>
+<li>妊娠中・授乳中の方、持病のある方、極端に細い・太い方、食事制限や運動を始める方は、医師や管理栄養士に相談してください。このツールは診断や治療の代わりにはなりません。</li>
+</ul>
+</div>

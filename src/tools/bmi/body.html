@@ -1,0 +1,42 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 身長と体重（18歳以上の方向け）</legend>
+<div class="row2">
+<div class="field"><label for="cm">身長</label><div class="unit"><input type="number" id="cm" inputmode="decimal" min="100" max="250" step="any" value="170"><span>cm</span></div></div>
+<div class="field"><label for="kg">体重</label><div class="unit"><input type="number" id="kg" inputmode="decimal" min="20" max="300" step="any" value="65"><span>kg</span></div></div>
+</div>
+<div class="field"><label for="age">年齢（任意）</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="18" max="120" step="1" placeholder="例：35"><span>歳</span></div><span class="hint">入れると、食事摂取基準が示す「目標とする BMI の範囲」も出ます。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">あなたの BMI</p>
+<p class="big"><span id="r-main">—</span> <small>kg/m²</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>BMI の区分（日本肥満学会）</h2>
+<div class="table-wrap" id="r-table"></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>BMI</strong>は、体重と身長から計算する体格の指標です。日本肥満学会は、BMI 25 以上を「肥満」、18.5 未満を「低体重」としています。区分の名前は、病気かどうかを決めるものではありません。</li>
+<li><strong>標準体重</strong>は、BMI 22 になる体重です。統計上、糖尿病・高血圧・脂質異常症にもっともかかりにくい BMI とされていることから、基準にされています。「この体重にすべき」という目標ではありません。</li>
+<li><strong>BMI 18.5〜25 の体重</strong>は、いまの身長で「普通体重」の区分に入る体重の幅です。上の端（BMI 25）は「未満」までが普通体重です。</li>
+<li>年齢を入れたときの<strong>目標とする BMI の範囲</strong>は、厚生労働省「日本人の食事摂取基準（2025年版）」の表（18歳以上、男女共通）です。資料自身が「あくまでも参考として使用すべき」としています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">BMI ＝ 体重(kg) ÷ 身長(m) ÷ 身長(m)<br>標準体重(kg) ＝ 身長(m) × 身長(m) × 22<br>BMI が X になる体重(kg) ＝ X × 身長(m) × 身長(m)</div>
+<p>例：身長 170cm、体重 65kg の場合。1.7 × 1.7 ＝ 2.89 なので、BMI ＝ 65 ÷ 2.89 ＝ 約 22.5（普通体重）。標準体重は 2.89 × 22 ＝ 約 63.6kg、BMI 18.5 になる体重は約 53.5kg、BMI 25 になる体重は約 72.3kg です。</p>
+<p>区分の判定は、画面に出す BMI の値と食い違わないように、丸める前の値で行っています。たとえば 24.96 は小数第1位に丸めると 25.0 ですが、実際は 25 未満なので「普通体重」とし、画面には 24.96 と出します。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>このツールは病気の診断ではありません。</strong>肥満かどうか、減量が必要かどうかは、BMI だけでは決まりません。日本肥満学会も、BMI 25 以上でも医学的に減量を要する状態とは限らないとしています。健康診断の結果や体調で心配なことがあれば、医師などに相談してください。</li>
+<li>BMI は筋肉と脂肪を区別できません。筋肉が多い人は BMI が高めに、体脂肪が多くても BMI が普通の範囲の人（いわゆる隠れ肥満）もいます。腹囲や体脂肪率、血圧・血液検査なども合わせて見るのが一般的です。</li>
+<li>18歳未満の子どもには使えません（成長に合わせた別の基準を使います）。妊娠中の方、高齢でやせや筋力低下が心配な方も、必ず医師などの判断を優先してください。</li>
+<li>身長の入力は 100〜250cm、体重は 20〜300kg の範囲です。</li>
+</ul>
+</div>
