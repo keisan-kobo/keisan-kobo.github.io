@@ -1,0 +1,75 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>計算のしかた</label>
+<div class="choices" role="radiogroup" aria-label="計算のしかた">
+<label><input type="radio" name="mode" value="w" checked> 消費電力（W）から</label>
+<label><input type="radio" name="mode" value="kwh"> 消費電力量（kWh）から</label>
+</div></div>
+
+<div id="mode-w">
+<fieldset>
+<legend>1. 家電と使い方</legend>
+<div class="row2">
+<div class="field"><label for="watts">消費電力</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="500"><span>W</span></div><span class="hint">本体のラベルや説明書の値。下の表から選んでも入ります</span></div>
+<div class="field"><label for="hours">1日の使用時間</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="any" value="4"><span>時間</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="mdays">1か月に使う日数</label><div class="unit"><input type="number" id="mdays" inputmode="numeric" min="0" max="31" step="1" value="30"><span>日</span></div></div>
+<div class="field"><label for="ydays">1年に使う日数</label><div class="unit"><input type="number" id="ydays" inputmode="numeric" min="0" max="366" step="1" value="365"><span>日</span></div><span class="hint">冬だけ使うなら 90〜120 日など</span></div>
+</div>
+</fieldset>
+</div>
+
+<div id="mode-kwh" style="display:none">
+<fieldset>
+<legend>1. 消費電力量と期間</legend>
+<div class="row2">
+<div class="field"><label for="kwh">消費電力量</label><div class="unit"><input type="number" id="kwh" inputmode="decimal" min="0" step="any" value="300"><span>kWh</span></div><span class="hint">冷蔵庫なら「年間消費電力量」。エアコンなら「期間消費電力量」</span></div>
+<div class="field"><label for="days">その期間</label><div class="unit"><input type="number" id="days" inputmode="decimal" min="0" step="any" value="365"><span>日</span></div><span class="hint">年間の値なら 365</span></div>
+</div>
+</fieldset>
+</div>
+
+<div class="field"><label for="tariff">電気料金の単価</label><div class="unit"><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">31円は全国家庭電気製品公正取引協議会の目安単価（税込）。検針票の単価に変えると正確です</span></div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">電気代の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit">円 / 1か月</small></p>
+<div id="r-detail"></div>
+</div>
+
+<div id="season">
+<h2>冬の家電の電気代の目安（比較表）</h2>
+<p class="small">W 数は製品・運転状況で大きく変わる<strong>目安</strong>です（弱〜強の幅）。「弱」「強」のボタンで、上の消費電力に入ります。1時間・1か月の金額は、上の単価・使用時間・日数で計算しています。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>家電</th><th class="num">目安 W（弱〜強）</th><th class="num">1時間（弱〜強）</th><th class="num">1か月（弱〜強）</th></tr></thead>
+<tbody id="season-rows"></tbody>
+</table></div>
+<p class="small">月の金額は「1日の使用時間」と「1か月に使う日数」で計算した値です。暖房家電は設定温度に達すると入り切りするため、実際の電気代は幅の中に収まることが多く、強運転のまま続けるより低めになるのがふつうです。</p>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>1時間・1日・1か月・1年</strong>：入力した消費電力でずっと動いたと仮定したときの電気代です。温度制御で入り切りする家電（電気毛布・こたつ・ヒーターなど）は、実際はこれより低くなります。</li>
+<li><strong>「消費電力量（kWh）から」</strong>：冷蔵庫など1年中動く家電は、カタログの年間消費電力量に単価を掛けるだけで年間の電気代がわかります。W数から計算するより、運転の変動を含んだ値になります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">電力量（kWh）＝ 消費電力（W）÷ 1,000 × 使用時間（h）<br>電気代（円）＝ 電力量（kWh）× 電気料金単価（円/kWh）<br>1か月 ＝ 1日の電気代 × 1か月に使う日数　／　1年 ＝ 1日の電気代 × 1年に使う日数<br>年間の電気代（円）＝ 年間消費電力量（kWh/年）× 単価</div>
+<p>例：500W のヒーターを 1日4時間、30日使うと、電力量は 0.5 × 4 × 30 ＝ 60kWh。31円/kWh なら 1,860円です。</p>
+
+<h3>エアコンは「期間消費電力量」で見る</h3>
+<p>エアコンは、部屋の広さ・外の気温・設定温度によって、消費電力が数百W 台から 1,000W 以上まで大きく変わります。W 数に時間を掛ける方法では誤差が大きくなるため、カタログや製品ページにある「期間消費電力量（kWh）」を使う方法があります。これは決まった条件（試験規格）で1年間使ったときの値です。「期間消費電力量 × 電気料金単価」で、その条件での年間の電気代の目安が出ます。上のモードを「消費電力量（kWh）から」に切り替え、kWh と日数（年間なら 365）を入れてください。実際の電気代は、家の断熱や使い方で変わります。</p>
+
+<h3>冷蔵庫など1年中動く家電</h3>
+<p>カタログの「年間消費電力量（kWh/年）」を入れ、期間を 365 日にしてください。例：年間 300kWh の冷蔵庫は、31円/kWh で年間 9,300円、1か月（30日）で約 765円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>比較表の W 数は<strong>目安</strong>です。公式の製品ページで値を確認できたものも、製品の一例にすぎません。お手元の家電のラベルや説明書の値、またはワットチェッカーで測った値に書き換えてください。</li>
+<li>電気料金の実際の単価は契約するプランで変わります。燃料費調整額・再エネ賦課金などの扱いも検針票で確認してください。</li>
+<li>起動時に大きな電力が流れる家電（冷蔵庫・エアコンなど）は、W 数どおりに計算すると実際と合わないことがあります。</li>
+<li>これは電気代の目安を出すツールで、暖房の効き方や快適さを比べるものではありません。広さや断熱によって必要な暖房能力は変わります。</li>
+</ul>
+</div>

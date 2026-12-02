@@ -37,3 +37,13 @@ export const CATEGORY_LABEL = {
 
 // 早見表の容量（mAh）
 export const QUICK_MAH = [5000, 10000, 20000, 26800, 27000, 40000, 50000];
+
+// 表示用の Wh の文字列を作る桁数。丸めた値で区分が変わってしまう境界付近（例 100.0036 → 100）では桁数を増やす。
+export function displayDigits(wh, digits = 2) {
+  if (!Number.isFinite(wh)) return digits;
+  const cat = flightCategory(wh);
+  for (let d = digits; d <= 6; d++) {
+    if (flightCategory(Number(wh.toFixed(d))) === cat) return d;
+  }
+  return 6;
+}

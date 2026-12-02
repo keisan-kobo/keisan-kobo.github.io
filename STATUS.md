@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-02 12:00（検証合格：portable-power-capacity・3d-print-cost。mah-wh 検証中。filament・denkidai、teiden-sonae・solar-charge-time 開発中。ログイン依頼の返事待ち）
+最終更新: 2026-12-02 13:00（最初の3本 検証合格＝公開準備OK。filament・denkidai 検証中。teiden・solar、tool-battery・cat・desk 開発中。ログイン依頼の返事待ち）
 
 ## 現状
 - サイト名「けいさん工房」、公開予定 https://keisan-kobo.github.io （GitHub org: keisan-kobo）
