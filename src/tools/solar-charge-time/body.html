@@ -1,0 +1,66 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. ソーラーパネル</legend>
+<div class="row2">
+<div class="field"><label for="rated">パネル1枚の定格出力</label><div class="unit"><input type="number" id="rated" inputmode="decimal" min="1" step="any" value="200"><span>W</span></div><span class="hint">100W・200W など、製品名や仕様の「最大出力」</span></div>
+<div class="field"><label for="count">枚数</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="1"><span>枚</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 発電の条件（係数）</legend>
+<div class="row2">
+<div class="field"><label for="loss">損失係数（熱・配線・変換のロス）</label><div class="unit"><input type="number" id="loss" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">Jackery・EcoFlow・BLUETTI の解説は 80%（0.8）で計算</span></div>
+<div class="field"><label for="weather">天気</label><select id="weather"></select><span class="hint">数値が確認できたのは「くもり＝晴天の10〜30%」のみ</span></div>
+</div>
+<div class="field"><label for="orient">パネルの向き・角度</label><select id="orient"></select></div>
+<p class="small" id="coef-note"></p>
+</fieldset>
+<fieldset>
+<legend>3. 充電したいポータブル電源</legend>
+<div class="row2">
+<div class="field"><label for="cap">電源の容量</label><div class="unit"><input type="number" id="cap" inputmode="decimal" min="1" step="any" value="1000"><span>Wh</span></div></div>
+<div class="field"><label for="limit">ソーラー入力の上限（任意）</label><div class="unit"><input type="number" id="limit" inputmode="decimal" min="1" step="any" placeholder="空欄なら上限なし"><span>W</span></div><span class="hint">電源の仕様・説明書の「ソーラー入力」の最大W</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="from">今の残量</label><div class="unit"><input type="number" id="from" inputmode="decimal" min="0" max="100" step="any" value="0"><span>%</span></div></div>
+<div class="field"><label for="to">充電したい残量</label><div class="unit"><input type="number" id="to" inputmode="decimal" min="0" max="100" step="any" value="100"><span>%</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>4. 1日の発電量（任意）</legend>
+<div class="row2">
+<div class="field"><label for="psh">日射の強い時間帯の換算時間</label><div class="unit"><input type="number" id="psh" inputmode="decimal" min="0.1" step="any" value="3.4"><span>h/日</span></div><span class="hint">ピーク日射時間と呼ばれる値。年平均の値（3.4h）は雲の日も含みます。5h・5.5h は晴れた日の例です。1日の発電量・日数には上の「天気」は反映せず、この時間を使うので、くもりの日は時間を短くしてください。</span></div>
+<div class="field"><label for="psh-pick">目安から選ぶ</label><select id="psh-pick" aria-label="日射時間の目安から選ぶ"></select></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">フル充電までに必要な「日射の強い時間帯の換算時間」の目安</p>
+<p class="big"><span id="r-hours">—</span> <small>時間</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>換算時間</strong>：日射が強い時間帯（正午前後の晴れた時間）に、そのままの条件で発電し続けたと考えたときの時間です。実際の1日では朝夕の発電が弱いため、時計の上ではもっと長くかかります。</li>
+<li><strong>電源に入る電力</strong>：パネルの出力に、入力できる上限（W）を適用した値です。上限を超えた分は充電に使われません。</li>
+<li><strong>何日で充電できるか</strong>：充電したい量を「1日の発電量」で割った日数です。天気が悪い日が続くと延びます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">パネルの出力（W）＝ 定格出力（W）× 枚数 × 係数<br>係数 ＝ 損失係数 × 天気の割合 × 向き・角度の割合<br>電源に入る電力（W）＝ min（パネルの出力、ソーラー入力の上限）<br>充電に必要な換算時間（h）＝ 充電したい量（Wh）÷ 電源に入る電力（W）<br>1日の発電量（Wh/日）＝ 電源に入る電力（W）× 日射の強い時間帯の換算時間（h/日）<br>※ 1日の発電量の「係数」は 損失係数 × 向き・角度の割合（天気の割合は掛けない。日射時間に含まれるため）</div>
+<p>例：200W パネル1枚、損失係数 80%、晴天で向きも良いなら、パネルの出力は 200 × 0.8 ＝ 160W。1,000Wh を空からフルまで充電するには 1,000 ÷ 160 ＝ 6.25 時間ぶんの強い日射が要ります。電源のソーラー入力が 100W までなら、電源に入るのは 100W で 10 時間ぶんです。</p>
+<p>損失係数の 0.8 は、Jackery・EcoFlow（「システム効率」と呼ぶ）・BLUETTI の解説が発電量の計算例で使っている値で（Jackery は 0.85 の例も使っています）、熱・配線・変換のロスをまとめたものです。メーカーが一律の「これを使う」と決めた値ではないので、このツールでは変えられるようにしています。パネルの向きが悪いと 20〜40% 減る（BLUETTI）、傾斜 30°で真南から東西に向けると 17% 減る（EcoFlow）といった説明もあります。</p>
+<p>日射の強い時間帯の換算時間（ピーク日射時間）は、場所・季節で変わります。目安の選択肢は、日本の太陽光発電の年間発電量が 1kW あたり約 1,000kWh（日本太陽光発電協会の値と、Jackery・EcoFlow が紹介）であることから、1日 約 2.7kWh ÷ 0.8 ≒ 3.4 時間とした年平均の参考値と、メーカーの計算例（5時間・5.5時間。晴れた日の例）です。3.4時間は出典が直接示した値ではなく、上の年間値から割り算で求めた当サイトの目安です。お住まいの地域・月ごとの値は、NEDO の日射量データベース（MONSOLA）で調べられます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>発電量は、天候・季節・時間帯・パネルの向きと角度・温度・影で大きく変わります。このツールの数字はあくまで<strong>目安</strong>で、メーカーの公表する充電時間も、テスト条件での値です。</li>
+<li>ソーラー入力の上限（W）や対応する電圧・電流は、電源とパネルの組み合わせごとに決まっています。必ず電源・パネルの説明書で確認し、対応した組み合わせで使ってください。複数枚を直列・並列につなぐ場合の可否も同じです。</li>
+<li>電源の充電時のロス（電池への変換ロス）は別に出ることがあります。余裕をみたいときは、損失係数を小さめにしてください。</li>
+<li>曇りや雨の日は大きく減ります（BLUETTI は雲の濃さによって晴天の 10〜30% 程度と説明）。雨や薄曇りなど、ほかの天気の数値は公式で確認できなかったので選択肢にありません。日射時間を短くして見てください。</li>
+<li>パネルは屋外で高温になります。メーカーの使用上の注意（防水・設置方法）に従ってください。</li>
+</ul>
+</div>

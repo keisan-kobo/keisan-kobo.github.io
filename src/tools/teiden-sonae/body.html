@@ -1,0 +1,61 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 1日に使う家電</legend>
+<div class="field"><select id="preset" aria-label="家電を選んで追加"></select><span class="hint">消費電力と時間は目安です。お手持ちの家電の表示（本体のラベル・説明書）や、実際に使う時間に書き換えてください。</span></div>
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>家電</th><th>W</th><th>時間/日</th><th>台</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-blank" class="sub">＋ 空の行を追加</button></p>
+</fieldset>
+<div class="row2">
+<div class="field"><label for="days">何日分（停電日数・車中泊の泊数）</label><div class="unit"><input type="number" id="days" inputmode="decimal" min="0.1" step="any" value="3"><span>日</span></div></div>
+<div class="field"><label for="eff">使える割合（変換ロス）</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">AC（コンセント）で使うなら 80% 前後が目安</span></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">必要なポータブル電源の容量の目安</p>
+<p class="big"><span id="r-required">—</span> <small>Wh 以上</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>手持ちの容量で何日もつ？</h2>
+<div class="calc">
+<div class="row2">
+<div class="field"><label for="cap">ポータブル電源の容量</label><div class="unit"><input type="number" id="cap" form="calc-form" inputmode="decimal" min="0" step="any" value="1000"><span>Wh</span></div></div>
+<div class="field"><label for="solar">ソーラーで1日に電源へ入る量（任意）</label><div class="unit"><input type="number" id="solar" form="calc-form" inputmode="decimal" min="0" step="any" placeholder="空欄なら使わない"><span>Wh/日</span></div><span class="hint">目安は<a href="/tools/solar-charge-time/">ソーラーパネルの充電時間計算</a>の「1日の発電量」で出せます</span></div>
+</div>
+<div id="r-days" aria-live="polite"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>必要な容量</strong>：この数字以上の容量（Wh）のポータブル電源があれば、入力した使い方を、入力した日数ぶん（途中で充電しない場合）まかなえる目安です。</li>
+<li><strong>定格出力</strong>：入力した家電を全部同時に使うときの合計です。電源の「定格出力（W）」がこれを下回ると同時には使えません。</li>
+<li><strong>何日もつか</strong>：手持ちの容量を、1日に電源から減る量で割った日数です。ソーラーの入力があれば、毎日その分が電源に戻るものとして計算します。</li>
+<li><strong>ソーラーで補う量</strong>：指定した日数までもたせるために、1日あたりソーラーで電源に入れたい量です。0 なら補わなくても足ります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1日に使う電力量（Wh）＝ 消費電力（W）× 使用時間（h）× 台数 の合計<br>必要な容量（Wh）＝ 1日に使う電力量 × 日数 ÷ 使える割合<br>1日に電源から減る量（Wh）＝ 1日に使う電力量 ÷ 使える割合 － ソーラーで入る量<br>もつ日数 ＝ 容量（Wh）÷ 1日に電源から減る量<br>ソーラーで補う量（Wh/日）＝ 1日に電源から減る量（ソーラーなし）－ 容量 ÷ 日数（0 未満なら 0）</div>
+<p>例：電気毛布 55W を 8時間（440Wh）と、冷蔵庫 35W を 24時間（840Wh）で1日 1,280Wh。使える割合 80% なら電源から1日に 1,600Wh 減ります。3日なら 4,800Wh 以上の容量が必要で、1,000Wh の電源だと約 0.6 日分です。3日もたせるには、1日あたり約 1,267Wh をソーラーなどで電源に補う必要があります（画面の初期表示はこの例と同じです）。</p>
+<p>この例のように、冷蔵庫や電気毛布を入れると、ポータブル電源だけで何日もまかなうのは大きな容量が要ります。「何を動かすか」を絞るのが、日数を伸ばす近道です。ソーラーを使えるなら、1日あたり補える量を入れて、日数がどれだけ伸びるか見てみてください。</p>
+<p>「使える割合」は、電池の直流を家庭用の交流に変える際のロスなどの分です。Anker などのメーカーは、表示容量の 8割前後を実際に使える量の目安として案内しています。USB や DC 出力だけで使う場合はロスが小さめになります。</p>
+
+<h2>備えの日数の考え方</h2>
+<p>防災庁（旧・内閣府防災）のページは、各家庭で「最低3日間、できれば一週間」過ごせるよう、飲料水（1人1日3リットル）や食料などを備蓄するよう案内しています。これは飲料水と食料についての案内で、電気について日数を示したものではありません。このツールの日数の欄は、備える日数を決めるときの参考として、同じ「3日」「1週間」で試算してみる使い方ができます。</p>
+<p>また、同じ防災庁のページは、持ち出し用の備えとして懐中電灯・携帯ラジオ・予備電池を挙げています。ポータブル電源が使えなくなったときの手段として、乾電池式のライトやラジオも別に用意しておくと安心です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>消費電力は製品ごとに大きく違います。プリセットの値は目安なので、手持ちの家電の表示に書き換えてください。正確に知りたいときはワットチェッカーで測るのが確実です。</li>
+<li>冷蔵庫など<strong>モーターや圧縮機のある家電は、起動の瞬間に大きな電力</strong>が流れることがあります。定格出力・瞬間最大出力に余裕のある機種を選んでください。冷蔵庫の電力は年間消費電力量（kWh/年）を 8,760 で割って 1,000 を掛けた平均値の目安で、扉の開け閉めや気温で変わります。</li>
+<li>電気ケトルなど 1,000W を超える家電は、容量より<strong>定格出力</strong>が足りるかどうかが先に問題になります。</li>
+<li>ソーラー欄の「電源に入る量」は、電源の入力ポートに入る電力ではなく、電池に実際に蓄えられる量のことです。電池への充電ロスもあるので、ポートの数値から少し引いて控えめに見ると安全です。</li>
+<li>ソーラーの発電量は天候・季節・パネルの向きで大きく変わります。曇りや雨の日は少なく、停電が起きやすい悪天候の日ほど期待できないことがあります。ソーラーの入力は、ない場合の日数もあわせて確認してください。</li>
+<li>寒い場所では電池の性能が下がり、使える量が減ります。車中泊の安全（換気・体調管理など）は、自治体や JAF などの案内に従ってください。</li>
+<li>人工呼吸器など医療機器への電源は、機器メーカー・主治医・自治体の案内に従ってください。このツールの数字だけで備えを決めないでください。</li>
+</ul>
+</div>

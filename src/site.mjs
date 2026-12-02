@@ -6,7 +6,7 @@ export const site = {
     "ポータブル電源の容量、家電の電気代、3Dプリントの原価、医療費控除の目安など、暮らしとモノづくりの計算を無料でできるツール集。入力した値はブラウザの外に送りません。",
   url: "https://keisan-kobo.github.io",
   lang: "ja",
-  amazonTag: "", // AmazonアソシエイトのトラッキングID（例: keisankobo-22）。空ならAmazonリンクは検索ページへの通常リンク
+  amazonTag: "keisankobo-22", // AmazonアソシエイトのトラッキングID（例: keisankobo-22）。空ならAmazonリンクは検索ページへの通常リンク
   contactEmail: "ouchicloudlab@gmail.com",
   since: "2026年12月",
   gscVerification: "googlefed2adf3564b3f1f.html", // public/ に置く Search Console 確認ファイル（グループ共通）
@@ -37,3 +37,13 @@ export const booth = {
   print3d: { name: "3Dプリント 原価計算・見積・在庫管理シート", price: "980円", free: "https://shushi-labo.booth.pm/items/9274409", paid: "https://shushi-labo.booth.pm/items/9274393" },
   kanpu: { name: "医療費控除・ふるさと納税 還付チェックシート（2026年分）", price: "680円", free: "https://shushi-labo.booth.pm/items/9274406", paid: "https://shushi-labo.booth.pm/items/9274391" },
 };
+
+// 公開するツール（検証担当の判定が「合格」になったものだけをここに足す）。
+// ここに無いツールはビルドに出ない（開発中・検証中のものが公開されないように）。
+export const published = [
+  "portable-power-capacity",
+  "mah-wh",
+  "3d-print-cost",
+  "filament-length-weight",
+  "denkidai",
+];

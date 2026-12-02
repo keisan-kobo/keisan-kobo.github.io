@@ -1,0 +1,92 @@
+// 停電・車中泊の備え：必要な電力量と、手持ちの容量で何日もつかの計算（純粋関数。ブラウザと Node の両方で使う）
+
+// 家電の目安（消費電力・使う時間は製品や使い方で大きく違うため、手持ちの表示で上書きしてもらう前提）
+export const PRESETS = [
+  { name: "スマートフォンの充電", w: 15, hours: 2 },
+  { name: "LED照明（ランタン・電球）", w: 10, hours: 5 },
+  { name: "冷蔵庫（平均の消費電力）", w: 35, hours: 24 },
+  { name: "電気毛布（中〜強）", w: 55, hours: 8 },
+  { name: "扇風機（弱。強は50W前後）", w: 30, hours: 8 },
+  { name: "ラジオ（AC電源の機種の目安）", w: 5, hours: 5 },
+  { name: "Wi-Fiルーター", w: 10, hours: 24 },
+  { name: "ノートパソコン", w: 60, hours: 3 },
+  { name: "電気ケトル（少しだけ湯を沸かす）", w: 1200, hours: 0.1 },
+];
+
+const toNum = (v) => (v === undefined || v === null || v === "" ? NaN : Number(v));
+
+/**
+ * 必要な電力量を計算する。
+ * @param {{w:number, hours:number, count:number}[]} items 家電ごとの消費電力W・1日の使用時間h・台数（空なら1）
+ * @param {number} days 停電日数・車中泊の泊数
+ * @param {number} efficiency 取り出せる割合（0〜1。目安0.8）
+ * @returns {{dailyWh:number, totalWh:number, requiredWh:number, peakW:number, valid:boolean}}
+ *   dailyWh = 1日に使う電力量の合計（Wh）
+ *   totalWh = dailyWh × days
+ *   requiredWh = totalWh ÷ efficiency（電源の表示容量としてこれ以上ほしい）
+ *   peakW = 全部を同時に使ったときの消費電力の合計
+ */
+export function needEnergy(items, days = 1, efficiency = 0.8) {
+  const bad = { dailyWh: NaN, totalWh: NaN, requiredWh: NaN, peakW: NaN, valid: false };
+  if (!(days > 0) || !(efficiency > 0 && efficiency <= 1)) return bad;
+  let dailyWh = 0;
+  let peakW = 0;
+  for (const it of items) {
+    const w = toNum(it.w);
+    const h = toNum(it.hours);
+    const c = it.count === undefined || it.count === null || it.count === "" ? 1 : Number(it.count);
+    if (!(w >= 0) || !(h >= 0) || !(c >= 0)) continue; // 空欄・負・不正値の行は飛ばす
+    dailyWh += w * h * c;
+    peakW += w * c;
+  }
+  if (!(dailyWh > 0)) return { dailyWh: 0, totalWh: 0, requiredWh: 0, peakW, valid: false };
+  const totalWh = dailyWh * days;
+  return { dailyWh, totalWh, requiredWh: totalWh / efficiency, peakW, valid: true };
+}
+
+/**
+ * 手持ちの容量で何日もつか。ソーラーで毎日 solarDailyWh（電源に入る分）を足せる場合も計算する。
+ *   1日に電源から減る量 ＝ dailyWh ÷ efficiency − solarDailyWh
+ *   日数 ＝ 容量 ÷ その量（減らない・増えるなら「もつ」＝ sustainable）
+ * @param {number} capacityWh 満充電の容量
+ * @param {number} dailyWh 1日に使う電力量
+ * @param {number} efficiency 取り出せる割合
+ * @param {number|string} solarDailyWh ソーラーで1日に電源へ入る量（空欄・未指定は0。負は不正）
+ */
+export function daysLasting(capacityWh, dailyWh, efficiency = 0.8, solarDailyWh = 0) {
+  const bad = { ok: false, days: NaN, sustainable: false, netDailyWh: NaN };
+  const cap = toNum(capacityWh);
+  const solar = solarDailyWh === undefined || solarDailyWh === null || solarDailyWh === "" || Number.isNaN(solarDailyWh) ? 0 : Number(solarDailyWh);
+  if (!(cap > 0) || !(dailyWh > 0) || !(efficiency > 0 && efficiency <= 1) || !(solar >= 0) || !Number.isFinite(solar)) return bad;
+  const net = round6(dailyWh / efficiency - solar);
+  if (net <= 0) return { ok: true, days: Infinity, sustainable: true, netDailyWh: net };
+  return { ok: true, days: cap / net, sustainable: false, netDailyWh: net };
+}
+
+/**
+ * targetDays 日もたせるのに、1日あたりソーラーで電源へ補いたい量（Wh/日）。0 なら補わなくてよい。
+ *   補う量 ＝ max(0, dailyWh ÷ efficiency − 容量 ÷ 日数)
+ */
+export function solarNeededPerDay(capacityWh, dailyWh, efficiency, targetDays) {
+  const cap = toNum(capacityWh);
+  if (!(cap > 0) || !(dailyWh > 0) || !(efficiency > 0 && efficiency <= 1) || !(targetDays > 0)) return NaN;
+  return Math.max(0, round6(dailyWh / efficiency - cap / targetDays));
+}
+
+const round6 = (x) => Math.round(x * 1e6) / 1e6;
+
+// 表示用の切り上げ（浮動小数点の誤差で 30.000000000000004 → 31 にならないよう、先に丸める）
+export function ceilWh(wh) {
+  return Math.ceil(round6(wh));
+}
+
+// 容量の目安クラス（市販品のよくある区切り。表示用）
+export function sizeClass(requiredWh) {
+  if (!(requiredWh > 0)) return "";
+  if (requiredWh <= 300) return "300Wh クラス以下（小型）";
+  if (requiredWh <= 500) return "500Wh クラス（中型）";
+  if (requiredWh <= 700) return "500〜700Wh クラス（中型）";
+  if (requiredWh <= 1100) return "1,000Wh クラス";
+  if (requiredWh <= 2200) return "2,000Wh クラス（大型）";
+  return "2,000Wh を超える（大型機＋増設バッテリー、または複数台）";
+}

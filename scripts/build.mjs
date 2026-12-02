@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, categories, groupSites, booth } from "../src/site.mjs";
+import { site, categories, groupSites, booth, published } from "../src/site.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -41,6 +41,11 @@ const toolsDir = path.join(root, "src", "tools");
 const tools = fs
   .readdirSync(toolsDir, { withFileTypes: true })
   .filter((e) => e.isDirectory() && !e.name.startsWith("_"))
+  .filter((e) => {
+    if (published.includes(e.name)) return true;
+    console.log(`ℹ️ ${e.name} は未公開（src/site.mjs の published に無い）`);
+    return false;
+  })
   .map((e) => {
     const dir = path.join(toolsDir, e.name);
     const metaPath = path.join(dir, "meta.json");
@@ -65,6 +70,7 @@ const tools = fs
   .sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99));
 
 const toolBySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
+for (const s of published) if (!toolBySlug[s]) errors.push(`published にある ${s} のツールが見つかりません`);
 
 // ---------- 共通部品 ----------
 function amazonUrl(q) {

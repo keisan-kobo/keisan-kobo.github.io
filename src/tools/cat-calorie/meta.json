@@ -1,0 +1,31 @@
+{
+  "title": "猫の1日の必要カロリー計算｜体重からフード量（g）がわかる",
+  "h1": "猫の1日の必要カロリー・フード量 計算ツール",
+  "short": "猫の必要カロリー・フード量",
+  "cardText": "体重とライフステージから1日のカロリーを計算し、フードの kcal/100g からグラム数を出す。ウェットとドライの併用・おやつの上限つき",
+  "description": "猫の体重から1日に必要なカロリー（RER×係数）を計算し、フードの kcal/100g からドライ・ウェットのグラム数を出します。避妊去勢済み・子猫・減量中の係数、おやつは1日の10%以内の目安つき。無料・登録不要。",
+  "lead": "体重とライフステージを選び、フードのパッケージにある kcal/100g を入れると、1日のカロリーとフードのグラム数の目安が出ます。ウェットとドライの併用にも対応しています。",
+  "category": "life",
+  "order": 1,
+  "updated": "2026-12-02",
+  "group": ["neko"],
+  "amazon": [
+    { "label": "キッチンスケール（フードを量る）を探す", "q": "キッチンスケール 1g 0.1g デジタル" },
+    { "label": "猫用 自動給餌器を探す", "q": "猫 自動給餌器" },
+    { "label": "キャットフード 総合栄養食 を探す", "q": "キャットフード 総合栄養食" }
+  ],
+  "related": [],
+  "faq": [
+    { "q": "猫の1日の必要カロリーはどう計算しますか？", "a": "安静時のエネルギー（RER）を 70 × 体重(kg)の0.75乗で出し、ライフステージの係数を掛けます。避妊・去勢済みの成猫は 1.2〜1.4 倍、未去勢は 1.4〜1.6 倍が資料にある範囲です。たとえば 4kg の避妊・去勢済みの猫なら RER は約198kcal、係数 1.2 で約238kcal です。" },
+    { "q": "資料によって数字が違うのはなぜですか？", "a": "猫の必要量には個体差があり、資料ごとに想定する猫や条件が違うためです。Merck Veterinary Manual は、同じ体重でも計算値より30%ほど多い・少ないことがあるとしています。環境省のガイドラインの表は体重に係数を直接掛ける別の方法で、同じ4kgの成猫で 280〜320kcal と、RER に1.2を掛けた値より大きくなります。このツールは両方を並べて出します。" },
+    { "q": "おやつはどのくらいまでなら与えていいですか？", "a": "WSAVA（世界小動物獣医師会）の猫のおやつのガイドは、おやつを1日のカロリーの10%以下にするよう案内しています。おやつを与えたぶん、フードを減らします。病気のある猫や療法食の猫は、獣医師に確認してください。" }
+  ],
+  "sources": [
+    { "name": "AAHA 2021 Nutrition and Weight Management Guidelines（エネルギー要求量の計算表）", "url": "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf", "note": "RER ＝ 70 × 体重^0.75、猫の係数（避妊去勢済み 1.2〜1.4、未去勢 1.4〜1.6、太りやすい 1.0、減量 0.8、成長 2.5）" },
+    { "name": "Merck Veterinary Manual「Daily Maintenance Energy Requirements for Dogs and Cats」", "url": "https://www.merckvetmanual.com/multimedia/table/daily-maintenance-energy-requirements-for-dogs-and-cats", "note": "猫の係数（未去勢 1.4、去勢済み 1.2、太りやすい 1.0、子猫 2.5）" },
+    { "name": "Merck Veterinary Manual「Nutritional Requirements of Small Animals」", "url": "https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals", "note": "RER ＝ 70 × 体重^0.75、個体差（30%ほど多い・少ない）" },
+    { "name": "環境省「ペットフード・ガイドライン」（体調管理について）", "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide/pdf/8.pdf", "note": "猫のカロリー必要量の目安（体重×係数）、おやつを与えたぶんフードを減らす、減量は獣医師の指導のもとで" },
+    { "name": "WSAVA「Feeding treats to your cat」", "url": "https://wsava.org/wp-content/uploads/2024/06/Feeding-treats-to-your-cat-v2.pdf", "note": "おやつは1日のカロリーの10%以下" }
+  ],
+  "checked": "2026-12-02"
+}

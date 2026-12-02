@@ -9,10 +9,10 @@ export const DEFAULT_YEAR_DAYS = 365;
 // verified: 公式の仕様ページで値を確認できたもの（製品の一例）。それ以外は一般的な目安。
 export const APPLIANCES = [
   { key: "blanket", name: "電気毛布（しき毛布）", lo: 20, hi: 54, note: "定格 54W（Panasonic DB-U13T）。温度制御で平均はこれより低い", verified: true },
-  { key: "kotatsu", name: "こたつ", lo: 150, hi: 500, note: "300〜600W が一般的。温度調節で入り切りするため平均は低め", verified: false },
-  { key: "hotcarpet", name: "ホットカーペット（2畳）", lo: 200, hi: 580, note: "2畳で 580W（Panasonic DC-2KM）。弱は目安", verified: true },
-  { key: "ceramic", name: "セラミックファンヒーター", lo: 600, hi: 1200, note: "600W / 1200W の2段階切替が一般的（アイリスオーヤマ等）", verified: true },
-  { key: "oil", name: "オイルヒーター", lo: 500, hi: 1200, note: "弱 約500W / 中 約700W / 強 約1200W（デロンギ RHJ65L0712）。サーモで入り切りする", verified: true },
+  { key: "kotatsu", name: "こたつ", lo: 150, hi: 500, note: "150〜500W 程度の目安（機種で大きく違う）。温度調節で入り切りするため平均は低め", verified: false },
+  { key: "hotcarpet", name: "ホットカーペット（2畳）", lo: 200, hi: 580, note: "2畳で 580W（Panasonic DC-2KM の定格＝最大側）。平均はこれより低い。弱は目安", verified: true },
+  { key: "ceramic", name: "セラミックファンヒーター", lo: 600, hi: 1200, note: "600W / 1200W の2段階切替（アイリスオーヤマ ACH-LDSW12A-W の定格。3段階の機種もある）", verified: true },
+  { key: "oil", name: "オイルヒーター", lo: 500, hi: 1200, note: "暖房能力の目安：弱 約500W / 中 約700W / 強 約1200W（デロンギ RHJ65L0712、自動調整）。サーモで入り切りする", verified: true },
   { key: "aircon", name: "エアコン（暖房・6〜8畳）", lo: 200, hi: 600, note: "運転状況で大きく変わる。下の「期間消費電力量」で見る方法が確実", verified: false },
   { key: "fan", name: "扇風機", lo: 20, hi: 40, note: "AC モーターは 30〜40W、DC モーターは 10〜20W 前後が一般的", verified: false },
   { key: "circulator", name: "サーキュレーター", lo: 15, hi: 40, note: "DC モーターは 10〜20W、AC は 30W台が一般的", verified: false },

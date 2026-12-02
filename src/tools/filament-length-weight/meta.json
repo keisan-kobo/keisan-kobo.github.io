@@ -25,9 +25,9 @@
   "sources": [
     { "name": "Bambu Lab PLA Basic Technical Data Sheet", "url": "https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf", "note": "PLA の密度 1.24 g/cm³（ISO 1183）" },
     { "name": "Polymaker「Technical Data at a Glance」", "url": "https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance", "note": "PETG 1.25、ABS 1.04、ASA 1.13、PC 1.19、TPU95 1.22、PolyMide CoPA 1.12 など（製品ごとの代表値）" },
-    { "name": "eSUN PETG-Basic TDS", "url": "https://www.esun3d.com/uploads/PETG-Basic-TDS21.pdf", "note": "PETG の密度 1.27 g/cm³" },
+    { "name": "eSUN PETG TDS", "url": "https://www.esun3d.com/media/esun/catalog/certification/product/PETG/eSUN_PETG_Filament_TDS_1.pdf", "note": "PETG の密度 1.27 g/cm³" },
     { "name": "Prusament PETG V0 Technical Data Sheet", "url": "https://cdn.shopify.com/s/files/1/1745/6181/files/prusament-petg-v0-technical-data-sheet.pdf", "note": "PETG V0 の密度 1.27 g/cm³（ISO 1183）" },
-    { "name": "eSUN TPU 64D TDS", "url": "https://www.esun3d.com/uploads/TPU-64D-TDS.pdf", "note": "TPU の密度 1.21 g/cm³" }
+    { "name": "eSUN TPU 64D TDS", "url": "https://www.esun3d.com/media/esun/catalog/certification/product/TPU-64D/TPU-64D_TDS.pdf", "note": "TPU の密度 1.21 g/cm³" }
   ],
   "checked": "2026-12-02"
 }

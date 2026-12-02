@@ -3,13 +3,13 @@
 
 // 素材の密度の目安（g/cm³）。メーカーや色・グレードで変わるため、パッケージや TDS の値があればそちらを入れてもらう。
 export const MATERIALS = [
-  { key: "PLA", name: "PLA", density: 1.24, note: "Bambu PLA Basic の TDS は 1.24。Polymaker PolyLite PLA は 1.17、Bambu PLA Tough は 1.26 など幅あり" },
-  { key: "PETG", name: "PETG", density: 1.27, note: "eSUN PETG-Basic・Prusament PETG V0 は 1.27。Polymaker PolyLite PETG は 1.25" },
+  { key: "PLA", name: "PLA", density: 1.24, note: "Bambu PLA Basic の TDS は 1.24。Polymaker PolyLite PLA は 1.17、Bambu PLA Tough は 1.26。Polymaker の一覧だけでも PLA は 1.17〜1.37 と幅あり（1.37 の製品なら長さは約1割短くなる）" },
+  { key: "PETG", name: "PETG", density: 1.27, note: "eSUN PETG・Prusament PETG V0 は 1.27。Polymaker PolyLite PETG は 1.25" },
   { key: "ABS", name: "ABS", density: 1.04, note: "Polymaker PolyLite ABS の TDS は 1.04。eSUN ABS+ は 1.06 など" },
   { key: "ASA", name: "ASA", density: 1.13, note: "Polymaker の ASA は 1.13" },
   { key: "TPU", name: "TPU（柔らかい素材）", density: 1.21, note: "eSUN TPU 64D は 1.21、Polymaker PolyFlex TPU95 は 1.22。軽量タイプ（LW）は 1.1 前後" },
   { key: "PC", name: "PC（ポリカーボネート）", density: 1.19, note: "Polymaker PolyLite PC は 1.19" },
-  { key: "PA", name: "ナイロン（PA）", density: 1.12, note: "Polymaker PolyMide CoPA は 1.12。ガラス繊維入りは 1.3 以上になる（目安）" },
+  { key: "PA", name: "ナイロン（PA）", density: 1.12, note: "Polymaker PolyMide CoPA は 1.12。ガラス繊維・炭素繊維入りは製品により 1.0〜1.3 前後と幅が大きい（目安）" },
 ];
 
 export const DIAMETERS = [1.75, 2.85]; // mm

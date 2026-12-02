@@ -1,0 +1,68 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. バッテリーを入れる（複数入れると比べられます）</legend>
+<p class="hint">電圧（V）と容量（Ah）は、バッテリー本体のラベルや公式の仕様表の値を入れます。18V 工具を2本使って 36V で動かす機種は、電圧 18、本数 2 と入れます。</p>
+<datalist id="volt-list"></datalist>
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>名前</th><th>V</th><th>Ah</th><th>本数</th><th>kg</th><th>分</th><th></th></tr></thead>
+<tbody id="items"></tbody>
+</table></div>
+<p><button type="button" id="add-blank" class="sub">＋ バッテリーを追加</button></p>
+<p class="hint">「重さ」を入れると 1kg あたりの Wh を比べられます。「公表の充電時間」には、メーカーの仕様表や取扱説明書にある、使う充電器での充電時間（分）を入れます。空欄の項目は計算しません。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">先頭のバッテリーの容量</p>
+<p class="big"><span id="r-main">—</span> <small>Wh</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>バッテリーを比べる</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>バッテリー</th><th class="num">容量</th><th class="num">最大を100%</th><th class="num">重さあたり</th><th class="num">充電の平均の速さ</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table></div>
+<p class="small">「充電の平均の速さ」は、容量（Wh）÷ 公表の充電時間 で出した平均値です。実際の充電は終わりに近づくほどゆっくりになるのが一般的で、充電器や電池の温度でも変わります。</p>
+
+<h2>ポータブル電源から充電するなら</h2>
+<form class="calc" autocomplete="off" id="p-form">
+<div class="row2">
+<div class="field"><label for="times">充電する回数（空から満充電）</label><div class="unit"><input type="number" id="times" inputmode="decimal" min="0" step="any" value="1"><span>回</span></div></div>
+<div class="field"><label for="eff">総合効率（変換ロスなど）</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="80"><span>%</span></div><span class="hint">ポータブル電源のコンセント（AC）出力は 80% 前後が目安。充電器のロスも加わるので、実際はもう少し低いこともあります。</span></div>
+</div>
+<div class="field"><label for="cap">ポータブル電源の容量（任意）</label><div class="unit"><input type="number" id="cap" inputmode="decimal" min="0" step="any" value="500"><span>Wh</span></div></div>
+</form>
+<div class="result" aria-live="polite"><div id="p-detail"></div></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>Wh（ワット時）</strong>は電池にためられる電気の量そのものです。電圧が違うバッテリーは、Ah だけでは比べられません。Wh にそろえると、18V の 5.0Ah と 36V の 2.5Ah のように、電圧の違うものも同じ物差しで比べられます。</li>
+<li><strong>重さあたり（Wh/kg）</strong>は、同じ重さでどれだけ電気を持てるかの目安です。工具に付けたときの持ちやすさを考えるときの参考になります。</li>
+<li><strong>充電の平均の速さ</strong>は、公表された充電時間を入れたときだけ出ます。公表値がないバッテリーは、このツールでは充電時間を計算しません。</li>
+</ul>
+
+<h2>「18V」「36V」「40Vmax」の表記の違い</h2>
+<p>電動工具の電圧表記は、メーカーごと・シリーズごとに少しずつ違います。確認できた範囲をまとめます。</p>
+<ul>
+<li><strong>マキタ 40Vmax</strong>：取扱説明書では、BL4040（4.0Ah）の電圧は「直流36V（40V max）」と書かれています。カタログには「40Vmaxは満充電時のバッテリ電圧を表しています」という注記があり、Wh の計算には<strong>定格の 36V</strong> を使うのが無難です（例：BL4040 は 36V × 4.0Ah ＝ 144Wh）。</li>
+<li><strong>18V の2本使い（18V×2＝36V）</strong>：マキタのシリーズ紹介ページには、18V バッテリーを2本装着すると 36V 仕様になる（18V×2＝36V）と書かれています。バッテリーは 18V のものを2本使うので、Wh は2本分の合計です（18V × 6.0Ah × 2本 ＝ 216Wh）。</li>
+<li><strong>HiKOKI マルチボルト</strong>：「36V-2.5Ah / 18V-5.0Ah」のように2通りの表記があり、工具に合わせて自動で切り替わります。どちらで計算しても 90Wh で、同じ電気の量です。</li>
+<li><strong>パナソニック</strong>：電池パックの一覧に、7.2V・10.8V・14.4V・18V・21.6V・28.8V の各容量と Wh が並んでいます。</li>
+</ul>
+<p>製品ごとに違うことがあるので、必ずお手持ちのバッテリーのラベルや、メーカーの仕様表の表記を優先してください。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">容量（Wh）＝ 電圧（V）× 容量（Ah）× 本数<br>重さあたり（Wh/kg）＝ 容量（Wh）÷ 重さ（kg）<br>充電の平均の速さ（W）＝ 容量（Wh）× 60 ÷ 公表の充電時間（分）<br>ポータブル電源から取り出す量（Wh）＝ 容量（Wh）× 回数 ÷ 総合効率</div>
+<p>例：18V 5.0Ah は 18 × 5 ＝ 90Wh（パナソニックの一覧でも 90Wh）。重さ 0.72kg なら 90 ÷ 0.72 ＝ 125Wh/kg です。これを総合効率 80% のポータブル電源から1回充電すると、90 ÷ 0.8 ＝ 112.5、つまり電源の表示容量から 113Wh ほど使う計算です。</p>
+<p>メーカーの表の Wh は整数に丸められていて、計算値と 1Wh ほどずれることがあります（例：パナソニック 18V 3.3Ah は表で 60Wh、計算では 59.4Wh）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>Wh は「電池にためられる量の表示上の値」です。工具で実際に何分使えるかは、工具の消費電力や作業の重さ、温度、電池の劣化で変わります。</li>
+<li>表示の電圧と容量が同じでも、メーカーやシリーズが違うバッテリーは<strong>差し込み口や電気の仕様が合わず、互換性がない</strong>のが普通です。電圧が同じ 18V でも、他社のバッテリーを付けられるわけではありません。工具と充電器に合うバッテリーは、必ずメーカーの案内で確認してください。</li>
+<li>ポータブル電源の「総合効率 80%」は、Anker などが案内している変換ロスの目安をもとにした仮の値です。実際の充電器と電源の組み合わせで測ったものではありません。</li>
+<li>充電中は発熱します。充電はメーカーが指定した充電器で、取扱説明書に従って行ってください。</li>
+</ul>
+</div>

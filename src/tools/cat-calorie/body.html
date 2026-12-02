@@ -1,0 +1,70 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 猫の情報</legend>
+<div class="row2">
+<div class="field"><label for="kg">体重</label><div class="unit"><input type="number" id="kg" inputmode="decimal" min="0" max="15" step="any" value="4"><span>kg</span></div></div>
+<div class="field"><label for="stage">ライフステージ</label><select id="stage"></select></div>
+</div>
+<div class="field" id="kitten-field" style="display:none"><label for="kitten-weeks">子猫の週齢（環境省の表の目安）</label><select id="kitten-weeks"></select><span class="hint">いちばん近い週齢を選んでください。</span></div>
+<div class="field"><label for="custom-factor">係数を自分で指定（任意）</label><div class="unit"><input type="number" id="custom-factor" inputmode="decimal" min="0" step="any" placeholder="例：1.2"><span>倍</span></div><span class="hint">獣医師から指示された係数があるときだけ。空欄なら上の選択の値を使います。</span></div>
+</fieldset>
+<fieldset>
+<legend>2. フード（パッケージの表示を見て入れる）</legend>
+<div class="row2">
+<div class="field"><label for="dry-kcal">ドライ（メインのフード）</label><div class="unit"><input type="number" id="dry-kcal" inputmode="decimal" min="0" step="any" value="380"><span>kcal/100g</span></div><span class="hint">袋の成分表示に「代謝エネルギー」などとして書かれています。</span></div>
+<div class="field"><label for="meals">1日の食事の回数</label><div class="unit"><input type="number" id="meals" inputmode="numeric" min="1" step="1" value="2"><span>回</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="wet-g">ウェットの1日の量（任意）</label><div class="unit"><input type="number" id="wet-g" inputmode="decimal" min="0" step="any" placeholder="例：70"><span>g</span></div></div>
+<div class="field"><label for="wet-kcal">ウェットの熱量（任意）</label><div class="unit"><input type="number" id="wet-kcal" inputmode="decimal" min="0" step="any" placeholder="例：80"><span>kcal/100g</span></div><span class="hint">パウチ・缶の表示の値。</span></div>
+</div>
+<div class="field"><label for="treat-kcal">おやつの1日のカロリー（任意）</label><div class="unit"><input type="number" id="treat-kcal" inputmode="decimal" min="0" step="any" placeholder="例：15"><span>kcal</span></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">1日に必要なカロリーの目安</p>
+<p class="big"><span id="r-main">—</span> <small>kcal / 日</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>1日のフードの量</h2>
+<div class="result" aria-live="polite"><div id="f-detail"></div></div>
+<p class="small">ウェットの量を入れると、そのぶんのカロリーを引いた残りをドライの量にします。おやつを入れると、そのぶんも引きます。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>目安の kcal</strong>は、健康な猫の平均的な量を出発点として出した値です。幅があるものは、資料に書かれている範囲です（例：避妊・去勢済みの成猫は 1.2〜1.4 倍）。AAHA のガイドラインは、室内で運動の少ない猫は表の値より少なくて済むことがあるとしています。</li>
+<li><strong>環境省の目安</strong>は、環境省の「ペットフード・ガイドライン」にある体重 × 係数の表から計算した値です。RER に係数を掛ける方法とは別の方法で、数字も少し違います。同じ猫でも資料によって幅があることがわかります。</li>
+<li>最終的には、<strong>体重と体型（ボディコンディションスコア）</strong>の変化を見て量を調整します。定期的に体重を量り、増えすぎ・減りすぎがあれば見直してください。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">RER（安静時エネルギー要求量）＝ 70 × 体重(kg)の0.75乗<br>1日の必要カロリー ＝ RER × ライフステージの係数<br>フードの量(g) ＝ 1日の必要カロリー ÷ フードの kcal/100g × 100</div>
+<p>例：体重 4kg の避妊・去勢済みの成猫。RER ＝ 70 × 4<sup>0.75</sup> ＝ 約198kcal。係数 1.2 を掛けて約238kcal、1.4 なら約277kcal です。380kcal/100g のドライなら、238 ÷ 380 × 100 ＝ 約63g が1日の目安です。</p>
+
+<table>
+<thead><tr><th>ライフステージ</th><th class="num">係数（RER に掛ける）</th><th>出典</th></tr></thead>
+<tbody>
+<tr><td>成猫（避妊・去勢済み）</td><td class="num">1.2〜1.4</td><td>AAHA 2021（Merck は 1.2）</td></tr>
+<tr><td>成猫（未避妊・未去勢）</td><td class="num">1.4〜1.6</td><td>AAHA 2021（Merck は 1.4）</td></tr>
+<tr><td>太りやすい・あまり動かない</td><td class="num">1.0</td><td>AAHA 2021・Merck</td></tr>
+<tr><td>減量中</td><td class="num">0.8</td><td>AAHA 2021</td></tr>
+<tr><td>子猫（成長期）</td><td class="num">2.5</td><td>AAHA 2021・Merck（Merck は自由に食べさせる方法も可としています）</td></tr>
+</tbody>
+</table>
+<p class="small">高齢の猫については、確認できた資料に専用の係数がなかったので、このツールには入れていません。体重と体型を見ながら、獣医師に相談してください。</p>
+
+<h2>おやつの量</h2>
+<p>WSAVA（世界小動物獣医師会）の猫のおやつのガイドは、おやつを<strong>1日のカロリーの 10% 以下</strong>にするよう案内しています。環境省のガイドラインも、おやつを与えたぶんだけフードを減らすことを勧めています。このツールでは、おやつの kcal を入れるとフードから差し引き、10% を超えると知らせます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>病気のある猫、治療中の猫、療法食を食べている猫は、必ず獣医師の指示に従ってください。</strong>このツールの値は、健康な猫の目安です。腎臓・心臓・糖尿病などの病気があると、必要な量が大きく変わります。</li>
+<li>妊娠中・授乳中の猫の必要量は大きく変わるため、このツールでは計算しません。獣医師に相談してください。</li>
+<li><strong>減量</strong>は、急に量を減らすと体に悪い影響が出ることがあります。環境省のガイドラインも、本格的なダイエットは獣医師の指導のもとで行うとしています。このツールの「減量中」は、獣医師から目安を聞いたあとの確認用に使ってください。</li>
+<li>Merck Veterinary Manual は、同じ体重の猫でも、計算値より 30% ほど多い・少ないことがあるとしています。計算値は出発点です。</li>
+<li>フードのパッケージにある「給与量の目安」と、このツールの値が違うことがあります。猫の体重・体型・運動量を見ながら調整してください。</li>
+</ul>
+</div>
