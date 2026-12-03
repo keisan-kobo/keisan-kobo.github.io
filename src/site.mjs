@@ -51,6 +51,8 @@ export const gumroad = {
   print3d: { name: "3D Print Cost Calculator", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/3d-print-cost-calculator", free: "https://cloudlabouchi.gumroad.com/l/3d-print-cost-calculator-free" },
   filament: { name: "3D Printer Filament Inventory & Print Job Log", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/filament-inventory-job-log" },
   electricity: { name: "Home Electricity Cost & Appliance kWh Tracker", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/electricity-cost-tracker", free: "https://cloudlabouchi.gumroad.com/l/electricity-cost-tracker-free" },
+  toolBattery: { name: "Power Tool Battery & Tool Inventory", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/tool-battery-inventory" },
+  offgrid: { name: "Off-Grid Solar Sizing Calculator", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/off-grid-solar-sizing" },
 };
 
 // 公開するツール（検証担当の判定が「合格」になったものだけをここに足す）。

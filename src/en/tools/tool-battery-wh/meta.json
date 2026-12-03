@@ -11,11 +11,24 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "20V-class 5.0Ah tool batteries", "q": "20V 5.0Ah power tool battery" },
-    { "label": "18V 6.0Ah tool batteries", "q": "18V 6.0Ah battery power tool" },
-    { "label": "Portable power stations, 500Wh class", "q": "portable power station 500Wh" }
+    {
+      "label": "20V-class 5.0Ah tool batteries",
+      "q": "20V 5.0Ah power tool battery"
+    },
+    {
+      "label": "18V 6.0Ah tool batteries",
+      "q": "18V 6.0Ah battery power tool"
+    },
+    {
+      "label": "Portable power stations, 500Wh class",
+      "q": "portable power station 500Wh"
+    }
   ],
-  "related": ["mah-to-wh", "power-station-runtime", "torque-converter"],
+  "related": [
+    "mah-to-wh",
+    "power-station-runtime",
+    "torque-converter"
+  ],
   "faq": [
     {
       "q": "How many Wh is a 20V MAX 5.0Ah battery?",
@@ -56,5 +69,7 @@
       "url": "https://www.ankersolix.com/ca/blogs/portable-power-station/portable-power-station-calculator",
       "note": "runtime formula with an 85% efficiency factor (basis for the default efficiency)"
     }
-  ]
+  ],
+  "gumroad": "toolBattery",
+  "gumroadText": "Keep a list of your batteries and tools in a spreadsheet."
 }

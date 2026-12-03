@@ -11,18 +11,50 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "Folding solar panels, 100W", "q": "folding solar panel 100W portable power station" },
-    { "label": "Folding solar panels, 200W", "q": "folding solar panel 200W portable power station" }
+    {
+      "label": "Folding solar panels, 100W",
+      "q": "folding solar panel 100W portable power station"
+    },
+    {
+      "label": "Folding solar panels, 200W",
+      "q": "folding solar panel 200W portable power station"
+    }
   ],
-  "related": ["power-station-runtime", "mah-to-wh"],
+  "related": [
+    "power-station-runtime",
+    "mah-to-wh"
+  ],
   "faq": [
-    { "q": "Will a 200 W panel charge at 200 W?", "a": "No. 200 W is the peak rating under test conditions. Heat, wiring, conversion losses, clouds and panel angle all cut the real output. BLUETTI uses a 0.8 factor (about 20% loss) in its sizing guide, and says cloudy skies cut output to roughly 10 to 30% of full sun." },
-    { "q": "Will more panels charge my power station faster?", "a": "Only up to its solar input limit. Anything above that limit in watts is not used. Look up the maximum solar input (W) and voltage range in your station's manual before adding panels." },
-    { "q": "What are peak sun hours?", "a": "One peak sun hour is an hour of full-strength sunlight. A day with 5 peak sun hours delivers the same energy as 5 hours of full sun, even though the actual sunshine is spread across the day. The Southwest gets 6 or more; the Pacific Northwest is under 4 on average." }
+    {
+      "q": "Will a 200 W panel charge at 200 W?",
+      "a": "No. 200 W is the peak rating under test conditions. Heat, wiring, conversion losses, clouds and panel angle all cut the real output. BLUETTI uses a 0.8 factor (about 20% loss) in its sizing guide, and says cloudy skies cut output to roughly 10 to 30% of full sun."
+    },
+    {
+      "q": "Will more panels charge my power station faster?",
+      "a": "Only up to its solar input limit. Anything above that limit in watts is not used. Look up the maximum solar input (W) and voltage range in your station's manual before adding panels."
+    },
+    {
+      "q": "What are peak sun hours?",
+      "a": "One peak sun hour is an hour of full-strength sunlight. A day with 5 peak sun hours delivers the same energy as 5 hours of full sun, even though the actual sunshine is spread across the day. The Southwest gets 6 or more; the Pacific Northwest is under 4 on average."
+    }
   ],
   "sources": [
-    { "name": "BLUETTI: Peak Sun Hours Guide", "url": "https://www.bluettipower.com/blogs/knowledge/peak-sun-hours-guide-how-to-calculate-them", "note": "0.8 system factor, cloudy 10-30% of full sun, poor orientation 20-40% loss, regional peak sun hours (Phoenix about 6.5, Chicago about 4, Seattle about 3.5)" },
-    { "name": "PVWatts Calculator (NLR, formerly NREL)", "url": "https://pvwatts.nlr.gov/", "note": "free tool to estimate solar output for a specific address" },
-    { "name": "NLR: Renewable Resource Data", "url": "https://www.nlr.gov/grid/solar-resource/renewable-resource-data.html", "note": "official solar irradiance datasets for the United States" }
-  ]
+    {
+      "name": "BLUETTI: Peak Sun Hours Guide",
+      "url": "https://www.bluettipower.com/blogs/knowledge/peak-sun-hours-guide-how-to-calculate-them",
+      "note": "0.8 system factor, cloudy 10-30% of full sun, poor orientation 20-40% loss, regional peak sun hours (Phoenix about 6.5, Chicago about 4, Seattle about 3.5)"
+    },
+    {
+      "name": "PVWatts Calculator (NLR, formerly NREL)",
+      "url": "https://pvwatts.nlr.gov/",
+      "note": "free tool to estimate solar output for a specific address"
+    },
+    {
+      "name": "NLR: Renewable Resource Data",
+      "url": "https://www.nlr.gov/grid/solar-resource/renewable-resource-data.html",
+      "note": "official solar irradiance datasets for the United States"
+    }
+  ],
+  "gumroad": "offgrid",
+  "gumroadText": "Size panels and batteries for an off-grid setup in a spreadsheet."
 }

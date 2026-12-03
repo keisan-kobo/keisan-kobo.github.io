@@ -10,12 +10,29 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "Folding solar panels, 100W", "q": "folding solar panel 100W" },
-    { "label": "Solar panels, 200W", "q": "200W solar panel 12V" },
-    { "label": "MPPT solar charge controllers", "q": "MPPT solar charge controller 12V 24V" },
-    { "label": "Plug-in watt meters (find your daily Wh)", "q": "plug in electricity usage monitor" }
+    {
+      "label": "Folding solar panels, 100W",
+      "q": "folding solar panel 100W"
+    },
+    {
+      "label": "Solar panels, 200W",
+      "q": "200W solar panel 12V"
+    },
+    {
+      "label": "MPPT solar charge controllers",
+      "q": "MPPT solar charge controller 12V 24V"
+    },
+    {
+      "label": "Plug-in watt meters (find your daily Wh)",
+      "q": "plug in electricity usage monitor"
+    }
   ],
-  "related": ["solar-charge-time", "battery-runtime", "power-station-runtime", "electricity-cost"],
+  "related": [
+    "solar-charge-time",
+    "battery-runtime",
+    "power-station-runtime",
+    "electricity-cost"
+  ],
   "faq": [
     {
       "q": "How many solar panels do I need?",
@@ -47,6 +64,6 @@
       "note": "lead-acid about 50% usable in deep-cycle use; LiFePO4 80-100% usable"
     }
   ],
-  "gumroad": "power",
-  "gumroadText": "Plan capacity and runtime for several appliances in a spreadsheet, using the same kind of estimates as this calculator."
+  "gumroad": "offgrid",
+  "gumroadText": "Size panels and batteries for an off-grid setup in a spreadsheet."
 }
