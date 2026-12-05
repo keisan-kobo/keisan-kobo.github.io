@@ -43,6 +43,7 @@ export const booth = {
   dojin: { name: "同人イベント・通販の頒布数／在庫／収支シート", price: "680円", free: "https://shushi-labo.booth.pm/items/9278459", paid: "https://shushi-labo.booth.pm/items/9278416" },
   commission: { name: "コミッション（有償依頼）台帳", price: "580円", free: "https://shushi-labo.booth.pm/items/9278446", paid: "https://shushi-labo.booth.pm/items/9278388" },
   car: { name: "車の維持費・燃費・メンテナンス記録帳", price: "780円", free: "https://shushi-labo.booth.pm/items/9277988", paid: "https://shushi-labo.booth.pm/items/9277913" },
+  keihi: { name: "クリエイター・副業向け 確定申告の経費按分シート", price: "680円", free: "https://shushi-labo.booth.pm/items/9308220", paid: "https://shushi-labo.booth.pm/items/9308214" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
