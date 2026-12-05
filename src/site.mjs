@@ -111,6 +111,17 @@ export const published = [
   "nenrei-hayami",
   "wareki",
   "nissuu",
+  // 第7弾（2026-12-06〜）
+  "genka-shoukyaku",
+  "kaji-anbun",
+  "jutaku-loan-koujo",
+  "shitsugyou-teate",
+  "ikukyu-kyufu",
+  "shussan-teate",
+  "tedori-nenshu",
+  "loan-hensai",
+  "jikyu-nenshu",
+  "waribiki",
 ];
 
 // ---------- 英語版（/en/） ----------

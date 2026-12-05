@@ -37,7 +37,7 @@ export function wageDaily(wage6) {
 /**
  * 基本手当日額（円未満切り捨て）。賃金日額 w は上下限で挟んでから計算する。
  * 59歳以下：w≦a は 0.8w、a<w<b は 0.8w − 0.3{(w−a)/(b−a)}w、b以上は 0.5w
- * 60〜64歳：w≦a は 0.8w、a<w<c は 0.8w − 0.35{(w−a)/(c−a)}w、c以上は 0.45w
+ * 60〜64歳：w≦a は 0.8w、a<w<c は 0.8w − 0.35{(w−a)/(c−a)}w と 0.05w＋4,848 の低い方、c以上は 0.45w
  */
 export function benefitDaily(w, age) {
   const band = ageBand(age);
@@ -46,7 +46,7 @@ export function benefitDaily(w, age) {
   let y;
   if (band === "u65") {
     if (ww <= a) y = 0.8 * ww;
-    else if (ww < c) y = 0.8 * ww - 0.35 * ((ww - a) / (c - a)) * ww;
+    else if (ww < c) y = Math.min(0.8 * ww - 0.35 * ((ww - a) / (c - a)) * ww, 0.05 * ww + 4848); // 厚労省 令和8年8月1日改定：いずれか低い方
     else y = 0.45 * ww;
   } else {
     if (ww <= a) y = 0.8 * ww;

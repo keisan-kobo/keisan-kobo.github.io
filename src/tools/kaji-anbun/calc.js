@@ -42,8 +42,8 @@ export function anbun(p = {}) {
       name: it.name,
       monthly,
       ratio,
-      bizMonthly: Math.floor((monthly * ratio) / 100),
-      bizAnnual: Math.floor((monthly * months * ratio) / 100),
+      bizMonthly: Math.floor(Math.round(monthly * ratio * 1e4) / 1e6),
+      bizAnnual: Math.floor(Math.round(monthly * months * ratio * 1e4) / 1e6),
       annual: monthly * months,
     });
   }

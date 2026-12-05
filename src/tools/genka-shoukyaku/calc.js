@@ -52,8 +52,8 @@ export function depreciate(p = {}) {
   if (!Number.isFinite(ratio) || ratio < 0 || ratio > 100) return NG("事業で使う割合は 0〜100% で入れてください。");
 
   const rate = straightLineRate(life);
-  const annual = Math.floor(price * rate);
-  const share = (n) => Math.floor((n * ratio) / 100);
+  const annual = Math.floor(Math.round(price * rate * 1e6) / 1e6); // 浮動小数点の誤差を除いて切り捨て
+  const share = (n) => Math.floor(Math.round(n * ratio * 1e4) / 1e6);
 
   // --- 通常の定額法（取得年は月割り、最後は備忘価額1円） ---
   const first = 12 - month + 1; // 使い始めた月を含む月数（1か月未満は切り上げ＝月単位）

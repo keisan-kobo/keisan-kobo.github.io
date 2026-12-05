@@ -112,7 +112,7 @@ test("入力チェック：空欄・0・範囲外・小数", () => {
 });
 
 // 指摘（要修正）：price×rate の浮動小数点誤差で1円ずれる。手計算 665,000×0.143＝95,095
-test("償却率の掛け算の浮動小数点誤差（665,000円・7年）", { todo: "calc.js 55行 Math.floor(price * rate) が 95094 になる。正しくは 95,095" }, () => {
+test("償却率の掛け算の浮動小数点誤差（665,000円・7年）", () => {
   assert.equal(depreciate({ price: 665000, year: 2026, month: 1, life: 7 }).normal.annual, 95095);
   assert.equal(depreciate({ price: 1662000, year: 2026, month: 1, life: 7 }).normal.annual, 237666);
 });
