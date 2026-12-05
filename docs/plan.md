@@ -56,6 +56,21 @@
 
 英語版（第3弾、計15本へ）：watts-amps（watts to amps）、paint-calculator、battery-runtime（12V 100Ah how long）、solar-panel-size（how many solar panels / watts）、electricity-cost（appliance electricity cost。料金単価は入力式＝国の制度に依存しない。Gumroad の Electricity Tracker と直結）。英語ページには Gumroad（https://cloudlabouchi.gumroad.com ）の案内枠も付ける。
 
+## 第5弾（2026-12-06 社長決定。会長「収益化につながる活動を今夜進めて」→グループ社長。1〜3月に検索が増えるもの）
+| # | slug | ツール | 狙う検索 | 導線 |
+|---|---|---|---|---|
+| 31 | furusato-jougen | ふるさと納税の控除上限の目安 | ふるさと納税 上限 計算 | BOOTH 還付チェックシート |
+| 32 | shotokuzei | 年収から所得税・住民税の目安 | 所得税 計算 年収／住民税 計算 | BOOTH 還付チェックシート |
+| 33 | fukugyou-shinkoku | 副業の確定申告が必要かの判定 | 副業 確定申告 20万 | — |
+| 34 | taishokukin-zei | 退職金の税金（退職所得控除） | 退職金 税金 計算 | — |
+| 35 | jidou-teate | 児童手当の支給額 | 児童手当 いくら 計算 | — |
+| 36 | chintai-shoki | 賃貸の初期費用 | 賃貸 初期費用 計算 | おうちデスク研究室 |
+| 37 | juken-hiyou | 受験費用の合計 | 受験費用 合計／大学 受験料 | — |
+| 38 | nenrei-hayami | 年齢・学年 早見（入学・卒業年） | 年齢 早見表／入学年 計算 | — |
+| 39 | wareki | 和暦⇔西暦 | 令和 西暦 変換 | — |
+| 40 | nissuu | 日数計算（日付の間・何日後） | 日数 計算 | — |
+既存の医療費控除（iryouhi-koujo）・電気代（denkidai）と重複しないものを選んだ。YouTube 社の解説動画は、対応する既存ページ（停電・電気代・医療費控除・3Dプリント・モバイルバッテリー）に「解説動画」として案内する。
+
 ## 公開の順番
 - 第1弾（最初に公開）：#1・#2・#3
 - 第2弾：#4〜#10（ここで10本）

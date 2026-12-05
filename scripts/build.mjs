@@ -327,6 +327,11 @@ function buildLang(L, tools) {
         .join("")}</ul><p class="small">${t.checked}${esc(m.checked || m.updated)}</p></section>`);
     }
     // BOOTH（日本語のみ）
+    // YouTube の解説動画（グループの YouTube 社。meta.video = { title, url }）
+    if (m.video) {
+      if (!/^https:\/\/(youtu\.be|(www\.)?youtube\.com)\//.test(m.video.url || "")) errors.push(`${tool.slug}: video.url は YouTube の URL にしてください`);
+      else extra.push(`<aside class="promo"><p class="promo-label">${isEn ? "Video" : "解説動画（YouTube）"}</p><p><strong>${esc(m.video.title)}</strong></p><p><a class="btn" href="${esc(m.video.url)}" rel="noopener" target="_blank">${isEn ? "Watch on YouTube" : "YouTube で見る"}</a></p></aside>`);
+    }
     if (m.booth && !isEn) {
       const b = booth[m.booth];
       if (!b) errors.push(`${tool.slug}: 不明な booth "${m.booth}"`);
