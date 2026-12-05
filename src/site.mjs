@@ -45,6 +45,7 @@ export const booth = {
   car: { name: "車の維持費・燃費・メンテナンス記録帳", price: "780円", free: "https://shushi-labo.booth.pm/items/9277988", paid: "https://shushi-labo.booth.pm/items/9277913" },
   keihi: { name: "クリエイター・副業向け 確定申告の経費按分シート", price: "680円", free: "https://shushi-labo.booth.pm/items/9308220", paid: "https://shushi-labo.booth.pm/items/9308214" },
   fukugyou: { name: "会社員の副業 確定申告・住民税申告 判定シート 2026年分", price: "680円", free: "https://shushi-labo.booth.pm/items/9308576", paid: "https://shushi-labo.booth.pm/items/9308566" },
+  furusato: { name: "ふるさと納税 寄付管理・ワンストップ特例 申請チェックシート 2026", price: "680円", free: "https://shushi-labo.booth.pm/items/9308922", paid: "https://shushi-labo.booth.pm/items/9308915" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
