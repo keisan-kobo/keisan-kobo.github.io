@@ -1,0 +1,58 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 何を計算するか</legend>
+<div class="field"><label for="mode">計算の向き</label><select id="mode">
+<option value="fwd" selected>報酬額から、源泉徴収税額と手取りを出す</option>
+<option value="rev">手取りから、請求する報酬額を逆算する</option>
+</select></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 金額</legend>
+<div class="field" id="box-fwd"><label for="amount">報酬額（支払金額）</label><div class="unit"><input type="number" id="amount" inputmode="numeric" min="1" step="1" value="300000"><span>円</span></div></div>
+<div class="field" id="box-rev" hidden><label for="net">手取りにしたい額（振込額）</label><div class="unit"><input type="number" id="net" inputmode="numeric" min="1" step="1" value="300000"><span>円</span></div><span class="hint">請求額の税込合計から源泉徴収税額を引いた、実際に振り込まれる額です</span></div>
+<div class="row2">
+<div class="field" id="box-basis"><label for="basis">入れた金額は</label><select id="basis"><option value="excl" selected>税抜（消費税を含まない）</option><option value="incl">税込（消費税を含む）</option></select></div>
+<div class="field"><label for="rate">消費税</label><select id="rate"><option value="10" selected>10%（標準税率）</option><option value="0">なし（免税事業者・非課税など）</option></select></div>
+</div>
+<div class="field"><label for="separate">請求書での消費税の書き方</label><select id="separate"><option value="1" selected>報酬と消費税を明確に区分して書く</option><option value="0">区分せず、税込の合計だけ書く</option></select><span class="hint">区分して書くと、報酬の額（税抜）だけが源泉徴収の対象になります（国税庁 No.2795）。消費税なしのときは関係ありません</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-label">源泉徴収税額（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>源泉徴収税額</strong>：支払う側があらかじめ報酬から差し引いて、税務署に納める所得税（復興特別所得税を含む）です。</li>
+<li><strong>手取り（振込額）</strong>：請求額の税込合計から、源泉徴収税額を引いた額です。消費税を区分して書く場合、消費税の分は源泉徴収の対象にならず、そのまま受け取れます。</li>
+<li><strong>逆算</strong>：手取りがちょうど目標額になる報酬額を探します。消費税の端数の関係で、1円だけ合わない場合は「手取りが○円ずれる」と表示します。</li>
+<li>源泉徴収された税金は、<strong>確定申告で精算</strong>します。支払う側から、支払金額と源泉徴収税額が分かる書類（支払調書など）が届くことがあるので、金額を照らし合わせてください。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">支払金額が100万円以下：源泉徴収税額 ＝ 支払金額 × 10.21%<br>100万円を超える：源泉徴収税額 ＝（支払金額 − 100万円）× 20.42% ＋ 102,100円<br>どちらも1円未満は切り捨て<br>手取り ＝ 請求額（税込）− 源泉徴収税額</div>
+<p>例：報酬30万円（税抜）、消費税10%、請求書で区分して書く場合。消費税は30万円×10%＝30,000円。源泉徴収の対象は税抜の30万円で、300,000×10.21%＝30,630円（30,630.0 なので端数なし）。手取りは 330,000−30,630＝299,370円です。</p>
+<p>区分せず税込33万円の合計だけを書くと、対象は33万円になり、330,000×10.21%＝33,693円。手取りは 330,000−33,693＝296,307円で、区分した場合より約3,000円少なくなります。</p>
+<p>逆算の例：消費税なしで手取り10万円にしたいとき、国税庁のQ&Aの式では 100,000÷0.8979＝111,370円（1円未満切り捨て）を請求します。源泉徴収税額は 111,370×10.21%＝11,370円（1円未満切り捨て）、手取りは 100,000円になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。このツールが扱うのは、<strong>原稿料・講演料など「100万円以下 10.21%、超える部分 20.42%」で計算する報酬</strong>です。弁護士・司法書士などの報酬（一定額を差し引く計算）、ホステス報酬、外交員報酬、契約金などは別の計算になるため、扱いません。</li>
+<li>このツールは令和8年（2026年）中の支払い向けです。国税庁 No.2795 によると、令和9年分以後は防衛特別所得税が加わり、源泉徴収の率が変わります。</li>
+<li>100万円の区切りを「1回の支払金額」ごとに見るのか、まとめて見るのかは、国税庁のタックスアンサー（No.2795）だけでは確かめられませんでした。ここでは入れた金額を1回の支払金額として計算しています。複数回に分けて支払う場合は、支払う側か税務署に確認してください。</li>
+<li>消費税を区分して書いても、実際に報酬だけを対象にするかは<strong>支払う側の判断</strong>です。請求の前に取引先に確認してください。</li>
+<li>報酬に含まれる旅費・宿泊費などの扱いや、報酬の種類ごとの対象範囲は、国税庁の No.2792・No.2795 で確認してください。</li>
+<li>消費税率は標準の10%のみです。軽減税率（8%）が関わる取引は扱いません。</li>
+<li>この率は令和8年4月1日現在法令等に基づきます。税制は改正されることがあります。このツールは税理士による助言ではありません。</li>
+</ul>
+</div>

@@ -1,0 +1,70 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 申告する年</legend>
+<div class="field"><label for="year">申告する年分（個人事業者）</label><select id="year">
+<option value="r8" selected>令和8年分（2割特例が使える最後の年）</option>
+<option value="r9">令和9年分（個人事業者の3割特例）</option>
+<option value="r10">令和10年分（個人事業者の3割特例）</option>
+</select><span class="hint">令和9年分以降は、特例の割合が2割から3割に変わります</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 1年分の課税売上と課税仕入れ（標準税率10%のもの）</legend>
+<div class="field"><label for="sales">課税売上（1年分）</label><div class="unit"><input type="number" id="sales" inputmode="numeric" min="0" step="1" value="5500000"><span>円</span></div></div>
+<div class="field"><label for="sales-basis">売上の金額は</label><select id="sales-basis"><option value="incl" selected>税込</option><option value="excl">税抜</option></select></div>
+<div class="field"><label for="purchases">課税仕入れ（1年分）</label><div class="unit"><input type="number" id="purchases" inputmode="numeric" min="0" step="1" value="1100000"><span>円</span></div><span class="hint">消費税がかかる経費・仕入れの合計。家賃（事業用）・通信費・機材・外注費など。給与・保険料・租税公課などは含みません</span></div>
+<div class="field"><label for="purchases-basis">仕入れの金額は</label><select id="purchases-basis"><option value="incl" selected>税込</option><option value="excl">税抜</option></select></div>
+</fieldset>
+
+<fieldset>
+<legend>3. 簡易課税の事業区分</legend>
+<div class="field"><label for="type">事業区分（みなし仕入率）</label><select id="type">
+<option value="1">第1種：卸売業（90%）</option>
+<option value="2">第2種：小売業・飲食料品を扱う農林水産業（80%）</option>
+<option value="3">第3種：製造業・建設業・農林水産業（飲食料品以外）など（70%）</option>
+<option value="4">第4種：第1〜3種・第5・6種以外（飲食店業など）（60%）</option>
+<option value="5" selected>第5種：サービス業・運輸通信業・金融保険業（50%）</option>
+<option value="6">第6種：不動産業（40%）</option>
+</select><span class="hint">区分は国税庁 No.6505 の表に沿っています。複数の事業をしている場合は扱いません（主な事業の区分で比べます）</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">納税額（国税＋地方消費税）がいちばん少ない方法（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>方法ごとの納税額（目安）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th class="num">国税（円）</th><th class="num">地方消費税（円）</th><th class="num">合計（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+<p class="small">マイナスは還付の見込みです。課税売上が少なく仕入れが多いと、本則課税では還付になることがあります。</p>
+
+<h2>途中の金額</h2>
+<div class="table-wrap"><table><tbody id="tbl2"></tbody></table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>2割特例・3割特例</strong>：売上税額の2割（令和9・10年分は3割）を納める方法です。仕入れの消費税を数える必要がなく、届出も不要です。使える人の条件は下の注意点を見てください。</li>
+<li><strong>簡易課税</strong>：売上税額に、事業区分ごとの「みなし仕入率」をかけた額を仕入税額とみなす方法です。事前に「消費税簡易課税制度選択届出書」を出す必要があります。</li>
+<li><strong>本則課税</strong>：売上税額から、実際の課税仕入れにかかった消費税額を引く方法です。仕入れが多い年は有利になります。</li>
+<li>いちばん少ない方法でも、使える条件を満たしていなければ選べません。「あなたが使える方法」を確かめてから比べてください。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">課税標準額 ＝ 課税売上（税抜）を千円未満切り捨て　※税込の売上は ÷110×100 で税抜にする<br>売上税額（国税）＝ 課税標準額 × 7.8%<br>仕入税額（国税）＝ 課税仕入れ（税込）× 7.8/110（税抜なら × 7.8%）<br>本則課税　＝ 売上税額 − 仕入税額<br>簡易課税　＝ 売上税額 − 売上税額 × みなし仕入率<br>2割特例　＝ 売上税額 − 売上税額 × 80%（＝売上税額の2割）　※3割特例は 70% を引く（＝3割）<br>納付税額（国税）は百円未満切り捨て<br>地方消費税 ＝ 納付税額（国税）× 22/78（百円未満切り捨ての目安）</div>
+<p>例：課税売上550万円（税込）、課税仕入れ110万円（税込）、サービス業（第5種）、令和8年分。売上は税抜500万円、売上税額＝5,000,000×7.8%＝390,000円。仕入税額は 1,100,000×7.8/110＝78,000円です。</p>
+<p>本則課税は 390,000−78,000＝312,000円（国税）、地方消費税は 312,000×22/78＝88,000円で、合計400,000円。簡易課税（50%）は 390,000−195,000＝195,000円＋地方消費税55,000円で合計250,000円。2割特例は 390,000×20%＝78,000円＋地方消費税22,000円で合計100,000円です。この例では2割特例がいちばん少なくなります（使える条件を満たす場合）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。標準税率10%の課税売上・課税仕入れだけを扱います。<strong>軽減税率（8%）、複数の事業区分、売上の値引き・返品、仕入税額の経過措置（免税事業者からの仕入れ）、中間納付は扱いません</strong>。令和9年4月1日から飲食料品の消費税率が引き下げられる措置が国税庁から案内されていますが、これも扱いません。</li>
+<li><strong>2割特例は、令和8年9月30日を含む課税期間まで</strong>です。個人事業者の令和8年分の申告が最後になります。令和9年分・令和10年分は、個人事業者に限り3割特例が使えます。どちらも、基準期間（2年前）の課税売上高が1,000万円以下で、インボイス発行事業者の登録を受けていることが主な要件です。くわしい条件は国税庁の案内で確認してください。</li>
+<li>簡易課税は、基準期間の課税売上高が5,000万円以下で、事前に届出書を出した課税期間にだけ使えます。2割特例の年に簡易課税へ移るときの届出の期限など、手続は国税庁の案内で確認してください。</li>
+<li>地方消費税の端数処理（百円未満切り捨て）は、国税庁の申告の手引きに沿った目安で、実際の申告書とは数十円〜百円ほど違うことがあります。</li>
+<li>このツールは税理士による助言ではありません。税制は改正されることがあります。この内容は令和8年4月1日現在法令等に基づきます。</li>
+</ul>
+</div>

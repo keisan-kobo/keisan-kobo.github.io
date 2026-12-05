@@ -1,0 +1,82 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 働き方と月の掛金</legend>
+<div class="field"><label for="type">働き方（国民年金の加入区分）</label><select id="type">
+<option value="none" selected>会社員（企業年金なし）</option>
+<option value="plan">会社員（企業型DC・確定給付企業年金などあり）</option>
+<option value="public">公務員など（共済組合）</option>
+<option value="self">自営業・フリーランス・学生など（第1号）</option>
+<option value="spouse">専業主婦（夫）など（第3号）</option>
+</select><span class="hint">掛金の上限は 2026年12月分（2027年1月の引き落とし）以降の制度です</span></div>
+<div class="field" id="other-field" hidden><label for="other" id="other-label">会社が出す掛金（月額）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">会社員は勤務先に確認します。公務員は共済掛金相当額、自営業は国民年金基金などの掛金です</span></div>
+<div class="field"><label for="monthly">iDeCo の月の掛金</label><div class="unit"><input type="number" id="monthly" inputmode="numeric" min="0" step="1000" value="23000"><span>円</span></div><span class="hint">月5,000円以上・1,000円単位。上限を超える額を入れると、上限までで計算します</span></div>
+<p class="small">この条件での掛金の上限（月額）：<strong><span id="r-limit">—</span> 円</strong></p>
+</fieldset>
+
+<fieldset>
+<legend>2. 所得（iDeCo をしない場合の額）</legend>
+<div class="field"><label>入れ方</label>
+<div class="choices" role="radiogroup" aria-label="所得の入れ方">
+<label><input type="radio" name="mode" value="salary" checked> 給与の年収から出す</label>
+<label><input type="radio" name="mode" value="taxable"> 課税所得を入れる</label>
+</div></div>
+<div id="mode-salary">
+<div class="field"><label for="revenue">給与の年収（源泉徴収票の「支払金額」）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div></div>
+<div class="field"><label for="social">社会保険料</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" placeholder="空欄＝年収×15%の目安"><span>円</span></div></div>
+<div class="field"><label for="other-deduct">iDeCo 以外のその他の所得控除（配偶者控除・生命保険料控除など）</label><div class="unit"><input type="number" id="other-deduct" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+</div>
+<div id="mode-taxable" hidden>
+<div class="field"><label for="taxable">課税所得（所得税。iDeCo の控除をする前）</label><div class="unit"><input type="number" id="taxable" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">自営業の人は、確定申告書の「課税される所得金額」に近い額です</span></div>
+<div class="field"><label for="res-taxable">住民税の課税所得（任意）</label><div class="unit"><input type="number" id="res-taxable" inputmode="numeric" min="0" step="1" placeholder="空欄＝所得税の課税所得と同じ"><span>円</span></div><span class="hint">基礎控除の差などで、通常は所得税の課税所得より大きくなります。空欄だと住民税の節税額は控えめに出ます</span></div>
+</div>
+<div class="field"><label for="years">掛金を続ける年数（任意）</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="0" step="1" value="20"><span>年</span></div><span class="hint">累計の節税額を出すためだけの入力です（毎年同じ条件と仮定します）</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">1年あたりの節税額（所得税＋住民税）の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">金額（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>掛金の上限（月額）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>働き方</th><th>2026年12月分〜の上限</th></tr></thead>
+<tbody>
+<tr><td>自営業・フリーランス・学生など（第1号）</td><td>国民年金基金などと合わせて 75,000円（それまで 68,000円）</td></tr>
+<tr><td>会社員（企業年金なし）</td><td>62,000円（それまで 23,000円）</td></tr>
+<tr><td>会社員（企業型DC・DBなどあり）</td><td>62,000円 − 会社分の掛金（企業型DCの掛金とDBなどの掛金相当額）</td></tr>
+<tr><td>公務員など</td><td>62,000円 − 共済掛金相当額</td></tr>
+<tr><td>専業主婦（夫）など（第3号）</td><td>23,000円（変更なし）</td></tr>
+</tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>年間の所得控除額</strong>：月の掛金×12か月分です。iDeCo の掛金は全額が「小規模企業共済等掛金控除」になり、課税所得が同じ額だけ減ります。</li>
+<li><strong>所得税・住民税の減る額</strong>：iDeCo をしない場合と、した場合の税額の差です。課税所得が増えて税率が上がる人ほど、節税額は大きくなります。</li>
+<li><strong>累計の節税額</strong>：1年分の節税額に年数を掛けただけです。運用の損益や、将来の税制・収入の変化は入っていません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">掛金の上限 ＝ 働き方ごとの上限 − 会社分などの掛金（第1号は 75,000円 − 国民年金基金など）<br>年間の控除額 ＝ 月の掛金 × 12<br>節税額 ＝（iDeCo なしの所得税＋住民税）−（iDeCo ありの所得税＋住民税）<br>所得税 ＝ 課税所得 × 税率 − 控除額（速算表 5〜45%）＋ 復興特別所得税 2.1%<br>住民税の所得割 ＝ 課税所得 × 10%</div>
+<p>例：会社員（企業年金なし）、年収500万円、社会保険料は目安、扶養なし、月23,000円（年27.6万円）。年収500万円の所得税の課税所得は177万円（税率5%）で、所得税は iDeCo なしで 90,358円、ありで 課税所得 149.4万円 → 74,700円＋復興特別所得税 1,568円＝76,268円となり、約 14,000円減ります。住民税は 27.6万円×10% ＝ 約 27,600円減るため、合計で 1年あたり約 4万円の節税です（住民税は調整控除の端数で数百円ずれることがあります）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。節税になるのは掛金を払うときで、<strong>受け取るときには税金がかかります</strong>（一時金なら退職所得控除、年金なら公的年金等控除の対象です。このツールでは計算しません）。</li>
+<li>iDeCo は途中で自由には引き出せません。運用商品の値動きで、受け取る額が掛金の合計を下回ることもあります。このページは特定の商品や加入をすすめるものではありません。</li>
+<li>課税所得が少なく所得税がほぼ 0 円の人は、所得税の節税額が小さくなります。専業主婦（夫）など収入がない人は、本人の税金が減りません。</li>
+<li>企業型DCのマッチング拠出、事業主掛金の個別の取り決め、公務員の共済掛金相当額の正確な額は、勤務先や運営管理機関の案内で確認してください。</li>
+<li><strong>2026年12月分の掛金は2027年1月に引き落とされるため、新しい上限が効く控除は2027年分からです。</strong>このツールの年間節税額は、12か月分を払う「2027年分以降の目安」です。手続きの詳細は運営管理機関の案内で確認してください。</li>
+<li>住民税は自治体で均等割や税率が異なる場合があり、調整控除などの細かい計算は省いています。</li>
+<li>税制や掛金上限は改正されることがあります。加入や掛金の変更は、運営管理機関で最新の情報を確認してください。このツールは税理士・社会保険労務士による助言ではありません。</li>
+</ul>
+</div>

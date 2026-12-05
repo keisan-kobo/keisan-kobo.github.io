@@ -1,0 +1,86 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 新制度の契約（平成24年1月1日以後に結んだ契約）の年間保険料</legend>
+<div class="row2">
+<div class="field"><label for="ng">一般の生命保険料</label><div class="unit"><input type="number" id="ng" inputmode="numeric" min="0" step="1" value="80000"><span>円</span></div></div>
+<div class="field"><label for="nc">介護医療保険料</label><div class="unit"><input type="number" id="nc" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div></div>
+<div class="field"><label for="np">個人年金保険料</label><div class="unit"><input type="number" id="np" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 旧制度の契約（平成23年12月31日以前に結んだ契約）の年間保険料</legend>
+<div class="row2">
+<div class="field"><label for="og">一般の生命保険料</label><div class="unit"><input type="number" id="og" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div></div>
+<div class="field"><label for="op">個人年金保険料</label><div class="unit"><input type="number" id="op" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div></div>
+</div>
+<p class="hint">金額は、その年に支払った保険料から、受け取った配当金・割戻金を引いた額です。保険料控除証明書の「申告額」を入れます。</p>
+</fieldset>
+
+<fieldset>
+<legend>3. 節税額の目安（任意）</legend>
+<div class="row2">
+<div class="field"><label for="rev">給与の年収</label><div class="unit"><input type="number" id="rev" inputmode="numeric" min="0" step="1" placeholder="空欄＝出さない"><span>円</span></div><span class="hint">社会保険料を年収×15%と見積もって課税所得を出します</span></div>
+<div class="field"><label for="taxable">または課税所得</label><div class="unit"><input type="number" id="taxable" inputmode="numeric" min="0" step="1" placeholder="空欄＝上の年収から"><span>円</span></div><span class="hint">入れた場合はこちらを優先</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">生命保険料控除の額（所得税）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>区分</th><th class="num">所得税（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>所得税</strong>：一般・介護医療・個人年金の3区分を別々に計算して足し、合計は12万円までです。令和8年分（2026年分）の年末調整・確定申告で使います。</li>
+<li><strong>住民税</strong>：3区分の合計は7万円までです（福岡市の案内・令和8年度分）。計算方法は市区町村で確認してください。このツールは所得税のみ計算します。</li>
+<li>23歳未満の扶養親族がいる場合の特例（令和8・9年分）は扱いません。</li>
+<li><strong>節税額の目安</strong>：控除額に、課税所得に応じた所得税率（復興特別所得税込み）をかけた目安です。</li>
+</ul>
+
+<h2>控除額の表</h2>
+<h3>所得税（新制度。一般・介護医療・個人年金それぞれ）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>年間の支払保険料</th><th>控除額</th></tr></thead>
+<tbody>
+<tr><td>2万円以下</td><td>全額</td></tr>
+<tr><td>2万円超 4万円以下</td><td>支払額 × 1/2 ＋ 1万円</td></tr>
+<tr><td>4万円超 8万円以下</td><td>支払額 × 1/4 ＋ 2万円</td></tr>
+<tr><td>8万円超</td><td>一律 4万円</td></tr>
+</tbody>
+</table></div>
+<h3>所得税（旧制度。一般・個人年金それぞれ）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>年間の支払保険料</th><th>控除額</th></tr></thead>
+<tbody>
+<tr><td>2.5万円以下</td><td>全額</td></tr>
+<tr><td>2.5万円超 5万円以下</td><td>支払額 × 1/2 ＋ 1.25万円</td></tr>
+<tr><td>5万円超 10万円以下</td><td>支払額 × 1/4 ＋ 2.5万円</td></tr>
+<tr><td>10万円超</td><td>一律 5万円</td></tr>
+</tbody>
+</table></div>
+
+<h2>計算の考え方</h2>
+<div class="formula">区分ごとの控除額 ＝ 上の表で、その区分の年間支払保険料から求める<br>新旧の両方がある区分（所得税）：旧契約の保険料が6万円超 → 旧契約のみで計算（最高5万円）。6万円以下 → 新旧の控除額の合計（最高4万円）<br>生命保険料控除 ＝ 一般 ＋ 介護医療 ＋ 個人年金（所得税は12万円まで）</div>
+<p>例：新制度で、一般の生命保険料が年6万円、介護医療保険料が年3万円、個人年金保険料が年9万円。所得税の控除は、一般 6万×1/4＋2万＝35,000円、介護医療 3万×1/2＋1万＝25,000円、個人年金は8万円超なので40,000円。合計100,000円で、12万円以内です。住民税は、一般 6万円超で28,000円、介護医療 3万円で 3万×1/2＋6,000＝21,000円、個人年金 28,000円、合計77,000円ですが、上限の7万円になります。</p>
+
+<h2>年末調整で受けるとき</h2>
+<p>保険会社から10〜11月ごろに届く「生命保険料控除証明書」の金額を、勤務先に出す「給与所得者の保険料控除申告書」に書くと、年末調整で控除されます。新制度か旧制度か、一般・介護医療・個人年金のどれかは、証明書に書いてあります。年末調整で出し忘れたときは、確定申告で受けられます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。令和8年4月1日現在の国税庁の案内（No.1140）にもとづきます。1円未満の端数は、国税庁の確定申告の手引き（令和7年分）で切り上げて差し支えないとされているため、切り上げで計算しています。</li>
+<li>旧制度の一般生命保険料には、旧契約の医療保険・介護保険の保険料も含まれます。旧契約と新契約が同じ保険会社・同じ証明書にあることもあるので、証明書の区分を確認してください。</li>
+<li>令和8年分から新・一般生命保険料に設けられた「23歳未満の扶養親族がいる場合」の特例は、このツールでは扱いません。該当する場合は国税庁 No.1140 で確認してください。</li>
+<li>節税額は、課税所得の見積り（社会保険料を年収×15%としたもの）を使う簡易計算です。このツールは税理士による助言ではありません。</li>
+</ul>
+</div>

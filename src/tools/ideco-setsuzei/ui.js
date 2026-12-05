@@ -1,0 +1,70 @@
+import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { simulate, WORK_TYPES, MIN_MONTHLY } from "./calc.js";
+
+const form = $("#calc-form");
+const v = (id) => {
+  const n = num(id);
+  return Number.isNaN(n) ? "" : n;
+};
+const yen = (n) => fmt(n) + " 円";
+const mode = () => form.querySelector('input[name="mode"]:checked').value;
+
+function update() {
+  const type = $("#type").value;
+  const w = WORK_TYPES[type];
+  const m = mode();
+  $("#other-field").hidden = !w.needs;
+  if (w.needs) $("#other-label").textContent = w.needs;
+  $("#mode-salary").hidden = m !== "salary";
+  $("#mode-taxable").hidden = m !== "taxable";
+  const r = simulate({
+    type,
+    other: v("other"),
+    monthly: v("monthly"),
+    mode: m,
+    revenue: v("revenue"),
+    social: v("social"),
+    otherDeduct: v("other-deduct"),
+    taxable: v("taxable"),
+    residentTaxable: v("res-taxable"),
+    years: v("years"),
+  });
+  if (!r.valid) {
+    setText("r-main", "—");
+    setHTML("r-detail", escapeHTML(r.reason));
+    setHTML("tbl", `<tr><td colspan="2">入力を確かめてください。</td></tr>`);
+    setText("r-limit", "—");
+    return;
+  }
+  setText("r-limit", fmt(r.limit));
+  setText("r-main", fmt(r.annualSaving));
+  let warn = "";
+  if (r.over) warn += `<p class="note">入力した掛金は上限を超えるため、上限の ${yen(r.monthlyUsed)} で計算しています。</p>`;
+  if (r.belowMin) warn += `<p class="note">月の掛金は ${fmt(MIN_MONTHLY)} 円以上で設定します（それ未満の額では加入できません）。</p>`;
+  if (r.notUnit) warn += `<p class="note">掛金は 1,000 円単位で設定します（例：23,000 円）。入力した額のままで計算しています。</p>`;
+  if (r.limit === 0) warn += `<p class="note">この条件では iDeCo の掛金の枠がありません（上限が 0 円）。</p>`;
+  setHTML(
+    "r-detail",
+    `<dl><dt>この働き方の掛金の上限（月額）</dt><dd>${yen(r.limit)}（${escapeHTML(w.sub)}）</dd>` +
+      `<dt>年間の所得控除額</dt><dd>${yen(r.annual)}（月 ${fmt(r.monthlyUsed)} 円 × 12）</dd>` +
+      `<dt>所得税（復興特別所得税込み）</dt><dd>約 ${yen(r.taxSaving)} 減る（税率 ${r.pct}%）</dd>` +
+      `<dt>住民税</dt><dd>約 ${yen(r.resSaving)} 減る（10%）</dd>` +
+      (r.years > 0
+        ? `<dt>${r.years} 年続けた累計</dt><dd>掛金 ${yen(r.totalContribution)} に対し、節税額の合計 約 ${yen(r.totalSaving)}（毎年同じ条件と仮定）</dd>`
+        : "") +
+      `</dl>${warn}<p class="note">目安です。受け取るときの税金（退職所得控除・公的年金等控除）は含みません。${r.socialIsEstimate ? "社会保険料は年収×15%の目安です。" : ""}</p>`
+  );
+  const row = (a, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${b}</td></tr>`;
+  setHTML(
+    "tbl",
+    row("課税所得（所得税）iDeCo なし", fmt(r.taxableBefore)) +
+      row("課税所得（所得税）iDeCo あり", fmt(r.taxableAfter)) +
+      row("課税所得（住民税）iDeCo なし", fmt(r.residentBefore)) +
+      row("課税所得（住民税）iDeCo あり", fmt(r.residentAfter)) +
+      row("所得税の減る額", fmt(r.taxSaving)) +
+      row("住民税の減る額", fmt(r.resSaving)) +
+      row("1年あたりの節税額", fmt(r.annualSaving), true)
+  );
+}
+
+live(form, update);

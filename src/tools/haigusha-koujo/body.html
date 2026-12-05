@@ -1,0 +1,72 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 本人（控除を受ける人）</legend>
+<div class="row2">
+<div class="field"><label for="self-basis">入力する金額の種類</label><select id="self-basis"><option value="revenue" selected>給与の年収（源泉徴収票の「支払金額」）</option><option value="income">合計所得金額</option></select></div>
+<div class="field"><label for="self">金額</label><div class="unit"><input type="number" id="self" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div></div>
+</div>
+<div class="field"><label for="taxable">本人の課税所得（任意・配偶者控除を引く前）</label><div class="unit"><input type="number" id="taxable" inputmode="numeric" min="0" step="1" placeholder="空欄＝給与の年収から目安"><span>円</span></div><span class="hint">節税額の目安に使います。源泉徴収票の「給与所得控除後の金額」から社会保険料・基礎控除などを引いた額。空欄で本人が給与の年収なら、社会保険料を年収×15%として自動で見積もります</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 配偶者</legend>
+<div class="row2">
+<div class="field"><label for="sp-basis">入力する金額の種類</label><select id="sp-basis"><option value="revenue" selected>給与の年収（パート収入など）</option><option value="income">合計所得金額</option></select></div>
+<div class="field"><label for="sp">金額</label><div class="unit"><input type="number" id="sp" inputmode="numeric" min="0" step="1" value="1300000"><span>円</span></div></div>
+</div>
+<div class="field"><label for="elder">配偶者の年齢（12月31日時点）</label><select id="elder"><option value="0" selected>70歳未満</option><option value="1">70歳以上（老人控除対象配偶者）</option></select><span class="hint">70歳以上だと配偶者控除の額が大きくなります（配偶者特別控除は年齢で変わりません）</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">配偶者控除・配偶者特別控除の額（所得税）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>所得税の控除額</strong>：令和8年分（2026年分）の所得から差し引かれる額です。年末調整か確定申告で受けます。</li>
+<li><strong>住民税</strong>：令和9年度分は配偶者の所得要件が62万円以下に変わる予定です（自治体の案内）。控除額はお住まいの市区町村の案内で確認してください。このツールは所得税のみ計算します。</li>
+<li><strong>節税額の目安</strong>：控除によって減る所得税（復興特別所得税込み）の目安です。課税所得に応じた税率で計算するため、本人の所得が高いほど大きくなります。</li>
+</ul>
+
+<h2>控除額の表（令和8年分・所得税）</h2>
+<p>配偶者の合計所得が62万円以下なら「配偶者控除」、62万円超133万円以下なら「配偶者特別控除」です。本人の合計所得が1,000万円を超えると、どちらも受けられません。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>配偶者の合計所得</th><th class="num">本人 900万円以下</th><th class="num">900万円超 950万円以下</th><th class="num">950万円超 1,000万円以下</th></tr></thead>
+<tbody>
+<tr><td>62万円以下（配偶者控除・一般）</td><td class="num">38万円</td><td class="num">26万円</td><td class="num">13万円</td></tr>
+<tr><td>62万円以下（老人控除対象配偶者）</td><td class="num">48万円</td><td class="num">32万円</td><td class="num">16万円</td></tr>
+<tr><td>62万円超 95万円以下</td><td class="num">38万円</td><td class="num">26万円</td><td class="num">13万円</td></tr>
+<tr><td>95万円超 100万円以下</td><td class="num">36万円</td><td class="num">24万円</td><td class="num">12万円</td></tr>
+<tr><td>100万円超 105万円以下</td><td class="num">31万円</td><td class="num">21万円</td><td class="num">11万円</td></tr>
+<tr><td>105万円超 110万円以下</td><td class="num">26万円</td><td class="num">18万円</td><td class="num">9万円</td></tr>
+<tr><td>110万円超 115万円以下</td><td class="num">21万円</td><td class="num">14万円</td><td class="num">7万円</td></tr>
+<tr><td>115万円超 120万円以下</td><td class="num">16万円</td><td class="num">11万円</td><td class="num">6万円</td></tr>
+<tr><td>120万円超 125万円以下</td><td class="num">11万円</td><td class="num">8万円</td><td class="num">4万円</td></tr>
+<tr><td>125万円超 130万円以下</td><td class="num">6万円</td><td class="num">4万円</td><td class="num">2万円</td></tr>
+<tr><td>130万円超 133万円以下</td><td class="num">3万円</td><td class="num">2万円</td><td class="num">1万円</td></tr>
+</tbody>
+</table></div>
+<p class="small">出典：国税庁 No.1191・No.1195（令和8年4月1日現在法令等）。令和8年分の額は令和8年12月1日施行の改正後のものです。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">配偶者の合計所得（給与のみ）＝ 給与収入 − 給与所得控除（令和8年分：収入220万円以下は74万円）<br>→ 配偶者の給与収入が136万円以下なら、合計所得は62万円以下（令和7年分は123万円以下・58万円以下）<br>控除額 ＝ 表で、本人の合計所得の区分と配偶者の合計所得の区分が交わる額<br>節税額（目安・所得税）＝（控除前の税額 − 控除後の税額）×1.021</div>
+<p>例：本人は年収500万円（合計所得356万円）、配偶者は年収130万円（合計所得56万円）。配偶者の合計所得が62万円以下なので配偶者控除（一般）で、所得税の控除は38万円です。本人の課税所得が約177万円（税率5%）なら、所得税は 38万円×5%×1.021 ＝ 約19,400円の減税が目安です。</p>
+<p>年収が136万円を超えると配偶者控除は受けられなくなりますが、配偶者特別控除が残り、133万円以下の範囲では控除額は急には減りません（令和8年分は、配偶者の合計所得が95万円以下なら38万円のまま）。</p>
+
+<h2>年末調整で受けるとき</h2>
+<p>会社員は、勤務先に出す「給与所得者の配偶者控除等申告書」に、配偶者の見積り所得などを書くと、年末調整で控除されます。年の途中で配偶者の収入が変わったときは、実際の額で確かめます。年末調整で受けなかった場合は、確定申告で受けられます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。判定の基準は、その年の12月31日の現況です（配偶者の年齢も同じ）。</li>
+<li>令和8年分の所得要件（62万円）は令和8年12月1日に施行された改正によります。令和7年分以前は、配偶者の合計所得の上限が58万円（給与収入123万円）以下などで、表の区切りが違います。</li>
+<li>住民税（令和9年度分）は、配偶者の所得要件が62万円以下に変わる予定です（福岡市・板橋区の案内）。控除額は公式資料で直接確認できていないため、このツールでは計算しません。市区町村の案内で確認してください。</li>
+<li>社会保険の扶養（130万円・106万円の壁）は、所得税の配偶者控除とは別の基準です。このツールでは扱いません。</li>
+<li>配偶者が事業専従者として給与を受けている場合、内縁関係の場合、生計を一にしていない場合などは対象外です。夫婦の一方が配偶者控除を受けると、もう一方は配偶者特別控除を受けられません。</li>
+<li>節税額は所得税のみで、課税所得の見積り（社会保険料を年収×15%としたもの）を使う簡易計算です。このツールは税理士による助言ではありません。</li>
+</ul>
+</div>

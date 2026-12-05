@@ -1,0 +1,50 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 売却した損益（令和8年分＝2026年1〜12月）</legend>
+<div class="field"><label for="g1">特定口座（源泉徴収あり）の年間の売却損益</label><div class="unit"><input type="number" id="g1" inputmode="numeric" step="1" value="300000"><span>円</span></div><span class="hint">証券会社の「年間取引報告書」の譲渡損益。損失ならマイナス（例：-200000）</span></div>
+<div class="field"><label for="g2">特定口座（源泉徴収なし）・一般口座の年間の売却損益</label><div class="unit"><input type="number" id="g2" inputmode="numeric" step="1" value="-500000"><span>円</span></div><span class="hint">複数の証券会社の口座があるときは、ここに足して入れます。損失ならマイナス</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 配当・分配金と、繰り越している損失</legend>
+<div class="field"><label for="div">上場株式・投資信託の配当・分配金（税引き前）</label><div class="unit"><input type="number" id="div" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">申告分離課税で確定申告するものだけ。NISA 口座の配当は入れません</span></div>
+<div class="field"><div class="choices" style="flex-direction:column;align-items:flex-start"><label><input type="checkbox" id="inacc"> 配当を特定口座（源泉徴収あり）に受け入れている</label></div><span class="hint">チェックすると、口座の中で売却損と配当がすでに通算された源泉徴収額として計算します</span></div>
+<div class="field"><label for="carry">繰り越している売却損の合計（過去3年分）</label><div class="unit"><input type="number" id="carry" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">前年までの確定申告で「繰越損失」とした額。3年を過ぎた分は入れません</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-label">確定申告で取り戻せる額（所得税＋住民税）の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">金額（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>申告した場合の税額</strong>：損益通算と繰越控除をしたあとの金額に、20.315%（所得税15.315%＋住民税5%）を掛けた額です。</li>
+<li><strong>取り戻せる額</strong>：すでに源泉徴収された税額から、申告した場合の税額を引いた差です。プラスなら還付の目安、マイナスなら追加で納める目安です。源泉徴収のない口座の利益があると、マイナスになります。</li>
+<li><strong>繰り越せる損失</strong>：通算しても引ききれない損失です。翌年以後3年間、確定申告で繰り越せます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">税率 ＝ 所得税 15%（復興特別所得税 2.1% を加えて 15.315%）＋ 住民税 5% ＝ 20.315%<br>損益通算後 ＝ 売却損益（全口座）＋ 配当（申告するもの）<br>課税対象 ＝ 損益通算後 − 繰越損失（0 未満なら 0）<br>税額 ＝ 課税対象 × 20.315%<br>取り戻せる額 ＝ 源泉徴収された額 − 税額（円未満切り捨て）</div>
+<p>例：特定口座（源泉あり）で売却益30万円、別の口座で売却損50万円。申告すると損益通算で合計−20万円となり、税額は0円です。源泉徴収された 60,945円（30万円×20.315%）が、申告で戻る目安です。20万円の損失は、翌年以後3年間に繰り越せます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。損益通算も繰越控除も、確定申告をしないと受けられません。損失を繰り越すには、株の売却がなかった年も毎年申告が必要です。</li>
+<li><strong>NISA 口座</strong>の売却益・配当は非課税です。NISA 口座の損失は、損益通算も繰越控除もできません。このツールには NISA の取引を入れません。</li>
+<li>配当は、申告するか（申告分離課税）、申告不要にするかを選べます。申告不要にした配当の源泉徴収税額は取り戻せません。配当控除を使う総合課税との比較は、このツールでは扱いません。</li>
+<li>通算できるのは上場株式等の売却損益と配当です。非上場株式などの一般株式等の損益とは通算できません。</li>
+<li>源泉徴収額は、特定口座の年間の損益に15.315%（住民税5%は別）を掛けた額としています。実際の源泉徴収は譲渡のたびに行われ、年間取引報告書の額が正です。</li>
+<li>申告後の課税対象は千円未満を切り捨てて計算しています。税額の最終的な端数処理（百円未満など）は目安で、実際の額と数百円の差が出ることがあります。国税庁 No.1476 によると、令和9年1月1日以後の所得については、復興特別所得税の税率が1.1%に引き下げられ、防衛特別所得税が併せて源泉徴収されます。</li>
+<li>投資の勧誘や税務相談ではありません。税制は改正されることがあります。申告の際は国税庁の案内や税務署、税理士に確認してください。</li>
+</ul>
+</div>

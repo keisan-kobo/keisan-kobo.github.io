@@ -1,0 +1,51 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 所得</legend>
+<div class="field"><label for="income">事業所得（確定申告書に書く金額）</label><div class="unit"><input type="number" id="income" inputmode="numeric" step="1" value="4000000"><span>円</span></div><span class="hint">収入から必要経費と青色申告特別控除を引いた後の額（確定申告書B 第一表の「事業 営業等」の欄）。赤字はマイナスで入れます</span></div>
+<div class="field"><label for="special">青色申告特別控除額（受けている額）</label><div class="unit"><input type="number" id="special" inputmode="numeric" min="0" step="1" value="650000"><span>円</span></div><span class="hint">白色申告や受けていないときは 0。個人事業税では使えないため、所得に足し戻して計算します</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 事業の種類と営業月数</legend>
+<div class="field"><label for="cls">事業の種類（税率）</label><select id="cls">
+<option value="r5a" selected>第1種事業（物販・飲食店・製造・運送・不動産貸付・請負・印刷など）：5%</option>
+<option value="r5b">第3種事業（医業・弁護士・税理士・理容・美容・クリーニングなど）：5%</option>
+<option value="r4">第2種事業（畜産業・水産業・薪炭製造業）：4%</option>
+<option value="r3">第3種のうち、あんま・マッサージ・指圧・はり・きゅう・柔道整復など、装蹄師業：3%</option>
+</select><span class="hint">個人事業税がかかるのは、法律で決まった業種（法定業種）だけです。自分の仕事が当てはまるかは、都道府県税事務所に確認してください</span></div>
+<div class="field"><label for="months">その年の営業月数（1〜12）</label><input type="number" id="months" inputmode="numeric" min="1" max="12" step="1" value="12"><span class="hint">年の途中で開業・廃業したときは、営業した月数を入れます（事業主控除が月割りになります）</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">個人事業税の年税額（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>計算の内訳</h2>
+<div class="table-wrap"><table>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>税額</strong>：その年の事業所得をもとに、翌年8月ごろに通知が届く税額の目安です。東京都の納期は年2回（8月・11月）です。</li>
+<li><strong>0円</strong>：事業主控除（年290万円）以下のとき、または法定業種でないときは、かかりません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">課税される所得 ＝ 事業所得 ＋ 青色申告特別控除額 − 事業主控除（年290万円。営業が1年未満なら月割り）<br>　※ 千円未満は切り捨て<br>税額 ＝ 課税される所得 × 税率（3%・4%・5%）　※ 百円未満は切り捨て<br>月割りの事業主控除 ＝ 290万円 × 営業月数 ÷ 12（千円未満は切り上げ）</div>
+<p>例：事業所得400万円（青色申告特別控除65万円を引いた後）、第1種事業、12か月営業。控除を足し戻して 4,000,000＋650,000＝4,650,000円。事業主控除を引いて 4,650,000−2,900,000＝1,750,000円。税率5%で 1,750,000×5%＝87,500円です（大阪府の計算例と同じ）。</p>
+<p>例：6月開業で営業7か月、事業所得200万円（青色申告特別控除65万円の後）。事業主控除は 2,900,000×7÷12＝1,691,666円 → 千円未満切り上げで1,692,000円。2,000,000＋650,000−1,692,000＝958,000円。税率5%で 47,900円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。事業所得だけを扱います。<strong>不動産所得、複数の業種、社会保険診療報酬のある医業、損失の繰越控除、事業専従者給与の扱いの違い</strong>などは計算に入れていません。</li>
+<li>税率は地方税法の標準税率に沿った表（東京都主税局）です。都道府県が条例で標準税率と異なる率を定めている場合があるかどうかは、このツールでは確認できていません。納税先の都道府県の案内を確認してください。</li>
+<li>事業税の所得は、所得税の計算と違い、事業専従者給与の控除額（東京都では白色申告は配偶者86万円・その他の親族1人50万円が上限）などが異なります。事業専従者がいる人は、都道府県税事務所の計算例を見てください。</li>
+<li>どの業種が法定業種に当たるかは、都道府県税事務所が判断します。</li>
+<li>このツールは税理士による助言ではありません。税制は改正されることがあります。</li>
+</ul>
+</div>

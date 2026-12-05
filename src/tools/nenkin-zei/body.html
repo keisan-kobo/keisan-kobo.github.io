@@ -1,0 +1,73 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 公的年金等（令和8年分＝2026年）</legend>
+<div class="field"><label>年齢の区分</label>
+<div class="choices" role="radiogroup" aria-label="年齢の区分">
+<label><input type="radio" name="age" value="65" checked> 65歳以上</label>
+<label><input type="radio" name="age" value="u65"> 65歳未満</label>
+</div><span class="hint">令和8年分では、昭和37年1月1日以前に生まれた人が65歳以上です（国税庁）</span></div>
+<div class="field"><label for="pension">公的年金等の収入金額（1年分の合計）</label><div class="unit"><input type="number" id="pension" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">国民年金・厚生年金・共済年金・企業年金などの、税金を引かれる前の年額。源泉徴収票が複数あるときは合計します（障害年金・遺族年金は含めません）</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. ほかの所得</legend>
+<div class="field"><label for="other">公的年金等以外の所得金額</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">給与・パート・不動産・事業・配当・原稿料などの「所得」（収入から経費や給与所得控除を引いたあとの額）。赤字なら 0。年金以外の収入だけで考えず、所得に直して入れます</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">公的年金等に係る雑所得の金額</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">金額（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>公的年金等控除額の速算表（令和8年分）</h2>
+<p>公的年金等に係る雑所得以外の合計所得金額が<strong>1,000万円以下</strong>の場合です。収入金額を当てはめて、雑所得の金額を求めます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>年齢</th><th>公的年金等の収入金額</th><th>雑所得の金額</th></tr></thead>
+<tbody>
+<tr><td rowspan="6">65歳未満</td><td>60万円以下</td><td>0円</td></tr>
+<tr><td>60万円超 130万円未満</td><td>収入 − 60万円</td></tr>
+<tr><td>130万円以上 410万円未満</td><td>収入 × 0.75 − 27.5万円</td></tr>
+<tr><td>410万円以上 770万円未満</td><td>収入 × 0.85 − 68.5万円</td></tr>
+<tr><td>770万円以上 1,000万円未満</td><td>収入 × 0.95 − 145.5万円</td></tr>
+<tr><td>1,000万円以上</td><td>収入 − 195.5万円</td></tr>
+<tr><td rowspan="6">65歳以上</td><td>110万円以下</td><td>0円</td></tr>
+<tr><td>110万円超 330万円未満</td><td>収入 − 110万円</td></tr>
+<tr><td>330万円以上 410万円未満</td><td>収入 × 0.75 − 27.5万円</td></tr>
+<tr><td>410万円以上 770万円未満</td><td>収入 × 0.85 − 68.5万円</td></tr>
+<tr><td>770万円以上 1,000万円未満</td><td>収入 × 0.95 − 145.5万円</td></tr>
+<tr><td>1,000万円以上</td><td>収入 − 195.5万円</td></tr>
+</tbody>
+</table></div>
+<p class="small">他の所得が1,000万円超2,000万円以下なら、引く額が10万円ずつ小さくなります（最低保障は65歳未満50万円・65歳以上100万円、最後の行は195.5万円→185.5万円）。2,000万円超なら20万円ずつ小さくなります（65歳未満40万円・65歳以上90万円、最後の行は175.5万円）。計算ツールはこの区分も反映します。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>雑所得の金額</strong>：公的年金等の収入から公的年金等控除額を引いた額です。ここから社会保険料控除や基礎控除などの所得控除を引いて、課税所得が決まります（このツールでは所得控除以降は計算しません）。</li>
+<li><strong>確定申告不要制度の判定</strong>：公的年金等の収入金額が400万円以下で、公的年金等以外の所得金額が20万円以下なら、国税の確定申告は不要です。どちらかを超えると申告が必要です。</li>
+<li><strong>他の所得とあわせた所得</strong>：雑所得と他の所得の合計です。所得控除を引く前の額です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">雑所得 ＝ 公的年金等の収入金額 − 公的年金等控除額（上の速算表で求める。0 未満なら 0 円）<br>確定申告不要 ＝ 公的年金等の収入が400万円以下 かつ 公的年金等以外の所得が20万円以下</div>
+<p>例（国税庁の例）：65歳以上、公的年金等以外の合計所得金額が500万円、公的年金等の収入が350万円。330万円以上410万円未満の行を使い、350万円 × 0.75 − 27.5万円 ＝ 235万円が雑所得です（公的年金等控除額は115万円）。</p>
+<p>例：65歳以上で年金が300万円、ほかに所得なし。330万円未満なので、300万円 − 110万円 ＝ 190万円が雑所得。収入が400万円以下で他の所得が20万円以下のため、確定申告は不要です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。国税の確定申告が不要でも、<strong>住民税の申告</strong>が必要になる場合があります。お住まいの市区町村の案内を確認してください。</li>
+<li>確定申告が不要でも、医療費控除や社会保険料控除の追加などで税金が戻るときは、申告（還付申告）をしたほうがよいことがあります。</li>
+<li>源泉徴収の対象にならない公的年金等（外国の年金など）を受け取っている人は、確定申告不要制度の対象外です（国税庁 No.1600）。</li>
+<li>年金の源泉徴収の計算、公的年金等以外の年金（生命保険の年金など）、障害年金・遺族年金（国税庁 No.1605 などで確認）は扱いません。</li>
+<li>「他の所得」は、収入ではなく所得（経費・給与所得控除などを引いたあとの額）で入れます。給与がある人は、給与所得控除後の額です。</li>
+<li>税制は改正されることがあります。このツールは税理士による助言ではありません。迷うときは税務署や年金事務所の案内を確認してください。</li>
+</ul>
+</div>
