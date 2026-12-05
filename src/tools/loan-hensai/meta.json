@@ -16,7 +16,14 @@
       "q": "家計管理 本 ローン 返済"
     }
   ],
-  "related": ["tedori-nenshu", "zeikomi", "waribiki"],
+  "related": [
+    "tedori-nenshu",
+    "zeikomi",
+    "waribiki",
+    "nenpi",
+    "jutaku-loan-koujo",
+    "chintai-shoki"
+  ],
   "faq": [
     {
       "q": "元利均等と元金均等はどちらが得ですか？",

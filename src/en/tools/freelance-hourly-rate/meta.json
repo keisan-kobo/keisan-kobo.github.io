@@ -10,11 +10,25 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "amazon": [
-    { "label": "Invoice and time-tracking books for freelancers", "q": "freelancer invoice book time tracking" },
-    { "label": "Business expense and mileage log books", "q": "business expense mileage log book" },
-    { "label": "Standing desks and ergonomic chairs for home offices", "q": "home office ergonomic chair" }
+    {
+      "label": "Invoice and time-tracking books for freelancers",
+      "q": "freelancer invoice book time tracking"
+    },
+    {
+      "label": "Business expense and mileage log books",
+      "q": "business expense mileage log book"
+    },
+    {
+      "label": "Standing desks and ergonomic chairs for home offices",
+      "q": "home office ergonomic chair"
+    }
   ],
-  "related": ["self-employment-tax", "rental-cash-flow", "rent-proration", "etsy-fee-calculator"],
+  "related": [
+    "self-employment-tax",
+    "rental-cash-flow",
+    "rent-proration",
+    "etsy-fee-calculator"
+  ],
   "faq": [
     {
       "q": "Why is the hourly rate so much higher than a salary divided by 2,080 hours?",

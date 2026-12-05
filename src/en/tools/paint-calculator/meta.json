@@ -11,11 +11,27 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "Roller and brush sets for painting walls", "q": "paint roller brush set interior walls" },
-    { "label": "Painter's tape and drop cloths", "q": "painters tape drop cloth kit" },
-    { "label": "Paint trays and extension poles", "q": "paint tray roller extension pole" }
+    {
+      "label": "Roller and brush sets for painting walls",
+      "q": "paint roller brush set interior walls"
+    },
+    {
+      "label": "Painter's tape and drop cloths",
+      "q": "painters tape drop cloth kit"
+    },
+    {
+      "label": "Paint trays and extension poles",
+      "q": "paint tray roller extension pole"
+    }
   ],
-  "related": ["3d-print-cost", "monitor-size", "power-station-runtime"],
+  "related": [
+    "3d-print-cost",
+    "monitor-size",
+    "power-station-runtime",
+    "mulch-calculator"
+  ],
+  "gumroad": "homeMaint",
+  "gumroadText": "Track home maintenance jobs, supplies and appliance warranties in one spreadsheet, next to estimates like the ones on this page.",
   "faq": [
     {
       "q": "How many square feet does a gallon of paint cover?",

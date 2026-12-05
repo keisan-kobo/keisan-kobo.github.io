@@ -30,6 +30,8 @@
     "tool-battery-wh",
     "solar-charge-time"
   ],
+  "booth": "power",
+  "boothText": "家電リストから必要な容量（Wh）を出し、ポータブル電源の機種ごとの容量・価格・Wh単価を比較できる Excel シートです。",
   "faq": [
     {
       "q": "モバイルバッテリーの電圧は何Vで計算すればいいですか？",

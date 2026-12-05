@@ -9,11 +9,23 @@
   "order": 36,
   "updated": "2026-12-06",
   "checked": "2026-12-06",
-  "group": ["desk"],
-  "amazon": [
-    { "label": "引っ越し用の梱包資材を探す", "q": "引越し 段ボール 梱包資材 セット" }
+  "group": [
+    "desk"
   ],
-  "related": ["tatami-m2", "monitor-size", "desk-height", "shotokuzei"],
+  "amazon": [
+    {
+      "label": "引っ越し用の梱包資材を探す",
+      "q": "引越し 段ボール 梱包資材 セット"
+    }
+  ],
+  "related": [
+    "tatami-m2",
+    "monitor-size",
+    "desk-height",
+    "shotokuzei",
+    "jutaku-loan-koujo",
+    "loan-hensai"
+  ],
   "faq": [
     {
       "q": "賃貸の初期費用は家賃の何か月分ですか？",

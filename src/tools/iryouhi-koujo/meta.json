@@ -22,7 +22,12 @@
       "q": "領収書 整理 ファイル"
     }
   ],
-  "related": [],
+  "related": [
+    "furusato-jougen",
+    "shotokuzei",
+    "seimei-hoken-koujo",
+    "nenkin-zei"
+  ],
   "faq": [
     {
       "q": "医療費控除はいくらから受けられますか？",

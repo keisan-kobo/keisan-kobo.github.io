@@ -10,12 +10,30 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "amazon": [
-    { "label": "Shipping label printers (thermal)", "q": "thermal shipping label printer 4x6" },
-    { "label": "Poly mailers and shipping boxes", "q": "poly mailers shipping bags small business" },
-    { "label": "Postal scales for packages", "q": "digital postal scale shipping" },
-    { "label": "Product photography light boxes", "q": "product photography light box" }
+    {
+      "label": "Shipping label printers (thermal)",
+      "q": "thermal shipping label printer 4x6"
+    },
+    {
+      "label": "Poly mailers and shipping boxes",
+      "q": "poly mailers shipping bags small business"
+    },
+    {
+      "label": "Postal scales for packages",
+      "q": "digital postal scale shipping"
+    },
+    {
+      "label": "Product photography light boxes",
+      "q": "product photography light box"
+    }
   ],
-  "related": ["3d-print-cost", "freelance-hourly-rate", "self-employment-tax", "filament-length-weight"],
+  "related": [
+    "3d-print-cost",
+    "freelance-hourly-rate",
+    "self-employment-tax",
+    "filament-length-weight",
+    "3d-print-selling-price"
+  ],
   "faq": [
     {
       "q": "What fees does Etsy charge a U.S. seller?",

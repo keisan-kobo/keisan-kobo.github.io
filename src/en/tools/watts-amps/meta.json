@@ -11,11 +11,27 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "Plug-in watt meters (power meters)", "q": "plug in watt meter electricity usage monitor" },
-    { "label": "Clamp meters for measuring amps", "q": "clamp meter AC current" },
-    { "label": "Heavy-duty 12-gauge extension cords", "q": "12 gauge extension cord 15 amp" }
+    {
+      "label": "Plug-in watt meters (power meters)",
+      "q": "plug in watt meter electricity usage monitor"
+    },
+    {
+      "label": "Clamp meters for measuring amps",
+      "q": "clamp meter AC current"
+    },
+    {
+      "label": "Heavy-duty 12-gauge extension cords",
+      "q": "12 gauge extension cord 15 amp"
+    }
   ],
-  "related": ["power-station-runtime", "ups-runtime", "tool-battery-wh"],
+  "related": [
+    "power-station-runtime",
+    "ups-runtime",
+    "tool-battery-wh",
+    "electricity-cost"
+  ],
+  "gumroad": "electricity",
+  "gumroadText": "Track appliance kWh and monthly cost in a spreadsheet. The free version covers the basics.",
   "faq": [
     {
       "q": "How many amps is 1500 watts?",

@@ -18,7 +18,13 @@
       "q": "確定申告 本 会社員"
     }
   ],
-  "related": ["furusato-jougen", "iryouhi-koujo", "fukugyou-shinkoku"],
+  "related": [
+    "furusato-jougen",
+    "iryouhi-koujo",
+    "fukugyou-shinkoku",
+    "seimei-hoken-koujo",
+    "ideco-setsuzei"
+  ],
   "faq": [
     {
       "q": "令和8年分の基礎控除はいくらですか？",

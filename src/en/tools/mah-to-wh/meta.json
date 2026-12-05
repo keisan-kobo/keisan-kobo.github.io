@@ -25,6 +25,8 @@
     "solar-charge-time",
     "tool-battery-wh"
   ],
+  "gumroad": "power",
+  "gumroadText": "Plan capacity and runtime for several devices in a spreadsheet, using the same Wh math as this calculator.",
   "faq": [
     {
       "q": "How do I convert mAh to Wh?",

@@ -8,24 +8,71 @@
   "category": "power",
   "order": 5,
   "updated": "2026-12-02",
-  "group": ["dengen"],
-  "amazon": [
-    { "label": "ソーラーパネル 100W（ポータブル電源用）を探す", "q": "ソーラーパネル 100W ポータブル電源" },
-    { "label": "ソーラーパネル 200W（ポータブル電源用）を探す", "q": "ソーラーパネル 200W ポータブル電源" }
+  "group": [
+    "dengen"
   ],
-  "related": ["portable-power-capacity", "teiden-sonae", "mah-wh"],
+  "amazon": [
+    {
+      "label": "ソーラーパネル 100W（ポータブル電源用）を探す",
+      "q": "ソーラーパネル 100W ポータブル電源"
+    },
+    {
+      "label": "ソーラーパネル 200W（ポータブル電源用）を探す",
+      "q": "ソーラーパネル 200W ポータブル電源"
+    }
+  ],
+  "related": [
+    "portable-power-capacity",
+    "teiden-sonae",
+    "mah-wh"
+  ],
+  "booth": "power",
+  "boothText": "家電リストから必要な容量（Wh）を出し、ポータブル電源の機種ごとの容量・価格・Wh単価を比較できる Excel シートです。",
   "faq": [
-    { "q": "200Wのソーラーパネルなら、200W分充電できますか？", "a": "いいえ。200W は最大出力で、天候・角度・温度・ケーブルや変換のロスで実際の出力は下がります。Jackery・EcoFlow・BLUETTI の解説は、発電量の計算で 0.8 の係数（約2割のロス）を使っています。曇りの日はさらに大きく減り、BLUETTI は雲の濃さによって晴天の 10〜30% 程度と説明しています。" },
-    { "q": "パネルを増やせば、充電時間は短くなりますか？", "a": "電源のソーラー入力の上限（W）までは短くなりますが、上限を超えた分は充電に使われません。パネルの出力が上限を超えているときは、枚数を増やしても時間は変わりません。上限は電源ごとに違うので、電源の仕様・説明書で確認してください。" },
-    { "q": "メーカー公表の充電時間より長くなるのはなぜ？", "a": "メーカーの公表時間は、テスト条件での値です。たとえば Anker も、天候や使用環境で実際に発電できる電力は大きく変わるため時間は異なる場合がある、と注記しています。このツールも係数を使った目安なので、余裕をみて考えてください。" }
+    {
+      "q": "200Wのソーラーパネルなら、200W分充電できますか？",
+      "a": "いいえ。200W は最大出力で、天候・角度・温度・ケーブルや変換のロスで実際の出力は下がります。Jackery・EcoFlow・BLUETTI の解説は、発電量の計算で 0.8 の係数（約2割のロス）を使っています。曇りの日はさらに大きく減り、BLUETTI は雲の濃さによって晴天の 10〜30% 程度と説明しています。"
+    },
+    {
+      "q": "パネルを増やせば、充電時間は短くなりますか？",
+      "a": "電源のソーラー入力の上限（W）までは短くなりますが、上限を超えた分は充電に使われません。パネルの出力が上限を超えているときは、枚数を増やしても時間は変わりません。上限は電源ごとに違うので、電源の仕様・説明書で確認してください。"
+    },
+    {
+      "q": "メーカー公表の充電時間より長くなるのはなぜ？",
+      "a": "メーカーの公表時間は、テスト条件での値です。たとえば Anker も、天候や使用環境で実際に発電できる電力は大きく変わるため時間は異なる場合がある、と注記しています。このツールも係数を使った目安なので、余裕をみて考えてください。"
+    }
   ],
   "sources": [
-    { "name": "Jackery Japan「ソーラーパネルの発電量とは？太陽光発電の仕組みと計算方法を解説」", "url": "https://www.jackery.jp/blogs/solar-power/solar-panel-power-generation", "note": "発電量＝発電容量×日射量×損失係数。計算例で損失係数 0.8、日照時間 5.5時間などを使用" },
-    { "name": "EcoFlow Japan「ソーラーパネル200Wの発電量はどのくらい？」", "url": "https://www.ecoflow.com/jp/blog/200w-solar-panel-power-generation", "note": "発電量の計算にシステム効率 0.8、日照5時間を使用。傾斜30°で東西向きは17%減" },
-    { "name": "EcoFlow Japan「ソーラーパネルの1日の平均発電量」", "url": "https://www.ecoflow.com/jp/blog/solar-panel-power-generation-amount", "note": "1kW あたり年間約 1,000kWh（日本太陽光発電協会の値として紹介）、1日あたり約 2.7kWh" },
-    { "name": "BLUETTI「Peak sun hours guide」（英語）", "url": "https://www.bluettipower.com/blogs/knowledge/peak-sun-hours-guide-how-to-calculate-them", "note": "エネルギー＝出力×ピーク日射時間、係数 0.8、くもりは晴天の 10〜30%、向きが悪いと 20〜40% 減" },
-    { "name": "Anker Japan マガジン（ソーラーパネルとポータブル電源の記事）", "url": "https://www.ankerjapan.com/blogs/magazine/solarpanel-for-power", "note": "充電時間は条件により異なる場合がある（実際に発電できる電力は天候・環境で大きく変わる）という注記" },
-    { "name": "NEDO「日射に関するデータベース（MONSOLA-20 など）」", "url": "https://www.nedo.go.jp/seika_hyoka/nissharyou.html", "note": "地域・月ごとの日射量を調べられる公的なデータベース" }
+    {
+      "name": "Jackery Japan「ソーラーパネルの発電量とは？太陽光発電の仕組みと計算方法を解説」",
+      "url": "https://www.jackery.jp/blogs/solar-power/solar-panel-power-generation",
+      "note": "発電量＝発電容量×日射量×損失係数。計算例で損失係数 0.8、日照時間 5.5時間などを使用"
+    },
+    {
+      "name": "EcoFlow Japan「ソーラーパネル200Wの発電量はどのくらい？」",
+      "url": "https://www.ecoflow.com/jp/blog/200w-solar-panel-power-generation",
+      "note": "発電量の計算にシステム効率 0.8、日照5時間を使用。傾斜30°で東西向きは17%減"
+    },
+    {
+      "name": "EcoFlow Japan「ソーラーパネルの1日の平均発電量」",
+      "url": "https://www.ecoflow.com/jp/blog/solar-panel-power-generation-amount",
+      "note": "1kW あたり年間約 1,000kWh（日本太陽光発電協会の値として紹介）、1日あたり約 2.7kWh"
+    },
+    {
+      "name": "BLUETTI「Peak sun hours guide」（英語）",
+      "url": "https://www.bluettipower.com/blogs/knowledge/peak-sun-hours-guide-how-to-calculate-them",
+      "note": "エネルギー＝出力×ピーク日射時間、係数 0.8、くもりは晴天の 10〜30%、向きが悪いと 20〜40% 減"
+    },
+    {
+      "name": "Anker Japan マガジン（ソーラーパネルとポータブル電源の記事）",
+      "url": "https://www.ankerjapan.com/blogs/magazine/solarpanel-for-power",
+      "note": "充電時間は条件により異なる場合がある（実際に発電できる電力は天候・環境で大きく変わる）という注記"
+    },
+    {
+      "name": "NEDO「日射に関するデータベース（MONSOLA-20 など）」",
+      "url": "https://www.nedo.go.jp/seika_hyoka/nissharyou.html",
+      "note": "地域・月ごとの日射量を調べられる公的なデータベース"
+    }
   ],
   "checked": "2026-12-02"
 }

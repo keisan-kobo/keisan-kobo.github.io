@@ -30,6 +30,8 @@
     "mah-to-wh",
     "tool-battery-wh"
   ],
+  "gumroad": "power",
+  "gumroadText": "Plan capacity and runtime for several devices in a spreadsheet, using the same Wh math as this calculator.",
   "faq": [
     {
       "q": "Can a 1000 VA UPS power 1000 watts?",

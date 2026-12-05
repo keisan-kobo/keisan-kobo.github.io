@@ -10,12 +10,29 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "amazon": [
-    { "label": "RV trip planners and logbooks", "q": "RV trip planner logbook" },
-    { "label": "Tire pressure monitoring systems for RVs", "q": "RV tire pressure monitoring system" },
-    { "label": "RV fuel economy trackers (OBD2 readers)", "q": "OBD2 scanner fuel economy bluetooth" },
-    { "label": "Road atlases", "q": "road atlas United States" }
+    {
+      "label": "RV trip planners and logbooks",
+      "q": "RV trip planner logbook"
+    },
+    {
+      "label": "Tire pressure monitoring systems for RVs",
+      "q": "RV tire pressure monitoring system"
+    },
+    {
+      "label": "RV fuel economy trackers (OBD2 readers)",
+      "q": "OBD2 scanner fuel economy bluetooth"
+    },
+    {
+      "label": "Road atlases",
+      "q": "road atlas United States"
+    }
   ],
-  "related": ["rv-tank-days", "ev-charging-cost", "electricity-cost", "ev-charging-time"],
+  "related": [
+    "rv-tank-days",
+    "ev-charging-cost",
+    "electricity-cost",
+    "ev-charging-time"
+  ],
   "faq": [
     {
       "q": "How do I work out the fuel cost of a road trip?",

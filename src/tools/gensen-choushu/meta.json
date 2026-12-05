@@ -16,7 +16,13 @@
       "q": "確定申告 本 フリーランス"
     }
   ],
-  "related": ["shotokuzei", "aoiro-koujo", "zeikomi", "fukugyou-shinkoku"],
+  "related": [
+    "shotokuzei",
+    "aoiro-koujo",
+    "zeikomi",
+    "fukugyou-shinkoku",
+    "kojin-jigyouzei"
+  ],
   "booth": "keihi",
   "boothText": "報酬の入金記録や、家賃・光熱費・機材の経費按分をまとめて整理できる、副業・クリエイター向けの確定申告の準備シート（Excel／Googleスプレッドシート）です。",
   "faq": [

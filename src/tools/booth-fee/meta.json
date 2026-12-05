@@ -13,7 +13,11 @@
   "boothText": "コミッション（有償依頼）の依頼数・入金・納期を台帳で管理できる Excel シートです。無料版は依頼30件まで使えます。",
   "group": [],
   "amazon": [],
-  "related": ["dojin-profit", "zeikomi"],
+  "related": [
+    "dojin-profit",
+    "zeikomi",
+    "waribiki"
+  ],
   "faq": [
     {
       "q": "BOOTH の手数料はいくらですか？",

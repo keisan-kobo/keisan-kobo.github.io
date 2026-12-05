@@ -11,10 +11,21 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "Preset torque wrenches", "q": "torque wrench 1/2 inch drive" },
-    { "label": "Cordless impact drivers, 18V/20V", "q": "cordless impact driver 20V" }
+    {
+      "label": "Preset torque wrenches",
+      "q": "torque wrench 1/2 inch drive"
+    },
+    {
+      "label": "Cordless impact drivers, 18V/20V",
+      "q": "cordless impact driver 20V"
+    }
   ],
-  "related": ["tool-battery-wh", "power-station-runtime"],
+  "related": [
+    "tool-battery-wh",
+    "power-station-runtime"
+  ],
+  "gumroad": "toolBattery",
+  "gumroadText": "Keep a list of your tools and batteries, with warranty dates and charge counts, in one spreadsheet.",
   "faq": [
     {
       "q": "How many N·m is 1,800 in-lbs?",

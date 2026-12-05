@@ -16,7 +16,13 @@
       "q": "年末調整 確定申告 本 会社員"
     }
   ],
-  "related": ["shotokuzei", "iryouhi-koujo", "furusato-jougen"],
+  "related": [
+    "shotokuzei",
+    "iryouhi-koujo",
+    "furusato-jougen",
+    "jikyu-nenshu",
+    "seimei-hoken-koujo"
+  ],
   "faq": [
     {
       "q": "令和8年分の配偶者控除は、配偶者の年収がいくらまでですか？",

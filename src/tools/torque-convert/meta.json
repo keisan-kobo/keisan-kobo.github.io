@@ -9,12 +9,26 @@
   "order": 19,
   "updated": "2026-12-02",
   "checked": "2026-12-02",
-  "group": ["kougu"],
-  "amazon": [
-    { "label": "トルクレンチ（プリセット型）を探す", "q": "トルクレンチ プリセット型" },
-    { "label": "インパクトドライバー 18V を探す", "q": "インパクトドライバー 18V" }
+  "group": [
+    "kougu"
   ],
-  "related": ["tool-battery-wh"],
+  "amazon": [
+    {
+      "label": "トルクレンチ（プリセット型）を探す",
+      "q": "トルクレンチ プリセット型"
+    },
+    {
+      "label": "インパクトドライバー 18V を探す",
+      "q": "インパクトドライバー 18V"
+    }
+  ],
+  "related": [
+    "tool-battery-wh",
+    "paint-amount",
+    "watt-ampere"
+  ],
+  "booth": "toolLedger",
+  "boothText": "手持ちの工具とバッテリーの互換表、保証期限、充電回数をまとめて管理できる Excel の台帳です。",
   "faq": [
     {
       "q": "180 N·m は何 kgf·m ですか？",

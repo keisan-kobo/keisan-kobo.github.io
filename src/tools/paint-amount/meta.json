@@ -9,13 +9,29 @@
   "order": 9,
   "updated": "2026-12-02",
   "checked": "2026-12-02",
-  "group": ["kougu"],
-  "amazon": [
-    { "label": "水性塗料 1.6L を探す", "q": "水性塗料 1.6L 屋内 壁" },
-    { "label": "ローラー・刷毛セット（塗装用）を探す", "q": "塗装 ローラー 刷毛 セット" },
-    { "label": "マスキングテープ・養生シートを探す", "q": "養生テープ 塗装 マスカー" }
+  "group": [
+    "kougu"
   ],
-  "related": ["power-strip", "3d-print-cost", "watt-ampere"],
+  "amazon": [
+    {
+      "label": "水性塗料 1.6L を探す",
+      "q": "水性塗料 1.6L 屋内 壁"
+    },
+    {
+      "label": "ローラー・刷毛セット（塗装用）を探す",
+      "q": "塗装 ローラー 刷毛 セット"
+    },
+    {
+      "label": "マスキングテープ・養生シートを探す",
+      "q": "養生テープ 塗装 マスカー"
+    }
+  ],
+  "related": [
+    "power-strip",
+    "3d-print-cost",
+    "watt-ampere",
+    "torque-convert"
+  ],
   "faq": [
     {
       "q": "1.6L の缶で何㎡塗れますか？",

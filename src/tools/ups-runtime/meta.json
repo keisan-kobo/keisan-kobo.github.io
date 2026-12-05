@@ -9,13 +9,31 @@
   "order": 2,
   "updated": "2026-12-02",
   "checked": "2026-12-02",
-  "group": ["cloud", "dengen"],
-  "amazon": [
-    { "label": "UPS 無停電電源装置 750VA を探す", "q": "UPS 無停電電源装置 750VA" },
-    { "label": "UPS 無停電電源装置 NAS 向け を探す", "q": "UPS 無停電電源装置 NAS" },
-    { "label": "ワットチェッカー（消費電力計）を探す", "q": "ワットチェッカー 消費電力計" }
+  "group": [
+    "cloud",
+    "dengen"
   ],
-  "related": ["nas-raid", "teiden-sonae", "portable-power-capacity"],
+  "amazon": [
+    {
+      "label": "UPS 無停電電源装置 750VA を探す",
+      "q": "UPS 無停電電源装置 750VA"
+    },
+    {
+      "label": "UPS 無停電電源装置 NAS 向け を探す",
+      "q": "UPS 無停電電源装置 NAS"
+    },
+    {
+      "label": "ワットチェッカー（消費電力計）を探す",
+      "q": "ワットチェッカー 消費電力計"
+    }
+  ],
+  "related": [
+    "nas-raid",
+    "teiden-sonae",
+    "portable-power-capacity"
+  ],
+  "booth": "power",
+  "boothText": "停電時に使う機器のリストから必要な容量（Wh）を出し、ポータブル電源の機種を比較できる Excel シートです。",
   "faq": [
     {
       "q": "UPS の 1000VA は 1000W まで使えますか？",

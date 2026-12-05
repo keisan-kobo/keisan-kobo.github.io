@@ -9,13 +9,31 @@
   "order": 8,
   "updated": "2026-12-02",
   "checked": "2026-12-02",
-  "group": ["dengen", "kougu"],
-  "amazon": [
-    { "label": "ワットチェッカー（消費電力計）を探す", "q": "ワットチェッカー 消費電力計" },
-    { "label": "クランプメーター（電流を測る）を探す", "q": "クランプメーター 交流電流" },
-    { "label": "延長コード 15A を探す", "q": "延長コード 15A 3m" }
+  "group": [
+    "dengen",
+    "kougu"
   ],
-  "related": ["power-strip", "denkidai", "portable-power-capacity"],
+  "amazon": [
+    {
+      "label": "ワットチェッカー（消費電力計）を探す",
+      "q": "ワットチェッカー 消費電力計"
+    },
+    {
+      "label": "クランプメーター（電流を測る）を探す",
+      "q": "クランプメーター 交流電流"
+    },
+    {
+      "label": "延長コード 15A を探す",
+      "q": "延長コード 15A 3m"
+    }
+  ],
+  "related": [
+    "power-strip",
+    "denkidai",
+    "portable-power-capacity"
+  ],
+  "booth": "denkiYear",
+  "boothText": "家電ごとの消費電力と使う時間から年間の電気代をまとめ、買い替え前後の比較までできる Excel シートです。",
   "faq": [
     {
       "q": "1500W は何アンペアですか？",

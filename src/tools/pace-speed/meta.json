@@ -9,21 +9,56 @@
   "order": 4,
   "updated": "2026-12-02",
   "checked": "2026-12-02",
-  "group": ["gym"],
-  "amazon": [
-    { "label": "ルームランナーを探す", "q": "ルームランナー 家庭用 静音" },
-    { "label": "ランニングウォッチを探す", "q": "ランニングウォッチ GPS" },
-    { "label": "ランニングシューズを探す", "q": "ランニングシューズ メンズ レディース" }
+  "group": [
+    "gym"
   ],
-  "related": ["exercise-calorie"],
+  "amazon": [
+    {
+      "label": "ルームランナーを探す",
+      "q": "ルームランナー 家庭用 静音"
+    },
+    {
+      "label": "ランニングウォッチを探す",
+      "q": "ランニングウォッチ GPS"
+    },
+    {
+      "label": "ランニングシューズを探す",
+      "q": "ランニングシューズ メンズ レディース"
+    }
+  ],
+  "related": [
+    "exercise-calorie",
+    "bmi"
+  ],
   "faq": [
-    { "q": "時速10kmは、1kmを何分で走るペースですか？", "a": "3600 ÷ 10 ＝ 360 秒なので、1km あたり 6 分 0 秒（6:00/km）です。" },
-    { "q": "1マイルは何kmですか？", "a": "1マイルは 1609.344m（約 1.609km）です。ルームランナーがマイル表示（mph）のときは、mph × 1.609344 で km/h になります。" },
-    { "q": "フルマラソンを4時間で走るペースは？", "a": "42.195km を 4 時間（14400 秒）で割ると、1km あたり約 341 秒、つまり約 5:41/km（時速約 10.6km/h）です。" }
+    {
+      "q": "時速10kmは、1kmを何分で走るペースですか？",
+      "a": "3600 ÷ 10 ＝ 360 秒なので、1km あたり 6 分 0 秒（6:00/km）です。"
+    },
+    {
+      "q": "1マイルは何kmですか？",
+      "a": "1マイルは 1609.344m（約 1.609km）です。ルームランナーがマイル表示（mph）のときは、mph × 1.609344 で km/h になります。"
+    },
+    {
+      "q": "フルマラソンを4時間で走るペースは？",
+      "a": "42.195km を 4 時間（14400 秒）で割ると、1km あたり約 341 秒、つまり約 5:41/km（時速約 10.6km/h）です。"
+    }
   ],
   "sources": [
-    { "name": "NIST Guide to the SI, Appendix B.8（換算係数：mile ＝ 1609.344 m、inch ＝ 0.0254 m は正確な値）", "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8", "note": "1マイル ＝ 1609.344m" },
-    { "name": "World Athletics「ハーフマラソン」", "url": "https://worldathletics.org/disciplines/road-running/half-marathon", "note": "ハーフマラソンはフルマラソンのちょうど半分、21.0975km" },
-    { "name": "World Athletics「マラソン」", "url": "https://worldathletics.org/disciplines/road-running/marathon", "note": "マラソンは 42.195km" }
+    {
+      "name": "NIST Guide to the SI, Appendix B.8（換算係数：mile ＝ 1609.344 m、inch ＝ 0.0254 m は正確な値）",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "note": "1マイル ＝ 1609.344m"
+    },
+    {
+      "name": "World Athletics「ハーフマラソン」",
+      "url": "https://worldathletics.org/disciplines/road-running/half-marathon",
+      "note": "ハーフマラソンはフルマラソンのちょうど半分、21.0975km"
+    },
+    {
+      "name": "World Athletics「マラソン」",
+      "url": "https://worldathletics.org/disciplines/road-running/marathon",
+      "note": "マラソンは 42.195km"
+    }
   ]
 }

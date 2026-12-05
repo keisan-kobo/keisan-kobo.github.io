@@ -10,12 +10,29 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "amazon": [
-    { "label": "Bagged mulch", "q": "bagged mulch 2 cu ft" },
-    { "label": "Landscape fabric", "q": "landscape fabric weed barrier" },
-    { "label": "Garden wheelbarrows", "q": "garden wheelbarrow" },
-    { "label": "Landscape edging", "q": "landscape edging no dig" }
+    {
+      "label": "Bagged mulch",
+      "q": "bagged mulch 2 cu ft"
+    },
+    {
+      "label": "Landscape fabric",
+      "q": "landscape fabric weed barrier"
+    },
+    {
+      "label": "Garden wheelbarrows",
+      "q": "garden wheelbarrow"
+    },
+    {
+      "label": "Landscape edging",
+      "q": "landscape edging no dig"
+    }
   ],
-  "related": ["paint-calculator", "rv-trip-fuel-cost", "electricity-cost", "watts-amps"],
+  "related": [
+    "paint-calculator",
+    "rv-trip-fuel-cost",
+    "electricity-cost",
+    "watts-amps"
+  ],
   "faq": [
     {
       "q": "How many bags of mulch are in a cubic yard?",

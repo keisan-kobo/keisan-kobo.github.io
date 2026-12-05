@@ -32,7 +32,8 @@
     "filament-length-weight",
     "power-station-runtime",
     "mah-to-wh",
-    "solar-charge-time"
+    "solar-charge-time",
+    "3d-print-selling-price"
   ],
   "faq": [
     {

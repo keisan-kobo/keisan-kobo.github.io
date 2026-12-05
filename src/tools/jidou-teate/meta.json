@@ -11,9 +11,18 @@
   "checked": "2026-12-06",
   "group": [],
   "amazon": [
-    { "label": "学資保険・教育費の本を探す", "q": "教育費 貯め方 本" }
+    {
+      "label": "学資保険・教育費の本を探す",
+      "q": "教育費 貯め方 本"
+    }
   ],
-  "related": ["juken-hiyou", "nenrei-hayami", "shotokuzei", "iryouhi-koujo"],
+  "related": [
+    "juken-hiyou",
+    "nenrei-hayami",
+    "shotokuzei",
+    "iryouhi-koujo",
+    "shussan-teate"
+  ],
   "faq": [
     {
       "q": "児童手当はいくらもらえますか？",

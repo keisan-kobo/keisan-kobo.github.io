@@ -11,7 +11,13 @@
   "checked": "2026-12-06",
   "group": [],
   "amazon": [],
-  "related": ["zeikomi", "loan-hensai", "tedori-nenshu"],
+  "related": [
+    "zeikomi",
+    "loan-hensai",
+    "tedori-nenshu",
+    "nenpi",
+    "booth-fee"
+  ],
   "faq": [
     {
       "q": "3割引きは何%引きですか？",

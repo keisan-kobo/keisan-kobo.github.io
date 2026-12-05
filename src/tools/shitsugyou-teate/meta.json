@@ -11,9 +11,18 @@
   "checked": "2026-12-06",
   "group": [],
   "amazon": [
-    { "label": "失業保険・退職後の手続きの本を探す", "q": "退職 手続き 失業保険 本" }
+    {
+      "label": "失業保険・退職後の手続きの本を探す",
+      "q": "退職 手続き 失業保険 本"
+    }
   ],
-  "related": ["taishokukin-zei", "shotokuzei", "iryouhi-koujo", "ikukyu-kyufu"],
+  "related": [
+    "taishokukin-zei",
+    "shotokuzei",
+    "iryouhi-koujo",
+    "ikukyu-kyufu",
+    "tedori-nenshu"
+  ],
   "faq": [
     {
       "q": "失業保険はいくらもらえますか？",

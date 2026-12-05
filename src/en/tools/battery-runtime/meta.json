@@ -10,12 +10,30 @@
   "updated": "2026-12-02",
   "checked": "2026-12-02",
   "amazon": [
-    { "label": "12V 100Ah LiFePO4 batteries", "q": "12V 100Ah LiFePO4 battery" },
-    { "label": "12V deep cycle batteries", "q": "12V 100Ah deep cycle AGM battery" },
-    { "label": "Pure sine wave inverters", "q": "pure sine wave inverter 12V 1000W" },
-    { "label": "Battery monitors (shunt type)", "q": "battery monitor shunt 12V" }
+    {
+      "label": "12V 100Ah LiFePO4 batteries",
+      "q": "12V 100Ah LiFePO4 battery"
+    },
+    {
+      "label": "12V deep cycle batteries",
+      "q": "12V 100Ah deep cycle AGM battery"
+    },
+    {
+      "label": "Pure sine wave inverters",
+      "q": "pure sine wave inverter 12V 1000W"
+    },
+    {
+      "label": "Battery monitors (shunt type)",
+      "q": "battery monitor shunt 12V"
+    }
   ],
-  "related": ["power-station-runtime", "solar-panel-size", "watts-amps", "ups-runtime"],
+  "related": [
+    "power-station-runtime",
+    "solar-panel-size",
+    "watts-amps",
+    "ups-runtime",
+    "rv-tank-days"
+  ],
   "faq": [
     {
       "q": "How long will a 12V 100Ah battery last?",

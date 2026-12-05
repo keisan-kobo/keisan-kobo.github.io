@@ -9,13 +9,30 @@
   "order": 1,
   "updated": "2026-12-02",
   "checked": "2026-12-02",
-  "group": ["cloud"],
-  "amazon": [
-    { "label": "NAS 4ベイ を探す", "q": "NAS 4ベイ" },
-    { "label": "NAS 向け HDD 8TB を探す", "q": "NAS 向け HDD 8TB" },
-    { "label": "UPS 無停電電源装置 を探す", "q": "UPS 無停電電源装置 家庭用" }
+  "group": [
+    "cloud"
   ],
-  "related": ["ups-runtime", "transfer-time", "denkidai"],
+  "amazon": [
+    {
+      "label": "NAS 4ベイ を探す",
+      "q": "NAS 4ベイ"
+    },
+    {
+      "label": "NAS 向け HDD 8TB を探す",
+      "q": "NAS 向け HDD 8TB"
+    },
+    {
+      "label": "UPS 無停電電源装置 を探す",
+      "q": "UPS 無停電電源装置 家庭用"
+    }
+  ],
+  "related": [
+    "ups-runtime",
+    "transfer-time",
+    "denkidai"
+  ],
+  "booth": "denkiYear",
+  "boothText": "NAS やパソコンなど家電ごとの年間の電気代をまとめ、買い替え前後の比較までできる Excel シートです。",
   "faq": [
     {
       "q": "4TB のドライブを4台で RAID 5 にすると、何TB 使えますか？",

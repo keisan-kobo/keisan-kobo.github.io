@@ -16,7 +16,14 @@
       "q": "iDeCo 本 入門"
     }
   ],
-  "related": ["shotokuzei", "furusato-jougen", "kabu-zei", "tedori-nenshu"],
+  "related": [
+    "shotokuzei",
+    "furusato-jougen",
+    "kabu-zei",
+    "tedori-nenshu",
+    "taishokukin-zei",
+    "nenkin-zei"
+  ],
   "faq": [
     {
       "q": "2026年12月からiDeCoの掛金上限はどう変わりましたか？",

@@ -9,13 +9,31 @@
   "order": 7,
   "updated": "2026-12-02",
   "checked": "2026-12-02",
-  "group": ["dengen", "kougu"],
-  "amazon": [
-    { "label": "電源タップ 1500W 対応 を探す", "q": "電源タップ 1500W 雷ガード" },
-    { "label": "延長コード 15A 3m を探す", "q": "延長コード 15A 3m" },
-    { "label": "ワットチェッカー（消費電力計）を探す", "q": "ワットチェッカー 消費電力計" }
+  "group": [
+    "dengen",
+    "kougu"
   ],
-  "related": ["denkidai", "teiden-sonae", "portable-power-capacity"],
+  "amazon": [
+    {
+      "label": "電源タップ 1500W 対応 を探す",
+      "q": "電源タップ 1500W 雷ガード"
+    },
+    {
+      "label": "延長コード 15A 3m を探す",
+      "q": "延長コード 15A 3m"
+    },
+    {
+      "label": "ワットチェッカー（消費電力計）を探す",
+      "q": "ワットチェッカー 消費電力計"
+    }
+  ],
+  "related": [
+    "denkidai",
+    "teiden-sonae",
+    "portable-power-capacity"
+  ],
+  "booth": "denkiYear",
+  "boothText": "家電ごとの消費電力と使う時間から年間の電気代をまとめ、買い替え前後の比較までできる Excel シートです。",
   "faq": [
     {
       "q": "電源タップは「合計1500Wまで」ならつないで大丈夫ですか？",
