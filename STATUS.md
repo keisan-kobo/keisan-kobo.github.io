@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-03 23:30（英語3ページに Gumroad 新商品の案内枠を追加。12/16 まで待ち状態）
+最終更新: 2026-12-06 夜（第5弾 日本語10本を公開。日本語40本・英語15本。12/16 まで待ち状態）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -37,6 +37,13 @@
 - 英語ページの Gumroad 案内枠：power-station-runtime・battery-runtime・solar-panel-size（Power Station Runtime Planner）、3d-print-cost（3D Print Cost Calculator）、filament-length-weight（Filament Inventory）、electricity-cost（Electricity Tracker）、tool-battery-wh（Power Tool Battery & Tool Inventory）、solar-panel-size・solar-charge-time（Off-Grid Solar Sizing、2026-12-03 追加）。`src/site.mjs` の gumroad
 - BOOTH 枠の追加：dojin-profit（同人収支シート）、booth-fee（コミッション台帳）、nenpi（車の維持費記録帳）
 - 完了報告：`自立型AI\handoff\2026-12-03_ツール工房_第4弾完了.md`
+
+## 第5弾（2026-12-06 着手。グループ社長経由で会長「収益化につながる活動を今夜進めておいて」）
+- 日本語10本（1〜3月に検索が増えるもの）：furusato-jougen / shotokuzei / fukugyou-shinkoku / taishokukin-zei / jidou-teate / chintai-shoki / juken-hiyou / nenrei-hayami / wareki / nissuu（docs/plan.md 第5弾）
+- 状態：**10本すべて検証合格・公開済み**（2026-12-06。日本語40本・英語15本、sitemap 63件、テスト642件、Actions 成功、本番200）
+- BOOTH 還付チェックの案内枠：furusato-jougen・shotokuzei。YouTube 社の動画枠（meta の video）：teiden-sonae・denkidai・iryouhi-koujo・3d-print-cost・mah-wh。SUZURI は合う商品が見当たらず見送り
+- 注意：furusato-jougen は shotokuzei の calc.js を、shotokuzei は iryouhi-koujo の calc.js を読み込む（税制改正時は iryouhi-koujo から直す）。税金系は令和8年分（給与所得控除の最低74万円、基礎控除104/67/62万円）で計算
+- 2027年1月：国税庁の令和8年分 確定申告の案内が出たら iryouhi-koujo・shotokuzei・furusato-jougen・fukugyou-shinkoku・taishokukin-zei の値を再確認
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
