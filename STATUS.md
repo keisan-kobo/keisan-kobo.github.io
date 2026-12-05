@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-06 06:30（第8弾：確定申告向け日本語10本を開発中）
+最終更新: 2026-12-06 09:00（第8弾 9本を公開。日本語59本・英語30本。消費税2割特例は見送り）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -59,7 +59,9 @@
 ## 第8弾（2026-12-06 着手。確定申告の時期に検索が増えるもの）
 - 日本語10本（docs/plan.md 第8弾 #51〜60）：gensen-choushu / shouhizei-2wari / kojin-jigyouzei / aoiro-koujo / haigusha-koujo / seimei-hoken-koujo / jishin-hoken-koujo / ideco-setsuzei / kabu-zei / nenkin-zei
 - 公開条件（グループ社長）：数値は公式資料で直接確認できたものだけ、出典と基準日をページに書く。未確認の値が残るツールは見送る
-- 状態：開発担当3人で作成中 → 検証 → 公開。再開時は `src/tools/` の未公開フォルダーと `docs/verify/<slug>.md` の有無で判断
+- 状態：**9本を検証合格・公開**（日本語59本・英語30本、sitemap 97件、テスト971件、Actions 成功、本番200）
+- **見送り：shouhizei-2wari**（2割・3割特例と簡易課税の控除額の端数、地方消費税の算出順序、3割特例の届出の要否が、国税庁の申告書の手引き PDF を読めず未確認）。ファイルは残し published に入れていない。手引き（令和8年分）が出たら再検証して公開
+- 住民税の控除額は、端数処理が公式で確認できない haigusha・seimei・jishin では表示せず所得税のみ
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
