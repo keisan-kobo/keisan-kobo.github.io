@@ -64,6 +64,8 @@ export const gumroad = {
   paycheck: { name: "Paycheck Budget Planner", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/paycheck-budget-planner", free: "https://cloudlabouchi.gumroad.com/l/paycheck-budget-planner-free" },
   printShop: { name: "3D Print Shop Profit Tracker", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/print-shop-profit-tracker", free: "https://cloudlabouchi.gumroad.com/l/print-shop-profit-tracker-free" },
   bowling: { name: "Bowling League Manager", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/bowling-league-manager", free: "https://cloudlabouchi.gumroad.com/l/bowling-league-manager-free" },
+  seTax: { name: "Self-Employed Quarterly Tax & Expense Tracker 2026", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/self-employed-quarterly-tax-tracker", free: "https://cloudlabouchi.gumroad.com/l/self-employed-quarterly-tax-tracker-free" },
+  mileage: { name: "Business Mileage Log 2026", price: "$5", url: "https://cloudlabouchi.gumroad.com/l/business-mileage-log-2026" },
 };
 
 // 公開するツール（検証担当の判定が「合格」になったものだけをここに足す）。

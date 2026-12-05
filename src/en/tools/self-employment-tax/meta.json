@@ -60,6 +60,6 @@
       "note": "quarterly payments for self-employed people"
     }
   ],
-  "gumroad": "freelancer",
-  "gumroadText": "Set aside money for taxes and plan a budget around variable income. The free version covers the basics."
+  "gumroad": "seTax",
+  "gumroadText": "Log income and Schedule C expenses, see quarterly profit, and track estimated tax payments for 2026. It does not calculate tax; use this calculator for the estimate. The free version covers the income and expense logs."
 }

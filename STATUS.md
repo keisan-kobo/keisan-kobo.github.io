@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-06 15:00（第9弾 冬の暖房・家電7本を公開。日本語66本・英語40本）
+最終更新: 2026-12-06 16:00（海外テンプレ社の US 自営業シート2本を英語4ページの Gumroad 枠に反映。BOOTH 副業判定シートを3ページに追加）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -67,7 +67,8 @@
 - 内部リンク：関連ツールの少ないページ・どこからもリンクされていないページを解消（日本語31ページ・英語8ページの related を更新、未公開ページへのリンクを除去）。shouhizei-2wari を公開したら kojin-jigyouzei の related に戻す
 - 案内枠の追加：BOOTH（neko-age→猫シート、torque-convert→工具台帳、mah-wh・solar-charge-time・ups-runtime→電源シート、watt-ampere・power-strip・nas-raid→電気代シート）、Gumroad（torque-converter→Tool Battery、paint-calculator→Home Maintenance、mah-to-wh・ups-runtime→Power Station、watts-amps→Electricity）
 - 英語 第4弾（US tax season 10本、docs/en-plan.md）：**10本すべて検証合格・公開**（英語40本、sitemap 107件、テスト1,071件、Actions 成功、本番200）。Gumroad：freelancer（予定納税・在宅オフィス・走行距離）、landlord（減価償却）、paycheck（標準控除・税率・児童控除・HSA・401k）。初めて Paycheck Budget Planner に導線
-- 海外テンプレ社への依頼メモ（US 自営業の予定納税・経費シート＋走行記録）を handoff に提出（2026-12-06）。出品されたら quarterly-estimated-tax・self-employment-tax・home-office-deduction・mileage-deduction の Gumroad 枠を差し替える
+- 海外テンプレ社への依頼メモ（US 自営業の予定納税・経費シート＋走行記録）を handoff に提出（2026-12-06）→ 同日出品。quarterly-estimated-tax・self-employment-tax・home-office-deduction を seTax（無料版あり）、mileage-deduction を mileage に差し替え済み
+- BOOTH 自立型AI 第6弾「副業 確定申告・住民税申告 判定シート」：fukugyou-shinkoku（メイン）、furusato-jougen・iryouhi-koujo（2つ目の枠 booth2）に追加済み
 - 第9弾（docs/plan.md #61〜67、冬の暖房・家電の買い替え 7本）：**7本すべて検証合格・公開**（日本語66本、sitemap 114件、テスト1,128件）。灯油何日・暖房費比較・家電買い替え・LED・エアコン畳数・加湿器畳数・お風呂の水道ガス代。BOOTH denkiYear は暖房費比較・家電買い替え。denkidai から関連リンク
 - 第9弾の価格の年度更新：灯油価格（資源エネルギー庁 週次）、東京ガス単価（毎月の原料費調整）、東京都水道料金は初期値の基準日つき。冬のうちに1回見直す
 - 年度更新が必要（英語）：2027年分の IRS inflation adjustment（例年10〜11月）、mileage rate（年途中改定あり）、HSA（例年5月）。2026年版フォームの draft（Schedule 8812・1-A）は確定版が出たら再確認
