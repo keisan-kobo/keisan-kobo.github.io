@@ -1,0 +1,62 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 電球と使い方</legend>
+<div class="row2">
+<div class="field"><label for="old-w">今の電球（1個）</label><div class="unit"><input type="number" id="old-w" inputmode="decimal" min="0" step="any" value="54"><span>W</span></div><span class="hint">白熱電球 60形は 54W（日立の仕様ページの注記）。電球形蛍光灯などは本体のラベルの値に</span></div>
+<div class="field"><label for="led-w">LED 電球（1個）</label><div class="unit"><input type="number" id="led-w" inputmode="decimal" min="0" step="any" value="7.8"><span>W</span></div><span class="hint">初期値はパナソニック LDA8LGZ60ESW（60形相当・製品の一例）</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="count">個数</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="5"><span>個</span></div></div>
+<div class="field"><label for="hours">1日の点灯時間</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="any" value="5"><span>時間</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 価格と単価</legend>
+<div class="row2">
+<div class="field"><label for="price">LED 電球の価格（1個）</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" step="any" value="500"><span>円</span></div><span class="hint">初期値は入力例です。実際の価格に書き換えてください。空欄だと月数は出ません</span></div>
+<div class="field"><label for="tariff">電気料金の単価</label><div class="unit"><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">31円は全国家庭電気製品公正取引協議会の目安単価（税込）</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. 寿命（任意）</legend>
+<div class="row2">
+<div class="field"><label for="led-life">LED の定格寿命</label><div class="unit"><input type="number" id="led-life" inputmode="decimal" min="0" step="any" value="40000"><span>時間</span></div><span class="hint">初期値はパナソニック LDA8LGZ60ESW の一例（全光束が初期の70%になる時間）</span></div>
+<div class="field"><label for="old-life">今の電球の定格寿命</label><div class="unit"><input type="number" id="old-life" inputmode="decimal" min="0" step="any" value=""><span>時間</span></div><span class="hint">今の電球の箱・ラベル・メーカー資料の値を入れると、何年分かが出ます</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">年間の電気代の差の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit">円 / 年</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>明るさの目安（「○形相当」の全光束）</h2>
+<p class="small">日本照明工業会の資料にある、E26 口金・一般電球形の LED ランプの「○形相当」と表示するために必要な全光束（lm、表の値以上）です。LED を選ぶときは W 数ではなく、この明るさを目安にします。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>相当の形</th><th class="num">全光束（lm 以上）</th></tr></thead>
+<tbody id="lumen-rows"></tbody>
+</table></div>
+<p class="small">E17 口金やボール電球形などは別の値です。製品ごとの実際の明るさは、パッケージや仕様ページで確認してください。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>年間の差額</strong>：今の電球の電気代から LED の電気代を引いた額（1年を365日で計算）。</li>
+<li><strong>元が取れる月数</strong>：LED の購入費（価格×個数）を、1か月あたりの電気代の差額で割った月数。電気代の差だけで購入費を回収する計算で、今の電球を買い替える費用（交換のたびの購入費）は含めていません。</li>
+<li><strong>寿命</strong>：定格寿命は目安です。LED の定格寿命は「全光束が初期の70%になる時間」で、今の電球の寿命とは定義が異なる場合があるため、倍率では比べていません。点灯時間が1日5時間なら 40,000時間は約22年ですが、実際は設計値で保証値ではありません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">年間の電力量（kWh）＝ W ÷ 1,000 × 個数 × 1日の点灯時間（h）× 365<br>年間の電気代 ＝ 電力量 × 単価（円/kWh）<br>年間の差額 ＝ 今の電気代 − LED の電気代<br>元が取れる月数 ＝ LED の購入費 ÷（年間の差額 ÷ 12）</div>
+<p>例：54W を 7.8W に、5個・1日5時間・31円/kWh。今は 0.054 × 5 × 5 × 365 ＝ 492.75kWh で 15,275円、LED は 0.0078 × 5 × 5 × 365 ＝ 71.175kWh で 2,206円。差は年 13,069円（約）です。500円×5個なら約2.3か月で元が取れる計算です（価格は入力例）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>初期値の LED（7.8W・40,000時間）は<strong>製品の一例</strong>です。ほかの製品では W 数・明るさ・寿命が異なります。</li>
+<li>定格寿命は「全光束が初期の70%になる時間」などの設計値です。使う環境（温度・器具）で変わり、保証値ではありません。</li>
+<li>調光器対応や密閉形器具など、器具との組み合わせで使えない LED もあります。購入前に器具の表示と LED の対応を確認してください。</li>
+<li>電気料金の単価は契約プランで変わります。結果は<strong>目安</strong>で、点灯時間が不規則な場合は幅があります。</li>
+</ul>
+</div>

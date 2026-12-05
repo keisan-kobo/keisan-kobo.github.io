@@ -1,0 +1,50 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 買い替える家電</legend>
+<div class="field"><label for="kind">家電の種類（表示用）</label>
+<select id="kind"><option>冷蔵庫</option><option>エアコン</option><option>テレビ</option><option>洗濯乾燥機</option><option>その他</option></select>
+<span class="hint">結果の見出しに出るだけで、計算には使いません</span></div>
+<div class="row2">
+<div class="field"><label for="old-kwh">今の家電の年間消費電力量</label><div class="unit"><input type="number" id="old-kwh" inputmode="decimal" min="0" step="any" value="450"><span>kWh/年</span></div><span class="hint">銘板・説明書・メーカーの旧製品ページ。初期値は計算例です</span></div>
+<div class="field"><label for="new-kwh">新しい家電の年間消費電力量</label><div class="unit"><input type="number" id="new-kwh" inputmode="decimal" min="0" step="any" value="300"><span>kWh/年</span></div><span class="hint">カタログ・製品ページの値。初期値は計算例です</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="price">新しい家電の価格</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" step="any" value="100000"><span>円</span></div><span class="hint">設置費や古い家電の処分費を入れるならここに足します</span></div>
+<div class="field"><label for="tariff">電気料金の単価</label><div class="unit"><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">31円は全国家庭電気製品公正取引協議会の目安単価（税込）</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">元が取れる年数の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit">年</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>今の家電の年間消費電力量がわからないとき</h2>
+<ul>
+<li>本体の<strong>銘板（定格ラベル）</strong>や<strong>取扱説明書</strong>を見る。</li>
+<li>メーカーサイトで<strong>型番から旧製品ページ</strong>を探す。</li>
+<li><strong>ワットチェッカー</strong>で測る。冷蔵庫は季節や開閉で変わるので、短い測定は目安です。</li>
+</ul>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>年間の電気代の差</strong>：今の電気代から新しい電気代を引いた額。マイナスなら、新しい家電のほうが電気代が高い計算です。</li>
+<li><strong>元が取れる年数</strong>：新しい家電の価格を、年間の差で割った年数。電気代の差だけで見ており、故障のリスクや使い心地は含みません。</li>
+<li><strong>10年の差額</strong>：電気代の差の10年分から購入費を引いた額。プラスなら10年で購入費を上回ります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">年間の電気代 ＝ 年間消費電力量（kWh/年）× 単価（円/kWh）<br>年間の差 ＝（今の年間消費電力量 − 新しい年間消費電力量）× 単価<br>元が取れる年数 ＝ 新しい家電の価格 ÷ 年間の差<br>10年の差額 ＝ 年間の差 × 10 − 新しい家電の価格</div>
+<p>例：450kWh/年 → 300kWh/年、価格 100,000円、31円/kWh なら、年間の差は 150 × 31 ＝ 4,650円。元が取れる年数は 100,000 ÷ 4,650 ＝ 約21.5年、10年の差額は 46,500 − 100,000 ＝ −53,500円です（数値は計算例）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>冷蔵庫は、年間消費電力量の測定方法が変わっています。</strong>JIS C 9801-1〜3 が2015年6月に改正され、日本電機工業会は、新しい測定方法では年間消費電力量の表示値が大きくなる傾向があると説明しています。古い製品のカタログ値と新しい製品の値は、単純には比べられない場合があります。測定方法の新旧はメーカーの資料で確かめてください。</li>
+<li>カタログの年間消費電力量は決まった試験条件での値です。実際の使い方、設置場所、家族の人数で変わるので、結果は<strong>目安</strong>です。</li>
+<li>電気料金の単価は契約プランで変わります。今後の値上がり・値下がりや、古い家電の劣化による消費電力の増加は計算に入れていません。</li>
+<li>買い替えの判断は、電気代のほかに、故障の可能性・容量・サイズ・処分費なども関わります。</li>
+</ul>
+</div>

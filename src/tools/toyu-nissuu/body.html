@@ -1,0 +1,55 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 灯油の量とストーブ</legend>
+<div class="row2">
+<div class="field"><label for="tank">灯油の量（タンク・ポリタンクの容量）</label><div class="unit"><input type="number" id="tank" inputmode="decimal" min="0" step="any" value="18"><span>L</span></div><span class="hint">18L のポリタンク1缶なら 18。ストーブのタンクだけなら、その容量</span></div>
+<div class="field"><label for="lph">燃料消費量（1台あたり）</label><div class="unit"><input type="number" id="lph" inputmode="decimal" min="0" step="any" value="0.36"><span>L/h</span></div><span class="hint">カタログ・取扱説明書の「燃料消費量」。初期値はダイニチ FW-3717LE（生産終了品）の最大（例）。下の表から入れられます</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="hours">1日の使用時間</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="any" value="8"><span>時間</span></div><span class="hint">点けている時間の合計（例）</span></div>
+<div class="field"><label for="units">台数</label><div class="unit"><input type="number" id="units" inputmode="numeric" min="1" step="1" value="1"><span>台</span></div><span class="hint">同じ灯油を使う台数。同じ消費量とみなします</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 1か月と灯油代</legend>
+<div class="row2">
+<div class="field"><label for="mdays">1か月に使う日数</label><div class="unit"><input type="number" id="mdays" inputmode="numeric" min="1" max="31" step="1" value="30"><span>日</span></div></div>
+<div class="field"><label for="price">灯油の価格</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" step="any" value="144.3"><span>円/L</span></div><span class="hint">初期値は資源エネルギー庁「石油製品価格調査」の全国平均（店頭、2026年11月30日調査）。価格は変わるので、買った値段に書き換えてください。空欄にすると金額は出しません</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">この灯油がもつ目安</p>
+<p class="big"><span id="r-days">—</span> <small>日</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>燃料消費量の例（メーカー公式の仕様）</h2>
+<p class="small">各社の公式仕様ページにある値です（確認日 2026-12-06）。<strong>製品の一例</strong>で、ほかの機種は値が違います。ダイニチの3機種は、公式ページに生産終了と表示されている製品です（値は公式仕様のまま）。「最大」は強運転、「最小」は弱運転の値で、ボタンを押すと上の燃料消費量に入ります。実際の使い方は強弱の間なので、1日の平均はその中間になります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>機種（例）</th><th class="num">タンク</th><th class="num">暖房出力</th><th class="num">燃料消費量（最大〜最小）</th></tr></thead>
+<tbody id="heater-rows"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>もつ日数</strong>：灯油の量を、1日に使う量で割った日数です。ストーブを強で使い続けるとき（最大の値）が最短、弱のとき（最小の値）が最長です。</li>
+<li><strong>18L 缶の本数</strong>：1か月に必要な量を 18L で割り、切り上げた本数です。半端は買い足しになります。</li>
+<li>1台のストーブの<strong>タンク</strong>は、ストーブ本体に入る量です。ポリタンクの 18L とは別なので、「灯油の量」にはどちらを入れるかで使い分けてください。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">もつ時間（h）＝ 灯油の量（L）÷（燃料消費量（L/h）× 台数）<br>もつ日数 ＝ もつ時間 ÷ 1日の使用時間<br>1日の使用量（L）＝ 燃料消費量 × 台数 × 1日の使用時間<br>1か月の使用量（L）＝ 1日の使用量 × 使う日数　／　灯油代 ＝ 使用量 × 価格（円/L）</div>
+<p>例：18L、0.36L/h、1台、1日8時間なら、もつ時間は 18 ÷ 0.36 ＝ 50時間、日数は 50 ÷ 8 ＝ 6.25日です。1日の使用量は 0.36 × 8 ＝ 2.88L、30日で 86.4L（18L 缶で 4.8本、切り上げて5本）になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>燃料消費量は機種と火力で大きく変わります。必ずお手元のカタログ・取扱説明書の値を入れてください。表は一例です。</li>
+<li>自動で火力が変わる機種では、1日の平均は最大と最小の間になります。結果は<strong>目安</strong>です。</li>
+<li>開放式の石油ファンヒーターは、メーカーの取扱説明で1時間に1〜2回（1〜2分）の換気が求められています（酸素不足による不完全燃焼・一酸化炭素中毒のおそれ）。</li>
+<li>灯油の価格は店・地域・時期で変わります。初期値は全国平均の一例です。配達・店頭・缶売りで単価が違うこともあります。</li>
+<li>灯油は、ポリタンクの保管量や給油の安全に注意が必要です。給油は必ず消火してから、取扱説明書に従ってください。</li>
+</ul>
+</div>

@@ -1,0 +1,81 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>知りたいこと</label>
+<div class="choices" role="radiogroup" aria-label="知りたいこと">
+<label><input type="radio" name="mode" value="room" checked> 部屋の広さから</label>
+<label><input type="radio" name="mode" value="kw"> 能力（kW）から</label>
+<label><input type="radio" name="mode" value="catalog"> カタログの畳数表記から</label>
+</div></div>
+
+<div id="mode-room">
+<fieldset>
+<legend>1. 部屋の広さと構造</legend>
+<div class="row2">
+<div class="field"><label for="size">広さ</label><input type="number" id="size" inputmode="decimal" min="0.1" step="any" value="8"></div>
+<div class="field"><label for="unit">単位</label><select id="unit"><option value="tatami">畳</option><option value="m2">m²（平方メートル）</option></select></div>
+</div>
+<div class="field"><label for="structure">建物の構造</label><select id="structure"><option value="wood">木造</option><option value="rc">鉄筋（マンションなど）</option></select></div>
+</fieldset>
+<fieldset>
+<legend>2. 部屋の条件（当てはまるものにチェック）</legend>
+<div class="choices" id="conds"></div>
+<span class="hint">メーカーの説明にある「1ランク上を検討する部屋」です。</span>
+</fieldset>
+</div>
+
+<div id="mode-kw" style="display:none">
+<fieldset>
+<legend>1. エアコンの冷房能力</legend>
+<div class="field"><label for="kw">冷房能力</label><div class="unit"><input type="number" id="kw" inputmode="decimal" min="0" step="any" value="2.8"><span>kW</span></div><span class="hint">カタログの「能力（kW）」の冷房の値（定格）</span></div>
+</fieldset>
+</div>
+
+<div id="mode-catalog" style="display:none">
+<fieldset>
+<legend>1. カタログの「〜畳」表記</legend>
+<div class="row2">
+<div class="field"><label for="small">小さい方の畳数</label><div class="unit"><input type="number" id="small" inputmode="decimal" min="0.1" step="any" value="6"><span>畳</span></div></div>
+<div class="field"><label for="large">大きい方の畳数</label><div class="unit"><input type="number" id="large" inputmode="decimal" min="0.1" step="any" value="9"><span>畳</span></div><span class="hint">「8畳用」のように1つだけなら空欄</span></div>
+</div>
+<div class="field"><label for="cstructure">建物の構造</label><select id="cstructure"><option value="wood">木造</option><option value="rc">鉄筋（マンションなど）</option></select></div>
+</fieldset>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">エアコン能力の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit"></small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>能力（kW）と畳数の目安の表</h2>
+<p class="small">Panasonic の選び方ガイドにある「冷房時おもに畳数の目安」と能力の対応です（2026-12-06 確認）。能力は、メーカーが分けているランクの値です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>おもな畳数の目安</th><th class="num">冷房能力（kW）</th></tr></thead>
+<tbody id="table-rows"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>カタログの「6〜9畳」は部屋の広さそのものではありません。</strong>メーカー（Panasonic）の説明では、「6〜9畳（10〜15m²）」なら、小さい方の 6畳は木造平屋・南向き（和室）、大きい方の 9畳は鉄筋マンション・南向き・中間階（洋室）で使える広さの目安です。この説明からは、木造なら小さい方の数字、鉄筋なら大きい方の数字を部屋の畳数と比べる、と読めます（目安）。</li>
+<li><strong>暖房は冷房より畳数が小さくなります。</strong>同じメーカーの説明で、暖房の方が適用畳数は小さくなるので注意するとされています。カタログの例では、冷房 4.0kW が「11〜17畳」、暖房 5.0kW が「11〜14畳」でした。寒い地域や暖房が中心なら、暖房の畳数表記で見てください。</li>
+<li><strong>「最小の目安」はこのツールの簡易的な当てはめです。</strong>メーカーの表の「おもな畳数」が部屋の畳数以上になる最小の行を出しているだけで、木造・鉄筋の違いは反映していません。構造ごとの目安は、下の「カタログの畳数表記を読む」で確かめてください。</li>
+<li><strong>「最小」と「余裕を見る」：</strong>メーカーは、ぎりぎりの能力より、畳数の目安から1つか2つ上の能力を選ぶと、余裕のある運転ができ、快適さや省エネにつながることもあると説明しています。結果には、その1〜2つ上も出しています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">部屋の畳数 ＝ m² ÷ 1.62（m² で入れたとき）<br>最小の目安 ＝ 表で「おもな畳数」が部屋の畳数以上になる最小の行（このツールの簡易的な当てはめ。構造は考慮しません）<br>余裕を見る ＝ 最小の行から 1〜2 つ上の行<br>条件つき ＝ 最小の行から、条件ごとのランク数（高天井 1、西向き窓・ハイサッシ・最上階 1〜2）上の行</div>
+<p>例：鉄筋の 8畳の部屋 → 表で 8畳以上の最小は「8畳 ＝ 2.5kW」。余裕を見るなら 10畳（2.8kW）〜12畳（3.6kW）です。西向きの窓があれば、メーカーの目安は 1〜2ランクアップなので、10畳（2.8kW）〜12畳（3.6kW）まで見ます。</p>
+<p>1畳の面積は、不動産広告の基準の 1.62m² で換算しています（<a href="/tools/tatami-m2/">畳・m²・坪の換算</a>）。</p>
+<p>電気代は、カタログの「期間消費電力量（kWh）」から <a href="/tools/denkidai/">家電の電気代計算</a> で目安を出せます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>表は <strong>Panasonic の資料の目安</strong>です。買うときは、候補機種のカタログの「畳数のめやす」と能力を確認してください。</li>
+<li>メーカーのカタログは 6畳＝10m²、9畳＝15m² のように書かれており、1畳が約 1.67m² の計算です。このツールで m² から換算すると、畳数がやや多めに出て、ランクが1つ上になることがあります。</li>
+<li>木造は、同じ能力でもカタログの小さい方の数字（木造の目安）で見るため、鉄筋のときより大きい能力が必要になりがちです。このツールの表は、木造・鉄筋で別の kW を出すものではありません。カタログの畳数表記で確かめてください。</li>
+<li>条件が重なったときの合算の目安は、メーカーの表にありません。このツールは、当てはまる条件のうち大きい方を使っています。実際は販売店やメーカーに相談してください。</li>
+<li>メーカーの条件ランクは「12畳の部屋」を例にした目安です。ほかの広さでは、同じ「1ランク」を表の次の行として当てはめています。</li>
+<li>暖房の能力（kW）と畳数の対応は、確認できた公式の表がないため出していません。</li>
+</ul>
+</div>

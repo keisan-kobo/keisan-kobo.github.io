@@ -1,0 +1,83 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 必要な暖房能力</legend>
+<div class="field"><label for="kw">必要な暖房能力</label><div class="unit"><input type="number" id="kw" inputmode="decimal" min="0" step="any" value="2"><span>kW</span></div><span class="hint">部屋を暖めるのに必要な熱の出力（例）。ストーブ・ヒーターのカタログの「暖房出力」が目安になります。1時間あたりの費用の計算に使います</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 電気（エアコン・電気ヒーター）</legend>
+<div class="row2">
+<div class="field"><label for="elec">電気単価</label><div class="unit"><input type="number" id="elec" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">31円は全国家庭電気製品公正取引協議会の目安単価（税込）。検針票の単価に変えると正確です</span></div>
+<div class="field"><label for="cop">エアコンの暖房 COP</label><div class="unit"><input type="number" id="cop" inputmode="decimal" min="0" step="any" value="3"><span></span></div><span class="hint">初期値 3 は<strong>目安（仮定）</strong>。カタログの暖房能力 ÷ 消費電力、または APF の値に変えてください。外が寒いほど下がります</span></div>
+</div>
+<div class="field"><label for="heff">電気ヒーターの効率</label><div class="unit"><input type="number" id="heff" inputmode="decimal" min="0" max="100" step="any" value="100"><span>%</span></div><span class="hint">電気ヒーターは消費した電力がほぼ全部熱になるため、100% を初期値にしています（<strong>目安</strong>）</span></div>
+</fieldset>
+
+<fieldset>
+<legend>3. 灯油</legend>
+<div class="row2">
+<div class="field"><label for="kp">灯油の価格</label><div class="unit"><input type="number" id="kp" inputmode="decimal" min="0" step="any" value="144.3"><span>円/L</span></div><span class="hint">資源エネルギー庁「石油製品価格調査」の全国平均（店頭、2026年11月30日調査）。価格は変わるので書き換えてください</span></div>
+<div class="field"><label for="kh">灯油の発熱量</label><div class="unit"><input type="number" id="kh" inputmode="decimal" min="0" step="any" value="36.6"><span>MJ/L</span></div><span class="hint">資源エネルギー庁の標準発熱量（2023年度改訂）の値</span></div>
+</div>
+<div class="field"><label for="ke">灯油ヒーターの効率</label><div class="unit"><input type="number" id="ke" inputmode="decimal" min="0" max="100" step="any" value="100"><span>%</span></div><span class="hint">開放式（室内で燃やす）は熱が室内に出るとして 100% を初期値にした<strong>目安（仮定）</strong>です。煙突・排気で外に出す機種は下げてください</span></div>
+</fieldset>
+
+<fieldset>
+<legend>4. 都市ガス</legend>
+<div class="row2">
+<div class="field"><label for="gp">都市ガスの単価</label><div class="unit"><input type="number" id="gp" inputmode="decimal" min="0" step="any" value="184.03"><span>円/m³</span></div><span class="hint">東京ガス（東京地区等）2027年1月検針分、料金表B（21〜80m³）の調整単位料金（税込、国の値引き後）。基本料金は含みません。契約の単価に書き換えてください</span></div>
+<div class="field"><label for="gh">都市ガスの熱量</label><div class="unit"><input type="number" id="gh" inputmode="decimal" min="0" step="any" value="45"><span>MJ/m³</span></div><span class="hint">東京ガスが料金表で示している 45MJ/m³。ガス会社で違うので、検針票で確認してください</span></div>
+</div>
+<div class="field"><label for="ge">ガスヒーターの効率</label><div class="unit"><input type="number" id="ge" inputmode="decimal" min="0" max="100" step="any" value="100"><span>%</span></div><span class="hint">開放式のガスファンヒーターは熱が室内に出るとして 100% を初期値にした<strong>目安（仮定）</strong>です</span></div>
+</fieldset>
+
+<fieldset>
+<legend>5. LPガス（プロパン）</legend>
+<div class="row2">
+<div class="field"><label for="lp">LPガスの単価</label><div class="unit"><input type="number" id="lp" inputmode="decimal" min="0" step="any" value=""><span>円/m³</span></div><span class="hint">販売店ごとに違うため初期値は空欄です。検針票の従量単価（基本料金を除く）を入れてください</span></div>
+<div class="field"><label for="lk">1m³あたりの重さ</label><div class="unit"><input type="number" id="lk" inputmode="decimal" min="0" step="any" value="1.99"><span>kg/m³</span></div><span class="hint">日本LPガス協会の換算係数（プロパン 1m³＝1.99kg）。<strong>目安</strong>です</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="lh">LPガスの発熱量</label><div class="unit"><input type="number" id="lh" inputmode="decimal" min="0" step="any" value="51.24"><span>MJ/kg</span></div><span class="hint">日本LPガス協会のプロパンの単位発熱量（上の 1.99kg/m³ と同じ資料・同じプロパン基準）</span></div>
+<div class="field"><label for="le">LPガスヒーターの効率</label><div class="unit"><input type="number" id="le" inputmode="decimal" min="0" max="100" step="any" value="100"><span>%</span></div><span class="hint">100% は開放式の<strong>目安（仮定）</strong></span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">いちばん安い熱源（入力した条件での目安）</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-note"></div>
+</div>
+
+<h2>熱量あたりの費用の比較</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>熱源</th><th class="num">1kWh（3.6MJ）の熱</th><th class="num">1時間（必要な暖房能力で）</th><th class="num">いちばん安い熱源との比</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="small">「必要な暖房能力」の熱を1時間出し続けたときの費用です。実際の運転は、設定温度に達すると火力や能力が下がるので、これより少なくなるのがふつうです。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>1kWh の熱あたり</strong>：どの熱源も同じ熱量（1kWh＝3.6MJ）を出すのにいくらかかるかです。単価と発熱量、効率の違いがそのまま出ます。</li>
+<li><strong>1時間あたり</strong>：「必要な暖房能力（kW）」を掛けた金額です。例えば 2kW なら、上の値の2倍です。</li>
+<li>エアコンは、電気1kWh で 1kWh より多い熱を運ぶ（COP が 1 より大きい）ため、同じ電気単価でも電気ヒーターよりかなり安くなります。ただし COP は外気温などで大きく変わります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1kWh ＝ 3.6MJ<br>電気ヒーター：費用（円/kWh分の熱）＝ 電気単価 ÷（効率）<br>エアコン：費用 ＝ 電気単価 ÷ COP<br>灯油：費用 ＝ 価格（円/L）÷（発熱量（MJ/L）× 効率 ÷ 3.6）<br>都市ガス：費用 ＝ 単価（円/m³）÷（熱量（MJ/m³）× 効率 ÷ 3.6）<br>LPガス：費用 ＝ 単価（円/m³）÷（kg/m³ × MJ/kg × 効率 ÷ 3.6）<br>1時間の費用 ＝ 1kWh の熱あたりの費用 × 必要な暖房能力（kW）</div>
+<p>例：灯油 144.3円/L、36.6MJ/L、効率100%なら、1L で 36.6 ÷ 3.6 ＝ 10.17kWh の熱が得られ、1kWh あたり 144.3 ÷ 10.17 ＝ 約 14.2円です。電気ヒーター（31円/kWh、効率100%）は 31円、エアコン（COP 3）は 31 ÷ 3 ＝ 約 10.3円になります。</p>
+
+<h3>発熱量の公式な値（参考）</h3>
+<p>資源エネルギー庁の「エネルギー源別標準発熱量・炭素排出係数（2023年度改訂）」では、灯油 36.60MJ/L、都市ガス 39.75MJ/m³ です（いずれも総発熱量。気体・液体は 25℃・1bar の基準）。都市ガスは、ガス会社が料金の表示に使う熱量（東京ガスは 45MJ/m³）と数値が異なります。基準が異なる可能性があります。このツールは請求書の単価（円/m³）と合わせるため、ガス会社の値を入力にしています。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>効率・COP の初期値は<strong>目安（仮定）</strong>で、機種や使い方で変わります。お手元の機器の仕様に合わせて書き換えてください。</li>
+<li>灯油・ガスの価格は変動します。初期値は公式統計や公式料金表の一例（基準日はページ内に記載）で、お住まいの地域・契約とは違うことがあります。ガスは基本料金を含めず、使った分の単価（従量）だけで比べています。</li>
+<li>開放式の石油・ガスファンヒーターは、メーカーの取扱説明で1時間に1〜2回（1〜2分）の換気が求められています（酸素不足による不完全燃焼・一酸化炭素中毒のおそれ）。熱の一部は換気で逃げるため、「効率 100%」は室温上昇の効率ではありません。</li>
+<li>燃料の暖房機は、電気（ファン・点火）も使いますが、このツールでは含めていません。</li>
+<li>この比較は費用の目安で、暖房の効き方、部屋の広さや断熱は反映していません。灯油・ガスの機器は換気と安全に注意して使ってください。</li>
+</ul>
+</div>

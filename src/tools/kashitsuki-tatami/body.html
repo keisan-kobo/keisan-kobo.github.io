@@ -1,0 +1,70 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>知りたいこと</label>
+<div class="choices" role="radiogroup" aria-label="知りたいこと">
+<label><input type="radio" name="mode" value="ml" checked> 加湿能力から、使える畳数</label>
+<label><input type="radio" name="mode" value="room"> 部屋の広さから、必要な加湿能力</label>
+</div></div>
+
+<div id="mode-ml">
+<fieldset>
+<legend>1. 加湿器の定格加湿能力</legend>
+<div class="field"><label for="ml">定格加湿能力</label><div class="unit"><input type="number" id="ml" inputmode="decimal" min="0" step="any" value="500"><span>mL/h</span></div><span class="hint">本体や取扱説明書の「定格加湿能力」。表にある範囲は 200〜1500</span></div>
+</fieldset>
+</div>
+
+<div id="mode-room" style="display:none">
+<fieldset>
+<legend>1. 部屋の広さ</legend>
+<div class="row2">
+<div class="field"><label for="size">広さ</label><input type="number" id="size" inputmode="decimal" min="0.1" step="any" value="8"></div>
+<div class="field"><label for="unit">単位</label><select id="unit"><option value="tatami">畳</option><option value="m2">m²（平方メートル）</option></select></div>
+</div>
+</fieldset>
+</div>
+
+<div class="field"><label for="type">建物</label><select id="type"><option value="wood">木造住宅の和室</option><option value="prefab">プレハブ住宅の洋室</option></select><span class="hint">加湿器のカタログは、この2つの畳数を「〜8.5畳（和室）〜14畳（洋室）」のように並べて書きます</span></div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">適用床面積の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit"></small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>加湿能力と適用床面積の表</h2>
+<p class="small">日本電機工業会（JEMA）の「加湿器とは？」にある表です（2026-12-06 確認）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th class="num">定格加湿能力<br>（mL/h）</th><th class="num">木造・和室<br>m²</th><th class="num">木造・和室<br>畳</th><th class="num">プレハブ・洋室<br>m²</th><th class="num">プレハブ・洋室<br>畳</th></tr></thead>
+<tbody id="table-rows"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>適用畳数は、建物で2通りあります。</strong>同じ加湿器でも、プレハブ洋室の方が広い畳数、木造和室の方が狭い畳数になります（メーカーの説明でも、洋室を最大、和室を最小の適用面積としています）。カタログに「〜8.5畳（和室）〜14畳（洋室）」と並べて書かれているのはこのためです。自宅の建物に近い方を見ます。</li>
+<li><strong>定格加湿能力（mL/h）</strong>は、室温20℃・湿度30%のときに、1時間に放出できる水分量です（JEM 1426 の条件）。機種によっては、湿度が高くなると加湿量が減ります。</li>
+<li>能力が表の行の間にあるときは、下の行（小さい方）の畳数を出しています。上の行は参考です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">定格加湿能力（mL/h）→ 表で同じ行を探す → 適用床面積（木造和室／プレハブ洋室）<br>部屋の広さ → 表で適用床面積が部屋以上になる最小の行 → 必要な定格加湿能力</div>
+<p>例：加湿能力 500mL/h の加湿器は、表で木造和室 8.5畳（14m²）、プレハブ洋室 14畳（23m²）です。10畳の木造和室に使いたいなら、表で 10畳以上になる最小の行は 600mL/h です。</p>
+<p>この表は、日本電機工業会規格 JEM 1426 にもとづく目安を表にしたものです。式ではなく表の値を使っているため、表にない加湿能力の畳数は計算で補っていません。</p>
+
+<h2>加湿方式の違い</h2>
+<p>JEMA の説明にある、おもな方式は次の4つです（ほかの方式もあります）。</p>
+<ul>
+<li><strong>スチーム式</strong>：ヒーターで水を加熱し、蒸気にして放出します。</li>
+<li><strong>気化式</strong>：濡れたフィルターに風や温風を当てて、水分を蒸発させて放出します（温風を使うものと、風だけを使うものがあります）。</li>
+<li><strong>超音波式</strong>：超音波振動子で水を微細な霧にして放出します。</li>
+<li><strong>ハイブリッド式</strong>：蒸気を、扇風機などの風で冷やしてから放出します。</li>
+</ul>
+<p>方式によって消費電力は大きく違います。電気代は、カタログの消費電力（W）で <a href="/tools/denkidai/">家電の電気代計算</a> から目安を出せます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>適用床面積は<strong>目安</strong>です。JEMA の表も、建物のタイプなどで異なるため、詳しくはカタログを確認するよう案内しています。メーカー（Panasonic）の仕様ページでも、壁や床の材質、部屋の構造、使用する暖房器具によって適用面積が変わるとされています。</li>
+<li>表の範囲は 200〜1500mL/h です。範囲外の値は、このツールでは出しません。</li>
+<li>カタログには、木造和室と、プレハブ洋室の両方の畳数が書かれています。どちらの数字か確かめて、自宅の建物に近い方を見てください。</li>
+</ul>
+</div>

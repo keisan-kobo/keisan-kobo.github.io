@@ -1,0 +1,85 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>お湯のわかし方</label>
+<div class="choices" role="radiogroup" aria-label="お湯のわかし方">
+<label><input type="radio" name="src" value="citygas" checked> 都市ガス</label>
+<label><input type="radio" name="src" value="lpg"> LPガス</label>
+<label><input type="radio" name="src" value="denki"> 電気温水器</label>
+<label><input type="radio" name="src" value="ecocute"> エコキュート</label>
+</div></div>
+
+<fieldset>
+<legend>1. 湯量と温度</legend>
+<div class="row2">
+<div class="field"><label for="vol">湯量（浴槽に張る量）</label><div class="unit"><input type="number" id="vol" inputmode="decimal" min="0" step="any" value="200"><span>L</span></div><span class="hint">初期値 200 は例です。浴槽の取扱説明書の「水位ごとの湯量」を見てください</span></div>
+<div class="field"><label for="wt">水温（給水）</label><div class="unit"><input type="number" id="wt" inputmode="decimal" min="0" max="100" step="any" value="10"><span>℃</span></div><span class="hint">季節で変わります（例）。冬は低め</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="ht">お湯の温度</label><div class="unit"><input type="number" id="ht" inputmode="decimal" min="0" max="100" step="any" value="40"><span>℃</span></div><span class="hint">浴槽に入れたときの湯温（例）</span></div>
+<div class="field" data-src="citygas lpg denki"><label for="eff">給湯器の効率</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="0" max="100" step="any" value="80"><span>%</span></div><span class="hint" id="eff-hint">ガス給湯器の初期値 80% は<strong>目安（仮定）</strong>。高効率型は高くなります。機種の仕様で書き換えてください</span></div>
+<div class="field" data-src="ecocute" style="display:none"><label for="cop">エコキュートの COP</label><div class="unit"><input type="number" id="cop" inputmode="decimal" min="0" step="any" value="3"><span></span></div><span class="hint">初期値 3 は<strong>目安（仮定）</strong>。機種・外気温・沸き上げ温度で変わります。カタログや説明書の値に書き換えてください</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 単価</legend>
+<div data-src="citygas">
+<div class="row2">
+<div class="field"><label for="gp">都市ガスの単価</label><div class="unit"><input type="number" id="gp" inputmode="decimal" min="0" step="any" value="184.03"><span>円/m³</span></div><span class="hint">東京ガス（東京地区等）2027年1月検針分、料金表B（21〜80m³）の調整単位料金（税込、国の値引き後）。基本料金は含みません。契約の単価に書き換えてください</span></div>
+<div class="field"><label for="gh">都市ガスの熱量</label><div class="unit"><input type="number" id="gh" inputmode="decimal" min="0" step="any" value="45"><span>MJ/m³</span></div><span class="hint">東京ガスが料金表で示す 45MJ/m³。ガス会社で違います</span></div>
+</div>
+</div>
+<div data-src="lpg" style="display:none">
+<div class="row2">
+<div class="field"><label for="lp">LPガスの単価</label><div class="unit"><input type="number" id="lp" inputmode="decimal" min="0" step="any" value=""><span>円/m³</span></div><span class="hint">販売店ごとに違うため初期値は空欄です。検針票の従量単価（基本料金を除く）を入れてください</span></div>
+<div class="field"><label for="lk">1m³あたりの重さ</label><div class="unit"><input type="number" id="lk" inputmode="decimal" min="0" step="any" value="1.99"><span>kg/m³</span></div><span class="hint">日本LPガス協会の換算係数（プロパン 1m³＝1.99kg）。<strong>目安</strong></span></div>
+</div>
+<div class="field"><label for="lh">LPガスの発熱量</label><div class="unit"><input type="number" id="lh" inputmode="decimal" min="0" step="any" value="51.24"><span>MJ/kg</span></div><span class="hint">日本LPガス協会のプロパンの単位発熱量（上の 1.99kg/m³ と同じ資料・同じプロパン基準）</span></div>
+</div>
+<div data-src="denki ecocute" style="display:none">
+<div class="field"><label for="ep">電気単価</label><div class="unit"><input type="number" id="ep" inputmode="decimal" min="0" step="any" value="31"><span>円/kWh</span></div><span class="hint">31円は全国家庭電気製品公正取引協議会の目安単価（税込）。夜間の安いプランなら、その単価に変えてください</span></div>
+</div>
+<div class="field"><label for="wp">水道料金（上下水道の合計）</label><div class="unit"><input type="number" id="wp" inputmode="decimal" min="0" step="any" value="333.3"><span>円/m³</span></div><span class="hint">初期値は東京都23区の例（1か月21〜30m³のランクの上水道163円＋下水道140円、税込）。自治体で違うので、書き換えて使ってください。空欄にすると水道代は入れません</span></div>
+<p class="small">東京都23区の例（上水道＋下水道、税込。1か月分のうち、そのランクに当たる1m³あたり）：<button type="button" class="sub" data-wp="261.8">11〜20m³ 261.8円</button> <button type="button" class="sub" data-wp="333.3">21〜30m³ 333.3円</button> <button type="button" class="sub" data-wp="409.2">31〜50m³ 409.2円</button></p>
+</fieldset>
+
+<fieldset>
+<legend>3. 追い焚き・シャワー（足したいときだけ）</legend>
+<div class="row2">
+<div class="field"><label for="rr">追い焚きで上げる温度</label><div class="unit"><input type="number" id="rr" inputmode="decimal" min="0" max="60" step="any" value="0"><span>℃</span></div><span class="hint">浴槽の湯量（上の値）を何℃上げるか。水は増えません。使わないなら 0</span></div>
+<div class="field"><label for="st">シャワーの温度</label><div class="unit"><input type="number" id="st" inputmode="decimal" min="0" max="100" step="any" value="40"><span>℃</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="slpm">シャワーの流量</label><div class="unit"><input type="number" id="slpm" inputmode="decimal" min="0" step="any" value="10"><span>L/分</span></div><span class="hint">初期値 10 は例です。シャワーヘッドの仕様を見てください</span></div>
+<div class="field"><label for="smin">シャワーの時間</label><div class="unit"><input type="number" id="smin" inputmode="decimal" min="0" step="any" value="0"><span>分</span></div><span class="hint">使わないなら 0</span></div>
+</div>
+<div class="field"><label for="times">1か月の回数</label><div class="unit"><input type="number" id="times" inputmode="numeric" min="0" max="31" step="1" value="30"><span>回</span></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">お風呂1回の費用の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円 / 1回</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>ガス代・電気代</strong>：湯量を水温からお湯の温度まで温めるのに必要な熱を、熱源の単価と効率で金額にした値です。</li>
+<li><strong>水道代</strong>：湯量（と、入れた場合はシャワーの水量）に、上下水道の合計単価を掛けた値です。</li>
+<li><strong>1か月</strong>：1回の合計に回数を掛けた値です。基本料金は含みません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">熱量（kJ）＝ 4.186 × 湯量（L）× （お湯の温度 − 水温）　※水の比熱 4.186kJ/(kg·K)、1L＝1kg<br>都市ガス（m³）＝ 熱量（kJ）÷ 1,000 ÷（熱量 MJ/m³ × 効率）　→ ガス代 ＝ m³ × 単価<br>LPガス（m³）＝ 熱量 ÷ 1,000 ÷（kg/m³ × MJ/kg × 効率）<br>電気温水器（kWh）＝ 熱量 ÷ 3,600 ÷ 効率　／　エコキュート（kWh）＝ 熱量 ÷ 3,600 ÷ COP<br>水道代 ＝ 湯量（m³）× 上下水道の単価（円/m³）　／　追い焚き熱量 ＝ 4.186 × 湯量 × 上げる温度</div>
+<p>例：200L を 10℃ から 40℃ に温めると、熱量は 4.186 × 200 × 30 ＝ 25,116kJ（約 6.98kWh）。都市ガス（45MJ/m³、効率 80%）なら 25,116 ÷ 1,000 ÷（45 × 0.8）＝ 約 0.70m³、184.03円/m³ で約 128円です。水道代は 0.2m³ × 333.3円 ＝ 約 67円で、合計は約 195円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>水温・湯量・効率・COP は、季節や家で変わる値です。初期値は例または目安（仮定）なので、お宅の条件に書き換えてください。</li>
+<li>ガス・水道の単価は変動し、地域・契約で違います。初期値は公式資料の一例（基準日はページ内の出典に記載）です。</li>
+<li>浴槽や配管からの放熱、保温、給湯器の立ち上がりのロスは含めていません。追い焚きは、実際には浴槽の保温状態で大きく変わります。</li>
+<li>エコキュートは、貯湯タンクにお湯をためる時間帯や外気温で効率が変わります。COP は目安として入力してください。電気温水器の効率 100% も目安で、タンクの放熱は含みません。</li>
+<li>シャワーは、水温から設定温度まで温める熱の計算で、水栓での混合や湯待ちの水は考えていません。</li>
+</ul>
+</div>

@@ -132,6 +132,14 @@ export const published = [
   "ideco-setsuzei",
   "kabu-zei",
   "nenkin-zei",
+  // 第9弾（2026-12-06、冬の暖房・家電）
+  "toyu-nissuu",
+  "danbou-hikaku",
+  "kaden-kaikae",
+  "led-denkidai",
+  "aircon-tatami",
+  "kashitsuki-tatami",
+  "ofuro-kosuto",
 ];
 
 // ---------- 英語版（/en/） ----------
