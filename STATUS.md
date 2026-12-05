@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-06 09:00（第8弾 9本を公開。日本語59本・英語30本。消費税2割特例は見送り）
+最終更新: 2026-12-06 10:00（内部リンク整理・案内枠追加を公開。英語 US tax season 10本を開発中）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -62,6 +62,11 @@
 - 状態：**9本を検証合格・公開**（日本語59本・英語30本、sitemap 97件、テスト971件、Actions 成功、本番200）
 - **見送り：shouhizei-2wari**（2割・3割特例と簡易課税の控除額の端数、地方消費税の算出順序、3割特例の届出の要否が、国税庁の申告書の手引き PDF を読めず未確認）。ファイルは残し published に入れていない。手引き（令和8年分）が出たら再検証して公開
 - 住民税の控除額は、端数処理が公式で確認できない haigusha・seimei・jishin では表示せず所得税のみ
+
+## 売上につながる作業（2026-12-06 グループ社長の指示）
+- 内部リンク：関連ツールの少ないページ・どこからもリンクされていないページを解消（日本語31ページ・英語8ページの related を更新、未公開ページへのリンクを除去）。shouhizei-2wari を公開したら kojin-jigyouzei の related に戻す
+- 案内枠の追加：BOOTH（neko-age→猫シート、torque-convert→工具台帳、mah-wh・solar-charge-time・ups-runtime→電源シート、watt-ampere・power-strip・nas-raid→電気代シート）、Gumroad（torque-converter→Tool Battery、paint-calculator→Home Maintenance、mah-to-wh・ups-runtime→Power Station、watts-amps→Electricity）
+- 英語 第4弾（US tax season 10本、docs/en-plan.md）：開発担当3人で作成中 → 検証 → 公開。公開条件は日本語第7・8弾と同じ
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
