@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-07 未明（第6弾 英語15本を公開。日本語40本・英語30本。次は第7弾の企画へ）
+最終更新: 2026-12-07（第7弾：日本語10本を開発中。副業の確定申告ページに BOOTH 経費按分シートの枠を追加）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -49,6 +49,11 @@
 - 英語15本（docs/en-plan.md「英語 第3弾」）：ev-charging-cost / ev-charging-time / rv-trip-fuel-cost / rv-tank-days / mulch-calculator / rental-cash-flow / rent-proration / freelance-hourly-rate / self-employment-tax / etsy-fee-calculator / one-rep-max / barbell-plates / home-gym-vs-membership / bowling-handicap / 3d-print-selling-price
 - 海外テンプレ社の Gumroad 商品キーを `src/site.mjs` に追加（ev, landlord, rv, homeGym, homeMaint, freelancer, paycheck, printShop, bowling）。英語カテゴリ vehicle・fitness を追加
 - 状態：**15本すべて検証合格・公開済み**（日本語40本・英語30本、sitemap 78件、テスト777件、Actions 成功、本番200）。15本すべてに Gumroad の案内枠
+
+## 第7弾（2026-12-07 着手）
+- 日本語10本（docs/plan.md 第7弾 #41〜50）：genka-shoukyaku / kaji-anbun / jutaku-loan-koujo / shitsugyou-teate / ikukyu-kyufu / shussan-teate / tedori-nenshu / loan-hensai / jikyu-nenshu / waribiki
+- BOOTH 経費按分シート（booth キー keihi、無料 9308220／製品 9308214）を fukugyou-shinkoku に追加済み。genka-shoukyaku・kaji-anbun にも付ける
+- 状態：開発担当3人で作成中 → 検証 → 公開。再開時は `src/tools/` の未公開フォルダーと `docs/verify/<slug>.md` の有無で進み具合を判断
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
