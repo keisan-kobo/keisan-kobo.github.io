@@ -332,11 +332,13 @@ function buildLang(L, tools) {
       if (!/^https:\/\/(youtu\.be|(www\.)?youtube\.com)\//.test(m.video.url || "")) errors.push(`${tool.slug}: video.url は YouTube の URL にしてください`);
       else extra.push(`<aside class="promo"><p class="promo-label">${isEn ? "Video" : "解説動画（YouTube）"}</p><p><strong>${esc(m.video.title)}</strong></p><p><a class="btn" href="${esc(m.video.url)}" rel="noopener" target="_blank">${isEn ? "Watch on YouTube" : "YouTube で見る"}</a></p></aside>`);
     }
-    if (m.booth && !isEn) {
-      const b = booth[m.booth];
-      if (!b) errors.push(`${tool.slug}: 不明な booth "${m.booth}"`);
+    // BOOTH（日本語のみ）。booth2 / booth2Text で2つ目の案内も置ける
+    for (const [bk, bt] of [[m.booth, m.boothText], [m.booth2, m.booth2Text]]) {
+      if (!bk || isEn) continue;
+      const b = booth[bk];
+      if (!b) errors.push(`${tool.slug}: 不明な booth "${bk}"`);
       else
-        extra.push(`<aside class="promo"><p class="promo-label">Excel 版もあります（自作のシートです）</p><p><strong>${esc(b.name)}</strong></p><p>${esc(m.boothText || "このツールの計算をもとに、比較や記録まで Excel でできるシートを BOOTH で配布しています。まず無料お試し版で使い勝手を確かめられます。")}</p><p><a class="btn" href="${b.free}" rel="noopener" target="_blank">無料お試し版を見る（BOOTH）</a> <a href="${b.paid}" rel="noopener" target="_blank">製品版（${esc(b.price)}）</a></p></aside>`);
+        extra.push(`<aside class="promo"><p class="promo-label">Excel 版もあります（自作のシートです）</p><p><strong>${esc(b.name)}</strong></p><p>${esc(bt || "このツールの計算をもとに、比較や記録まで Excel でできるシートを BOOTH で配布しています。まず無料お試し版で使い勝手を確かめられます。")}</p><p><a class="btn" href="${b.free}" rel="noopener" target="_blank">無料お試し版を見る（BOOTH）</a> <a href="${b.paid}" rel="noopener" target="_blank">製品版（${esc(b.price)}）</a></p></aside>`);
     }
     // Gumroad（英語のみ。BOOTH 枠と同じ位置・見た目）
     if (m.gumroad && isEn) {
