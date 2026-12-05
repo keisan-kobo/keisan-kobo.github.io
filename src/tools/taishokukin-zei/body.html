@@ -1,0 +1,51 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 退職金と勤続年数</legend>
+<div class="field"><label for="payment">退職金（退職手当等）の額</label><div class="unit"><input type="number" id="payment" inputmode="numeric" min="0" step="1" value="20000000"><span>円</span></div><span class="hint">源泉徴収される前の金額（支払金額）。一時金のほか、会社から受け取る退職手当等を合算します</span></div>
+<div class="row2">
+<div class="field"><label for="years">勤続年数（年）</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="0" step="1" value="30"><span>年</span></div></div>
+<div class="field"><label for="months">端数の月数</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月</span></div><span class="hint">1年未満の端数は切り上げて1年として計算します</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 当てはまるものを選ぶ</legend>
+<div class="field"><label>立場</label>
+<div class="choices" role="radiogroup" aria-label="立場">
+<label><input type="radio" name="role" value="employee" checked> 一般の従業員</label>
+<label><input type="radio" name="role" value="officer"> 役員等（会社役員・議員・公務員など）</label>
+</div>
+<span class="hint">役員等のときは、勤続年数に「役員等として勤めた年数」を入れます</span></div>
+<div class="field"><div class="choices"><label><input type="checkbox" id="disability"> 障害者になったことが直接の原因で退職した（控除に100万円を加える）</label></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">所得税・住民税の合計の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>退職所得控除額</strong>：勤続年数で決まる非課税の枠です。退職金がこの額以内なら、税金はかかりません。</li>
+<li><strong>課税退職所得金額</strong>：（退職金 − 控除額）の2分の1（千円未満切り捨て）です。ここに所得税・住民税の税率を掛けます。ほかの所得とは合算せず、退職金だけで分離して課税されます。</li>
+<li><strong>手取りの目安</strong>：退職金から所得税（復興特別所得税を含む）と住民税を引いた額です。</li>
+<li><strong>申告書の有無</strong>：会社に「退職所得の受給に関する申告書」を出していれば、この計算の税額が源泉徴収され、原則として確定申告は不要です。出していないと、退職金の20.42%が源泉徴収され、確定申告で精算します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">退職所得控除額 ＝ 勤続20年以下：40万円 × 勤続年数（最低80万円）／ 20年超：800万円 ＋ 70万円 ×（勤続年数 − 20）<br>　※1年未満の端数は切り上げ。障害者になったことが直接の原因の退職は＋100万円<br>退職所得の金額 ＝（退職金 − 退職所得控除額）× 1/2<br>課税退職所得金額 ＝ 退職所得の金額（千円未満切り捨て）<br>所得税 ＝ 課税退職所得金額 × 税率 − 控除額（速算表）、さらに × 1.021（復興特別所得税）<br>住民税 ＝ 課税退職所得金額 × 市町村民税6% ＋ 道府県民税4%（それぞれ百円未満切り捨て）</div>
+<p>例：退職金 2,000万円、勤続30年。控除額は 800万円＋70万円×10＝1,500万円。（2,000万円 − 1,500万円）× 1/2 ＝ 250万円が課税退職所得金額で、所得税は 250万円×10% − 97,500円 ＝ 152,500円、復興特別所得税を足して 155,702円。住民税は 250万円×10% ＝ 250,000円で、合計は約 405,702円です。</p>
+<p><strong>短期の特例</strong>：勤続5年以下の従業員の退職金は、（退職金 − 控除額）のうち300万円を超える部分に2分の1が使えません（300万円までは2分の1）。役員等として勤めた期間が5年以下の人の役員退職手当等（特定役員退職手当等）は、2分の1が使えず全額が退職所得になります。このツールは、立場と勤続年数から自動で切り替えます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。実際の源泉徴収額は、会社の計算と国税庁の資料で確認してください。税制は改正されることがあり、令和9年（2027年）以後は復興特別所得税の引下げと防衛特別所得税の創設がありますが、国税庁によると合計の税率と源泉徴収の計算方法は変わりません（このツールは合計2.1%で計算）。</li>
+<li>「退職所得の受給に関する申告書」を提出しないと、住民税の特別徴収も含めて扱いが変わります。20.42%の源泉徴収になった場合は、確定申告で精算すると戻ることがあります。</li>
+<li>同じ年に別の退職手当等を受けた場合や、過去に受けた退職手当等と勤続期間が重なる場合は、勤続期間が重なる分の調整が入ります。このツールでは扱いません。</li>
+<li>退職金に年金・企業年金の一時金などが含まれる場合や、確定拠出年金（iDeCo・企業型DC）の一時金は、控除の扱いが別になることがあります。</li>
+<li>住民税の百円未満の切り捨ては総務省の案内に沿った目安で、自治体の通知書の額と差が出ることがあります。このツールは税理士による助言ではありません。</li>
+</ul>
+</div>

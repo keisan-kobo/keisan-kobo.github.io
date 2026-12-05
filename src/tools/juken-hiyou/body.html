@@ -1,0 +1,79 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 大学入学共通テスト（2027年1月実施）</legend>
+<div class="field"><label>受験する教科数</label>
+<div class="choices" role="radiogroup" aria-label="受験教科数">
+<label><input type="radio" name="ky" value="3+" checked> 3教科以上（18,000円）</label>
+<label><input type="radio" name="ky" value="2-"> 2教科以下（12,000円）</label>
+<label><input type="radio" name="ky" value="none"> 受けない</label>
+</div>
+<span class="hint">地理歴史・公民は、受ける科目数にかかわらず1教科と数えます</span></div>
+<div class="field"><div class="choices"><label><input type="checkbox" id="kview" checked> 成績閲覧を希望する（＋300円）</label></div></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 大学ごとの受験料</legend>
+<div class="row2">
+<div class="field"><label for="pc">国公立の受験校数（前期・後期など）</label><div class="unit"><input type="number" id="pc" inputmode="numeric" min="0" step="1" value="2"><span>校</span></div></div>
+<div class="field"><label for="pf">国公立 1校あたり</label><div class="unit"><input type="number" id="pf" inputmode="numeric" min="0" step="1" value="17000"><span>円</span></div><span class="hint">国立大学の標準額は17,000円。公立・実際の額は募集要項で</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="rc">私立の受験回数（学部・方式ごと）</label><div class="unit"><input type="number" id="rc" inputmode="numeric" min="0" step="1" value="3"><span>回</span></div></div>
+<div class="field"><label for="rf">私立 1回あたり</label><div class="unit"><input type="number" id="rf" inputmode="numeric" min="0" step="1" value="35000"><span>円</span></div><span class="hint">入力例です。大学・方式で異なるので募集要項で確認</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. 交通費・宿泊費</legend>
+<div class="row2">
+<div class="field"><label for="tr">受験のための移動（往復）</label><div class="unit"><input type="number" id="tr" inputmode="numeric" min="0" step="1" value="4"><span>回</span></div></div>
+<div class="field"><label for="tc">1回（往復）の交通費</label><div class="unit"><input type="number" id="tc" inputmode="numeric" min="0" step="1" value="8000"><span>円</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="ng">宿泊数（合計）</label><div class="unit"><input type="number" id="ng" inputmode="numeric" min="0" step="1" value="4"><span>泊</span></div></div>
+<div class="field"><label for="nc">1泊の宿泊費</label><div class="unit"><input type="number" id="nc" inputmode="numeric" min="0" step="1" value="9000"><span>円</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>4. 入学金・そのほか</legend>
+<div class="row2">
+<div class="field"><label for="df">入学しない学校に納める入学金</label><div class="unit"><input type="number" id="df" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">合格発表より先に入学手続の期限が来る学校の分（併願・延納の場合）。納めた入学金は戻らないのが一般的です</span></div>
+<div class="field"><label for="ot">その他（写真代・食費・参考書など）</label><div class="unit"><input type="number" id="ot" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">受験費用の合計の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">金額</th><th>計算</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>検定料・受験料の合計</strong>：共通テストと各大学の受験料の合計です。受験する回数を増やすと、ここが大きく増えます。</li>
+<li><strong>それ以外</strong>：交通費・宿泊費・入学金などです。遠方の受験や、合格発表前に入学手続の期限が来る学校があると増えます。</li>
+<li>合格後に納める入学金・授業料などの入学費用は、この合計には入っていません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">共通テストの検定料 ＝ 3教科以上 18,000円 ／ 2教科以下 12,000円（＋成績閲覧 300円）<br>国公立の受験料 ＝ 受験校数 × 1校あたりの受験料<br>私立の受験料 ＝ 受験回数 × 1回あたりの受験料<br>交通費 ＝ 往復の回数 × 1回の交通費　／　宿泊費 ＝ 宿泊数 × 1泊の宿泊費<br>合計 ＝ 上の合計 ＋ 入学しない学校に納める入学金 ＋ その他</div>
+<p>例：共通テスト（3教科以上・成績閲覧あり）18,300円、国公立2校 34,000円、私立3回 105,000円、交通費 4回×8,000円＝32,000円、宿泊 4泊×9,000円＝36,000円の合計は 225,300円です（金額は入力例）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。共通テストの検定料は令和9年度試験（2027年1月実施）の受験案内の額です。受験料は大学・学部・方式ごとに異なり、年度で変わります。必ず志望校の募集要項で確認してください。</li>
+<li>私立の受験料の初期値（35,000円）は入力例で、公式の標準額ではありません。共通テスト利用方式などで割引がある大学もあります。</li>
+<li>国立大学の検定料は、国が標準額（学部17,000円）を定め、各大学がそれを基に決めています。公立大学は大学ごとに異なります。</li>
+<li>検定料は、出願したあとに受験しなかった場合でも、原則として返還されません（大学による。災害など特別な場合の扱いは各大学・大学入試センターの案内を確認）。</li>
+<li>経済的に困難な場合の検定料の減免や、各大学の受験料割引の制度があることがあります。募集要項や各大学の案内を確認してください。</li>
+</ul>
+</div>

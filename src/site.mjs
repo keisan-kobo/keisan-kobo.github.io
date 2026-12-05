@@ -90,6 +90,17 @@ export const published = [
   "kiso-taisha",
   "protein",
   "tatami-m2",
+  // 第5弾（2026-12-06〜）
+  "furusato-jougen",
+  "shotokuzei",
+  "fukugyou-shinkoku",
+  "taishokukin-zei",
+  "jidou-teate",
+  "chintai-shoki",
+  "juken-hiyou",
+  "nenrei-hayami",
+  "wareki",
+  "nissuu",
 ];
 
 // ---------- 英語版（/en/） ----------

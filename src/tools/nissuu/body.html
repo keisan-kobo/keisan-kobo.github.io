@@ -1,0 +1,77 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 何を計算しますか</legend>
+<div class="choices" role="radiogroup" aria-label="計算の種類">
+<label><input type="radio" name="mode" value="between" checked> 2つの日付の間の日数</label>
+<label><input type="radio" name="mode" value="shift"> ○日後・○日前の日付</label>
+</div>
+</fieldset>
+
+<fieldset id="box-between">
+<legend>2. 日付（西暦）</legend>
+<div class="field"><label>開始日</label>
+<div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px"><div class="unit"><input type="number" id="ay" inputmode="numeric" aria-label="開始日の年" min="1000" max="9999" step="1"><span>年</span></div>
+<div class="unit"><input type="number" id="am" inputmode="numeric" aria-label="開始日の月" min="1" max="12" step="1"><span>月</span></div>
+<div class="unit"><input type="number" id="ad" inputmode="numeric" aria-label="開始日の日" min="1" max="31" step="1"><span>日</span></div></div></div>
+<div class="field"><label>終了日</label>
+<div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px"><div class="unit"><input type="number" id="by" inputmode="numeric" aria-label="終了日の年" min="1000" max="9999" step="1"><span>年</span></div>
+<div class="unit"><input type="number" id="bm" inputmode="numeric" aria-label="終了日の月" min="1" max="12" step="1"><span>月</span></div>
+<div class="unit"><input type="number" id="bd" inputmode="numeric" aria-label="終了日の日" min="1" max="31" step="1"><span>日</span></div></div></div>
+<div class="field"><label>数え方</label>
+<div class="choices" role="radiogroup" aria-label="数え方">
+<label><input type="radio" name="inc" value="no" checked> 両端を含まない（初日を数えない）</label>
+<label><input type="radio" name="inc" value="yes"> 両端を含む（初日も数える）</label>
+</div></div>
+<p class="hint">最初は今日の日付が入ります。</p>
+</fieldset>
+
+<fieldset id="box-shift" hidden>
+<legend>2. 起算日と日数</legend>
+<div class="field"><label>起算日（西暦）</label>
+<div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px"><div class="unit"><input type="number" id="sy" inputmode="numeric" aria-label="起算日の年" min="1000" max="9999" step="1"><span>年</span></div>
+<div class="unit"><input type="number" id="sm" inputmode="numeric" aria-label="起算日の月" min="1" max="12" step="1"><span>月</span></div>
+<div class="unit"><input type="number" id="sd" inputmode="numeric" aria-label="起算日の日" min="1" max="31" step="1"><span>日</span></div></div></div>
+<div class="row2">
+<div class="field"><label for="n">日数</label><div class="unit"><input type="number" id="n" inputmode="numeric" min="0" step="1" value="100"><span>日</span></div></div>
+<div class="field"><label>向き</label>
+<div class="choices" role="radiogroup" aria-label="向き">
+<label><input type="radio" name="dir" value="after" checked> 後</label>
+<label><input type="radio" name="dir" value="before"> 前</label>
+</div></div>
+</div>
+<div class="field"><label>起算日の数え方</label>
+<div class="choices" role="radiogroup" aria-label="起算日の数え方">
+<label><input type="radio" name="first" value="no" checked> 起算日の翌日を1日目とする</label>
+<label><input type="radio" name="first" value="yes"> 起算日を1日目とする</label>
+</div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">日数</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit"></small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>両端を含まない</strong>は、開始日の翌日から終了日までの日数です（終了日−開始日）。たとえば12月6日から12月7日は1日です。</li>
+<li><strong>両端を含む</strong>は、開始日も1日に数えます（終了日−開始日＋1）。同じ日なら1日です。</li>
+<li>終了日が開始日より前のときは、入れ替えて数えます。</li>
+<li>「○日後」は、既定では起算日の翌日を1日目とします（起算日＋○日）。契約書などで「起算日を算入する」とあるときは、「起算日を1日目とする」を選んでください。</li>
+<li>平日の日数は、土曜と日曜を除いた日数です。祝日・年末年始の休みは入っていません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">日付 → 通し日数（1970年1月1日 ＝ 0）に直して引き算<br>日数（含まない）＝ 終了日の通し日数 − 開始日の通し日数<br>日数（含む）＝ 上の値 ＋ 1　／　週数 ＝ 日数 ÷ 7（切り捨て）と余り<br>曜日 ＝ （通し日数 ＋ 4）÷ 7 の余り（0＝日曜）</div>
+<p>うるう年は、4で割り切れる年（ただし100で割り切れる年は除き、400で割り切れる年は含む）です。2024年・2000年はうるう年、2100年・1900年はうるう年ではありません。この規則（グレゴリオ暦）を過去の年にも当てはめて計算します。</p>
+<p>タイムゾーンや夏時間の影響を受けないよう、年・月・日の数字だけで計算しています。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>法律・契約の期間計算（初日不算入、末日が休日のときの扱いなど）は、民法の定めや契約の文言によります。このツールは日数の機械的な計算です。</li>
+<li>グレゴリオ暦は、日本では1873年（明治6年）1月1日から使われています。それより前の日付は、現在の暦に当てはめた計算になり、当時の旧暦の日付とは一致しません。</li>
+<li>入力できるのは1000年〜9999年です。入力した値はこのページの外には送りません。</li>
+</ul>
+</div>

@@ -1,0 +1,52 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>金額の出し方</label>
+<div class="choices" role="radiogroup" aria-label="金額の出し方">
+<label><input type="radio" name="mode" value="income" checked> 年収から出す</label>
+<label><input type="radio" name="mode" value="direct"> 住民税の通知書の額を入れる</label>
+</div></div>
+
+<div id="mode-income">
+<div class="field"><label for="revenue">給与の年収（源泉徴収票の「支払金額」）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div><span class="hint">給与を1か所から受けている会社員向け。令和8年分（2026年）の目安です</span></div>
+<div class="field"><label for="social">社会保険料（源泉徴収票）</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" placeholder="空欄＝年収×15%の目安"><span>円</span></div><span class="hint">わからなければ空欄（年収の約15%で計算）</span></div>
+<div class="row2">
+<div class="field"><label for="n-general">一般の扶養親族（人）</label><input type="number" id="n-general" inputmode="numeric" min="0" step="1" value="0"></div>
+<div class="field"><label for="n-specific">特定扶養親族（人・19〜22歳）</label><input type="number" id="n-specific" inputmode="numeric" min="0" step="1" value="0"></div>
+</div>
+<div class="field"><label for="other">その他の所得控除（配偶者控除・生命保険料控除・iDeCo など）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+</div>
+
+<div id="mode-direct" hidden>
+<div class="field"><label for="shotokuwari">住民税の所得割額（調整控除のあと）</label><div class="unit"><input type="number" id="shotokuwari" inputmode="numeric" min="0" step="1" value="235500"><span>円</span></div><span class="hint">住民税決定通知書の「所得割額」。ふるさと納税などの寄附金税額控除を引く前の額です</span></div>
+<div class="field"><label for="pct">所得税率</label><select id="pct"><option value="5" selected>5%（課税所得 195万円以下）</option><option value="10">10%（〜330万円）</option><option value="20">20%（〜695万円）</option><option value="23">23%（〜900万円）</option><option value="33">33%（〜1,800万円）</option><option value="40">40%（〜4,000万円）</option><option value="45">45%（4,000万円超）</option></select><span class="hint">源泉徴収票の「支払金額」ではなく、課税所得に対する税率です。所得税の課税所得は、給与所得から所得控除の合計を引いた額</span></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">自己負担2,000円で収まる寄附額の上限の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>控除上限額</strong>：この額までのふるさと納税なら、自己負担は2,000円で、残りが所得税の還付と翌年度の住民税の減額で戻る目安です。</li>
+<li>上限を超えた分は控除されず、そのまま自己負担になります。余裕を見て、目安の8〜9割程度に収める人もいます。</li>
+<li>年収から出すときは、<a href="/tools/shotokuzei/">年収から所得税・住民税の目安</a>と同じ計算で、住民税の所得割額と所得税率を求めています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">控除上限額 ＝ 住民税の所得割額 × 20% ÷（100% − 10% − 所得税率 × 1.021）＋ 2,000円</div>
+<p>例：所得割額が 235,500円、所得税率が5%なら、235,500 × 0.2 ÷（0.9 − 0.05 × 1.021）＋ 2,000 ＝ 約 57,480円です（年収500万円・独身・社会保険料は年収の15%としたときの目安）。</p>
+<p>年収から出す場合の「住民税の所得割額」は、給与所得から社会保険料・基礎控除（43万円）・扶養控除などを引いた課税所得の10%から、調整控除を引いた額です。所得税率は、令和8年分の所得税の課税所得から決めています。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。ふるさと納税の上限額は、住宅ローン控除・医療費控除・配偶者控除の区分・自営業の所得などで変わります。住宅ローン控除で所得税が少ない人は、上限が下がることがあります。</li>
+<li>ワンストップ特例制度は、確定申告が不要な給与所得者などが、寄附先が5団体以内のときに使えます。確定申告をする人（医療費控除など）は、ワンストップ特例の申請が無効になるため、寄附金も申告に含めます。</li>
+<li>控除は、所得税の還付（申告の場合）と住民税の減額で戻ります。ワンストップ特例では、所得税の還付はなく、全額が住民税の減額になります。</li>
+<li>正確な上限は、お住まいの市区町村のシミュレーションや、翌年度の住民税決定通知書、源泉徴収票で確認してください。令和9年度の住民税の制度改正は、総務省の案内で確認してください。</li>
+<li>令和8年分は所得税の基礎控除が引き上げられたため、同じ年収でも、以前の総務省の目安表（例：独身・年収500万円で約6.1万円）より小さく出ることがあります。</li>
+<li>返礼品の価値と寄附額の差は、このツールでは扱いません。</li>
+</ul>
+</div>

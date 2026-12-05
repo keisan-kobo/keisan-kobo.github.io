@@ -1,0 +1,75 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 家賃と契約条件</legend>
+<div class="row2">
+<div class="field"><label for="rent">家賃（月額）</label><div class="unit"><input type="number" id="rent" inputmode="numeric" min="0" step="1" value="80000"><span>円</span></div></div>
+<div class="field"><label for="mgmt">管理費・共益費（月額）</label><div class="unit"><input type="number" id="mgmt" inputmode="numeric" min="0" step="1" value="5000"><span>円</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="dep">敷金</label><div class="unit"><input type="number" id="dep" inputmode="decimal" min="0" step="any" value="1"><span>か月</span></div></div>
+<div class="field"><label for="key">礼金</label><div class="unit"><input type="number" id="key" inputmode="decimal" min="0" step="any" value="1"><span>か月</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 仲介手数料</legend>
+<div class="choices" role="radiogroup" aria-label="仲介手数料">
+<label><input type="radio" name="br" value="half" checked> 家賃0.5か月分＋消費税</label>
+<label><input type="radio" name="br" value="full"> 家賃1か月分＋消費税</label>
+<label><input type="radio" name="br" value="none"> なし（0円）</label>
+</div>
+<span class="hint">法律の上限は、貸主と借主の合計で1か月分＋税です。借主が1か月分を払うのは、依頼を受けるときに借主の承諾がある場合に限られます</span>
+</fieldset>
+
+<fieldset>
+<legend>3. 入居月の家賃</legend>
+<div class="field"><label for="movein">入居日</label><input type="date" id="movein" value="2027-02-15"><span class="hint">入居日から月末までを日割りで計算します（空欄だと 0 円）</span></div>
+<div class="field"><div class="choices"><label><input type="checkbox" id="adv" checked> 翌月分の家賃を前払い（前家賃）する</label></div></div>
+</fieldset>
+
+<fieldset>
+<legend>4. そのほかの費用（請求書を見て入れる）</legend>
+<div class="row2">
+<div class="field"><label for="gp">保証会社の初回保証料</label><div class="unit"><input type="number" id="gp" inputmode="decimal" min="0" step="any" value="50"><span>%</span></div><span class="hint">（家賃＋管理費）に対する割合。会社・プランで異なります</span></div>
+<div class="field"><label for="ins">火災保険料（2年分など）</label><div class="unit"><input type="number" id="ins" inputmode="numeric" min="0" step="1" value="15000"><span>円</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="keyfee">鍵交換代</label><div class="unit"><input type="number" id="keyfee" inputmode="numeric" min="0" step="1" value="20000"><span>円</span></div></div>
+<div class="field"><label for="other">その他（消毒・サポート・書類代など）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1"><span>円</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">初期費用の合計の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">金額</th><th>計算</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>家賃の何か月分</strong>：合計を家賃（管理費を除く）で割った値です。賃貸の初期費用は、家賃の4〜6か月分になることが多いといわれます（目安）。</li>
+<li><strong>敷金</strong>：退去時に、原状回復の費用などを引いて戻ってくる可能性があるお金です。合計には含めていますが、礼金や仲介手数料と違い全額が出ていくわけではありません。</li>
+<li><strong>日割り家賃と前家賃</strong>：入居月の分は日割り、翌月分は前払いで請求されるのが一般的です。契約書の「入居日」と「家賃の発生日」が違うこともあるので、見積書で確認してください。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">敷金・礼金 ＝ 家賃 × か月数<br>仲介手数料 ＝ 家賃 × （0.5 または 1）×（1＋消費税10%）<br>日割り家賃 ＝（家賃＋管理費）× 入居日から月末までの日数 ÷ その月の日数<br>前家賃 ＝ 家賃＋管理費（翌月分）<br>保証会社 ＝（家賃＋管理費）× 割合<br>合計 ＝ 敷金 ＋ 礼金 ＋ 仲介手数料 ＋ 日割り家賃 ＋ 前家賃 ＋ 保証会社 ＋ 火災保険 ＋ 鍵交換 ＋ その他</div>
+<p>例：家賃8万円・管理費5,000円、敷金1・礼金1、仲介手数料0.5か月分＋税、2027年2月15日入居（14日分）、前家賃あり、保証会社50%、火災保険15,000円、鍵交換20,000円。敷金 80,000＋礼金 80,000＋仲介 44,000＋日割り 42,500＋前家賃 85,000＋保証 42,500＋保険 15,000＋鍵 20,000 ＝ 409,000円（家賃の約5.1か月分）です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。実際の金額は、不動産会社の見積書（重要事項説明書・契約書）で確認してください。日割りの端数処理や、保証会社・火災保険の料金は会社ごとに違います。</li>
+<li>仲介手数料の計算に使う「借賃」は、消費税を含まない家賃です。管理費・共益費を含めるかは契約や会社により扱いが分かれるため、このツールは家賃だけで計算しています。</li>
+<li>仲介手数料は上限額で、請求できる額を自動で決めるものではありません。見積書に上限を超える額が載っているときは、内訳を不動産会社に確認しましょう。</li>
+<li>引越し代、家具・家電の購入費、ライフライン（電気・ガス・水道・インターネット）の開通費用は含みません。</li>
+<li>このツールは宅地建物取引士や弁護士の助言ではありません。</li>
+</ul>
+</div>

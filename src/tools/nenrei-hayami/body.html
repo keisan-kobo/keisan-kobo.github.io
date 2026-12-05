@@ -1,0 +1,66 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 生年月日</legend>
+<div class="field"><label>入れ方</label>
+<div class="choices" role="radiogroup" aria-label="暦の種類">
+<label><input type="radio" name="cal" value="seireki" checked> 西暦</label>
+<label><input type="radio" name="cal" value="wareki"> 和暦</label>
+</div></div>
+<div class="field" id="era-wrap" hidden><label for="era">元号</label>
+<select id="era"><option>昭和</option><option>平成</option><option>令和</option><option>大正</option><option>明治</option></select></div>
+<div class="row2">
+<div class="field"><label for="by" id="by-label">年（西暦）</label><div class="unit"><input type="number" id="by" inputmode="numeric" min="1" max="2300" step="1" value="1990"><span>年</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="bm">月</label><div class="unit"><input type="number" id="bm" inputmode="numeric" min="1" max="12" step="1" value="4"><span>月</span></div></div>
+<div class="field"><label for="bd">日</label><div class="unit"><input type="number" id="bd" inputmode="numeric" min="1" max="31" step="1" value="2"><span>日</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 基準日（いつ時点の年齢か）</legend>
+<div class="row2">
+<div class="field"><label for="ty">年</label><div class="unit"><input type="number" id="ty" inputmode="numeric" min="1868" max="2300" step="1"><span>年</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="tm">月</label><div class="unit"><input type="number" id="tm" inputmode="numeric" min="1" max="12" step="1"><span>月</span></div></div>
+<div class="field"><label for="td">日</label><div class="unit"><input type="number" id="td" inputmode="numeric" min="1" max="31" step="1"><span>日</span></div><span class="hint">最初は今日の日付が入ります（西暦）。</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">満年齢</p>
+<p class="big"><span id="r-main">—</span> <small>歳</small></p>
+<div id="r-detail"></div>
+</div>
+
+<div id="r-school"></div>
+
+<h2>年齢早見表（基準日の時点）</h2>
+<p>生まれ年ごとの年齢です。誕生日が来る前と来た後で満年齢が1つ違います。数え年は、生まれた年を1歳として、年が変わるごとに1歳加える数え方です。</p>
+<div class="table-wrap" id="r-table"></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>満年齢</strong>は、誕生日を迎えるたびに1歳ずつ増える通常の年齢です。法律上は「誕生日の前日の終わり」に年を取ります（実際には誕生日の午前0時と同じです）。</li>
+<li><strong>数え年</strong>は、生まれた年を1歳とし、元日（1月1日）に1歳ずつ加えます。基準日の年−生まれ年＋1で出しています。</li>
+<li><strong>干支</strong>は、暦の年（1月〜12月）で出しています。節分・立春で区切る流派とは、1月〜2月生まれで違うことがあります。</li>
+<li><strong>学年</strong>は、4月2日〜翌年4月1日に生まれた人が同じ学年になる考え方です。4月1日生まれは前の学年（早生まれ）に入ります。</li>
+<li>入学・卒業の年は、浪人・留年・飛び級がない場合の目安です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">満年齢 ＝ 基準日の年 − 生まれた年（基準日がその年の誕生日より前なら −1）<br>数え年 ＝ 基準日の年 − 生まれた年 ＋ 1<br>学年の基準年 c ＝ 生まれ年（1月1日〜4月1日生まれは 生まれ年 − 1）<br>小学校入学 ＝ c ＋ 7 年の4月　／　大学（4年制）卒業 ＝ c ＋ 23 年の3月</div>
+<p>例：2000年4月1日生まれは c ＝ 1999 なので、2006年4月に小学校へ入学し、2022年3月に大学を卒業する計算です。2000年4月2日生まれは c ＝ 2000 で、入学は2007年4月です。</p>
+<p>なぜ4月1日生まれが早いのか：「年齢計算ニ関スル法律」では、満6歳になるのは誕生日の前日の終わりです。4月1日生まれは3月31日の終わりに満6歳になるため、「満6歳に達した日の翌日以後における最初の学年の初め」（学校教育法17条）が4月1日になり、その年度に入学します。4月2日生まれは満6歳になる日が4月1日の終わりなので、次の年度になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>小中学校の就学時期は法律（学校教育法）の定めですが、高校・大学の入学年齢の目安は、現役で進学した場合の計算です。</li>
+<li>2月29日生まれは、うるう年でない年は3月1日に年を取るものとして計算しています（民法143条の期間の考え方）。</li>
+<li>明治5年以前は旧暦が使われていました。ここでは西暦の日付を基準にしています。明治の初日は旧暦の慶応4年9月8日を便宜上そのまま西暦に当てはめ、1868年9月8日より前の生まれは和暦を出しません。</li>
+<li>基準日の既定値は、お使いの端末の今日の日付です。入力した値はこのページの外には送りません。</li>
+</ul>
+</div>

@@ -1,0 +1,60 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label>本業の給与</label>
+<div class="choices" role="radiogroup" aria-label="本業の給与">
+<label><input type="radio" name="kind" value="one" checked> 給与は1か所だけ（年末調整済み）</label>
+<label><input type="radio" name="kind" value="two"> 給与を2か所以上から受けている</label>
+</div></div>
+
+<fieldset>
+<legend>副業などの収入（給与以外）</legend>
+<div class="row2">
+<div class="field"><label for="revenue">収入金額（1年分）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="300000"><span>円</span></div><span class="hint">ネット販売・ライティング・せどり・投資の雑所得など。給与にあたる副業は下の欄へ</span></div>
+<div class="field"><label for="expense">必要経費</label><div class="unit"><input type="number" id="expense" inputmode="numeric" min="0" step="1" value="120000"><span>円</span></div><span class="hint">仕入れ・材料費・通信費の按分など。収入に対応するものだけ</span></div>
+</div>
+</fieldset>
+
+<fieldset id="two-box" hidden>
+<legend>給与が2か所以上のとき</legend>
+<div class="field"><label for="sub">年末調整されなかった給与の収入金額</label><div class="unit"><input type="number" id="sub" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">たいてい副業先の給与です（源泉徴収票の「支払金額」）</span></div>
+<div class="row2">
+<div class="field"><label for="total">給与の収入金額の合計（任意）</label><div class="unit"><input type="number" id="total" inputmode="numeric" min="0" step="1" placeholder="本業＋副業先"><span>円</span></div><span class="hint">150万円以下の例外の確認に使います</span></div>
+<div class="field"><label for="ded">所得控除の合計（任意）</label><div class="unit"><input type="number" id="ded" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">雑損・医療費・寄附金・基礎控除を除いた額</span></div>
+</div>
+</fieldset>
+
+<div class="field"><label>あてはまるものにチェック</label>
+<div class="choices" style="flex-direction:column;align-items:flex-start">
+<label><input type="checkbox" id="refund"> 医療費控除・ふるさと納税（確定申告する場合）などで還付を受けたい</label>
+<label><input type="checkbox" id="over20m"> 給与の年間収入が2,000万円を超える</label>
+<label><input type="checkbox" id="nowh"> 年末調整を受けていない／源泉徴収されていない給与がある</label>
+</div></div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">所得税の確定申告が必要か（目安）</p>
+<p class="big" style="font-size:1.5rem"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>所得税の確定申告が必要</strong>：給与以外の所得などが、国税庁の基準を超えている場合です。申告期間（例年2月16日〜3月15日）に申告します。</li>
+<li><strong>原則不要</strong>：所得税の確定申告は不要の見込みです。ただし<strong>住民税の申告</strong>は別の手続きで、副業の所得があれば、金額が小さくても必要になるのが一般的です。お住まいの市区町村に確認してください。</li>
+<li><strong>還付申告</strong>：確定申告をするなら、給与以外の所得は20万円以下でも合わせて申告します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">給与以外の所得 ＝ 収入金額 − 必要経費<br>給与が1か所（年末調整済み）：給与以外の所得の合計が 20万円を超える → 確定申告が必要<br>給与が2か所以上：年末調整されなかった給与の収入金額 ＋ 給与以外の所得 が 20万円を超える → 必要（ただし、給与の収入金額の合計 − 所得控除 が150万円以下で、給与以外の所得が20万円以下なら不要）</div>
+<p>例：年末調整済みの会社員が、副業の収入30万円・経費12万円なら、所得は18万円。20万円以下なので、所得税の確定申告は原則不要です。収入が40万円（経費12万円）なら、所得は28万円で、確定申告が必要です。</p>
+<p>20万円と比べるのは、収入ではなく「収入 − 経費」の所得です。上場株式の配当などで、申告しないことを選んだもの、源泉分離課税の利子は、この金額に含みません。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。個別の事情（事業所得の青色申告、損益通算、年の途中の退職、複数の所得の種類）で結論が変わります。迷ったら、税務署や税理士に確認してください。</li>
+<li>国税庁の基準は所得税のものです。住民税には「20万円以下は申告不要」の基準がなく、副業の所得があれば申告が必要とされるのが一般的です。申告の方法や期限は市区町村で確認してください。</li>
+<li>給与の副業は、勤め先に副業が伝わるかが気になる人もいます。住民税の納め方（普通徴収・特別徴収）の選び方は、市区町村や申告書の案内で確認してください。</li>
+<li>経費にできるのは、その収入を得るために使った費用だけです。生活費と区別できるものに限ります。</li>
+<li>このツールは税理士による助言ではありません。税制は改正されることがあります。</li>
+</ul>
+</div>

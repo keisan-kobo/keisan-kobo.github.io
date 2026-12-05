@@ -1,0 +1,147 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 変換のしかた</legend>
+<div class="field"><label>入れるもの</label>
+<div class="choices" role="radiogroup" aria-label="変換の向き">
+<label><input type="radio" name="dir" value="toW" checked> 西暦 → 和暦</label>
+<label><input type="radio" name="dir" value="toS"> 和暦 → 西暦</label>
+</div></div>
+</fieldset>
+
+<fieldset id="box-toW">
+<legend>2. 西暦</legend>
+<div class="field"><label for="sy">年</label><div class="unit"><input type="number" id="sy" inputmode="numeric" min="1868" max="2300" step="1" value="2026"><span>年</span></div></div>
+<div class="row2">
+<div class="field"><label for="sm">月（省略できます）</label><div class="unit"><input type="number" id="sm" inputmode="numeric" min="1" max="12" step="1"><span>月</span></div></div>
+<div class="field"><label for="sd">日（省略できます）</label><div class="unit"><input type="number" id="sd" inputmode="numeric" min="1" max="31" step="1"><span>日</span></div></div>
+</div>
+<p class="hint">年だけ入れると、その年の元号を出します。改元の年は2つ出ます。</p>
+</fieldset>
+
+<fieldset id="box-toS" hidden>
+<legend>2. 和暦</legend>
+<div class="row2">
+<div class="field"><label for="era">元号</label><select id="era"><option>令和</option><option>平成</option><option>昭和</option><option>大正</option><option>明治</option></select></div>
+<div class="field"><label for="wy">年（元年は「元」か 1）</label><div class="unit"><input type="text" id="wy" inputmode="numeric" value="8" maxlength="4"><span>年</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="wm">月（省略できます）</label><div class="unit"><input type="number" id="wm" inputmode="numeric" min="1" max="12" step="1"><span>月</span></div></div>
+<div class="field"><label for="wd">日（省略できます）</label><div class="unit"><input type="number" id="wd" inputmode="numeric" min="1" max="31" step="1"><span>日</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">和暦</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li>日付（月・日）まで入れると、改元日をふまえた和暦が出ます。年だけ入れた場合は、その年に含まれる元号をすべて出します。</li>
+<li>改元の年は、同じ西暦の年が2つの元号にまたがります。たとえば1989年は、1月1日〜7日が昭和64年、1月8日〜12月31日が平成元年です。</li>
+<li>和暦から西暦は「元号の元年の西暦 ＋ 年 − 1」です。年だけを入れた結果が改元の年なら、前後の元号の範囲も表示します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">西暦 ＝ 元号の元年の西暦 ＋ 和暦の年 − 1<br>和暦の年 ＝ 西暦 − 元号の元年の西暦 ＋ 1</div>
+<p>例：令和8年は 2019 ＋ 8 − 1 ＝ 2026年。平成31年は 1989 ＋ 31 − 1 ＝ 2019年です。</p>
+<h3>元号の範囲（改元日と最終日）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>元号</th><th>元年の初日</th><th>最終日</th></tr></thead>
+<tbody>
+<tr><td>明治（M）</td><td>1868年9月8日（※）</td><td>1912年7月29日</td></tr>
+<tr><td>大正（T）</td><td>1912年7月30日</td><td>1926年12月24日</td></tr>
+<tr><td>昭和（S）</td><td>1926年12月25日</td><td>1989年1月7日</td></tr>
+<tr><td>平成（H）</td><td>1989年1月8日</td><td>2019年4月30日</td></tr>
+<tr><td>令和（R）</td><td>2019年5月1日</td><td>（現在）</td></tr>
+</tbody>
+</table></div>
+<p class="small">令和は平成31年政令第143号（施行は2019年5月1日）、平成は1989年1月8日から。大正・昭和は改元の日付、明治は「明治」と改められた慶応4年9月8日を初日としています（※これは旧暦の日付で、西暦に直すと1868年10月23日です。このツールでは便宜上、旧暦の日付をそのまま西暦に当てはめています）。出典は下の「根拠」を参照。</p>
+
+<h3>西暦⇔和暦 早見表（1900〜2035年）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th class="num">西暦</th><th>和暦</th><th class="num">西暦</th><th>和暦</th></tr></thead>
+<tbody>
+<tr><td class="num">1900</td><td>明治33</td><td class="num">1968</td><td>昭和43</td></tr>
+<tr><td class="num">1901</td><td>明治34</td><td class="num">1969</td><td>昭和44</td></tr>
+<tr><td class="num">1902</td><td>明治35</td><td class="num">1970</td><td>昭和45</td></tr>
+<tr><td class="num">1903</td><td>明治36</td><td class="num">1971</td><td>昭和46</td></tr>
+<tr><td class="num">1904</td><td>明治37</td><td class="num">1972</td><td>昭和47</td></tr>
+<tr><td class="num">1905</td><td>明治38</td><td class="num">1973</td><td>昭和48</td></tr>
+<tr><td class="num">1906</td><td>明治39</td><td class="num">1974</td><td>昭和49</td></tr>
+<tr><td class="num">1907</td><td>明治40</td><td class="num">1975</td><td>昭和50</td></tr>
+<tr><td class="num">1908</td><td>明治41</td><td class="num">1976</td><td>昭和51</td></tr>
+<tr><td class="num">1909</td><td>明治42</td><td class="num">1977</td><td>昭和52</td></tr>
+<tr><td class="num">1910</td><td>明治43</td><td class="num">1978</td><td>昭和53</td></tr>
+<tr><td class="num">1911</td><td>明治44</td><td class="num">1979</td><td>昭和54</td></tr>
+<tr><td class="num">1912</td><td>明治45／大正元</td><td class="num">1980</td><td>昭和55</td></tr>
+<tr><td class="num">1913</td><td>大正2</td><td class="num">1981</td><td>昭和56</td></tr>
+<tr><td class="num">1914</td><td>大正3</td><td class="num">1982</td><td>昭和57</td></tr>
+<tr><td class="num">1915</td><td>大正4</td><td class="num">1983</td><td>昭和58</td></tr>
+<tr><td class="num">1916</td><td>大正5</td><td class="num">1984</td><td>昭和59</td></tr>
+<tr><td class="num">1917</td><td>大正6</td><td class="num">1985</td><td>昭和60</td></tr>
+<tr><td class="num">1918</td><td>大正7</td><td class="num">1986</td><td>昭和61</td></tr>
+<tr><td class="num">1919</td><td>大正8</td><td class="num">1987</td><td>昭和62</td></tr>
+<tr><td class="num">1920</td><td>大正9</td><td class="num">1988</td><td>昭和63</td></tr>
+<tr><td class="num">1921</td><td>大正10</td><td class="num">1989</td><td>昭和64／平成元</td></tr>
+<tr><td class="num">1922</td><td>大正11</td><td class="num">1990</td><td>平成2</td></tr>
+<tr><td class="num">1923</td><td>大正12</td><td class="num">1991</td><td>平成3</td></tr>
+<tr><td class="num">1924</td><td>大正13</td><td class="num">1992</td><td>平成4</td></tr>
+<tr><td class="num">1925</td><td>大正14</td><td class="num">1993</td><td>平成5</td></tr>
+<tr><td class="num">1926</td><td>大正15／昭和元</td><td class="num">1994</td><td>平成6</td></tr>
+<tr><td class="num">1927</td><td>昭和2</td><td class="num">1995</td><td>平成7</td></tr>
+<tr><td class="num">1928</td><td>昭和3</td><td class="num">1996</td><td>平成8</td></tr>
+<tr><td class="num">1929</td><td>昭和4</td><td class="num">1997</td><td>平成9</td></tr>
+<tr><td class="num">1930</td><td>昭和5</td><td class="num">1998</td><td>平成10</td></tr>
+<tr><td class="num">1931</td><td>昭和6</td><td class="num">1999</td><td>平成11</td></tr>
+<tr><td class="num">1932</td><td>昭和7</td><td class="num">2000</td><td>平成12</td></tr>
+<tr><td class="num">1933</td><td>昭和8</td><td class="num">2001</td><td>平成13</td></tr>
+<tr><td class="num">1934</td><td>昭和9</td><td class="num">2002</td><td>平成14</td></tr>
+<tr><td class="num">1935</td><td>昭和10</td><td class="num">2003</td><td>平成15</td></tr>
+<tr><td class="num">1936</td><td>昭和11</td><td class="num">2004</td><td>平成16</td></tr>
+<tr><td class="num">1937</td><td>昭和12</td><td class="num">2005</td><td>平成17</td></tr>
+<tr><td class="num">1938</td><td>昭和13</td><td class="num">2006</td><td>平成18</td></tr>
+<tr><td class="num">1939</td><td>昭和14</td><td class="num">2007</td><td>平成19</td></tr>
+<tr><td class="num">1940</td><td>昭和15</td><td class="num">2008</td><td>平成20</td></tr>
+<tr><td class="num">1941</td><td>昭和16</td><td class="num">2009</td><td>平成21</td></tr>
+<tr><td class="num">1942</td><td>昭和17</td><td class="num">2010</td><td>平成22</td></tr>
+<tr><td class="num">1943</td><td>昭和18</td><td class="num">2011</td><td>平成23</td></tr>
+<tr><td class="num">1944</td><td>昭和19</td><td class="num">2012</td><td>平成24</td></tr>
+<tr><td class="num">1945</td><td>昭和20</td><td class="num">2013</td><td>平成25</td></tr>
+<tr><td class="num">1946</td><td>昭和21</td><td class="num">2014</td><td>平成26</td></tr>
+<tr><td class="num">1947</td><td>昭和22</td><td class="num">2015</td><td>平成27</td></tr>
+<tr><td class="num">1948</td><td>昭和23</td><td class="num">2016</td><td>平成28</td></tr>
+<tr><td class="num">1949</td><td>昭和24</td><td class="num">2017</td><td>平成29</td></tr>
+<tr><td class="num">1950</td><td>昭和25</td><td class="num">2018</td><td>平成30</td></tr>
+<tr><td class="num">1951</td><td>昭和26</td><td class="num">2019</td><td>平成31／令和元</td></tr>
+<tr><td class="num">1952</td><td>昭和27</td><td class="num">2020</td><td>令和2</td></tr>
+<tr><td class="num">1953</td><td>昭和28</td><td class="num">2021</td><td>令和3</td></tr>
+<tr><td class="num">1954</td><td>昭和29</td><td class="num">2022</td><td>令和4</td></tr>
+<tr><td class="num">1955</td><td>昭和30</td><td class="num">2023</td><td>令和5</td></tr>
+<tr><td class="num">1956</td><td>昭和31</td><td class="num">2024</td><td>令和6</td></tr>
+<tr><td class="num">1957</td><td>昭和32</td><td class="num">2025</td><td>令和7</td></tr>
+<tr><td class="num">1958</td><td>昭和33</td><td class="num">2026</td><td>令和8</td></tr>
+<tr><td class="num">1959</td><td>昭和34</td><td class="num">2027</td><td>令和9</td></tr>
+<tr><td class="num">1960</td><td>昭和35</td><td class="num">2028</td><td>令和10</td></tr>
+<tr><td class="num">1961</td><td>昭和36</td><td class="num">2029</td><td>令和11</td></tr>
+<tr><td class="num">1962</td><td>昭和37</td><td class="num">2030</td><td>令和12</td></tr>
+<tr><td class="num">1963</td><td>昭和38</td><td class="num">2031</td><td>令和13</td></tr>
+<tr><td class="num">1964</td><td>昭和39</td><td class="num">2032</td><td>令和14</td></tr>
+<tr><td class="num">1965</td><td>昭和40</td><td class="num">2033</td><td>令和15</td></tr>
+<tr><td class="num">1966</td><td>昭和41</td><td class="num">2034</td><td>令和16</td></tr>
+<tr><td class="num">1967</td><td>昭和42</td><td class="num">2035</td><td>令和17</td></tr>
+</tbody>
+</table></div>
+<p class="small">改元の年は「前の元号／新しい元号」の順に並べています。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>明治5年（1872年）までは旧暦（太陰太陽暦）が使われていました。</strong>太陽暦（グレゴリオ暦）の採用は明治6年1月1日（旧暦の明治5年12月3日）です。このツールで入れる・出る日付は、現在の暦（グレゴリオ暦）にそろえたものです。旧暦の日付そのものではありません。</li>
+<li>明治元年は、慶応4年1月1日にさかのぼって数える決まりでしたが、このツールでは「明治」と改められた日（旧暦の慶応4年9月8日。西暦では1868年10月23日）の旧暦の日付を、便宜上そのまま西暦の1868年9月8日として当てはめています。明治5年までの日付は目安としてご覧ください。それ以前の日付は扱いません。</li>
+<li>年だけの換算（西暦 − 元年の西暦＋1）は、改元の年は2通りになります。書類で使う和暦は、その日付が属する元号で書いてください。</li>
+<li>公的書類の様式は、窓口や提出先の案内に従ってください。</li>
+</ul>
+</div>

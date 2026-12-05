@@ -1,0 +1,56 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 子どもの生まれた年月</legend>
+<p class="hint" style="margin-top:0">年上の子から順でなくてかまいません。18歳になった年度の後も、<strong>22歳になった年度の3月まで</strong>の兄姉は「第3子以降」の数え方に入るので、いれば入れてください（この場合、その子の手当は0円と表示されます）。</p>
+<div class="row2">
+<div class="field"><label for="b0">1人目</label><input type="month" id="b0" value="2024-06"></div>
+<div class="field"><label for="b1">2人目</label><input type="month" id="b1" value="2020-04"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="b2">3人目</label><input type="month" id="b2"></div>
+<div class="field"><label for="b3">4人目</label><input type="month" id="b3"></div>
+</div>
+<div class="field"><label for="b4">5人目</label><input type="month" id="b4"></div>
+<p class="hint">月の入力に対応していないブラウザでは「2020-04」のように入れてください。</p>
+</fieldset>
+
+<fieldset>
+<legend>2. いつから数えるか</legend>
+<div class="field"><label for="base">基準の月（今月）</label><input type="month" id="base"><span class="hint">この月分から、年額（12か月）と、高校生年代の終わりまでの総額を計算します</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">児童手当の月額の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円／月</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>子どもごとの内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>子</th><th>生まれ</th><th>区分</th><th class="num">月額</th><th>支給の最後の月</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>月額</strong>：基準の月に支給される、子どもの合計の額です。所得制限はありません。</li>
+<li><strong>年額</strong>：基準の月から12か月分の合計です。年齢の切り替わり（3歳）や、第3子以降の数え方の変化を月ごとに反映しています。</li>
+<li><strong>総額</strong>：基準の月から、いちばん下の子が高校生年代を終える月までの合計の目安です。</li>
+<li><strong>支払い</strong>：実際の振込は、2月・4月・6月・8月・10月・12月（偶数月）に、前の2か月分がまとめて入ります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">月額（1人）＝ 3歳未満：15,000円 ／ 3歳〜高校生年代（18歳到達後の最初の3月31日）：10,000円 ／ 第3子以降：30,000円<br>第3子以降 ＝ 年上の子から数えて3人目以降（22歳到達後の最初の3月31日までの兄姉等を数に入れる）<br>支給の期間 ＝ 生まれた月の翌月分から、高校生年代の最後の月まで<br>年額 ＝ 基準の月から12か月分の月額の合計</div>
+<p>例：2026年12月に、2024年6月生まれと2020年4月生まれの2人なら、月額は 15,000円＋10,000円＝25,000円です。2024年6月生まれの子は2027年7月分から3歳以上の額になるため、12か月分の合計は 275,000円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。3歳の切り替わりや高校生年代の終わりは、生まれた日で数か月ずれることがあります（このツールは生まれ月だけで判定します）。4月1日生まれの子は、法律上は前の学年と同じ扱いになり、高校生年代の終わりが1年早まります。実際の額は、お住まいの市区町村の通知で確認してください。</li>
+<li>支給を受けるには、出生や転入のあと、原則15日以内に市区町村へ申請（認定請求）が必要です。申請が遅れると、遅れた月の分が受け取れないことがあります。</li>
+<li>22歳年度末までの兄姉を数に入れるには、その兄姉を親などが経済的に負担していること（監護に相当する状態）が条件です。</li>
+<li>公務員の方は勤務先から支給されます。海外に住む場合や、施設に入所している子どもは扱いが違います。このツールでは扱いません。</li>
+<li>制度は改正されることがあります。このツールは2024年10月分以降の制度（令和6年改正）で計算しています。</li>
+</ul>
+</div>

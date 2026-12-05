@@ -1,0 +1,57 @@
+import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { estimate } from "./calc.js";
+
+const form = $("#calc-form");
+const v = (id) => {
+  const n = num(id);
+  return Number.isNaN(n) ? "" : n;
+};
+const yen = (n) => fmt(n) + " 円";
+
+function update() {
+  const r = estimate({
+    revenue: v("revenue"),
+    social: v("social"),
+    general: v("n-general"),
+    specific: v("n-specific"),
+    elderCohab: v("n-cohab"),
+    elder: v("n-elder"),
+    otherTax: v("other"),
+  });
+  if (!r.valid) {
+    setText("r-main", "—");
+    setHTML("r-detail", escapeHTML(r.reason));
+    setHTML("tbl", `<tr><td colspan="2">入力を確かめてください。</td></tr>`);
+    return;
+  }
+  setText("r-main", fmt(r.totalBurden));
+  const rate = r.revenue > 0 ? ((r.totalBurden / r.revenue) * 100).toFixed(1) : "0.0";
+  setHTML(
+    "r-detail",
+    `<dl><dt>所得税（復興特別所得税込み）</dt><dd>約 ${yen(r.tax)}（税率${r.pct}%）</dd>` +
+      `<dt>住民税（令和9年度）</dt><dd>約 ${yen(r.residentTotal)}</dd>` +
+      `<dt>手取りの目安</dt><dd>約 ${yen(r.takeHome)}（年収の ${rate}% が所得税・住民税）</dd></dl>` +
+      `<p class="note">令和8年分の目安です。${r.socialIsEstimate ? "社会保険料は年収×15%の目安で計算しています。" : ""}</p>`
+  );
+  const row = (a, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${b}</td></tr>`;
+  setHTML(
+    "tbl",
+    row("給与の年収", fmt(r.revenue)) +
+      row("給与所得控除", "− " + fmt(r.salaryDeduction)) +
+      row("給与所得", fmt(r.income), true) +
+      row("社会保険料" + (r.socialIsEstimate ? "（目安）" : ""), "− " + fmt(r.social)) +
+      row("基礎控除（所得税）", "− " + fmt(r.basicTax)) +
+      row("扶養控除（所得税）", "− " + fmt(r.depTax)) +
+      row("その他の所得控除", "− " + fmt(r.otherTax)) +
+      row("課税所得（所得税）", fmt(r.taxable), true) +
+      row(`所得税（税率${r.pct}%の速算表）`, fmt(r.taxBase)) +
+      row("復興特別所得税（2.1%）", fmt(r.tax - r.taxBase)) +
+      row("課税所得（住民税）", fmt(r.residentTaxable), true) +
+      row("所得割（10%）", fmt(r.gross)) +
+      row("調整控除（簡易）", "− " + fmt(r.adjust)) +
+      row("均等割（目安）", fmt(r.perCapita)) +
+      row("住民税の合計", fmt(r.residentTotal), true)
+  );
+}
+
+live(form, update);

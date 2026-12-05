@@ -1,0 +1,58 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 給与と社会保険料（令和8年分＝2026年）</legend>
+<div class="field"><label for="revenue">給与の年収（源泉徴収票の「支払金額」）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div><span class="hint">ボーナスを含む1年分の額面。給与を1か所から受けている人向けです</span></div>
+<div class="field"><label for="social">社会保険料（源泉徴収票の「社会保険料等の金額」）</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" placeholder="空欄＝年収×15%の目安"><span>円</span></div><span class="hint">わからないときは空欄にすると、年収の約15%で計算します（目安。会社や年収で変わります）</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 扶養している家族（いなければ 0）</legend>
+<div class="row2">
+<div class="field"><label for="n-general">一般の扶養親族（人）</label><input type="number" id="n-general" inputmode="numeric" min="0" step="1" value="0"><span class="hint">16歳以上で、19歳未満・23歳以上70歳未満</span></div>
+<div class="field"><label for="n-specific">特定扶養親族（人）</label><input type="number" id="n-specific" inputmode="numeric" min="0" step="1" value="0"><span class="hint">19歳以上23歳未満</span></div>
+<div class="field"><label for="n-cohab">老人扶養・同居の老親等（人）</label><input type="number" id="n-cohab" inputmode="numeric" min="0" step="1" value="0"><span class="hint">70歳以上の父母・祖父母で同居</span></div>
+<div class="field"><label for="n-elder">老人扶養・それ以外（人）</label><input type="number" id="n-elder" inputmode="numeric" min="0" step="1" value="0"><span class="hint">70歳以上で別居など</span></div>
+</div>
+<p class="hint">扶養に入れられるのは、家族の合計所得金額が62万円以下の人です。16歳未満の子は所得税の扶養控除の対象外です。</p>
+</fieldset>
+
+<fieldset>
+<legend>3. その他の所得控除（任意）</legend>
+<div class="field"><label for="other">配偶者控除・生命保険料控除・iDeCo などの合計</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">源泉徴収票の「所得控除の額の合計額」から、社会保険料と基礎控除を除いた額をおおまかに入れます。住民税の控除額は所得税と同額として計算します</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">年収に対する、所得税と住民税の合計の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">金額（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>所得税</strong>：令和8年（2026年）の1年分です。毎月の源泉徴収と年末調整で、ほぼこの額に精算されます。復興特別所得税（所得税額の2.1%）を含みます。</li>
+<li><strong>住民税</strong>：2026年の所得をもとに、2027年6月ごろから1年かけて納める分です。所得割（約10%）と均等割（目安5,000円。うち1,000円は国の森林環境税）の合計です。</li>
+<li><strong>手取りの目安</strong>：年収から社会保険料・所得税・住民税を引いた額です。通勤手当の非課税分や会社独自の天引きは反映していません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">給与所得 ＝ 年収 − 給与所得控除（令和8年分：年収220万円以下は74万円、〜360万円は ×30%＋8万円、〜660万円は ×20%＋44万円、〜850万円は ×10%＋110万円、超は195万円）<br>課税所得（所得税）＝ 給与所得 − 社会保険料 − 基礎控除 − 扶養控除 − その他の控除（千円未満切り捨て）<br>基礎控除（令和8年分）＝ 合計所得489万円以下は104万円、655万円以下は67万円、2,350万円以下は62万円（以降は段階的に減る）<br>所得税 ＝ 課税所得 × 税率 − 控除額（速算表 5〜45%）＋ 復興特別所得税（2.1%）<br>住民税の所得割 ＝（給与所得 − 社会保険料 − 基礎控除43万円 − 扶養控除 − その他）× 10% − 調整控除（100円未満切り捨て）<br>住民税 ＝ 所得割 ＋ 均等割（目安5,000円）</div>
+<p>例：年収500万円、社会保険料75万円（目安）、扶養なし。給与所得控除144万円で給与所得は356万円。所得税の課税所得は 356万 − 75万 − 104万 ＝ 177万円（税率5%）で、所得税は 88,500円＋復興特別所得税 1,858円 ＝ 90,358円。住民税は課税所得 238万円の10%（238,000円）から調整控除2,500円を引いた 235,500円に、均等割5,000円を足した 240,500円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。住宅ローン控除・医療費控除・ふるさと納税などの税額控除、配偶者控除の細かい区分、障害者控除、所得金額調整控除（年収850万円超など）、特定親族特別控除は計算していません。</li>
+<li>給与所得控除は、年収660万円未満では本来は所得税法の別表で求めるため、式による計算と数百円〜数千円の差が出ることがあります。</li>
+<li>調整控除は、基礎控除の差5万円と扶養控除の差だけで求める簡易計算です。住民税の均等割・税率は自治体で異なり、所得が少ないと非課税になる場合があります。正確な額は住民税決定通知書で確認してください。</li>
+<li>住民税の基礎控除（43万円）と扶養控除の額は、令和9年度の改正の有無を、お住まいの市区町村の案内で確認してください。</li>
+<li>社会保険料を空欄にした年収×15%は、会社員の目安にすぎません。源泉徴収票の金額を入れると精度が上がります。</li>
+<li>このツールは税理士による助言ではありません。税制は改正されることがあります。</li>
+</ul>
+</div>
