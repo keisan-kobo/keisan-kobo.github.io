@@ -91,3 +91,18 @@
 | 13 | home-gym-vs-membership | home gym vs gym membership cost / break-even | fitness | homeGym |
 | 14 | bowling-handicap | bowling handicap calculator (league) | fitness | bowling |
 | 15 | 3d-print-selling-price | 3D print pricing calculator / how much to charge for 3D prints | fab | printShop |
+
+## 英語 第4弾（2026-12-06 着手、30本→40本：US tax season）
+グループ社長の指示：確定申告に相当する US tax season（1〜4月）向け。公開条件は日本語第7・8弾と同じ（数値は IRS など公式資料で直接確認できたものだけ、出典と基準日〔tax year 2026 等〕をページに書く。未確認の値が残るツールは見送り）。
+| # | slug | 狙う検索 | gumroad |
+|---|---|---|---|
+| 1 | quarterly-estimated-tax | quarterly estimated tax calculator / safe harbor | freelancer |
+| 2 | home-office-deduction | home office deduction calculator (simplified vs regular) | freelancer |
+| 3 | mileage-deduction | IRS mileage deduction calculator 2026 | freelancer |
+| 4 | rental-depreciation | rental property depreciation calculator (27.5 years) | landlord |
+| 5 | standard-deduction | standard deduction 2026 calculator (65+, blind) | paycheck |
+| 6 | tax-bracket-calculator | 2026 tax bracket / marginal vs effective tax rate | paycheck |
+| 7 | child-tax-credit | child tax credit calculator 2026 | paycheck |
+| 8 | hsa-contribution | HSA contribution limit 2026 / HSA tax savings | paycheck |
+| 9 | retirement-contribution | 401k / IRA contribution limit 2026 and tax savings | paycheck |
+| 10 | capital-gains-tax | long-term capital gains tax calculator 2026 | — |
