@@ -1,0 +1,72 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 借入の条件</legend>
+<div class="row2">
+<div class="field"><label for="principal">借入額</label><div class="unit"><input type="number" id="principal" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div></div>
+<div class="field"><label for="rate">年利（固定）</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="3"><span>%</span></div><span class="hint">0% も入れられます（無利息）</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="term">返済期間</label><input type="number" id="term" inputmode="decimal" min="1" step="any" value="5"></div>
+<div class="field"><label>期間の単位</label>
+<div class="choices" role="radiogroup" aria-label="期間の単位">
+<label><input type="radio" name="unit" value="year" checked> 年</label>
+<label><input type="radio" name="unit" value="month"> か月</label>
+</div></div>
+</div>
+<div class="field"><label>返済方式</label>
+<div class="choices" role="radiogroup" aria-label="返済方式">
+<label><input type="radio" name="method" value="equal" checked> 元利均等（毎月の返済額が一定）</label>
+<label><input type="radio" name="method" value="principal"> 元金均等（元金が一定で、返済額は減っていく）</label>
+</div></div>
+<p class="hint">毎月返済・ボーナス払いなし・金利は固定として計算します。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">毎月の返済額（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>返済表（年ごとの集計）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>年目</th><th class="num">返済額</th><th class="num">元金</th><th class="num">利息</th><th class="num">年末残高</th></tr></thead>
+<tbody id="tbl-year"></tbody>
+</table></div>
+
+<details>
+<summary>毎月の返済表を開く</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>回</th><th class="num">返済額</th><th class="num">元金</th><th class="num">利息</th><th class="num">残高</th></tr></thead>
+<tbody id="tbl-month"></tbody>
+</table></div>
+<p class="small" id="month-note"></p>
+</details>
+
+<h2>使い方</h2>
+<ol>
+<li>借入額、年利、返済期間を入れます（期間は年か「か月」かを選びます）。</li>
+<li>元利均等か元金均等かを選びます。</li>
+<li>毎月の返済額、総返済額、利息の合計と、年ごとの返済表が出ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>元利均等</strong>：毎月の返済額がほぼ一定です。最初は利息の割合が大きく、元金は少しずつしか減りません。毎月の支払いが読みやすい反面、利息の合計は元金均等より多くなります。</li>
+<li><strong>元金均等</strong>：毎月返す元金が一定で、残高が減るにつれて利息も減り、返済額は少しずつ下がります。最初の負担は重いものの、利息の合計は少なくなります。</li>
+<li><strong>総返済額</strong>＝借入額＋利息の合計です。手数料・保証料・団体信用生命保険料などは含みません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">月利 i ＝ 年利 ÷ 12、返済回数 n ＝ 期間（か月）<br>元利均等の毎月返済額 ＝ 借入額 × i ÷ （1 − （1 ＋ i）<sup>−n</sup>）　（年利0%のときは 借入額 ÷ n）<br>各月の利息 ＝ 前月末の残高 × i（円未満切り捨て）<br>各月の元金 ＝ 返済額 − 利息（元金均等は 借入額 ÷ n の一定額）</div>
+<p>例：300万円を年3%・5年（60回）で借りる（元利均等）。月利は 0.25%、毎月の返済額は約53,906円、総返済額は約323万円（利息の合計は約23万円）。同じ条件で元金均等にすると、初回は 5万円＋利息7,500円＝57,500円、最終回は約50,125円で、利息の合計は約228,750円になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。金融機関によって、利息の日割り計算、円未満の処理、最終回の調整が異なります。実際の返済額は契約書や返済予定表で確認してください。</li>
+<li>変動金利や、一定期間後に金利が変わる商品、ボーナス併用払い、据置期間、繰り上げ返済は計算していません。</li>
+<li>住宅ローンなどでは、事務手数料・保証料・保険料が別にかかることがあります。</li>
+<li>借入は返済計画を立ててから。このツールは金融商品の勧誘や助言ではありません。</li>
+</ul>
+</div>

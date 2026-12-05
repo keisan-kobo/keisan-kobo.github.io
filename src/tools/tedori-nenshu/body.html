@@ -1,0 +1,57 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 年収と家族</legend>
+<div class="field"><label for="revenue">額面年収（賞与を含む）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div></div>
+<div class="row2">
+<div class="field"><label for="bonus">うち賞与（年額）</label><div class="unit"><input type="number" id="bonus" inputmode="numeric" min="0" step="1" placeholder="空欄＝賞与なし"><span>円</span></div></div>
+<div class="field"><label for="bonus-count">賞与の回数（年）</label><input type="number" id="bonus-count" inputmode="numeric" min="1" step="1" value="2"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="age">年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="15" max="69" step="1" value="30"><span>歳</span></div><span class="hint">40〜64歳は介護保険料を加えます</span></div>
+<div class="field"><label for="deps">扶養している家族（人）</label><input type="number" id="deps" inputmode="numeric" min="0" step="1" value="0"><span class="hint">19歳未満・23歳以上70歳未満の16歳以上で、合計所得62万円以下の人（一般の扶養控除38万円）</span></div>
+</div>
+<div class="field"><label for="pref">勤務先の健康保険（協会けんぽの支部）</label><select id="pref"><option value="北海道">北海道（10.28%）</option><option value="青森県">青森県（9.85%）</option><option value="岩手県">岩手県（9.51%）</option><option value="宮城県">宮城県（10.10%）</option><option value="秋田県">秋田県（10.01%）</option><option value="山形県">山形県（9.75%）</option><option value="福島県">福島県（9.50%）</option><option value="茨城県">茨城県（9.52%）</option><option value="栃木県">栃木県（9.82%）</option><option value="群馬県">群馬県（9.68%）</option><option value="埼玉県">埼玉県（9.67%）</option><option value="千葉県">千葉県（9.73%）</option><option value="東京都" selected>東京都（9.85%）</option><option value="神奈川県">神奈川県（9.92%）</option><option value="新潟県">新潟県（9.21%）</option><option value="富山県">富山県（9.59%）</option><option value="石川県">石川県（9.70%）</option><option value="福井県">福井県（9.71%）</option><option value="山梨県">山梨県（9.55%）</option><option value="長野県">長野県（9.63%）</option><option value="岐阜県">岐阜県（9.80%）</option><option value="静岡県">静岡県（9.61%）</option><option value="愛知県">愛知県（9.93%）</option><option value="三重県">三重県（9.77%）</option><option value="滋賀県">滋賀県（9.88%）</option><option value="京都府">京都府（9.89%）</option><option value="大阪府">大阪府（10.13%）</option><option value="兵庫県">兵庫県（10.12%）</option><option value="奈良県">奈良県（9.91%）</option><option value="和歌山県">和歌山県（10.06%）</option><option value="鳥取県">鳥取県（9.86%）</option><option value="島根県">島根県（9.94%）</option><option value="岡山県">岡山県（10.05%）</option><option value="広島県">広島県（9.78%）</option><option value="山口県">山口県（10.15%）</option><option value="徳島県">徳島県（10.24%）</option><option value="香川県">香川県（10.02%）</option><option value="愛媛県">愛媛県（9.98%）</option><option value="高知県">高知県（10.05%）</option><option value="福岡県">福岡県（10.11%）</option><option value="佐賀県">佐賀県（10.55%）</option><option value="長崎県">長崎県（10.06%）</option><option value="熊本県">熊本県（10.08%）</option><option value="大分県">大分県（10.08%）</option><option value="宮崎県">宮崎県（9.77%）</option><option value="鹿児島県">鹿児島県（10.13%）</option><option value="沖縄県">沖縄県（9.44%）</option></select><span class="hint">協会けんぽの令和8年度の健康保険料率（令和8年3月分から。子ども・子育て支援金0.23%は4月分から上乗せ）。健康保険組合の人は組合ごとに料率が違うため、この表は目安です</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">手取り年収の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">金額（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>使い方</h2>
+<ol>
+<li>額面年収（ボーナスを含む総支給額）を入れます。ボーナスの額がわかるときは「うち賞与」にも入れます（空欄なら賞与なしとして、年収÷12を毎月の給与とみなします）。</li>
+<li>年齢、扶養している家族の人数、勤務先の健康保険（協会けんぽの都道府県）を選びます。</li>
+<li>手取り年収と、12で割った月の手取りの目安が出ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>手取り年収</strong>：額面年収から、社会保険料（健康保険・厚生年金・雇用保険）、所得税、住民税を引いた額です。</li>
+<li><strong>月の手取り</strong>：手取り年収を12で割った額です。賞与がある人は、毎月の手取りより多く見えます。実際の月の振込額は、賞与分を除いて考えてください。</li>
+<li>住民税は前年の所得で決まるため、実際の天引きは翌年6月からです。ここでは同じ年収が続いた場合の1年分として扱っています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">標準報酬月額 ＝ 月の給与（賞与を除く）を協会けんぽの等級表に当てはめた額（厚生年金は上限65万円）<br>健康保険料（本人分）＝ 標準報酬月額 × （健康保険料率 ＋ 子ども・子育て支援金率0.23% ＋ 介護保険料率1.62%※40〜64歳）÷ 2<br>厚生年金保険料（本人分）＝ 標準報酬月額 × 18.3% ÷ 2<br>雇用保険料 ＝ 年収 × 0.5%（労働者負担）<br>所得税・住民税 ＝ 「年収から所得税・住民税の目安」ツールと同じ計算（社会保険料は上の合計を使う）<br>手取り年収 ＝ 年収 − 社会保険料 − 所得税 − 住民税</div>
+<p>例：年収500万円（賞与なし）、30歳、東京都、扶養なし。月の給与は約41.7万円で、標準報酬月額は41万円。健康保険料は 41万円 × 10.08% ÷ 2 ＝ 20,664円（月）、厚生年金は 41万円 × 18.3% ÷ 2 ＝ 37,515円（月）。年間では健康保険 247,968円、厚生年金 450,180円、雇用保険 25,000円で、社会保険料は合計 723,148円です。所得税は約9.2万円、住民税は約24.3万円で、手取り年収は約394万円（月あたり約32.9万円）が目安です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。実際の標準報酬月額は、通勤手当・残業代を含む報酬の平均で決まり、年に一度（定時決定）見直されます。</li>
+<li>賞与は1,000円未満を切り捨て、厚生年金は1回150万円を上限として計算しています。健康保険の賞与の年間上限は反映していません。</li>
+<li>健康保険組合・共済組合の人は、保険料率が協会けんぽと異なります。この場合、健康保険の欄は目安として見てください。</li>
+<li>配偶者控除、生命保険料控除、住宅ローン控除、医療費控除、ふるさと納税、所得金額調整控除などは入れていません。住民税の均等割は自治体で異なります。</li>
+<li>70歳以上は厚生年金・健康保険の扱いが異なるため、対象外にしています。介護保険料は40〜64歳だけ加えています。</li>
+<li>税理士・社会保険労務士による助言ではありません。料率は年度ごとに改定されます。</li>
+</ul>
+</div>

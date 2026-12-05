@@ -1,0 +1,71 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 毎月の支払いと、事業で使う割合</legend>
+<div class="row2">
+<div class="field"><label for="m-rent">家賃（月額）</label><div class="unit"><input type="number" id="m-rent" inputmode="numeric" min="0" step="1" value="80000"><span>円</span></div></div>
+<div class="field"><label for="r-rent">家賃の事業割合</label><div class="unit"><input type="number" id="r-rent" inputmode="decimal" min="0" max="100" step="0.1" value="20"><span>%</span></div><span class="hint">面積比が目安（下の補助計算）</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="m-elec">電気代・ガス・水道（月額）</label><div class="unit"><input type="number" id="m-elec" inputmode="numeric" min="0" step="1" value="10000"><span>円</span></div></div>
+<div class="field"><label for="r-elec">光熱費の事業割合</label><div class="unit"><input type="number" id="r-elec" inputmode="decimal" min="0" max="100" step="0.1" value="20"><span>%</span></div><span class="hint">面積比や、仕事で使う時間の比が目安</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="m-comm">通信費（スマホ・ネット回線の月額）</label><div class="unit"><input type="number" id="m-comm" inputmode="numeric" min="0" step="1" value="8000"><span>円</span></div></div>
+<div class="field"><label for="r-comm">通信費の事業割合</label><div class="unit"><input type="number" id="r-comm" inputmode="decimal" min="0" max="100" step="0.1" value="50"><span>%</span></div><span class="hint">仕事で使う時間の比が目安</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="m-other">その他（月額）</label><div class="unit"><input type="number" id="m-other" inputmode="numeric" min="0" step="1" placeholder="空欄＝なし"><span>円</span></div><span class="hint">車の維持費、駐車場代など私用と兼ねるもの</span></div>
+<div class="field"><label for="r-other">その他の事業割合</label><div class="unit"><input type="number" id="r-other" inputmode="decimal" min="0" max="100" step="0.1" value="0"><span>%</span></div></div>
+</div>
+<div class="field"><label for="months">事業で使った月数（1年分なら 12）</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="1" max="12" step="1" value="12"><span>か月</span></div><span class="hint">年の途中で開業・在宅勤務を始めたときは、その月数にします</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 割合の補助計算（結果には自動で入りません）</legend>
+<div class="row2">
+<div class="field"><label for="a-biz">仕事に使う部屋の面積</label><div class="unit"><input type="number" id="a-biz" inputmode="decimal" min="0" step="0.1" value="6"><span>㎡</span></div></div>
+<div class="field"><label for="a-all">住まい全体の面積</label><div class="unit"><input type="number" id="a-all" inputmode="decimal" min="0" step="0.1" value="30"><span>㎡</span></div></div>
+</div>
+<p class="small" id="area-out" aria-live="polite"></p>
+<div class="row2">
+<div class="field"><label for="h-biz">1日に仕事で使う時間</label><div class="unit"><input type="number" id="h-biz" inputmode="decimal" min="0" max="24" step="0.5" value="6"><span>時間</span></div></div>
+<div class="field"><label for="h-all">1日に使う時間の合計（起きている時間など）</label><div class="unit"><input type="number" id="h-all" inputmode="decimal" min="0" max="24" step="0.5" value="16"><span>時間</span></div></div>
+</div>
+<p class="small" id="hour-out" aria-live="polite"></p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">経費にできる額の目安（年額）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">月額（円）</th><th class="num">事業割合</th><th class="num">経費の月額（円）</th><th class="num">経費の年額（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>経費の年額</strong>：支払った額のうち、事業のために使ったと説明できる部分です。確定申告の「家賃」「水道光熱費」「通信費」などの欄に入れる額の目安になります。</li>
+<li><strong>私用の分</strong>：経費にならない部分です。生活費として扱い、帳簿には入れません。</li>
+<li>割合を変えると、結果がすぐ変わります。割合は、いったん決めたら、毎年なるべく同じ方法で計算します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">経費にできる額 ＝ 支払った額 × 事業で使う割合<br>年額 ＝ 月額 × 事業で使った月数 × 事業で使う割合<br>面積比 ＝ 仕事に使う部分の面積 ÷ 全体の面積（家賃・光熱費の目安）<br>時間比 ＝ 仕事で使う時間 ÷ 使う時間の合計（電気・通信費の目安）</div>
+<p>例：家賃8万円で、住まいが30㎡のうち仕事部屋が6㎡なら、面積比は 6÷30＝20%。家賃のうち経費にできるのは 80,000×20%＝16,000円（月）、×12か月で192,000円（年）です。通信費8,000円を、仕事で1日の半分使うなら 50%、月4,000円・年48,000円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。家事と仕事の両方にかかわる支出（家事関連費）で必要経費になるのは、取引の記録などに基づいて、業務の遂行上直接必要だったことが明らかに区分できる場合の、その区分できる金額に限られます（国税庁 No.2210、所得税法施行令96条）。</li>
+<li><strong>割合には、説明できる根拠が必要です。</strong>面積の図面、仕事で使う時間の記録、通信量の明細など、聞かれたときに示せるものを残してください。根拠なく大きな割合にするのは避けてください。</li>
+<li>仕事専用の回線や部屋など、きちんと区分できるものは、全額が経費になる場合もあります。ここでは兼用を前提に計算しています。</li>
+<li>持ち家の場合は、家賃ではなく、減価償却費や固定資産税などを面積比で按分します。このツールでは扱いません。</li>
+<li>賃貸の家賃でも、契約や用途によって扱いが変わることがあります（店舗併用、事務所利用の可否など）。迷ったら、税務署や税理士に確認してください。</li>
+<li>このツールは税理士による助言ではありません。税制は改正されることがあります。</li>
+</ul>
+</div>

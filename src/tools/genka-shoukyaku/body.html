@@ -1,0 +1,76 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 買ったもの</legend>
+<div class="field"><label for="price">取得価額（購入代金＋付随費用）</label><div class="unit"><input type="number" id="price" inputmode="numeric" min="1" step="1" value="250000"><span>円</span></div><span class="hint">税込経理か税抜経理かで金額が変わります。免税事業者や、消費税を気にしていない個人は税込の金額で入れます</span></div>
+<div class="row2">
+<div class="field"><label for="year">事業で使い始めた年（西暦）</label><input type="number" id="year" inputmode="numeric" min="2007" max="2030" step="1" value="2026"></div>
+<div class="field"><label for="month">使い始めた月</label><select id="month">
+<option value="1">1月</option><option value="2">2月</option><option value="3">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6" selected>6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
+</select></div>
+</div>
+<span class="hint">買った日ではなく、仕事で使い始めた日を基準にします。使い始めた月も1か月に数えます</span>
+</fieldset>
+
+<fieldset>
+<legend>2. 耐用年数と事業で使う割合</legend>
+<div class="field"><label for="life-sel">資産の種類（法定耐用年数）</label><select id="life-sel">
+<option value="4" selected>パソコン（サーバー用を除く）：4年</option>
+<option value="5">サーバー用などの電子計算機：5年</option>
+<option value="5">カメラ・映写機・望遠鏡：5年</option>
+<option value="5">複写機・計算機・その他の事務機器：5年</option>
+<option value="6">冷暖房用機器・電気冷蔵庫・洗濯機：6年</option>
+<option value="15">事務机・いす・キャビネット（主として金属製）：15年</option>
+<option value="8">事務机・いす・キャビネット（その他＝木製など）：8年</option>
+<option value="6">自動車（普通車の乗用）：6年</option>
+<option value="4">自動車（軽自動車。総排気量0.66リットル以下）：4年</option>
+<option value="5">貨物自動車（ダンプ式を除く）：5年</option>
+<option value="5">ソフトウエア（自社で使うもの）：5年</option>
+<option value="custom">その他（耐用年数を自分で入れる）</option>
+</select>
+<span class="hint">国税庁の耐用年数表で確認した主な例です。細目で年数が変わるので、使うものが当てはまるか確かめてください</span></div>
+<div class="field" id="life-box" hidden><label for="life">耐用年数（年）</label><div class="unit"><input type="number" id="life" inputmode="numeric" min="2" max="50" step="1" value="5"><span>年</span></div></div>
+<div class="field"><label for="ratio">事業で使う割合</label><div class="unit"><input type="number" id="ratio" inputmode="decimal" min="0" max="100" step="1" value="100"><span>%</span></div><span class="hint">仕事専用なら100。私用と兼用なら、使用時間などの根拠のある割合（家事按分）を入れます</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">令和8年分（2026年）に経費にできる額（通常の定額法・目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>償却の方法の選び方（取得価額で決まる区分）</h2>
+<div id="r-options"></div>
+
+<h2>各年の償却表（通常の定額法）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>年</th><th class="num">月数</th><th class="num">償却費（円）</th><th class="num">経費にできる額（円）</th><th class="num">年末の帳簿価額（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+<p class="small">経費にできる額＝償却費×事業で使う割合（1円未満切り捨て）。最後の年は、帳簿価額が備忘価額の1円になるまでです。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>10万円未満</strong>：使い始めた年に全額を必要経費にできます（少額減価償却資産）。償却表は使いません。</li>
+<li><strong>10万円以上20万円未満</strong>：通常の定額法のほか、3年均等の「一括償却資産」を選べます。一括償却は取得価額の3分の1ずつを3年間、経費にします。</li>
+<li><strong>青色申告の少額の特例</strong>：青色申告をしていて要件を満たすと、10万円以上で一定額未満の資産を、使い始めた年に全額経費にできます（年間の合計は300万円まで）。令和8年4月1日以後の取得は40万円未満、同年3月31日までの取得は30万円未満です。一括償却資産とは重ねて使えません。</li>
+<li><strong>通常の定額法</strong>：耐用年数に応じて、毎年ほぼ同じ額を経費にします。使い始めた年は月割りです。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">年間の償却費 ＝ 取得価額 × 定額法の償却率（1÷耐用年数の目安。例：4年＝0.250、5年＝0.200、6年＝0.167）<br>使い始めた年の償却費 ＝ 年間の償却費 ÷ 12 × 使った月数（使い始めた月を含む）<br>経費にできる額 ＝ 償却費 × 事業で使う割合<br>最後の年 ＝ 帳簿価額が1円になるまで（備忘価額）</div>
+<p>例：25万円のパソコン（耐用年数4年、償却率0.250）を2026年6月に仕事で使い始め、事業割合100%の場合。年間の償却費は 250,000×0.250＝62,500円。2026年は6月〜12月の7か月なので 62,500÷12×7＝36,458円（1円未満切り捨て）。2027〜2029年は各62,500円。2029年末の帳簿価額は 250,000−36,458−62,500×3＝26,042円なので、2030年は1円を残した26,041円を償却して終わります。</p>
+<p>同じパソコンを青色申告の少額の特例で処理できる場合（令和8年4月以後の取得で40万円未満）は、2026年に25万円を全額経費にできます。どちらが有利かは、その年の所得の大きさや青色申告かどうかで変わります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。このツールは、平成19年4月1日以後に買った<strong>新品</strong>の資産を<strong>定額法</strong>で償却する場合だけを扱います。<strong>中古資産の簡便法、定率法、特別償却、建物の計算は扱いません</strong>。</li>
+<li>個人事業主は、償却方法の届出をしないと、法定の方法（一般に定額法）になります。定率法を選ぶには届出が必要です。</li>
+<li>青色申告の少額の特例には、従業員数などの要件や、貸付けの用に供した資産は対象外などの条件があります。年間の合計は300万円までで、適用期限は令和11年3月31日までに取得・使用したものです。ご自身が使えるかは、国税庁の案内か税務署で確認してください。</li>
+<li>取得価額が10万円未満かどうかの判定には、このツールは事業割合をかける前の金額を使っています。私用との兼用品で迷うときは、税務署や税理士に確認してください。</li>
+<li>事業で使う割合は、使用時間などの説明できる根拠が必要です（家事関連費）。詳しくは「家事按分」のページを見てください。</li>
+<li>耐用年数は、パソコンでも「サーバー用」は別の区分になるなど、細目で変わります。迷ったら国税庁の耐用年数表や税務署で確認してください。</li>
+<li>このツールは税理士による助言ではありません。税制は改正されることがあります。</li>
+</ul>
+</div>

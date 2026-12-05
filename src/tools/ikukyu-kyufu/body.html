@@ -1,0 +1,52 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 休業前の賃金と育休の日数</legend>
+<div class="field"><label for="monthly">休業開始前6か月の月給の平均（税金・保険料を引く前）</label><div class="unit"><input type="number" id="monthly" inputmode="decimal" min="0" step="1" value="300000"><span>円</span></div><span class="hint">賞与（ボーナス）は除きます。残業代・通勤手当は含めます</span></div>
+<div class="field"><label for="days">育児休業をとる日数</label><div class="unit"><input type="number" id="days" inputmode="numeric" min="1" step="1" value="365"><span>日</span></div><span class="hint">たとえば6か月なら約180日、1年なら約365日。母は産後休業（産後8週間）のあとから数えます</span></div>
+<div class="field"><label for="net">休業前の月の手取り（任意）</label><div class="unit"><input type="number" id="net" inputmode="decimal" min="0" step="1" placeholder="例：240000"><span>円</span></div><span class="hint">入れると、給付金が手取りの何割にあたるかを出します</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 出生後休業支援給付金（13%の上乗せ）</legend>
+<div class="field"><div class="choices"><label><input type="checkbox" id="support" checked> 要件を満たす（子の出生後8週間以内に、本人と配偶者がともに通算14日以上の育休等をとる）</label></div></div>
+<div class="field"><label for="sdays">支援給付金の対象日数（最大28日）</label><div class="unit"><input type="number" id="sdays" inputmode="numeric" min="0" max="28" step="1" value="28"><span>日</span></div><span class="hint">ひとり親など、配偶者の育休を要件としない場合も対象になることがあります</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">育休中の月額（180日目まで・30日分）の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円／月</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>休業開始前6か月の月給の平均（賞与を除く）と、育児休業をとる日数を入れます。</li>
+<li>出生後休業支援給付金の要件を満たすなら、チェックを入れます。</li>
+<li>月額、総額、手取りとの比較の目安が表示されます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>休業開始時賃金日額</strong>：休業前6か月の賃金（賞与を除く）を180で割った額です。上限・下限で挟みます。</li>
+<li><strong>月額（30日分）</strong>：支給は原則30日ごとの単位です。育休の開始から180日目までは67%、181日目以降は50%です。</li>
+<li><strong>出生後休業支援給付金</strong>：最大28日分、13%の上乗せです。1回かぎりの給付で、月額には含めていません。</li>
+<li><strong>総額</strong>：育休の全期間の給付金と、支援給付金の合計の目安です。</li>
+<li><strong>手取りとの比較</strong>：育休中は給付金が非課税で、社会保険料も免除されるため、手取りで見ると、額面に対する割合（67%）より高くなります。支援給付金を加えた80%は「手取り10割相当」と厚生労働省が案内しています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">休業開始時賃金日額 ＝ 休業前6か月の賃金合計（賞与を除く）÷ 180（円未満切り捨て）。上限16,540円、下限3,203円<br>月額（30日）＝ 賃金日額 × 30 × 67%（育休の開始から181日目以降は × 50%）<br>出生後休業支援給付金 ＝ 賃金日額 × 支給日数（最大28日）× 13%<br>総額 ＝ 賃金日額 ×（180日までの日数 × 67% ＋ 181日目以降の日数 × 50%）＋ 支援給付金</div>
+<p>例：月給30万円（6か月で180万円）、育休365日、支援給付金あり（28日）の場合。賃金日額は 1,800,000 ÷ 180 ＝ 10,000円です。180日までは 10,000 × 30 × 67% ＝ 月201,000円、181日目以降は 月150,000円です。総額は 10,000 × 180 × 67%（1,206,000円）＋ 10,000 × 185 × 50%（925,000円）＋ 支援給付金 10,000 × 28 × 13%（36,400円）＝ 約216万7千円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。上限額・下限額は令和8年8月1日〜令和9年7月31日の額で、毎年8月1日に改定されます。30日分の上限は、67%で332,454円、50%で248,100円です。実際の額はハローワークの支給決定で確認してください。</li>
+<li>受給には、育休開始前2年間に、賃金支払の基礎となった日数が11日以上ある月（または就業した時間が80時間以上の月）が12か月以上あることなどの要件があります。このツールは判定しません。</li>
+<li>育休中に賃金が支払われると、給付金が減額されます。1支給単位期間に、休業開始時賃金日額×支給日数の80%以上の賃金が支払われると、給付金は0円です。</li>
+<li>休業開始時賃金日額は、休業開始前の賃金締切日から数えた6か月で計算します。賃金の締切日や、休業前に給与が下がっている場合などで額が変わります。</li>
+<li>出生後休業支援給付金の対象期間は、子の出生後8週間（産後休業をした場合は16週間）以内の期間に取った育休等のうち、最大28日分です。受け取れる条件（配偶者の取得など）は家庭ごとに違うため、勤務先やハローワークで確認してください。</li>
+<li>育児休業給付は非課税、健康保険・厚生年金保険の保険料は申し出により免除されます。住民税は前年の所得にかかるため、休業中も納付が続きます。</li>
+</ul>
+</div>

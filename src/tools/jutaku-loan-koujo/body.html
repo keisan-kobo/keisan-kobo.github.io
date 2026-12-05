@@ -1,0 +1,84 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 住宅の条件</legend>
+<div class="row2">
+<div class="field"><label for="year">入居した年（居住の用に供した年）</label><select id="year">
+<option value="2024">2024年（令和6年）</option><option value="2025">2025年（令和7年）</option><option value="2026" selected>2026年（令和8年）</option><option value="2027">2027年（令和9年）</option><option value="2028">2028年（令和10年）</option><option value="2029">2029年（令和11年）</option><option value="2030">2030年（令和12年）</option>
+</select></div>
+<div class="field"><label for="used">新築・中古</label><select id="used"><option value="0" selected>新築（建築後使われていない住宅）</option><option value="1">中古（既存住宅。買取再販を除く）</option></select></div>
+</div>
+<div class="field"><label for="kind">住宅の種類（性能の証明書で決まります）</label><select id="kind">
+<option value="cert">認定長期優良住宅・認定低炭素住宅</option>
+<option value="zeh">ZEH水準省エネ住宅</option>
+<option value="eco" selected>省エネ基準適合住宅</option>
+<option value="other">その他の住宅（上記に当たらないもの）</option>
+</select><span class="hint">省エネ基準適合は断熱等性能等級4以上・一次エネルギー消費量等級4以上、ZEH水準は等級5以上・等級6以上です</span></div>
+<div class="field" id="trans-box" hidden><label><input type="checkbox" id="trans"> <span id="trans-label">経過措置に当てはまる</span></label></div>
+<div class="field"><label><input type="checkbox" id="young"> 子育て世帯・若者夫婦世帯（特例対象個人）にあてはまる</label><span class="hint">居住年の12月31日時点で、19歳未満の扶養親族がいる、または夫婦のどちらかが40歳未満。借入限度額が上乗せされるのは認定住宅等のみです（その他の住宅の新築・中古は上乗せなし）</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. ローンと税額</legend>
+<div class="field"><label for="balance">1年目の年末ローン残高（銀行の年末残高証明書の額）</label><div class="unit"><input type="number" id="balance" inputmode="numeric" min="0" step="1" value="35000000"><span>円</span></div><span class="hint">家屋や土地の取得対価がローン残高より小さいときは、その対価の額を入れます</span></div>
+<div class="field"><label for="repay">毎年減る元本の目安</label><div class="unit"><input type="number" id="repay" inputmode="numeric" min="0" step="1" value="1000000"><span>円</span></div><span class="hint">毎年の元本返済額。空欄だと、残高が減らないものとして計算します（返済表で確認できます）</span></div>
+<div class="row2">
+<div class="field"><label for="itax">控除を引く前の所得税額（年額）</label><div class="unit"><input type="number" id="itax" inputmode="numeric" min="0" step="1" value="150000"><span>円</span></div><span class="hint">源泉徴収票の「源泉徴収税額」が近い額です（住宅ローン控除前）。毎年同じと仮定します</span></div>
+<div class="field"><label for="taxable">課税総所得金額等（所得税）</label><div class="unit"><input type="number" id="taxable" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">所得税の課税所得。住民税の上限（×5%、97,500円まで）の計算に使います。空欄＝住民税からの控除なし</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">全期間の控除額の合計（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>各年の控除額（目安）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>年</th><th class="num">年末残高（円）</th><th class="num">控除の対象（円）</th><th class="num">控除可能額（円）</th><th class="num">所得税から（円）</th><th class="num">住民税から（円）</th><th class="num">引ききれない分（円）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>控除可能額</strong>：年末残高（借入限度額が上限）×0.7% です。100円未満は切り捨てます。</li>
+<li><strong>所得税から</strong>：控除可能額を、まず所得税額から引きます。所得税額がそれより小さければ、所得税額が上限です。</li>
+<li><strong>住民税から</strong>：所得税から引ききれなかった分は、翌年度の住民税から引けます。ただし、所得税の課税総所得金額等の5%（上限97,500円）までです。市区町村への別の申告は原則不要です。</li>
+<li><strong>引ききれない分</strong>：所得税と住民税の両方から引いても残る分です。繰り越しはできません。</li>
+<li>「対象外」と表示されたときは、選んだ入居年・住宅の種類・新築／中古の組み合わせが制度の対象外の可能性があります（理由を表示します）。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">控除可能額（毎年） ＝ min（年末残高、借入限度額）× 0.7%（100円未満切り捨て）<br>所得税から ＝ min（控除可能額、所得税額）<br>住民税から ＝ min（控除可能額 − 所得税から、課税総所得金額等×5%、97,500円）<br>控除期間 ＝ 13年または10年（入居年・住宅の種類・新築／中古で決まる）</div>
+<p>例：2026年に、省エネ基準適合住宅（新築）に入居。特例対象個人でなければ、借入限度額は2,000万円、控除期間は13年です。年末残高が3,500万円でも、控除の対象は2,000万円までなので、控除可能額は 2,000万円×0.7%＝14万円。所得税額が15万円なら、14万円すべてを所得税から引けます。所得税額が10万円なら、10万円を所得税から、残り4万円を住民税から引きます（課税総所得金額等が300万円なら、5%は15万円ですが上限の97,500円が適用されるので、4万円は全額引けます）。</p>
+
+<h3>借入限度額の一覧（国税庁の表より。金額は特例対象個人の上乗せ前→後）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>区分</th><th>居住年</th><th class="num">借入限度額</th><th class="num">控除期間</th></tr></thead>
+<tbody>
+<tr><td>新築・認定長期優良／認定低炭素</td><td>令和6〜12年</td><td class="num">4,500万円（→5,000万円）</td><td class="num">13年</td></tr>
+<tr><td>新築・ZEH水準</td><td>令和6〜12年</td><td class="num">3,500万円（→4,500万円）</td><td class="num">13年</td></tr>
+<tr><td>新築・省エネ基準適合</td><td>令和6・7年</td><td class="num">3,000万円（→4,000万円）</td><td class="num">13年</td></tr>
+<tr><td>新築・省エネ基準適合</td><td>令和8・9年</td><td class="num">2,000万円（→3,000万円）</td><td class="num">13年</td></tr>
+<tr><td>新築・省エネ基準適合</td><td>令和10〜12年</td><td class="num">原則対象外（経過措置は2,000万円）</td><td class="num">10年（経過措置）</td></tr>
+<tr><td>新築・その他の住宅</td><td>令和6〜12年</td><td class="num">原則対象外（経過措置は2,000万円）</td><td class="num">10年（経過措置）</td></tr>
+<tr><td>中古・認定長期優良／認定低炭素／ZEH水準</td><td>令和4〜7年</td><td class="num">3,000万円</td><td class="num">10年</td></tr>
+<tr><td>中古・認定長期優良／認定低炭素／ZEH水準</td><td>令和8〜12年</td><td class="num">3,500万円（→4,500万円）</td><td class="num">13年</td></tr>
+<tr><td>中古・省エネ基準適合</td><td>令和4〜7年</td><td class="num">3,000万円</td><td class="num">10年</td></tr>
+<tr><td>中古・省エネ基準適合</td><td>令和8〜12年</td><td class="num">2,000万円（→3,000万円）</td><td class="num">13年</td></tr>
+<tr><td>中古・その他の住宅</td><td>令和4〜12年</td><td class="num">2,000万円</td><td class="num">10年</td></tr>
+</tbody>
+</table></div>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。このツールは、2024〜2030年に入居し、<strong>床面積50㎡以上</strong>で、控除を受ける年の合計所得金額が<strong>2,000万円以下</strong>の人を前提にしています。<strong>床面積40〜50㎡の特例、買取再販住宅、増改築、要耐震改修住宅、連帯債務・ペアローンの按分は扱いません</strong>。</li>
+<li>令和8年（2026年）以降に居住した、40〜50㎡の認定住宅等では、子育て世帯・若者夫婦世帯の上乗せ措置は使えません（国税庁の表の注記）。</li>
+<li>控除を受けるには、省エネ性能などの証明書類、年末残高証明書、登記事項証明書などが必要です。最初の年は確定申告が必要で、会社員は2年目以降、年末調整で受けられます。</li>
+<li>所得税額、課税所得、ローン残高は毎年同じではありません。このツールは入力した値をもとに、毎年同じ税額と仮定して概算します。実際の額は、毎年の源泉徴収票や年末残高証明書で確認してください。</li>
+<li>居住開始から6か月以内の入居、10年以上の返済期間、居住年の前2年・後3年に居住用財産の譲渡の特例を使っていないことなど、ほかにも要件があります。国税庁の案内で確認してください。</li>
+<li>このツールは税理士による助言ではありません。税制は改正されることがあります。</li>
+</ul>
+</div>

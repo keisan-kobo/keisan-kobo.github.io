@@ -1,0 +1,65 @@
+import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { shitsugyouTeate, LIMITS } from "./calc.js";
+
+const form = $("#calc-form");
+const yen = (n) => fmt(n) + " 円";
+const nz = (id) => {
+  const n = num(id);
+  return Number.isNaN(n) ? 0 : n;
+};
+
+// 離職日の初期値は今日（ブラウザの日付。外部には送らない）
+const now = new Date();
+$("#leave").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+function update() {
+  const mode = form.querySelector('input[name="mode"]:checked').value;
+  $("#wage-label").textContent =
+    mode === "month" ? "離職前6か月の月給の平均（税金・保険料を引く前）" : "離職前6か月の賃金の合計（税金・保険料を引く前）";
+  const reason = $("#reason").value;
+  $("#jiko-wrap").style.display = reason === "jiko" ? "" : "none";
+  const wage = num("wage");
+  const wage6 = mode === "month" ? wage * 6 : wage;
+  const r = shitsugyouTeate({
+    wage6,
+    age: num("age"),
+    months: nz("years") * 12 + nz("months"),
+    reason,
+    jikoCount: Number($("#jikoCount").value),
+    leaveDate: $("#leave").value,
+  });
+  if (!r.valid) {
+    setText("r-main", "—");
+    setHTML("r-detail", escapeHTML(r.reason));
+    return;
+  }
+  setText("r-main", fmt(r.benefitDaily));
+  let limit = "なし（待期7日間のあとから支給の対象）";
+  if (r.limitMonths) limit = `${r.limitMonths}か月（待期7日間のあと）`;
+  const clampTxt =
+    r.clamp === "wageMax"
+      ? "（上限で頭打ち）"
+      : r.clamp === "wageMin"
+        ? "（下限に引き上げ）"
+        : "";
+  let html =
+    `<dl><dt>賃金日額</dt><dd>${yen(r.wageDaily)}${r.clamp ? `　→ 計算に使う額 ${yen(r.wageApplied)}${clampTxt}` : ""}</dd>` +
+    `<dt>基本手当日額</dt><dd>${yen(r.benefitDaily)}（賃金日額の約 ${fmt(r.rate * 100, 1)}%）</dd>` +
+    `<dt>所定給付日数</dt><dd>${fmt(r.days)} 日（${escapeHTML(r.table)}の表）</dd>` +
+    `<dt>総額の目安（全日数をもらった場合）</dt><dd>約 ${yen(r.total)}</dd>` +
+    `<dt>4週間（28日）分の目安</dt><dd>約 ${yen(r.per28)}</dd>` +
+    `<dt>給付制限</dt><dd>${limit}</dd></dl>`;
+  if (!r.eligible) {
+    html += `<p class="note">被保険者期間が ${r.needMonths} か月に届かないため、このままでは受給資格を満たさない可能性があります（離職前${r.needMonths === 6 ? 1 : 2}年間の期間で判定）。</p>`;
+  }
+  if (r.outOfPeriod) {
+    html += `<p class="note">離職日が、このツールの金額の適用期間（${LIMITS.periodLabel}）の外です。上限額・下限額は離職日の年度の改定額に変わります。</p>`;
+  }
+  if (r.koushinOver) {
+    html += `<p class="note">離職日が2027年3月31日より後のため、一般の離職者の日数で計算しています。</p>`;
+  }
+  html += `<p class="note">目安です。適用額：${LIMITS.periodLabel}（毎年8月1日に改定）。実際の額はハローワークで確認してください。</p>`;
+  setHTML("r-detail", html);
+}
+
+live(form, update);

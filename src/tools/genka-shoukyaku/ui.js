@@ -1,0 +1,83 @@
+import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { depreciate, TARGET_YEAR } from "./calc.js";
+
+const form = $("#calc-form");
+const v = (id) => {
+  const n = num(id);
+  return Number.isNaN(n) ? "" : n;
+};
+const yen = (n) => fmt(n) + " 円";
+
+function update() {
+  const sel = $("#life-sel").value;
+  $("#life-box").hidden = sel !== "custom";
+  const life = sel === "custom" ? v("life") : Number(sel);
+  const r = depreciate({
+    price: v("price"),
+    year: v("year"),
+    month: Number($("#month").value),
+    life,
+    ratio: v("ratio"),
+  });
+  if (!r.valid) {
+    setText("r-main", "—");
+    setHTML("r-detail", escapeHTML(r.reason));
+    setHTML("r-options", "");
+    setHTML("tbl", `<tr><td colspan="5">入力を確かめてください。</td></tr>`);
+    return;
+  }
+  const n = r.normal;
+  const t = n.forTarget;
+  setText("r-main", t ? fmt(t.expense) : "0");
+  setHTML(
+    "r-detail",
+    `<dl><dt>償却率（定額法）</dt><dd>${n.rate.toFixed(3)}（耐用年数 ${r.life} 年）</dd>` +
+      `<dt>年間の償却費（満年分）</dt><dd>${yen(n.annual)}</dd>` +
+      `<dt>${TARGET_YEAR}年分の償却費</dt><dd>${t ? yen(t.dep) + `（${t.months}か月分）` : "対象外（その年に償却はありません）"}</dd>` +
+      `<dt>事業で使う割合</dt><dd>${fmt(r.ratio, 1)}%</dd></dl>` +
+      `<p class="note">この金額は通常の定額法の場合です。下の区分で、全額を一度に経費にできる場合もあります。目安です。</p>`
+  );
+
+  const L = [];
+  if (r.underTen) {
+    L.push(
+      `<li><strong>10万円未満：全額を使い始めた年（${r.year}年）の必要経費にできます。</strong>経費にできる額は ${yen(r.under10.expense)}（事業割合を反映）です。</li>`
+    );
+  } else {
+    if (r.lumpOk) {
+      const rows = r.lump.rows.map((x) => `${x.year}年 ${yen(x.expense)}`).join("、");
+      L.push(`<li><strong>一括償却資産（3年均等）を選べます：</strong>${rows}。</li>`);
+    }
+    if (r.specialOk) {
+      L.push(
+        `<li><strong>青色申告の少額の特例を使えるかもしれません：</strong>${r.year}年に ${yen(r.special.expense)} を全額経費にできます（青色申告などの要件を満たす場合。年間合計300万円まで。一括償却資産とは併用不可）。この資産の上限は ${fmt(r.specialLimit.limit / 10000)}万円未満です。</li>`
+      );
+    } else if (r.price >= 100000) {
+      L.push(
+        r.specialLimit.expired
+          ? `<li>少額の特例は、令和11年3月31日までに取得・使用したものが対象のため、この年月には使えません。</li>`
+          : `<li>少額の特例の上限（${fmt(r.specialLimit.limit / 10000)}万円未満）を超えているため、特例は使えません。</li>`
+      );
+    }
+    L.push(
+      `<li><strong>通常の定額法：</strong>上の償却表のとおり、${n.rows.length} 年にわたって経費にします。${TARGET_YEAR}年分は ${t ? yen(t.expense) : "なし"} です。</li>`
+    );
+  }
+  setHTML("r-options", `<ul>${L.join("")}</ul><p class="small">取得価額 ${yen(r.price)}。どの方法を選べるかは要件しだいです。迷ったら税務署や税理士に確認してください。</p>`);
+
+  setHTML(
+    "tbl",
+    r.underTen
+      ? `<tr><td colspan="5">10万円未満は、全額を使い始めた年の経費にするため、償却表はありません。参考として、通常の定額法なら次のとおりです。</td></tr>`
+      : ""
+  );
+  const rows = n.rows
+    .map(
+      (x) =>
+        `<tr${x.year === TARGET_YEAR ? ' style="font-weight:bold"' : ""}><td>${x.year}年</td><td class="num">${x.months}</td><td class="num">${fmt(x.dep)}</td><td class="num">${fmt(x.expense)}</td><td class="num">${fmt(x.end)}</td></tr>`
+    )
+    .join("");
+  $("#tbl").insertAdjacentHTML("beforeend", rows);
+}
+
+live(form, update);

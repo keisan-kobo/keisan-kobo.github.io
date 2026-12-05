@@ -1,0 +1,52 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 標準報酬月額</legend>
+<div class="field"><label for="avg">標準報酬月額の平均（支給開始日以前12か月）</label><div class="unit"><input type="number" id="avg" inputmode="numeric" min="0" step="1000" value="300000"><span>円</span></div><span class="hint">給与明細や「標準報酬月額決定通知書」で確認できます。12か月で変わっていれば、12か月の平均を入れます</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 出産予定日と出産日</legend>
+<div class="field"><label for="due">出産予定日</label><input type="date" id="due"></div>
+<div class="field"><label for="birth">実際の出産日（任意）</label><input type="date" id="birth"><span class="hint">空欄なら予定日どおりに出産した前提で計算します。予定日より遅れた・早まったときに入れます</span></div>
+<div class="field"><div class="choices"><label><input type="checkbox" id="multi"> 多胎妊娠（双子など。産前が98日）</label></div></div>
+<div class="field"><label for="leave">会社を休み始めた日（任意）</label><input type="date" id="leave"><span class="hint">空欄なら、産前の最も早い日（予定日の42日前）から休む前提です</span></div>
+<div class="field"><label for="sal">休んでいる間に会社から出る給与の日額（任意）</label><div class="unit"><input type="number" id="sal" inputmode="decimal" min="0" step="1" placeholder="0"><span>円</span></div><span class="hint">出産手当金の日額より少ないときは、差額が支給されます</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">出産手当金の総額の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>標準報酬月額の12か月の平均を入れます。</li>
+<li>出産予定日を入れます。出産後なら、実際の出産日も入れてください。</li>
+<li>日額、支給期間、日数、総額の目安が表示されます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>日額</strong>：標準報酬月額の平均÷30の3分の2です。給与の約3分の2にあたります。</li>
+<li><strong>産前の期間</strong>：予定日以前42日（多胎98日）から出産日までです。出産日は産前に入ります。予定日より遅れたぶんは、そのまま産前の日数に足されます。</li>
+<li><strong>産後の期間</strong>：出産日の翌日から56日間です。</li>
+<li><strong>総額</strong>：日額×（産前の日数＋産後56日）です。会社から給与が出る日があると、その日は差額だけになります。</li>
+<li>出産育児一時金（1児につき50万円）は別の給付で、この総額には入っていません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">標準報酬日額 ＝ 標準報酬月額の12か月の平均 ÷ 30（10円未満四捨五入）<br>日額 ＝ 標準報酬日額 × 2/3（1円未満四捨五入）<br>産前 ＝ 予定日の42日前（多胎98日前）〜 出産日（出産日を含む）<br>産後 ＝ 出産日の翌日 〜 56日間<br>総額 ＝ 日額 × 休んだ日数（産前＋産後）</div>
+<p>例：標準報酬月額が300,000円（12か月とも同じ）、予定日どおりの出産なら、300,000 ÷ 30 ＝ 10,000円、× 2/3 ＝ 6,667円が1日あたりです。産前42日＋産後56日＝98日なので、総額は 6,667 × 98 ＝ 653,366円です。予定日より5日遅れて出産すると、産前が47日になり、103日分（686,701円）です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。協会けんぽの計算方法で計算しています。健康保険組合に加入している方は、付加給付や計算の細部が異なることがあります。国民健康保険には出産手当金はありません。</li>
+<li>支給開始日以前の加入期間が12か月に満たないときは、「直近の各月の標準報酬月額の平均」と「全被保険者の標準報酬月額の平均額」の低いほうで計算します（協会けんぽの案内では、令和7年4月1日以降の支給開始分は32万円）。この場合は、その額を平均の欄に入れて確かめてください。</li>
+<li>出産が予定日より早まったときは、産前に休んだ日数が短くなります。このツールは、休み始めの日を入れないときは、予定日の42日前（多胎98日前）から休んだものとして数えます。</li>
+<li>会社を休んで給与が出なかった日だけが対象です。有給休暇を使った日は給与が出ているため、対象外です（日額より少ない給与の日は差額）。</li>
+<li>出産手当金は申請して受け取る給付です。申請の方法や必要な書類、期限は、加入先の健康保険（協会けんぽの支部や健保組合）と会社の担当者に確認してください。</li>
+</ul>
+</div>

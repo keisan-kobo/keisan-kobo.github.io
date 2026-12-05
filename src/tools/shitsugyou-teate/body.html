@@ -1,0 +1,88 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 離職前の賃金</legend>
+<div class="field"><label>入力のしかた</label>
+<div class="choices" role="radiogroup" aria-label="賃金の入力方法">
+<label><input type="radio" name="mode" value="month" checked> 月給（毎月の平均）で入れる</label>
+<label><input type="radio" name="mode" value="total"> 6か月の合計で入れる</label>
+</div></div>
+<div class="field"><label for="wage" id="wage-label">離職前6か月の月給の平均（税金・保険料を引く前）</label><div class="unit"><input type="number" id="wage" inputmode="decimal" min="0" step="1" value="300000"><span>円</span></div><span class="hint">賞与（ボーナス）は除きます。残業代・通勤手当は含めます</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 年齢・加入期間・離職理由</legend>
+<div class="row2">
+<div class="field"><label for="age">離職日の年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="15" max="64" step="1" value="35"><span>歳</span></div></div>
+<div class="field"><label for="years">被保険者であった期間</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="0" step="1" value="8"><span>年</span></div></div>
+</div>
+<div class="field"><label for="months">端数の月数</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月</span></div><span class="hint">雇用保険に加入していた期間の合計です（転職前の期間も、1年以上あいていなければ通算できます）</span></div>
+<div class="field"><label for="reason">離職理由</label>
+<select id="reason">
+<option value="jiko">自己都合（正当な理由のない退職）</option>
+<option value="teinen">定年・契約期間満了（更新の希望なし）など</option>
+<option value="kaisha">会社都合（倒産・解雇など。特定受給資格者）</option>
+<option value="koushin">契約期間満了で更新されなかった（更新を希望していた）</option>
+<option value="konnan">就職困難者（障害のある方など）</option>
+</select></div>
+<div class="field" id="jiko-wrap"><label for="jikoCount">過去5年以内の自己都合退職（受給資格決定を受けた回数）</label>
+<select id="jikoCount"><option value="0">0回（今回が初めて）</option><option value="1">1回</option><option value="2">2回以上</option></select>
+<span class="hint">今回を除いた回数です。2回以上だと給付制限が3か月になります</span></div>
+<div class="field"><label for="leave">離職日（予定でも可）</label><input type="date" id="leave"><span class="hint">金額の適用期間と給付制限の判定に使います。空欄でもかまいません</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">基本手当日額の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円／日</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>離職前6か月の賃金を入れます。月給の平均で入れるか、6か月の合計で入れるかを選べます。賞与は入れません。</li>
+<li>離職日の年齢、雇用保険に加入していた期間、離職理由を選びます。</li>
+<li>日額、所定給付日数、総額の目安と、給付制限の有無が表示されます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>賃金日額</strong>：離職前6か月の賃金合計を180で割った額です。上限額・下限額で挟んでから計算します。</li>
+<li><strong>基本手当日額</strong>：1日あたりの支給額です。賃金日額の約50〜80%（60〜64歳は45〜80%）です。</li>
+<li><strong>所定給付日数</strong>：最大で何日分もらえるかです。年齢、加入期間、離職理由で決まります。</li>
+<li><strong>総額</strong>：日額 × 所定給付日数です。就職が決まるまでの分だけもらえるので、実際はこれ以下になることが多いです。</li>
+<li><strong>4週間分</strong>：失業の認定は原則4週間（28日）ごとです。その28日分の目安です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">賃金日額 w ＝ 離職前6か月の賃金合計（賞与を除く）÷ 180（円未満切り捨て）<br>基本手当日額（59歳以下）<br>　w が 5,480円以下：0.8 × w<br>　5,480円超 〜 13,490円未満：0.8w − 0.3 × {(w − 5,480) ÷ (13,490 − 5,480)} × w<br>　13,490円以上：0.5 × w<br>基本手当日額（60〜64歳）<br>　w が 5,480円以下：0.8 × w<br>　5,480円超 〜 12,120円未満：0.8w − 0.35 × {(w − 5,480) ÷ (12,120 − 5,480)} × w<br>　12,120円以上：0.45 × w<br>w の上限（離職時の年齢）：30歳未満 14,900円／30〜44歳 16,540円／45〜59歳 18,220円／60〜64歳 17,400円、下限 3,203円<br>日額の最低額 2,562円　　総額 ＝ 基本手当日額 × 所定給付日数</div>
+<p>例：35歳、月給30万円（6か月で180万円）の場合、賃金日額は 1,800,000 ÷ 180 ＝ 10,000円です。基本手当日額は 8,000 − 0.3 × (4,520 ÷ 8,010) × 10,000 ＝ 約6,307円（円未満切り捨て）。被保険者期間8年の自己都合なら所定給付日数は90日（一般の離職者の表の5年以上10年未満）なので、総額は約56万7千円です。</p>
+
+<h2>所定給付日数の表</h2>
+<h3>会社都合など（特定受給資格者）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>離職時の年齢</th><th class="num">1年未満</th><th class="num">1年以上5年未満</th><th class="num">5年以上10年未満</th><th class="num">10年以上20年未満</th><th class="num">20年以上</th></tr></thead>
+<tbody>
+<tr><td>30歳未満</td><td class="num">90日</td><td class="num">90日</td><td class="num">120日</td><td class="num">180日</td><td class="num">―</td></tr>
+<tr><td>30歳以上35歳未満</td><td class="num">90日</td><td class="num">120日</td><td class="num">180日</td><td class="num">210日</td><td class="num">240日</td></tr>
+<tr><td>35歳以上45歳未満</td><td class="num">90日</td><td class="num">150日</td><td class="num">180日</td><td class="num">240日</td><td class="num">270日</td></tr>
+<tr><td>45歳以上60歳未満</td><td class="num">90日</td><td class="num">180日</td><td class="num">240日</td><td class="num">270日</td><td class="num">330日</td></tr>
+<tr><td>60歳以上65歳未満</td><td class="num">90日</td><td class="num">150日</td><td class="num">180日</td><td class="num">210日</td><td class="num">240日</td></tr>
+</tbody></table></div>
+<h3>自己都合・定年など（一般の離職者）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>年齢</th><th class="num">1年未満</th><th class="num">1年以上5年未満</th><th class="num">5年以上10年未満</th><th class="num">10年以上20年未満</th><th class="num">20年以上</th></tr></thead>
+<tbody><tr><td>全年齢</td><td class="num">90日（※）</td><td class="num">90日</td><td class="num">90日</td><td class="num">120日</td><td class="num">150日</td></tr></tbody></table></div>
+<p>※受給資格は、離職前2年間に被保険者期間が通算12か月以上必要です（会社都合などは、離職前1年間に6か月以上）。就職困難者は、1年未満150日、1年以上は45歳未満300日・45歳以上65歳未満360日です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。金額は令和8年8月1日〜令和9年7月31日の額で、毎年8月1日に改定されます。離職日がこの期間の外だと、日額の上限・下限や式の境界値が変わります。実際の額はハローワークの受給資格決定で確認してください。</li>
+<li>賃金日額の数え方には、賃金の締切日や支払の基礎になった日数などの細かい決まりがあります。このツールは単純に6か月の合計を180で割っています。</li>
+<li>被保険者期間の数え方は、このツールでは加入期間の合計をそのまま使っています。受給資格の判定（離職前2年間に12か月など）は簡略化しています。</li>
+<li>契約期間満了で更新されなかった場合（特定理由離職者）が特定受給資格者と同じ日数になるのは、離職日が2027年3月31日までの間です。そのほかの特定理由離職者（正当な理由のある自己都合退職など）は、日数の扱いがケースで変わるため、ハローワークで確認してください。</li>
+<li>自己都合の給付制限は、令和7年4月1日以降の離職で原則1か月（過去5年に2回以上で3か月）です。教育訓練を受けた場合などは解除されることがあります。給付制限の前に、待期7日間があります。</li>
+<li>受給期間は原則、離職の翌日から1年間です。病気・出産・育児などで30日以上働けないときは、最長3年まで延ばす申請ができます。</li>
+<li>再就職手当や傷病手当など、このツールで扱わない給付もあります。</li>
+</ul>
+</div>

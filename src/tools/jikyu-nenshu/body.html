@@ -1,0 +1,66 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 入れる金額</legend>
+<div class="field"><label>どれを入れますか</label>
+<div class="choices" role="radiogroup" aria-label="入れる金額の種類">
+<label><input type="radio" name="from" value="hourly" checked> 時給</label>
+<label><input type="radio" name="from" value="daily"> 日給</label>
+<label><input type="radio" name="from" value="monthly"> 月給</label>
+<label><input type="radio" name="from" value="annual"> 年収</label>
+</div></div>
+<div class="field"><label for="amount" id="amount-label">時給</label><div class="unit"><input type="number" id="amount" inputmode="decimal" min="0" step="any" value="1200"><span>円</span></div></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 働き方</legend>
+<div class="row2">
+<div class="field"><label for="hours">1日の労働時間</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" step="any" value="8"><span>時間</span></div></div>
+<div class="field"><label for="days">月の勤務日数</label><div class="unit"><input type="number" id="days" inputmode="decimal" min="0" step="any" value="20"><span>日</span></div></div>
+<div class="field"><label for="weeks">年の週数</label><div class="unit"><input type="number" id="weeks" inputmode="decimal" min="0" step="any" value="52"><span>週</span></div><span class="hint">週給・週の労働時間の計算に使います</span></div>
+<div class="field"><label for="bonus">賞与（月給の何か月分）</label><div class="unit"><input type="number" id="bonus" inputmode="decimal" min="0" step="any" value="0"><span>か月</span></div><span class="hint">ない場合は 0</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">年収の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>年収の壁との比較</h2>
+<div id="walls"></div>
+
+<h2>使い方</h2>
+<ol>
+<li>時給・日給・月給・年収のうち、わかるものを選んで金額を入れます。</li>
+<li>1日の労働時間、月の勤務日数、年の週数、ボーナス（月給の何か月分か）を入れます。</li>
+<li>ほかの3つの金額と、年収が「年収の壁」の金額を超えているかが出ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li>年収は、賞与を含めた1年分の額面（税・保険料を引く前）です。手取りは「年収の手取り」ツールで確かめられます。</li>
+<li>週給・週の労働時間は、月の勤務日数×12 ÷ 年の週数 を1週間の勤務日数として求めた参考値です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">日給 ＝ 時給 × 1日の労働時間<br>月給 ＝ 日給 × 月の勤務日数<br>年収 ＝ 月給 × （12 ＋ 賞与の月数）<br>週の勤務日数 ＝ 月の勤務日数 × 12 ÷ 年の週数</div>
+<p>例：時給1,200円、1日8時間、月20日勤務、賞与なし。日給は 1,200 × 8 ＝ 9,600円、月給は 9,600 × 20 ＝ 192,000円、年収は 192,000 × 12 ＝ 2,304,000円です。逆に年収400万円（賞与2か月分）で月20日・1日8時間なら、月給は 400万 ÷ 14 ≒ 285,714円、時給は約1,786円です。</p>
+
+<h2>「年収の壁」の目安</h2>
+<ul>
+<li><strong>所得税</strong>：給与収入が、令和7年分は 160万円（給与所得控除の最低保障65万円＋基礎控除95万円）、令和8年分・9年分は 178万円（同74万円＋基礎控除104万円）を超えると、所得税がかかり始めます。従来の「103万円の壁」はこの金額に変わりました。</li>
+<li><strong>社会保険の加入（106万円の壁）</strong>：令和8年10月1日に、月額8.8万円以上という賃金要件が撤廃されました。いまは、週の所定労働時間が20時間以上、勤め先が従業員51人以上の企業、学生でない、が主な要件です。</li>
+<li><strong>健康保険の扶養（130万円の壁）</strong>：被扶養者になるには、年間収入が130万円未満で、同居の場合は被保険者の収入の2分の1未満であることが原則です。令和8年4月1日からは、労働条件通知書などに記載された賃金から見込まれる年間収入で判定する扱いになりました（19歳以上23歳未満は150万円未満、60歳以上などは180万円未満）。</li>
+</ul>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。月給制か日給制か、残業や交通費をどう含めるかで年収は変わります。</li>
+<li>壁の判定は、勤め先の規模、扶養者の勤め先の健康保険組合、自治体などで運用が異なることがあります。実際の判断は、勤め先・加入している健康保険・年金事務所に確認してください。</li>
+<li>配偶者控除・配偶者特別控除の収入の基準、住民税の非課税限度額などは、このツールでは扱っていません。</li>
+<li>税制や社会保険の制度は改正されることがあります。</li>
+</ul>
+</div>
