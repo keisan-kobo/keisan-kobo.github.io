@@ -71,3 +71,23 @@
 | monitor-size | monitor-size | monitor size calculator / 27 inch monitor dimensions |
 | torque-converter | torque-convert | torque converter ft-lb to Nm / in-lbs to Nm |
 | tool-battery-wh | tool-battery-wh | 20V 5Ah battery Wh / power tool battery watt hours（20V MAX＝公称18V の説明で差別化） |
+
+## 英語 第3弾（2026-12-06 着手、15本→30本）
+グループ社長の指示（会長「止まれと言うまで挑戦を続ける」）：米国で需要があり、大手と真っ向勝負しないニッチ寄り。海外テンプレ社の Gumroad 商品と同じテーマを優先し、`src/site.mjs` の `gumroad` キーで案内枠を付ける。新カテゴリ vehicle（EVs, RVs & driving）・fitness（Fitness & hobbies）を追加。
+| # | slug | 狙う検索（英語） | category | gumroad |
+|---|---|---|---|---|
+| 1 | ev-charging-cost | EV charging cost calculator / cost to charge Tesla at home / EV vs gas cost per mile | vehicle | ev |
+| 2 | ev-charging-time | EV charging time calculator / level 2 charging time | vehicle | ev |
+| 3 | rv-trip-fuel-cost | RV trip cost calculator / RV fuel cost / road trip gas cost | vehicle | rv |
+| 4 | rv-tank-days | RV fresh water / gray / black tank how many days | vehicle | rv |
+| 5 | mulch-calculator | mulch calculator cubic yards / bags of mulch / gravel calculator | life | homeMaint |
+| 6 | rental-cash-flow | rental property cash flow calculator / cap rate / cash on cash return | money | landlord |
+| 7 | rent-proration | prorated rent calculator | money | landlord |
+| 8 | freelance-hourly-rate | freelance hourly rate calculator | money | freelancer |
+| 9 | self-employment-tax | self-employment tax calculator 2026 | money | freelancer |
+| 10 | etsy-fee-calculator | Etsy fee calculator / Etsy profit calculator | fab | printShop |
+| 11 | one-rep-max | one rep max calculator / 1RM | fitness | homeGym |
+| 12 | barbell-plates | barbell plate calculator / plate loading | fitness | homeGym |
+| 13 | home-gym-vs-membership | home gym vs gym membership cost / break-even | fitness | homeGym |
+| 14 | bowling-handicap | bowling handicap calculator (league) | fitness | bowling |
+| 15 | 3d-print-selling-price | 3D print pricing calculator / how much to charge for 3D prints | fab | printShop |

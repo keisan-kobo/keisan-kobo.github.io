@@ -53,6 +53,15 @@ export const gumroad = {
   electricity: { name: "Home Electricity Cost & Appliance kWh Tracker", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/electricity-cost-tracker", free: "https://cloudlabouchi.gumroad.com/l/electricity-cost-tracker-free" },
   toolBattery: { name: "Power Tool Battery & Tool Inventory", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/tool-battery-inventory" },
   offgrid: { name: "Off-Grid Solar Sizing Calculator", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/off-grid-solar-sizing" },
+  ev: { name: "Home EV Charging Cost & Cost-per-Mile Tracker", price: "$7", url: "https://cloudlabouchi.gumroad.com/l/ev-charging-cost-tracker", free: "https://cloudlabouchi.gumroad.com/l/ev-charging-cost-tracker-free" },
+  landlord: { name: "Landlord Rental Property Tracker", price: "$10", url: "https://cloudlabouchi.gumroad.com/l/landlord-rental-tracker" },
+  rv: { name: "RV & Camper Maintenance Log + Trip Budget Planner", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/rv-maintenance-trip-budget" },
+  homeGym: { name: "Home Gym Workout Log & Strength Progress Tracker", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/home-gym-workout-log" },
+  homeMaint: { name: "Home Maintenance Schedule & Appliance Warranty Tracker", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/home-maintenance-tracker" },
+  freelancer: { name: "Freelancer & Variable Income Budget Planner", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/freelancer-variable-income-budget", free: "https://cloudlabouchi.gumroad.com/l/freelancer-variable-income-budget-free" },
+  paycheck: { name: "Paycheck Budget Planner", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/paycheck-budget-planner", free: "https://cloudlabouchi.gumroad.com/l/paycheck-budget-planner-free" },
+  printShop: { name: "3D Print Shop Profit Tracker", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/print-shop-profit-tracker", free: "https://cloudlabouchi.gumroad.com/l/print-shop-profit-tracker-free" },
+  bowling: { name: "Bowling League Manager", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/bowling-league-manager", free: "https://cloudlabouchi.gumroad.com/l/bowling-league-manager-free" },
 };
 
 // 公開するツール（検証担当の判定が「合格」になったものだけをここに足す）。
@@ -123,6 +132,8 @@ export const categoriesEn = [
   { key: "money", name: "Money & taxes" },
   { key: "digital", name: "Computers & home servers" },
   { key: "life", name: "Home, health & pets" },
+  { key: "vehicle", name: "EVs, RVs & driving" },
+  { key: "fitness", name: "Fitness & hobbies" },
 ];
 
 // 公開する英語ツール（src/en/tools/<slug>/）。検証合格したものだけ足す。
