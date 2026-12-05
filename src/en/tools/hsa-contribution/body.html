@@ -1,0 +1,41 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Your 2026 HSA</legend>
+<div class="field"><label for="coverage">HDHP coverage</label><select id="coverage"><option value="self" selected>Self-only</option><option value="family">Family</option></select><span class="hint">Family limit applies if you or your spouse have family HDHP coverage. Spouses with separate HSAs share one family limit</span></div>
+<div class="field"><label><input type="checkbox" id="age55"> I will be 55 or older by December 31, 2026</label><span class="hint">Adds the $1,000 catch-up. Married couples with family coverage: see Form 8889 for how the limit is split</span></div>
+<div class="field"><label for="months">Months you were HSA-eligible in 2026</label><input type="number" id="months" inputmode="numeric" min="1" max="12" step="1" value="12"><span class="hint">Count months where you were eligible on the 1st of the month (HDHP coverage, no Medicare). 12 for the full year</span></div>
+<div class="field"><label><input type="checkbox" id="lmr"> Use the last-month rule (eligible on December 1)</label><span class="hint">Treats you as eligible all year, but you must stay eligible through the testing period, or part of the extra amount becomes taxable</span></div>
+<div class="field"><label for="employer">Employer contributions</label><div class="unit"><span>$</span><input type="number" id="employer" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Money your employer adds to your HSA in 2026</span></div>
+<div class="field"><label for="payroll">Your contributions through payroll</label><div class="unit"><span>$</span><input type="number" id="payroll" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Pre-tax deductions from your pay (cafeteria plan). Form 8889 treats these like employer contributions</span></div>
+<div class="field"><label for="direct">Your direct deposits</label><div class="unit"><span>$</span><input type="number" id="direct" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Money you put in yourself and deduct on your tax return</span></div>
+<div class="field"><label for="rate">Your federal marginal tax rate (%)</label><input type="number" id="rate" inputmode="decimal" min="0" max="100" step="any" value="22" list="rates"><datalist id="rates"><option value="10"><option value="12"><option value="22"><option value="24"><option value="32"><option value="35"><option value="37"></datalist><span class="hint">2026 rates are 10, 12, 22, 24, 32, 35 or 37. 22 is a placeholder</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Your estimated 2026 HSA contribution limit (employer and your own money combined)</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Limit</strong>: the most that can go into your HSA for 2026 from all sources, including your employer.</li>
+<li><strong>Still allowed</strong>: the limit minus employer, payroll and direct contributions.</li>
+<li><strong>Tax saved</strong>: your contributions times the marginal rate you entered. Employer contributions are not counted as your saving.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Limit = (base + catch-up) x months eligible / 12<br>Base = $4,400 (self-only) or $8,750 (family); catch-up = $1,000 if 55 or older<br>Still allowed = limit - employer - payroll - direct<br>Tax saved = your contributions x marginal rate</div>
+<p>Example: self-only coverage, age 57, eligible all year, employer adds $500 and you put in $3,000. The limit is $5,400, the room after the employer is $4,900 and $1,900 is still allowed. At a 22% marginal rate your $3,000 saves about $660, and filling the last $1,900 would save about $418 more.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax or investment advice. It uses the Tax year 2026 limits published by the IRS (checked 2026-12-06). Confirm with Form 8889 or a tax professional.</li>
+<li>You need HDHP coverage and no disqualifying other coverage. Minimum deductible and out-of-pocket rules are not checked here.</li>
+<li>The last-month rule has a testing period and can create a tax bill if you lose eligibility. This tool only applies the full-year amount.</li>
+<li>Spouses with separate HSAs share one family limit, and the tool does not split it. Enter your own share and see Form 8889.</li>
+<li>State tax, payroll tax and investment returns are not included.</li>
+</ul>
+</div>

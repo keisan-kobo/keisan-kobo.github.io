@@ -1,0 +1,60 @@
+{
+  "title": "Child Tax Credit Calculator 2026: $2,200 per Child, Phase-out and Refundable Amount",
+  "h1": "Child Tax Credit Calculator (Tax Year 2026)",
+  "short": "Child Tax Credit",
+  "cardText": "2026 Child Tax Credit and credit for other dependents with income phase-out and the refundable (ACTC) limit",
+  "description": "Estimate your 2026 Child Tax Credit: $2,200 per child under 17, $500 for other dependents, phase-out above $200,000 ($400,000 joint), and the refundable Additional Child Tax Credit. Runs in your browser. Not tax advice.",
+  "lead": "Enter your filing status, modified AGI and the number of children under 17 and other dependents. You get an estimate of the 2026 Child Tax Credit after the income phase-out, and how much of it can be refundable. Tax year 2026, returns filed in 2027. Not tax advice.",
+  "category": "money",
+  "order": 28,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Tax preparation guides and organizers", "q": "tax organizer folder personal" },
+    { "label": "Family budget and expense planners", "q": "family budget planner notebook" },
+    { "label": "Document scanners for tax records", "q": "document scanner receipts" }
+  ],
+  "related": ["standard-deduction", "tax-bracket-calculator", "self-employment-tax", "freelance-hourly-rate"],
+  "faq": [
+    {
+      "q": "How much is the Child Tax Credit for 2026?",
+      "a": "Up to $2,200 per qualifying child under age 17, with up to $1,700 of it refundable (the Additional Child Tax Credit). The credit for other dependents is up to $500 each and is not refundable."
+    },
+    {
+      "q": "When does the credit start to shrink?",
+      "a": "When modified AGI is over $200,000, or $400,000 if married filing jointly. It drops by $50 for each $1,000 (or part of $1,000) over the threshold."
+    },
+    {
+      "q": "Do I need a Social Security number?",
+      "a": "For the child tax credit, each qualifying child needs a valid Social Security number, and you (or one spouse on a joint return) need a valid SSN too. The credit for other dependents also accepts an ITIN or ATIN."
+    },
+    {
+      "q": "What is the 15 percent rule?",
+      "a": "The refundable part is limited to 15 percent of earned income above $2,500, and to $1,700 per child. With low earnings you may get less than $1,700 per child. Filers with three or more children have an alternative calculation that this tool does not model."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Rev. Proc. 2025-32 (tax year 2026 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "note": "checked 2026-12-06: section 4.05, maximum credit $2,200 and refundable amount $1,700 for 2026; section 2.03, the OBBBA made the increased credit permanent"
+    },
+    {
+      "name": "IRS: Child Tax Credit",
+      "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+      "note": "checked 2026-12-06: $2,200 per child, up to $1,700 refundable, $500 credit for other dependents, $200,000 / $400,000 thresholds, SSN rules, under 17 at year end, earned income of at least $2,500"
+    },
+    {
+      "name": "IRS: Schedule 8812 (Form 1040), 2026 draft form",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf",
+      "note": "checked 2026-12-06 (draft form): lines 4 to 14 (phase-out is 5% of the excess rounded up to the next $1,000) and lines 16 to 20 (smaller of the remaining credit, $1,700 per child, and 15% of earned income over $2,500; the three-or-more-children alternative applies at $5,100)"
+    },
+    {
+      "name": "IRS: Instructions for Schedule 8812 (tax year 2025)",
+      "url": "https://www.irs.gov/instructions/i1040s8",
+      "note": "checked 2026-12-06: valid SSN rule (only one filer on a joint return needs one), $200,000 / $400,000 modified AGI limits, child under 17 at the end of the year"
+    }
+  ],
+  "gumroad": "paycheck",
+  "gumroadText": "Plan a family budget around your paycheck and tax refund. A free version covers the basics."
+}

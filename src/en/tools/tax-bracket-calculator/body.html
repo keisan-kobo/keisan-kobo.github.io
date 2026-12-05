@@ -1,0 +1,34 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Your 2026 numbers</legend>
+<div class="field"><label for="income">Taxable income</label><div class="unit"><span>$</span><input type="number" id="income" inputmode="decimal" min="0" step="any" value="85000"></div><span class="hint">Adjusted gross income minus your standard or itemized deduction. $85,000 is a placeholder</span></div>
+<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly or qualifying surviving spouse</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated 2026 federal income tax</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Marginal rate</strong>: the rate on the next dollar you earn, which is the highest bracket your taxable income reaches.</li>
+<li><strong>Effective rate</strong>: total tax divided by taxable income. It averages all the brackets, so it is lower than the marginal rate.</li>
+<li><strong>Bracket table</strong>: shows how much of your income falls in each bracket and the tax from that slice.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Tax = sum over brackets of (income inside the bracket x its rate)<br>Marginal rate = rate of the top bracket reached<br>Effective rate = tax / taxable income</div>
+<p>Example: single, taxable income $85,000. The first $12,400 is taxed at 10% ($1,240), the next $38,000 at 12% ($4,560), and the remaining $34,600 at 22% ($7,612). Total tax is $13,412. The marginal rate is 22% and the effective rate is about 15.8%.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. It uses the 2026 tax rate tables in IRS Rev. Proc. 2025-32 (tax year 2026, returns filed in 2027), checked on 2026-12-06.</li>
+<li>Only federal income tax on ordinary taxable income. State tax, Social Security and Medicare (FICA), self-employment tax, the additional taxes, credits, and special rates for long-term capital gains and qualified dividends are not included.</li>
+<li>If your taxable income is under $100,000, the IRS Tax Table gives a slightly different figure because it uses the middle of a $50 range. The difference is small.</li>
+<li>Taxable income is not your salary. Subtract deductions first. Estates and trusts use different tables.</li>
+</ul>
+</div>

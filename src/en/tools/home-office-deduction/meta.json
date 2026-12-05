@@ -1,0 +1,55 @@
+{
+  "title": "Home Office Deduction Calculator: Simplified vs Regular Method (2026)",
+  "h1": "Home Office Deduction Calculator",
+  "short": "Home office deduction",
+  "cardText": "Compare the $5 per sq ft simplified method with the regular method, with the income limit",
+  "description": "Compare the IRS home office deduction: simplified method ($5 per square foot, up to 300 sq ft) vs regular method (business-use share of rent, utilities, insurance, repairs). Free, runs in your browser. Not tax advice.",
+  "lead": "Enter the size of your office and your home, plus home expenses for the year. You get the simplified method amount and the regular method amount side by side. These are estimates, not tax advice.",
+  "category": "money",
+  "order": 25,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Home office desks", "q": "home office desk" },
+    { "label": "Ergonomic office chairs", "q": "ergonomic office chair" },
+    { "label": "Bookkeeping ledger books for self-employed", "q": "bookkeeping ledger self employed" }
+  ],
+  "related": ["self-employment-tax", "quarterly-estimated-tax", "mileage-deduction", "freelance-hourly-rate"],
+  "faq": [
+    {
+      "q": "What is the simplified method for the home office deduction?",
+      "a": "You multiply $5 by the area of the home used for business, up to 300 square feet. That is at most $1,500. You do not need to track actual home expenses."
+    },
+    {
+      "q": "Which method gives the bigger deduction?",
+      "a": "It depends on your rent or mortgage costs and the size of your office. A small office in a low-cost home often does better with the simplified method. A larger office in a costly home often does better with the regular method, but needs more records."
+    },
+    {
+      "q": "Is there an income limit?",
+      "a": "Yes. The deduction is limited to the gross income from the business use of the home, minus other business expenses. Under the regular method, the disallowed part can carry over to the next year you use the regular method."
+    },
+    {
+      "q": "Can I switch methods from year to year?",
+      "a": "Publication 587 explains how to choose a method for each year and how carryovers work. Read it before you switch."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Publication 587, Business Use of Your Home",
+      "url": "https://www.irs.gov/publications/p587",
+      "note": "checked 2026-12-06: $5 per square foot, 300 sq ft maximum, income limit, expenses and carryover (the version online was the 2025 edition)"
+    },
+    {
+      "name": "IRS: Instructions for Schedule C (Form 1040) (2026)",
+      "url": "https://www.irs.gov/instructions/i1040sc",
+      "note": "checked 2026-12-06: simplified method $5 per square foot, 300 square feet maximum for 2026"
+    },
+    {
+      "name": "IRS: Instructions for Form 8829 (2026)",
+      "url": "https://www.irs.gov/instructions/i8829",
+      "note": "checked 2026-12-06: regular method form; you do not file it if you use the simplified method"
+    }
+  ],
+  "gumroad": "freelancer",
+  "gumroadText": "Set aside money for taxes and plan a budget around variable income. The free version covers the basics."
+}

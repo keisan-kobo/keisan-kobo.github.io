@@ -1,0 +1,50 @@
+{
+  "title": "2026 Tax Bracket Calculator: Federal Income Tax, Marginal vs Effective Rate",
+  "h1": "2026 Federal Tax Bracket Calculator",
+  "short": "Tax bracket calculator",
+  "cardText": "2026 federal income tax by bracket from taxable income, with marginal and effective rate",
+  "description": "Estimate 2026 U.S. federal income tax from taxable income with a bracket-by-bracket table. Shows marginal and effective tax rate for single, joint, separate and head of household. No state tax or FICA. Not tax advice.",
+  "lead": "Enter your taxable income (after deductions) and pick a filing status. You get an estimate of 2026 federal income tax, a table of how much falls in each bracket, and your marginal and effective rates. Tax year 2026, returns filed in 2027. Not tax advice.",
+  "category": "money",
+  "order": 27,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Tax preparation guides and organizers", "q": "tax organizer folder personal" },
+    { "label": "Desk calculators with large display", "q": "desktop calculator large display" },
+    { "label": "Budget and finance planners", "q": "budget planner finance notebook" }
+  ],
+  "related": ["standard-deduction", "child-tax-credit", "self-employment-tax", "freelance-hourly-rate"],
+  "faq": [
+    {
+      "q": "What is the difference between marginal and effective tax rate?",
+      "a": "The marginal rate is the rate on your next dollar of taxable income, which is the top bracket you reach. The effective rate is total tax divided by taxable income, and it is always lower."
+    },
+    {
+      "q": "Does moving into a higher bracket tax all my income at the higher rate?",
+      "a": "No. Each rate applies only to the slice of income inside its bracket. A raise can never reduce your take-home pay because of brackets alone."
+    },
+    {
+      "q": "Is taxable income the same as my salary?",
+      "a": "No. Taxable income is adjusted gross income minus the standard or itemized deduction (and some other deductions). Use the standard deduction tool to see that step."
+    },
+    {
+      "q": "Does this include state tax, Social Security or Medicare tax?",
+      "a": "No. It covers only federal income tax on ordinary income. State tax, FICA, self-employment tax, capital gains rates and credits are not included."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Rev. Proc. 2025-32 (tax year 2026 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "note": "checked 2026-12-06: section 4.01 tax rate tables 1 to 4 (joint and surviving spouse, head of household, unmarried, married filing separately). The 10/12/22/24/32/35/37% rates are made permanent by the OBBBA"
+    },
+    {
+      "name": "IRS: Tax inflation adjustments for tax year 2026, including amendments from the One, Big, Beautiful Bill",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "note": "checked 2026-12-06: single and joint bracket thresholds match the revenue procedure"
+    }
+  ],
+  "gumroad": "paycheck",
+  "gumroadText": "Turn a tax estimate into a monthly budget with a paycheck planner. A free version covers the basics."
+}

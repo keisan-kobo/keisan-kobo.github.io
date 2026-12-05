@@ -1,0 +1,55 @@
+{
+  "title": "IRS Mileage Deduction Calculator 2026: Standard Mileage Rates",
+  "h1": "IRS Mileage Deduction Calculator (2026)",
+  "short": "Mileage deduction",
+  "cardText": "2026 standard mileage rate (72.5 then 76 cents) times your miles, with business, medical and charity rates",
+  "description": "Estimate your IRS mileage deduction: 2026 standard mileage rate is 72.5 cents per mile through June 30 and 76 cents from July 1. Also 2025 rates, medical, charity and actual-expense comparison. Free, in your browser.",
+  "lead": "Enter your miles for each rate period. You get the business, medical or moving, and charitable amounts at the IRS standard mileage rates for 2026 or 2025. These are estimates, not tax advice.",
+  "category": "money",
+  "order": 26,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Vehicle mileage log books", "q": "vehicle mileage log book" },
+    { "label": "Business expense and mileage log books", "q": "business expense mileage log book" },
+    { "label": "Phone mounts for cars", "q": "car phone mount" }
+  ],
+  "related": ["self-employment-tax", "quarterly-estimated-tax", "home-office-deduction", "rv-trip-fuel-cost"],
+  "faq": [
+    {
+      "q": "What is the IRS standard mileage rate for 2026?",
+      "a": "For business use it is 72.5 cents per mile from January 1 to June 30, 2026, and 76 cents per mile from July 1 to December 31, 2026. Charity stays at 14 cents. Medical or military moving is 20.5 cents, then 23.5 cents from July 1."
+    },
+    {
+      "q": "What was the 2025 rate?",
+      "a": "70 cents per mile for business, 21 cents for medical or military moving, and 14 cents for charity."
+    },
+    {
+      "q": "Do I split my miles at July 1, 2026?",
+      "a": "Yes. Business miles driven before July 1 use 72.5 cents, and miles driven on or after July 1 use 76 cents. A mileage log with dates makes this easy."
+    },
+    {
+      "q": "Standard rate or actual expenses?",
+      "a": "The standard rate is simpler. Actual expenses can be higher for an expensive vehicle driven a lot for business, but need receipts. Rules limit when you can use each, so read the IRS guidance first."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS: Standard mileage rates",
+      "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+      "note": "checked 2026-12-06: 2026 rates 72.5 / 20.5 / 14 cents (Jan 1 - Jun 30) and 76 / 23.5 / 14 cents (Jul 1 - Dec 31); 2025 rates 70 / 21 / 14 cents"
+    },
+    {
+      "name": "IRS: Instructions for Schedule C (Form 1040) (2026)",
+      "url": "https://www.irs.gov/instructions/i1040sc",
+      "note": "checked 2026-12-06: business rate 72.5 cents to June 30, 2026 and 76 cents from July 1; when the standard rate may be used"
+    },
+    {
+      "name": "IRS Publication 463, Travel, Gift, and Car Expenses",
+      "url": "https://www.irs.gov/publications/p463",
+      "note": "recordkeeping and the choice between standard and actual expenses (not rechecked for this page)"
+    }
+  ],
+  "gumroad": "freelancer",
+  "gumroadText": "Set aside money for taxes and plan a budget around variable income. The free version covers the basics."
+}

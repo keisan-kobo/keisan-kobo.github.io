@@ -1,0 +1,50 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Cost</legend>
+<div class="row2">
+<div class="field"><label for="price">Purchase price</label><div class="unit"><span>$</span><input type="number" id="price" inputmode="decimal" min="0" step="any" value="300000"></div><span class="hint">$300,000 is a placeholder</span></div>
+<div class="field"><label for="land">Land share</label><div class="unit"><input type="number" id="land" inputmode="decimal" min="0" max="100" step="any" value="20"><span>%</span></div><span class="hint">Land cannot be depreciated. Use the county assessment split or an appraisal. 20% is a placeholder</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="costs">Acquisition costs (optional)</label><div class="unit"><span>$</span><input type="number" id="costs" inputmode="decimal" min="0" step="any" value="0"></div><span class="hint">Closing costs that are added to basis, such as title fees. The land share applies to them too</span></div>
+<div class="field"><label for="impr">Improvements (optional)</label><div class="unit"><span>$</span><input type="number" id="impr" inputmode="decimal" min="0" step="any" value="0"></div><span class="hint">Added to the building, assumed placed in service in the same month</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Placed in service</legend>
+<div class="row2">
+<div class="field"><label for="month">Month</label><select id="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6" selected>June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><span class="hint">The month the property was ready and available to rent, not the closing date</span></div>
+<div class="field"><label for="year">Year</label><div class="unit"><input type="number" id="year" inputmode="numeric" min="1990" max="2100" step="1" value="2026"></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated depreciation for each full year ($)</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Depreciable basis</strong>: purchase price plus acquisition costs, minus the land, plus improvements. Only this amount is depreciated.</li>
+<li><strong>First year</strong>: smaller than a full year, because the mid-month convention counts half a month for the month you placed the property in service, plus the months after it.</li>
+<li><strong>Each full year</strong>: basis divided by 27.5, which is 3.636% of basis.</li>
+<li><strong>Last year</strong>: the remainder. The total over the table equals the basis.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Basis = (price + costs) x (1 - land %) + improvements<br>Total = 27.5 years = 330 months, straight line<br>First year = basis x (12 - month + 0.5) / 330<br>Full year = basis x 12 / 330 = basis / 27.5<br>Last year = what is left</div>
+<p>Example: $300,000 price with 20% land gives a $240,000 basis. Placed in service in June 2026, the first year has 6.5 months: $240,000 x 6.5 / 330 = $4,727 (1.970%). A full year is $8,727. The rates match the IRS table for residential rental property, for instance 3.182% for February, 2.273% for May and 1.364% for August in year 1, and 3.636% in a full year.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. It follows the general rule for residential rental property in IRS Publication 527: straight line over 27.5 years with the mid-month convention. The IRS table rounds rates to three decimals, so your return may differ by a few dollars.</li>
+<li>Depreciation starts when the property is ready and available for rent, even if it is not yet rented.</li>
+<li>Improvements placed in service later start their own 27.5-year schedule. Run the tool again with the later month and year, and add the results.</li>
+<li>Not handled: the year you sell (mid-month rules also apply then), personal property such as appliances, bonus depreciation, a home converted from personal use, partial business use, and depreciation recapture when you sell. Ask a tax professional.</li>
+<li>The land share is your own estimate. Use a reasonable basis such as the property tax assessment or an appraisal.</li>
+</ul>
+</div>

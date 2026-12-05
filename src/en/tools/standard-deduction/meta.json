@@ -1,0 +1,84 @@
+{
+  "title": "Standard Deduction 2026 Calculator: Single, Married, 65+ and Blind (Tax Year 2026)",
+  "h1": "Standard Deduction Calculator (Tax Year 2026)",
+  "short": "Standard deduction",
+  "cardText": "2026 standard deduction by filing status, age 65+, blindness and dependent status, plus the senior deduction shown separately",
+  "description": "Estimate your 2026 U.S. standard deduction: $16,100 single, $32,200 joint, $24,150 head of household, plus extra for age 65+ or blind. Also shows the separate $6,000 senior deduction. Runs in your browser. Not tax advice.",
+  "lead": "Pick your filing status and say whether you or your spouse are 65 or older or blind. You get an estimate of the standard deduction for tax year 2026 (returns filed in 2027). The new senior deduction is shown separately because it is a different deduction. Not tax advice.",
+  "category": "money",
+  "order": 26,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    {
+      "label": "Tax preparation guides and organizers",
+      "q": "tax organizer folder personal"
+    },
+    {
+      "label": "Document scanners for tax records",
+      "q": "document scanner receipts"
+    },
+    {
+      "label": "Fireproof document storage boxes",
+      "q": "fireproof document box"
+    }
+  ],
+  "related": [
+    "tax-bracket-calculator",
+    "child-tax-credit",
+    "self-employment-tax",
+    "freelance-hourly-rate"
+  ],
+  "faq": [
+    {
+      "q": "What is the standard deduction for 2026?",
+      "a": "For tax year 2026 it is $16,100 for single and married filing separately, $24,150 for head of household, and $32,200 for married filing jointly and qualifying surviving spouses (IRS Rev. Proc. 2025-32)."
+    },
+    {
+      "q": "How much extra do I get at 65 or if I am blind?",
+      "a": "$1,650 for each box for married filers and surviving spouses, and $2,050 for each box if you are single or head of household. Age 65 and blind are two separate boxes, so a blind 65-year-old single filer gets two."
+    },
+    {
+      "q": "Is the $6,000 senior deduction part of the standard deduction?",
+      "a": "No. It is a separate deduction on Schedule 1-A, for 2025 through 2028. You can take it whether you itemize or not, but it needs a valid Social Security number, and married people must file jointly."
+    },
+    {
+      "q": "Should I take the standard deduction or itemize?",
+      "a": "Generally you take whichever is larger. Add up your itemized deductions on Schedule A and compare. If your spouse itemizes on a separate return, your standard deduction is zero."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Rev. Proc. 2025-32 (tax year 2026 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "note": "checked 2026-12-06: section 4.14 standard deduction ($32,200 / $24,150 / $16,100), dependent limit (greater of $1,350 or earned income + $450), aged or blind add-on ($1,650; $2,050 if unmarried and not a surviving spouse)"
+    },
+    {
+      "name": "IRS: Tax inflation adjustments for tax year 2026, including amendments from the One, Big, Beautiful Bill",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "note": "checked 2026-12-06: $16,100 / $32,200 / $24,150"
+    },
+    {
+      "name": "IRS: Schedule 1-A (Form 1040), 2026",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf",
+      "note": "checked 2026-12-06 (draft form): Part V senior deduction. $6,000, reduced by 6% of MAGI over $75,000 ($150,000 joint); born before January 2, 1962; married people must file jointly"
+    },
+    {
+      "name": "IRS: One Big Beautiful Bill Act, tax deductions for working Americans and seniors",
+      "url": "https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors",
+      "note": "checked 2026-12-06: senior deduction for 2025 through 2028, available whether or not you itemize, in addition to the additional standard deduction for seniors"
+    },
+    {
+      "name": "IRS: Instructions for Form 1040 (tax year 2025)",
+      "url": "https://www.irs.gov/instructions/i1040gi",
+      "note": "checked 2026-12-06: the 2025 worksheet and chart structure (dependent worksheet, boxes for age and blindness) that the 2026 rules follow"
+    },
+    {
+      "name": "IRS Schedule 1-A (Form 1040), 2025 (final)",
+      "url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf",
+      "note": "checked 2026-12-06: senior deduction $6,000 per person, reduced by 6% of MAGI over $75,000 ($150,000 joint)"
+    }
+  ],
+  "gumroad": "paycheck",
+  "gumroadText": "Plan your take-home pay and yearly tax picture in a spreadsheet. A free version covers the basics."
+}

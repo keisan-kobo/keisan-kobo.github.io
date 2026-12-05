@@ -1,0 +1,39 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Your situation (tax year 2026)</legend>
+<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option><option value="qss">Qualifying surviving spouse</option></select></div>
+<div class="field"><label for="seniors">Number of people age 65 or older</label><select id="seniors"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select><span class="hint">You, and your spouse if filing jointly. You count as 65 for 2026 if you were born before January 2, 1962. Use 0 or 1 unless married</span></div>
+<div class="field"><label for="blind">Number of people who are blind</label><select id="blind"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select><span class="hint">You, and your spouse if filing jointly</span></div>
+<div class="field"><label><input type="checkbox" id="dep"> Someone else can claim me as a dependent</label><span class="hint">If checked, the basic amount is limited. Enter your earned income below</span></div>
+<div class="field"><label for="earned">Your earned income (only if claimed as a dependent)</label><div class="unit"><span>$</span><input type="number" id="earned" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Wages, tips and self-employment income</span></div>
+<div class="field"><label for="magi">Modified AGI (optional, for the senior deduction)</label><div class="unit"><span>$</span><input type="number" id="magi" inputmode="decimal" step="any" placeholder="leave blank for the maximum"></div><span class="hint">Adjusted gross income, with a few foreign-income add-backs. Only the senior deduction uses it</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated 2026 standard deduction</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Standard deduction</strong>: the flat amount you subtract from adjusted gross income if you do not itemize. It lowers the income that is taxed.</li>
+<li><strong>Additional amount</strong>: extra for each box checked for age 65 or older and for blindness.</li>
+<li><strong>Senior deduction</strong>: a separate deduction of up to $6,000 per eligible person for 2025 through 2028. It is not added into the standard deduction above. Both can lower taxable income in the same year.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Standard deduction = basic amount for your filing status + (boxes x $1,650, or x $2,050 if single or head of household)<br>Dependent: basic amount = lesser of the normal basic amount and the greater of ($1,350, earned income + $450)<br>Senior deduction per person = $6,000 - 6% x (MAGI - $75,000, or $150,000 if joint), not below zero</div>
+<p>Example: a single filer who is 65 and not blind gets $16,100 + $2,050 = $18,150. If MAGI is $90,000, the separate senior deduction is $6,000 - 6% x $15,000 = $5,100. Basic amounts: $16,100 single or married filing separately, $24,150 head of household, $32,200 married filing jointly or qualifying surviving spouse.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. It uses tax year 2026 figures (returns filed in 2027) from IRS Rev. Proc. 2025-32 and the 2026 Schedule 1-A, checked on 2026-12-06. The 2026 IRS forms were still drafts when checked, so confirm against the final forms.</li>
+<li>The senior deduction has other conditions: a valid Social Security number, and married people must file jointly. This tool shows it as $0 for married filing separately.</li>
+<li>Your standard deduction is zero if you are married filing separately and your spouse itemizes, or if you are a dual-status alien. Neither case is handled here.</li>
+<li>A married-filing-separately spouse can only count the spouse's age or blindness in limited cases. Check the Form 1040 instructions.</li>
+<li>Itemizing may give a larger deduction. Compare with Schedule A. State standard deductions are different and not included.</li>
+</ul>
+</div>

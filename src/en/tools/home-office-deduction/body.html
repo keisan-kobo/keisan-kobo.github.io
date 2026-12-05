@@ -1,0 +1,56 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your space</legend>
+<div class="row2">
+<div class="field"><label for="office">Office area</label><div class="unit"><input type="number" id="office" inputmode="decimal" min="0" step="any" value="150"><span>sq ft</span></div><span class="hint">Space used regularly and exclusively for business</span></div>
+<div class="field"><label for="home">Total home area</label><div class="unit"><input type="number" id="home" inputmode="decimal" min="0" step="any" value="1800"><span>sq ft</span></div></div>
+</div>
+<div class="field"><label for="income">Income limit (optional)</label><div class="unit"><span>$</span><input type="number" id="income" inputmode="decimal" min="0" step="any" placeholder="no limit"></div><span class="hint">Gross income from the business, minus its other expenses. The deduction cannot exceed this. Leave blank to ignore</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. Home expenses for the whole year (regular method)</legend>
+<div class="field"><label for="own">Do you rent or own?</label><select id="own"><option value="rent" selected>Rent</option><option value="own">Own (mortgage interest and real estate taxes)</option></select><span class="hint">Mortgage interest and real estate taxes are not part of the carryover</span></div>
+<div class="field"><label for="housing">Rent, or mortgage interest plus real estate taxes</label><div class="unit"><span>$</span><input type="number" id="housing" inputmode="decimal" min="0" step="any" value="18000"></div><span class="hint">Whole-home amount. $18,000 is a placeholder</span></div>
+<div class="row2">
+<div class="field"><label for="util">Utilities</label><div class="unit"><span>$</span><input type="number" id="util" inputmode="decimal" min="0" step="any" value="3000"></div></div>
+<div class="field"><label for="ins">Insurance</label><div class="unit"><span>$</span><input type="number" id="ins" inputmode="decimal" min="0" step="any" value="1200"></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="rep">Repairs and maintenance</label><div class="unit"><span>$</span><input type="number" id="rep" inputmode="decimal" min="0" step="any" value="500"></div></div>
+<div class="field"><label for="other">Other shared costs</label><div class="unit"><span>$</span><input type="number" id="other" inputmode="decimal" min="0" step="any" value="0"></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="dep">Depreciation of the office part (optional)</label><div class="unit"><span>$</span><input type="number" id="dep" inputmode="decimal" min="0" step="any" value="0"></div><span class="hint">Only if you own the home. Enter the business part, from your own depreciation worksheet. Leave 0 if unsure</span></div>
+<div class="field"><label for="direct">Costs only for the office (optional)</label><div class="unit"><span>$</span><input type="number" id="direct" inputmode="decimal" min="0" step="any" value="0"></div><span class="hint">Such as painting only that room. Counted in full</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated home office deduction, higher of the two methods ($)</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Simplified method</strong>: $5 for each square foot of your office, up to 300 square feet, so at most $1,500. You keep no records of actual home expenses, and depreciation for the home is treated as zero.</li>
+<li><strong>Regular method</strong>: your office's share of the home (office area divided by home area) times shared home expenses, plus any costs only for the office. It can be larger, but needs records.</li>
+<li><strong>Income limit</strong>: either method is capped at gross income from the business use of the home, minus other business expenses. With the regular method, the excess may carry over.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Simplified = $5 x office sq ft (max 300)<br>Business % = office sq ft / home sq ft<br>Regular = business % x (housing + utilities + insurance + repairs + other) + depreciation + office-only costs<br>Both are limited to the income limit, if you enter one</div>
+<p>Example: a 150 sq ft office in an 1,800 sq ft home. Simplified is $750. Business use is 8.3%. Shared expenses of $22,700 give about $1,892 under the regular method. In this example the regular method is higher by about $1,142, before depreciation and before any income limit.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. Rates come from IRS Publication 587 and the 2026 Schedule C instructions. Check the current forms or a tax professional before you file.</li>
+<li>To qualify, the space must generally be used regularly and exclusively for business, for example as your principal place of business. A desk in a spare bedroom you also use for guests does not qualify.</li>
+<li>Simplified method: mortgage interest and real estate taxes are treated as personal items (Schedule A if you itemize), so they are not lost. Under the regular method the business share goes on the business form instead. This tool does not model that effect on your Schedule A.</li>
+<li>Depreciation is not calculated. If you own the home, it also affects the tax when you sell, so ask a professional before choosing the regular method.</li>
+<li>Rent and expense values are placeholders, not averages.</li>
+</ul>
+</div>

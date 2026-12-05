@@ -1,0 +1,55 @@
+{
+  "title": "Quarterly Estimated Tax Calculator 2026: Safe Harbor and Due Dates",
+  "h1": "Quarterly Estimated Tax Calculator (2026)",
+  "short": "Quarterly estimated tax",
+  "cardText": "Safe harbor amount for 2026 (90% of this year or 100%/110% of last year), four payments and due dates",
+  "description": "Estimate your 2026 quarterly estimated tax payments using the IRS safe harbor: 90% of 2026 tax or 100% (110% for higher AGI) of 2025 tax, with due dates. Free, runs in your browser. Not tax advice.",
+  "lead": "Enter your expected 2026 tax, what is already withheld or paid, and your 2025 tax and AGI. You get the safe harbor amount, four payments and their due dates. These are estimates, not tax advice.",
+  "category": "money",
+  "order": 24,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Tax organizers and receipt scanners for small business", "q": "receipt scanner small business tax" },
+    { "label": "Bookkeeping ledger books for self-employed", "q": "bookkeeping ledger self employed" },
+    { "label": "Financial calculators", "q": "financial calculator" }
+  ],
+  "related": ["self-employment-tax", "freelance-hourly-rate", "home-office-deduction", "mileage-deduction"],
+  "faq": [
+    {
+      "q": "What is the safe harbor for estimated tax?",
+      "a": "Generally you avoid the underpayment penalty if you pay at least the smaller of 90 percent of your 2026 tax or 100 percent of your 2025 tax. If your 2025 AGI was over $150,000 ($75,000 if married filing separately), the second figure is 110 percent."
+    },
+    {
+      "q": "Do I have to make estimated payments?",
+      "a": "Generally not if you expect to owe less than $1,000 for 2026 after withholding and refundable credits, or if your withholding and credits reach the required annual payment."
+    },
+    {
+      "q": "What are the 2026 due dates?",
+      "a": "April 15, 2026, June 15, 2026, September 15, 2026 and January 15, 2027. A weekend or holiday moves the date to the next business day."
+    },
+    {
+      "q": "Can I skip the January payment?",
+      "a": "Yes, if you file your 2026 return by January 31, 2027 and pay the whole balance with it. Otherwise the fourth payment is due January 15, 2027."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Publication 505, Tax Withholding and Estimated Tax (2026)",
+      "url": "https://www.irs.gov/publications/p505",
+      "note": "checked 2026-12-06: 90% / 100% / 110% rule, $150,000 ($75,000 MFS) AGI limit, $1,000 threshold, 2026 due dates"
+    },
+    {
+      "name": "IRS: Estimated taxes",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
+      "note": "checked 2026-12-06: $1,000 rule, four payment periods, weekend and holiday rule"
+    },
+    {
+      "name": "IRS: Form 1040-ES, Estimated Tax for Individuals",
+      "url": "https://www.irs.gov/forms-pubs/about-form-1040-es",
+      "note": "the form and worksheet; its text could not be read by our checker, so the dates above come from Publication 505"
+    }
+  ],
+  "gumroad": "freelancer",
+  "gumroadText": "Set aside money for taxes and plan a budget around variable income. The free version covers the basics."
+}

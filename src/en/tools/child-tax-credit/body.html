@@ -1,0 +1,39 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Your 2026 numbers</legend>
+<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option><option value="qss">Qualifying surviving spouse</option></select></div>
+<div class="field"><label for="magi">Modified AGI</label><div class="unit"><span>$</span><input type="number" id="magi" inputmode="decimal" step="any" value="90000"></div><span class="hint">Adjusted gross income, plus any excluded Puerto Rico or foreign income. $90,000 is a placeholder</span></div>
+<div class="field"><label for="children">Qualifying children under 17 with a Social Security number</label><input type="number" id="children" inputmode="numeric" min="0" step="1" value="2"><span class="hint">Under 17 on December 31, 2026</span></div>
+<div class="field"><label for="others">Other dependents</label><input type="number" id="others" inputmode="numeric" min="0" step="1" value="0"><span class="hint">Includes children 17 or older, and children without the required SSN (an ITIN is enough for this credit)</span></div>
+<div class="field"><label for="earned">Earned income (for the refundable part)</label><div class="unit"><span>$</span><input type="number" id="earned" inputmode="decimal" min="0" step="any" value="80000"></div><span class="hint">Wages, tips and net self-employment earnings. $80,000 is a placeholder</span></div>
+<div class="field"><label for="tax">Income tax before credits (optional)</label><div class="unit"><span>$</span><input type="number" id="tax" inputmode="decimal" min="0" step="any" placeholder="leave blank if unknown"></div><span class="hint">From the tax bracket tool. If blank, the tool shows the most that could be refundable</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated 2026 Child Tax Credit and credit for other dependents</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Credit after phase-out</strong>: the total of the $2,200 per child and $500 per other dependent amounts, after the reduction for high income.</li>
+<li><strong>Refundable (ACTC)</strong>: the part you can get as a refund even if you owe no tax. It is capped at $1,700 per child and by your earned income.</li>
+<li><strong>Nonrefundable part</strong>: the rest only reduces tax you owe. If your tax is small, this part may go unused.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Maximum = children x $2,200 + other dependents x $500<br>Reduction = 5% x (MAGI - $200,000, or $400,000 joint, rounded up to the next $1,000)<br>Credit = maximum - reduction, not below zero<br>Refundable = smaller of (credit not used against tax, children x $1,700, 15% x (earned income - $2,500))</div>
+<p>Example: married filing jointly, MAGI $410,000, two children and one other dependent. Maximum is $4,400 + $500 = $4,900. The excess is $10,000, so the reduction is $500 and the credit is $4,400. With $3,000 of tax owed, $3,000 offsets tax and the remaining $1,400 can be refundable, because it is under $3,400 and under 15% of earned income over $2,500.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. It uses tax year 2026 figures (returns filed in 2027): $2,200 and $1,700 from IRS Rev. Proc. 2025-32, and the rest from the IRS Child Tax Credit page and the 2026 Schedule 8812, checked on 2026-12-06. The 2026 IRS forms were still drafts when checked.</li>
+<li>Social Security number rule: each qualifying child needs a valid SSN (one that is valid for employment), and you (or one spouse on a joint return) must have one too. The credit for other dependents also accepts an ITIN or ATIN.</li>
+<li>If you leave income tax blank, the refundable figure assumes no tax was available to absorb the credit. It is an upper bound.</li>
+<li>Not modeled: the alternative refundable calculation for three or more children, bona fide residents of Puerto Rico, Form 2555 filers (no ACTC), and other credits that reduce the tax available.</li>
+<li>The credit for other dependents is never refundable. The Child Tax Credit may change with future law, so check the Schedule 8812 instructions when you file.</li>
+</ul>
+</div>

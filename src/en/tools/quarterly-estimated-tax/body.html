@@ -1,0 +1,58 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your expected 2026 tax</legend>
+<div class="field"><label for="itax">Expected 2026 income tax, after credits</label><div class="unit"><span>$</span><input type="number" id="itax" inputmode="decimal" min="0" step="any" value="12000"></div><span class="hint">Take it from a draft 2026 return or last year's return as a guide. $12,000 is a placeholder</span></div>
+<div class="row2">
+<div class="field"><label for="profit">Net self-employment profit (optional)</label><div class="unit"><span>$</span><input type="number" id="profit" inputmode="decimal" step="any" value="80000"></div><span class="hint">Adds self-employment tax to the total. Leave blank to skip</span></div>
+<div class="field"><label for="w2">W-2 wages (optional)</label><div class="unit"><span>$</span><input type="number" id="w2" inputmode="decimal" min="0" step="any" placeholder="0 if none"></div><span class="hint">Medicare wages, Box 5. Only used for SE tax</span></div>
+</div>
+<div class="field"><label for="other">Other taxes (optional)</label><div class="unit"><span>$</span><input type="number" id="other" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Any other tax that belongs on the same return</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. Already paid</legend>
+<div class="row2">
+<div class="field"><label for="wh">Withholding and refundable credits</label><div class="unit"><span>$</span><input type="number" id="wh" inputmode="decimal" min="0" step="any" value="0"></div><span class="hint">Total for 2026, such as W-2 withholding</span></div>
+<div class="field"><label for="paid">Estimated payments made so far</label><div class="unit"><span>$</span><input type="number" id="paid" inputmode="decimal" min="0" step="any" value="0"></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. Last year (2025), for the safe harbor</legend>
+<div class="row2">
+<div class="field"><label for="ptax">2025 total tax</label><div class="unit"><span>$</span><input type="number" id="ptax" inputmode="decimal" min="0" step="any" value="14000"></div><span class="hint">Total tax on your 2025 Form 1040. Blank to use only 90% of 2026</span></div>
+<div class="field"><label for="pagi">2025 AGI</label><div class="unit"><span>$</span><input type="number" id="pagi" inputmode="decimal" min="0" step="any" value="95000"></div><span class="hint">Adjusted gross income on your 2025 Form 1040</span></div>
+</div>
+<div class="field"><label><input type="checkbox" id="mfs"> My 2026 filing status is married filing separately</label></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated amount per payment, 4 equal payments ($)</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Required annual payment</strong>: the smaller of 90% of your 2026 tax and 100% of your 2025 tax. If your 2025 AGI was above $150,000 ($75,000 if married filing separately), the second figure is 110%. Paying at least this much by the due dates is the "safe harbor".</li>
+<li><strong>Still to pay</strong>: the required annual payment minus withholding and payments already made, split into four equal payments.</li>
+<li><strong>To owe nothing at filing</strong>: the full 2026 tax minus what you have paid. This is more than the safe harbor, and the extra is a choice, not a rule.</li>
+<li><strong>Not required</strong>: shown when you would owe less than $1,000 at filing, or when withholding and payments already cover the required amount.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">2026 tax = income tax + SE tax + other tax<br>A = 90% x 2026 tax<br>B = 100% x 2025 tax (110% if 2025 AGI is over $150,000; $75,000 if MFS)<br>Required = smaller of A and B<br>Still to pay = Required - withholding - payments made<br>Each payment = still to pay / 4</div>
+<p>Example: expected 2026 tax is $12,000 income tax plus about $11,300 SE tax, so $23,300. A is $20,970. The 2025 tax was $14,000 and AGI $95,000, so B is $14,000. The required annual payment is $14,000, or $3,500 per payment. Due dates for tax year 2026: April 15, June 15 and September 15 of 2026, and January 15, 2027. If a date falls on a weekend or holiday, the next business day counts.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. It follows the IRS rules for tax year 2026 as written in Publication 505. Check Form 1040-ES and its worksheet, or ask a tax professional, before you pay.</li>
+<li>Income tax is an input, not a calculation. The tool does not figure brackets, deductions or the effect of the half-of-SE-tax deduction.</li>
+<li>The prior-year safe harbor needs a 2025 return that covers all 12 months. Special rules apply to farmers and fishers, and to some other cases; they are not handled here.</li>
+<li>Equal payments are the simple case. If your income is uneven, you can use the annualized method, which this tool does not do. Withholding is treated as paid on time.</li>
+<li>Many states have their own estimated tax rules and dates. They are not included.</li>
+<li>The January 15, 2027 payment is not needed if you file your 2026 return by January 31, 2027 and pay the full balance.</li>
+</ul>
+</div>

@@ -1,0 +1,50 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Your 2026 numbers</legend>
+<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select></div>
+<div class="field"><label for="income">Ordinary taxable income (before these gains)</label><div class="unit"><span>$</span><input type="number" id="income" inputmode="decimal" min="0" step="any" value="60000"></div><span class="hint">Wages and other income after deductions, not counting the gains below. 60,000 is a placeholder</span></div>
+<div class="field"><label for="lt">Net long-term capital gain</label><div class="unit"><span>$</span><input type="number" id="lt" inputmode="decimal" min="0" step="any" value="20000"></div><span class="hint">Assets held more than one year, after netting losses</span></div>
+<div class="field"><label for="st">Net short-term capital gain</label><div class="unit"><span>$</span><input type="number" id="st" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Assets held one year or less, after netting losses</span></div>
+</fieldset>
+<fieldset>
+<legend>For the 3.8% investment income tax (optional)</legend>
+<div class="field"><label for="nii">Other investment income</label><div class="unit"><span>$</span><input type="number" id="nii" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Interest, dividends, rental income and similar, if any</span></div>
+<div class="field"><label for="magi">Modified adjusted gross income (MAGI)</label><div class="unit"><span>$</span><input type="number" id="magi" inputmode="decimal" min="0" step="any" placeholder="leave blank to estimate"></div><span class="hint">Roughly your adjusted gross income. If blank, the tool adds the standard deduction to your taxable income and gains</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated 2026 federal tax on these gains, including the 3.8% investment income tax</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Long-term gain at 0%, 15%, 20%</strong>: how much of the gain falls into each rate band after your ordinary income takes the lower space.</li>
+<li><strong>Tax added by short-term gain</strong>: short-term gain is added to your income and taxed at ordinary rates, so this is the extra income tax it causes.</li>
+<li><strong>Net Investment Income Tax</strong>: 3.8% on the lesser of your investment income or the MAGI above the threshold. It is separate from the capital gains rates.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Stack: ordinary income + short-term gain, then long-term gain on top<br>Long-term gain up to the 0% limit: 0%; up to the 15% limit: 15%; above: 20%<br>Short-term tax = ordinary tax (income + short-term) - ordinary tax (income)<br>NIIT = 3.8% x lesser of (investment income, MAGI - threshold)</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Filing status</th><th>0% up to taxable income of</th><th>15% up to</th><th>NIIT MAGI threshold</th></tr></thead>
+<tbody>
+<tr><td>Single</td><td>$49,450</td><td>$545,500</td><td>$200,000</td></tr>
+<tr><td>Head of household</td><td>$66,200</td><td>$579,600</td><td>$200,000</td></tr>
+<tr><td>Married filing jointly</td><td>$98,900</td><td>$613,700</td><td>$250,000</td></tr>
+<tr><td>Married filing separately</td><td>$49,450</td><td>$306,850</td><td>$125,000</td></tr>
+</tbody></table></div>
+<p>Example: single, $40,000 of taxable income and a $20,000 long-term gain. The gain sits between $40,000 and $60,000. The first $9,450 (up to $49,450) is taxed at 0% and the remaining $10,550 at 15%, which is $1,582.50. Income is below $200,000, so there is no investment income tax.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax or investment advice. It uses Tax year 2026 figures published by the IRS (checked 2026-12-06). The IRS bulletin notes that later legislation could change them. Check Schedule D, Form 8949 and Form 8960 or a tax professional.</li>
+<li>Only the federal tax is calculated. State and local tax are not included.</li>
+<li>Not handled: collectibles (up to 28%), unrecaptured section 1250 gain (up to 25%), qualified small business stock, qualified dividends, the home sale exclusion, capital loss carryovers and the $3,000 loss limit, and the alternative minimum tax.</li>
+<li>Enter taxable income after your deductions. If you take the standard deduction, subtract it first.</li>
+<li>The investment income tax uses your MAGI, which can differ from taxable income. Enter it if you know it.</li>
+</ul>
+</div>

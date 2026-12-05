@@ -1,0 +1,61 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Tax year</legend>
+<div class="field"><label for="year">Year of the trips</label><select id="year"><option value="2026" selected>2026 (two rate periods)</option><option value="2025">2025 (for returns filed in 2026)</option></select></div>
+</fieldset>
+
+<fieldset>
+<legend>2. Miles driven</legend>
+<p class="small"><strong id="plabel0">Jan 1 - Jun 30, 2026</strong></p>
+<div class="row2">
+<div class="field"><label for="b0">Business miles</label><div class="unit"><input type="number" id="b0" inputmode="decimal" min="0" step="any" value="4000"><span>mi</span></div></div>
+<div class="field"><label for="m0">Medical or military moving</label><div class="unit"><input type="number" id="m0" inputmode="decimal" min="0" step="any" value="0"><span>mi</span></div></div>
+</div>
+<div class="field"><label for="c0">Charitable miles</label><div class="unit"><input type="number" id="c0" inputmode="decimal" min="0" step="any" value="0"><span>mi</span></div></div>
+<div id="period2">
+<p class="small"><strong id="plabel1">Jul 1 - Dec 31, 2026</strong></p>
+<div class="row2">
+<div class="field"><label for="b1">Business miles</label><div class="unit"><input type="number" id="b1" inputmode="decimal" min="0" step="any" value="4500"><span>mi</span></div></div>
+<div class="field"><label for="m1">Medical or military moving</label><div class="unit"><input type="number" id="m1" inputmode="decimal" min="0" step="any" value="0"><span>mi</span></div></div>
+</div>
+<div class="field"><label for="c1">Charitable miles</label><div class="unit"><input type="number" id="c1" inputmode="decimal" min="0" step="any" value="0"><span>mi</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. Compare with actual expenses (optional)</legend>
+<div class="row2">
+<div class="field"><label for="actual">Total yearly vehicle costs</label><div class="unit"><span>$</span><input type="number" id="actual" inputmode="decimal" min="0" step="any" placeholder="gas, insurance, repairs..."></div><span class="hint">Include depreciation if you use the actual-expense method</span></div>
+<div class="field"><label for="usepct">Business-use share</label><div class="unit"><input type="number" id="usepct" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 60"><span>%</span></div><span class="hint">Business miles divided by all miles</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated business mileage deduction ($)</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Business</strong>: the deduction for business miles, mainly for self-employed people.</li>
+<li><strong>Medical or military moving</strong>: a separate, lower rate. This line is not always a deduction; medical amounts have their own limits.</li>
+<li><strong>Charitable</strong>: 14 cents per mile for driving in service of a charity. The IRS page lists it at the same rate in both 2025 and 2026.</li>
+<li><strong>Actual-expense comparison</strong>: your yearly vehicle costs times the business share. It is only a rough guide, because the IRS has rules on which method you may use.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Deduction = miles x rate for the period<br>2026 business rate: 72.5 cents (Jan 1 - Jun 30), 76 cents (Jul 1 - Dec 31)<br>2025 business rate: 70 cents</div>
+<p>Example: 4,000 business miles in the first half of 2026 give $2,900. 4,500 miles in the second half give $3,420. The business deduction is $6,320. Miles must be split by the date they were driven, because the rate changed on July 1, 2026.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. Rates are the IRS standard mileage rates, checked on 2026-12-06. The IRS can change them again.</li>
+<li>Keep a log with the date, miles, place and business purpose. IRS Publication 463 explains recordkeeping and what else you may add.</li>
+<li>For 2026 the standard mileage rate is available only if you owned the vehicle and used the standard rate in the first year you placed it in service, or you leased it and use the standard rate for the whole lease (Schedule C instructions).</li>
+<li>Medical and charitable amounts follow different rules and may not be deductible for you. Ask a tax professional.</li>
+<li>The default miles are placeholders.</li>
+</ul>
+</div>

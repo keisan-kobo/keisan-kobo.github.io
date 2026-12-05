@@ -1,0 +1,50 @@
+{
+  "title": "Rental Property Depreciation Calculator: 27.5-Year Schedule with Mid-Month Convention",
+  "h1": "Rental Property Depreciation Calculator (27.5 Years)",
+  "short": "Rental depreciation",
+  "cardText": "27.5-year straight-line depreciation for a rental: land excluded, mid-month first year, full schedule table",
+  "description": "Estimate rental property depreciation: building basis after land, 27.5-year straight line, mid-month convention, with the first-year, full-year and last-year amounts and a year-by-year table. Free, in your browser. Not tax advice.",
+  "lead": "Enter the purchase price, the land share and the month the rental was placed in service. You get the yearly depreciation schedule for residential rental property. These are estimates, not tax advice.",
+  "category": "money",
+  "order": 27,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Landlord record books and rental logs", "q": "landlord rental property record keeping book" },
+    { "label": "Rental lease agreement forms", "q": "residential lease agreement forms landlord" },
+    { "label": "Financial calculators", "q": "financial calculator real estate" }
+  ],
+  "related": ["rental-cash-flow", "rent-proration", "self-employment-tax", "quarterly-estimated-tax"],
+  "faq": [
+    {
+      "q": "Why 27.5 years?",
+      "a": "Residential rental property (buildings and structures) has a 27.5-year recovery period under the general depreciation system, using the straight line method and the mid-month convention."
+    },
+    {
+      "q": "Can I depreciate the land?",
+      "a": "No. Only the building and improvements are depreciated. Split the cost between land and building, for example by the property tax assessment or an appraisal."
+    },
+    {
+      "q": "What does mid-month convention mean?",
+      "a": "The property is treated as placed in service in the middle of that month. So the first year includes half a month for that month plus the months after it."
+    },
+    {
+      "q": "When does depreciation start?",
+      "a": "When the property is ready and available for rent, which can be before the first tenant moves in. The closing date alone does not decide it."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Publication 527, Residential Rental Property (2025 edition online)",
+      "url": "https://www.irs.gov/publications/p527",
+      "note": "checked 2026-12-06: 27.5 years, straight line, mid-month convention, land is not depreciable; Table 2-2d rates"
+    },
+    {
+      "name": "IRS Publication 946, How To Depreciate Property",
+      "url": "https://www.irs.gov/publications/p946",
+      "note": "checked 2026-12-06: Table A-6 (residential rental property, mid-month) is the same table"
+    }
+  ],
+  "gumroad": "landlord",
+  "gumroadText": "Track rent, expenses and cash flow for each rental in a spreadsheet."
+}

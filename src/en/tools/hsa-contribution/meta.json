@@ -1,0 +1,55 @@
+{
+  "title": "HSA Contribution Limit 2026 Calculator: Remaining Room and Tax Savings",
+  "h1": "HSA Contribution Limit Calculator (2026)",
+  "short": "HSA contribution limit",
+  "cardText": "2026 HSA limit for self-only or family coverage, age 55 catch-up, months of eligibility, remaining room and an income tax saving estimate",
+  "description": "Estimate your 2026 HSA contribution limit ($4,400 self-only, $8,750 family, $1,000 catch-up at 55+), how much room is left after employer contributions, and the federal income tax you could save. Free, runs in your browser. Not tax advice.",
+  "lead": "Pick self-only or family coverage, add your age and what has gone into your HSA. You get the 2026 limit, the amount still allowed and a rough federal income tax saving. This is an estimate, not tax advice.",
+  "category": "money",
+  "order": 30,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Tax organizers and document folders", "q": "tax document organizer folder" },
+    { "label": "Receipt scanners for medical expenses", "q": "receipt scanner portable" },
+    { "label": "Home budget and expense planner books", "q": "budget planner notebook monthly" }
+  ],
+  "related": ["self-employment-tax", "freelance-hourly-rate", "rental-cash-flow", "retirement-contribution"],
+  "faq": [
+    {
+      "q": "What is the HSA limit for 2026?",
+      "a": "The IRS sets it at $4,400 for self-only high deductible health plan coverage and $8,750 for family coverage. People who are 55 or older at the end of the year can add $1,000."
+    },
+    {
+      "q": "Do employer contributions count toward the limit?",
+      "a": "Yes. Money your employer adds, including payroll contributions made through a cafeteria plan, counts toward the same annual limit. The tool subtracts it to show what is left for you."
+    },
+    {
+      "q": "What if I was eligible for only part of the year?",
+      "a": "The limit is figured month by month: one twelfth for each month you were eligible on the first day of the month. The last-month rule can allow the full-year limit if you are eligible on December 1, but it comes with a testing period. Read Form 8889 instructions before relying on it."
+    },
+    {
+      "q": "Does the tax saving include state tax or payroll tax?",
+      "a": "No. It is only the federal income tax at the marginal rate you enter. Payroll contributions through a cafeteria plan may also avoid Social Security and Medicare tax, and some states do not follow the federal HSA rules. Those are not included."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Rev. Proc. 2025-19 (Internal Revenue Bulletin 2025-21): 2026 HSA inflation adjusted amounts",
+      "url": "https://www.irs.gov/irb/2025-21_IRB",
+      "note": "checked 2026-12-06: section 2.01 gives $4,400 self-only and $8,750 family for calendar year 2026"
+    },
+    {
+      "name": "IRS Publication 969: Health Savings Accounts and Other Tax-Favored Health Plans",
+      "url": "https://www.irs.gov/publications/p969",
+      "note": "checked 2026-12-06: states the same 2026 figures; age 55 catch-up of $1,000 (the example uses the 2025 edition; the $1,000 is shown as a fixed amount)"
+    },
+    {
+      "name": "IRS Instructions for Form 8889 (2025)",
+      "url": "https://www.irs.gov/instructions/i8889",
+      "note": "checked 2026-12-06: month-by-month limit, family coverage rules, employer contributions reduce the limit, last-month rule and testing period (2025 edition; 2026 edition not yet published)"
+    }
+  ],
+  "gumroad": "paycheck",
+  "gumroadText": "Plan where each paycheck goes, including savings accounts like an HSA. The free version covers the basics."
+}

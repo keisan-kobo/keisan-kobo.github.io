@@ -1,0 +1,53 @@
+{
+  "title": "Capital Gains Tax Calculator 2026: Long-Term 0/15/20%, Short-Term and NIIT",
+  "h1": "Capital Gains Tax Calculator (2026)",
+  "short": "Capital gains tax",
+  "cardText": "2026 federal tax on long-term gains (0, 15, 20%), short-term gains at ordinary rates and the 3.8% investment income tax",
+  "description": "Estimate 2026 U.S. federal capital gains tax: long-term gains stacked on your income at 0%, 15% and 20%, short-term gains at ordinary rates, plus the 3.8% Net Investment Income Tax. Free, runs in your browser. Not tax advice.",
+  "lead": "Enter your filing status, your taxable income before gains, and your net long-term and short-term gains. You get an estimate of the 2026 federal tax on the gains, including the 3.8% investment income tax. State tax is not included. Not tax or investment advice.",
+  "category": "money",
+  "order": 32,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Tax organizers and document folders", "q": "tax document organizer folder" },
+    { "label": "Investment record and portfolio log books", "q": "investment log book record keeping" },
+    { "label": "Personal finance and investing books", "q": "personal finance investing book beginners" }
+  ],
+  "related": ["retirement-contribution", "hsa-contribution", "self-employment-tax", "rental-cash-flow"],
+  "faq": [
+    {
+      "q": "When is a gain long-term?",
+      "a": "If you held the asset for more than one year. If you held it one year or less, the gain is short-term and is taxed as ordinary income, at your regular rates."
+    },
+    {
+      "q": "Why can part of my gain be taxed at 0% and part at 15%?",
+      "a": "The gain is stacked on top of your other taxable income. The part that fits under the 0% limit for your filing status is taxed at 0%, the next part at 15%, and anything above the 15% limit at 20%."
+    },
+    {
+      "q": "What is the Net Investment Income Tax?",
+      "a": "A 3.8% tax on the smaller of your net investment income or the amount your modified adjusted gross income is over $200,000 (single or head of household), $250,000 (married filing jointly) or $125,000 (married filing separately). These thresholds are not adjusted for inflation."
+    },
+    {
+      "q": "What about capital losses, collectibles or home sales?",
+      "a": "Enter net gains after netting your losses. Collectibles (up to 28%), unrecaptured section 1250 gain (up to 25%), qualified small business stock, the home sale exclusion and state tax are not handled. See Schedule D and its instructions or a tax professional."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Rev. Proc. 2025-32 (Internal Revenue Bulletin 2025-45): 2026 inflation adjusted amounts",
+      "url": "https://www.irs.gov/irb/2025-45_IRB",
+      "note": "checked 2026-12-06: 2026 tax rate tables (section 4.01), standard deduction (4.14), and maximum zero rate and 15 percent rate amounts for capital gains (4.03). The bulletin notes later legislation may change them"
+    },
+    {
+      "name": "IRS Topic no. 559: Net Investment Income Tax",
+      "url": "https://www.irs.gov/taxtopics/tc559",
+      "note": "checked 2026-12-06: 3.8% rate and MAGI thresholds of $250,000, $125,000 and $200,000"
+    },
+    {
+      "name": "IRS Topic no. 409: Capital gains and losses",
+      "url": "https://www.irs.gov/taxtopics/tc409",
+      "note": "checked 2026-12-06: long-term means held more than one year; short-term gains taxed as ordinary income; 28% and 25% special rates; $3,000 loss limit"
+    }
+  ]
+}

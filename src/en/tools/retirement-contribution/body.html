@@ -1,0 +1,48 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Your 2026 contributions</legend>
+<div class="field"><label for="age">Your age on December 31, 2026</label><input type="number" id="age" inputmode="numeric" min="14" max="120" step="1" value="45"><span class="hint">Catch-up starts at 50. Ages 60 to 63 get the higher catch-up. 45 is a placeholder</span></div>
+<div class="field"><label for="c401">401(k) / 403(b) contribution (your own deferrals)</label><div class="unit"><span>$</span><input type="number" id="c401" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Do not include employer match. Add up all plans you have in 2026</span></div>
+<div class="field"><label for="type401">401(k) type</label><select id="type401"><option value="traditional" selected>Traditional (pre-tax)</option><option value="roth">Roth (after-tax)</option></select></div>
+<div class="field"><label for="cira">IRA contribution</label><div class="unit"><span>$</span><input type="number" id="cira" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Traditional and Roth IRAs share one limit</span></div>
+<div class="field"><label for="typeira">IRA type</label><select id="typeira"><option value="traditional" selected>Traditional</option><option value="roth">Roth</option></select></div>
+<div class="field"><label for="rate">Your federal marginal tax rate (%)</label><input type="number" id="rate" inputmode="decimal" min="0" max="100" step="any" value="22"><span class="hint">2026 rates are 10, 12, 22, 24, 32, 35 or 37. 22 is a placeholder</span></div>
+</fieldset>
+<fieldset>
+<legend>For the IRA deduction and Roth rules (optional)</legend>
+<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select></div>
+<div class="field"><label for="magi">Modified adjusted gross income (MAGI)</label><div class="unit"><span>$</span><input type="number" id="magi" inputmode="decimal" min="0" step="any" placeholder="leave blank if unsure"></div><span class="hint">Roughly your adjusted gross income. The exact IRA definition has a few add-backs</span></div>
+<div class="field"><label><input type="checkbox" id="covered" checked> I am covered by a workplace retirement plan</label></div>
+<div class="field"><label><input type="checkbox" id="spouse"> My spouse is covered by a workplace plan</label></div>
+<div class="field"><label for="wages">Your 2025 wages from the employer with the plan (for the Roth catch-up rule)</label><div class="unit"><span>$</span><input type="number" id="wages" inputmode="decimal" min="0" step="any" placeholder="leave blank if under $150,000"></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated 2026 limits: your 401(k) limit plus your IRA limit</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>401(k) limit</strong>: $24,500 of your own deferrals, plus catch-up if you are old enough and your plan allows it.</li>
+<li><strong>IRA limit</strong>: one limit for all your IRAs. It is also capped by your taxable compensation, which this tool does not check.</li>
+<li><strong>Tax saved</strong>: Traditional contributions times your marginal rate. Roth contributions give no deduction now, so they show $0 here, but qualified withdrawals can be tax-free later.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">401(k) limit = $24,500 + catch-up<br>Catch-up = $0 under 50, $8,000 at 50-59 and 64+, $11,250 at 60-63<br>IRA limit = $7,500 + $1,100 if 50 or older<br>Tax saved = (Traditional 401(k) + deductible IRA) x marginal rate</div>
+<p>Example: age 61, Traditional 401(k) of $30,000 and a Traditional IRA of $5,000, covered by a plan, single, MAGI $60,000. The 401(k) limit is $35,750 and the IRA limit is $8,600. At 22%, the 401(k) saves about $6,600 and the IRA deduction about $1,100, so about $7,700 in total. Room left: $5,750 in the 401(k) and $3,600 in the IRA.</p>
+<p>Traditional IRA deduction when you are covered by a workplace plan (2026 MAGI phase-out): single or head of household $81,000 to $91,000, married filing jointly $129,000 to $149,000, married filing separately $0 to $10,000. If you are not covered but your spouse is: $242,000 to $252,000 (joint), $0 to $10,000 (separate). Inside a range, the deductible amount follows Worksheet 1-2 in Publication 590-A: your IRA limit x (top of range - MAGI) / size of range, rounded up to the next $10, and at least $200. Roth IRA phase-out: single or head of household $153,000 to $168,000, joint $242,000 to $252,000, separate $0 to $10,000.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax or investment advice. It uses Tax year 2026 figures published by the IRS (checked 2026-12-06). Check your plan documents and IRS Publication 590-A or a tax professional.</li>
+<li>Partial deductions are a straight-line estimate. The IRS worksheet rounds the result, so the exact figure can differ.</li>
+<li>The Roth catch-up rule applies when prior-year wages with the plan sponsor are above $150,000. Final rules apply from 2027 and plans may use a good faith reading for 2026, so your plan may not enforce it yet.</li>
+<li>The IRA deduction uses MAGI as you enter it. Publication 590-A explains how to figure MAGI for this purpose.</li>
+<li>Employer match, SIMPLE and SEP plans, the Saver's Credit, state tax and investment returns are not included.</li>
+</ul>
+</div>

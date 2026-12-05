@@ -164,4 +164,8 @@ export const publishedEn = ["power-station-runtime", "mah-to-wh", "solar-charge-
   "ev-charging-cost", "ev-charging-time", "rv-trip-fuel-cost", "rv-tank-days", "mulch-calculator",
   "rental-cash-flow", "rent-proration", "freelance-hourly-rate", "self-employment-tax", "etsy-fee-calculator",
   "one-rep-max", "barbell-plates", "home-gym-vs-membership", "bowling-handicap", "3d-print-selling-price",
+  // 英語 第4弾 US tax season（2026-12-06〜）
+  "quarterly-estimated-tax", "home-office-deduction", "mileage-deduction", "rental-depreciation",
+  "standard-deduction", "tax-bracket-calculator", "child-tax-credit",
+  "hsa-contribution", "retirement-contribution", "capital-gains-tax",
 ];
