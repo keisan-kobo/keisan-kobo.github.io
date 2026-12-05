@@ -1,0 +1,65 @@
+{
+  "title": "Self-Employment Tax Calculator 2026: Social Security, Medicare and Quarterly Estimate",
+  "h1": "Self-Employment Tax Calculator (2026)",
+  "short": "Self-employment tax",
+  "cardText": "2026 SE tax from net profit: Social Security, Medicare, Additional Medicare and a quarterly estimate",
+  "description": "Estimate 2026 U.S. self-employment tax: 92.35% of net profit, 12.4% Social Security up to the wage base, 2.9% Medicare, Additional Medicare Tax and half-of-SE deduction. Free, runs in your browser. Not tax advice.",
+  "lead": "Enter your net profit for 2026, and your W-2 wages if you also have a job. You get an estimate of self-employment tax, the deduction for half of it, and a quarterly figure. Income tax is not included. Not tax advice.",
+  "category": "money",
+  "order": 23,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Tax organizers and receipt scanners for small business", "q": "receipt scanner small business tax" },
+    { "label": "Business expense and mileage log books", "q": "business expense mileage log book" },
+    { "label": "Bookkeeping ledger books for self-employed", "q": "bookkeeping ledger self employed" }
+  ],
+  "related": ["freelance-hourly-rate", "etsy-fee-calculator", "rental-cash-flow", "rent-proration"],
+  "faq": [
+    {
+      "q": "Why 92.35 percent of my profit?",
+      "a": "The IRS says generally the amount subject to self-employment tax is 92.35 percent of your net earnings. It is the way the employer half of the tax is taken into account, so you are not taxed twice on it."
+    },
+    {
+      "q": "What is the Social Security wage base for 2026?",
+      "a": "$184,500. Net earnings above that are not subject to the 12.4 percent Social Security part, but the 2.9 percent Medicare part still applies. If you also have W-2 wages, those use up the base first."
+    },
+    {
+      "q": "Do I owe SE tax if I made only a little?",
+      "a": "SE tax applies if your net earnings from self-employment are $400 or more. Below that you do not owe it, though you may still owe income tax."
+    },
+    {
+      "q": "Is the quarterly figure what I should pay?",
+      "a": "No. It is only SE tax divided by 4. Estimated payments should also cover income tax, and safe-harbor rules apply. Check the IRS estimated tax page or ask a tax professional."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS: Self-employment tax (Social Security and Medicare taxes)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+      "note": "checked 2026-12-06: 15.3% rate (12.4% + 2.9%), $400 minimum, 2026 wage base $184,500, Additional Medicare thresholds"
+    },
+    {
+      "name": "IRS: Instructions for Schedule SE (Form 1040), tax year 2026",
+      "url": "https://www.irs.gov/instructions/i1040sse",
+      "note": "checked 2026-12-06: $184,500 for 2026; Additional Medicare Tax threshold is reduced by W-2 wages"
+    },
+    {
+      "name": "IRS Tax Topic 554: Self-employment tax",
+      "url": "https://www.irs.gov/taxtopics/tc554",
+      "note": "checked 2026-12-06: 92.35% of net earnings, and the deduction for half of SE tax"
+    },
+    {
+      "name": "SSA: Contribution and Benefit Base",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html",
+      "note": "2026 base of $184,500 (page could not be opened by our checker; the figure matches the IRS pages above)"
+    },
+    {
+      "name": "IRS: Estimated taxes",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
+      "note": "quarterly payments for self-employed people"
+    }
+  ],
+  "gumroad": "freelancer",
+  "gumroadText": "Set aside money for taxes and plan a budget around variable income. The free version covers the basics."
+}

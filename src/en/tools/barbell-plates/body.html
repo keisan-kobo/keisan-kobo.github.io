@@ -1,0 +1,62 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Target and bar</legend>
+<div class="row2">
+<div class="field"><label for="unit">Unit</label><select id="unit"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></div>
+<div class="field"><label for="target">Target total weight</label><div class="unit"><input type="number" id="target" inputmode="decimal" min="0" step="any" value="225"><span class="u-unit">lb</span></div><span class="hint">Bar plus plates. 225 is only an example</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="barsel">Bar</label><select id="barsel"></select></div>
+<div id="bar-custom-field" hidden><div class="field"><label for="bar">Bar weight</label><div class="unit"><input type="number" id="bar" inputmode="decimal" min="0" step="any" value="45"><span class="u-unit">lb</span></div><span class="hint">Check your bar. Add collars here if you use heavy ones</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Plates you have (optional limit)</legend>
+<p class="hint">Enter how many plates of each weight you own in total (both sides). Leave blank for no limit. Plates load in pairs.</p>
+<div id="stock-lb"><div class="row2">
+<div class="field"><label for="s-lb-45">45 lb</label><input type="number" id="s-lb-45" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-lb-35">35 lb</label><input type="number" id="s-lb-35" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-lb-25">25 lb</label><input type="number" id="s-lb-25" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-lb-10">10 lb</label><input type="number" id="s-lb-10" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-lb-5">5 lb</label><input type="number" id="s-lb-5" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-lb-2.5">2.5 lb</label><input type="number" id="s-lb-2.5" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+</div></div>
+<div id="stock-kg" hidden><div class="row2">
+<div class="field"><label for="s-kg-25">25 kg</label><input type="number" id="s-kg-25" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-kg-20">20 kg</label><input type="number" id="s-kg-20" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-kg-15">15 kg</label><input type="number" id="s-kg-15" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-kg-10">10 kg</label><input type="number" id="s-kg-10" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-kg-5">5 kg</label><input type="number" id="s-kg-5" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-kg-2.5">2.5 kg</label><input type="number" id="s-kg-2.5" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+<div class="field"><label for="s-kg-1.25">1.25 kg</label><input type="number" id="s-kg-1.25" inputmode="numeric" min="0" step="1" placeholder="any"></div>
+</div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Plates on each side</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Plates on each side</strong>: load the same plates on both sides, largest nearest the collar. The list uses the fewest plates that hit the target.</li>
+<li><strong>Per-side weight</strong>: (target - bar) / 2. If your plates cannot make that exactly, the tool shows the closest lighter and heavier loads you can build.</li>
+<li><strong>Stock limits</strong>: plates load in pairs, so an odd number of a weight (say 3 x 25 lb) counts as one pair.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Per side = (target weight - bar weight) / 2<br>Pick the combination from your set with the fewest plates that reaches the per-side weight (if none is exact, show the nearest below and above)</div>
+<p>Example: 225 lb with a 45 lb bar. (225 - 45) / 2 = 90 lb per side, which is one 45 lb plate plus another 45 lb plate. For 135 lb: (135 - 45) / 2 = 45, so one 45 lb plate per side. When your stock is limited, the tool checks every combination of the plates you own, so it can find a load that simple largest-first picking would miss.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Standard Olympic bars are 20 kg (about 44 lb) for men and 15 kg (about 33 lb) for women. Many US gyms label the men's bar as 45 lb, and 35 lb bars are common. Weigh or check yours; bars vary, and "Other" lets you enter any weight.</li>
+<li>Collars add weight. Spring collars are light, but heavier collars add noticeable weight. Add them to the bar weight if you want them counted.</li>
+<li>Plates are not always exactly their label weight. Cheap plates can be several percent off, and bumper plates differ from steel. Treat results as a good estimate.</li>
+<li>Always load both sides evenly and secure the collars before lifting. Use safeties or a spotter on heavy sets.</li>
+</ul>
+</div>

@@ -1,0 +1,57 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your tanks</legend>
+<div class="row2">
+<div class="field"><label for="c-fresh">Fresh water tank</label><div class="unit"><input type="number" id="c-fresh" inputmode="decimal" min="0" step="any" value="40"><span>gal</span></div></div>
+<div class="field"><label for="c-gray">Gray water tank</label><div class="unit"><input type="number" id="c-gray" inputmode="decimal" min="0" step="any" value="35"><span>gal</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="c-black">Black water tank</label><div class="unit"><input type="number" id="c-black" inputmode="decimal" min="0" step="any" value="30"><span>gal</span></div></div>
+<div class="field"><label for="usable">Usable share of each tank</label><div class="unit"><input type="number" id="usable" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div><span class="hint">Example. Tank sensors are often inaccurate, so many people stop short of full or empty. Use 100 if you don't want a margin.</span></div>
+</div>
+<span class="hint">40, 35 and 30 gallons are examples. Check the capacities in your RV's spec sheet.</span>
+</fieldset>
+<fieldset>
+<legend>2. Who is on board, and how much do you use?</legend>
+<div class="field"><label for="people">People</label><div class="unit"><input type="number" id="people" inputmode="numeric" min="1" step="1" value="2"><span>people</span></div></div>
+<div class="row2">
+<div class="field"><label for="u-fresh">Fresh water drawn</label><div class="unit"><input type="number" id="u-fresh" inputmode="decimal" min="0" step="any" value="8"><span>gal/person/day</span></div></div>
+<div class="field"><label for="u-gray">Goes to gray tank</label><div class="unit"><input type="number" id="u-gray" inputmode="decimal" min="0" step="any" value="6"><span>gal/person/day</span></div></div>
+</div>
+<div class="field"><label for="u-black">Goes to black tank</label><div class="unit"><input type="number" id="u-black" inputmode="decimal" min="0" step="any" value="2"><span>gal/person/day</span></div></div>
+<span class="hint">These three amounts are example inputs for moderate use, not official figures. Replace them with yours. Fresh water covers everything you draw (drinking, cooking, showers, toilet flush). Gray is the sinks and shower. Black is the toilet. Set a box to 0 to leave a tank out.</span>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">The first tank to limit you</p>
+<p class="big"><span id="r-days">—</span> <small>days</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>Days per tank</h2>
+<div class="calc">
+<div class="table-wrap"><table><thead><tr><th>Tank</th><th class="num">Usable gal</th><th class="num">Gal per day</th><th class="num">Days</th></tr></thead><tbody id="by-tank"></tbody></table></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Fresh tank</strong>: days until it runs empty. <strong>Gray and black tanks</strong>: days until they fill.</li>
+<li><strong>First tank to limit you</strong>: the smallest number of days. That is when you need to refill fresh water or dump.</li>
+<li>Showers are usually a big share of fresh and gray water, so shorter showers are the easiest way to stretch the days.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Usable gallons = tank size x usable share<br>Gallons per day = people x gallons per person per day<br>Days = usable gallons / gallons per day</div>
+<p>Example: a 40-gallon fresh tank at 90% usable is 36 gallons. Two people at 8 gallons each use 16 gallons a day, so 36 / 16 is about 2.3 days. A 35-gallon gray tank at 90% is 31.5 gallons, and two people sending 6 gallons each give 31.5 / 12, or about 2.6 days. The fresh tank runs out first.</p>
+<p>For scale, the EPA says standard showerheads use 2.5 gallons per minute, and the federal toilet standard is a maximum of 1.6 gallons per flush. RV fixtures are often lower-flow and RV toilets vary, so check yours. There is no official per-person figure for RV use, which is why the daily amounts are yours to set.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Estimates only. Dishwashing, a sink running while you brush your teeth and washing pets or kids all add up.</li>
+<li>Fresh water that goes into the toilet ends up in the black tank, and some RVs send kitchen water to a different tank. Adjust the three amounts to match how your RV is plumbed.</li>
+<li>Tank gauges tend to be unreliable. Use this as a plan and watch the real levels.</li>
+<li>Follow the rules of the campground and the dump station you use.</li>
+</ul>
+</div>

@@ -1,0 +1,70 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your EV</legend>
+<div class="row2">
+<div class="field"><label for="mode">Efficiency shown as</label><select id="mode"><option value="kwh100" selected>kWh per 100 miles</option><option value="mikwh">miles per kWh</option></select></div>
+<div class="field"><label for="eff-val" id="eff-label">Energy use</label><div class="unit"><input type="number" id="eff-val" inputmode="decimal" min="0" step="any" value="30"><span id="eff-unit">kWh/100 mi</span></div><span class="hint">30 is an example. Use your car's figure. EPA label figures (window sticker, fueleconomy.gov) already include charging loss; dashboard and trip computer figures usually do not.</span></div>
+</div>
+<div class="field"><label for="battery">Battery size (optional)</label><div class="unit"><input type="number" id="battery" inputmode="decimal" min="0" step="any" value="60"><span>kWh</span></div><span class="hint">Used for the cost of a full charge, 0% to 100%. 60 kWh is an example.</span></div>
+</fieldset>
+<fieldset>
+<legend>2. Electricity price and charging loss</legend>
+<div class="field"><label for="rate">Price per kWh</label><div class="unit"><span>$</span><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="0.1817"><span>per kWh</span></div><span class="hint">Example: U.S. average residential price, 18.17 cents/kWh for September 2026 (EIA, preliminary). Use the rate on your bill, or your off-peak rate if you charge overnight.</span></div>
+<div class="row2">
+<div class="field"><label for="level">Charger</label><select id="level"></select></div>
+<div class="field"><label for="eff">Charging efficiency</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div><span class="hint">Share of wall energy that reaches the battery. fueleconomy.gov says often 84% to 93%.</span></div>
+</div>
+<div class="field"><label for="loss">Does your efficiency figure already include charging loss?</label><select id="loss"><option value="yes" selected>Yes: EPA label figure, or measured at the wall</option><option value="no">No, add the loss (dashboard or trip computer figure)</option></select></div>
+</fieldset>
+<fieldset>
+<legend>3. Driving</legend>
+<div class="field"><label for="miles">Miles driven per month</label><div class="unit"><input type="number" id="miles" inputmode="decimal" min="0" step="any" value="1000"><span>miles</span></div></div>
+</fieldset>
+<fieldset>
+<legend>4. Compare with a gas car (optional)</legend>
+<div class="row2">
+<div class="field"><label for="mpg">Gas car fuel economy</label><div class="unit"><input type="number" id="mpg" inputmode="decimal" min="0" step="any" value="28"><span>MPG</span></div><span class="hint">28 is an example.</span></div>
+<div class="field"><label for="gas">Gas price</label><div class="unit"><span>$</span><input type="number" id="gas" inputmode="decimal" min="0" step="any" value="3.50"><span>per gal</span></div><span class="hint">Example: EIA U.S. average for regular, $3.505 on Nov 30, 2026. Clear either box to hide the comparison.</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated charging cost per mile</p>
+<p class="big"><span id="r-mile">—</span> <small>per mile</small></p>
+<div id="r-detail"></div>
+</div>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated cost per month</p>
+<p class="big"><span id="r-month">—</span></p>
+<div id="r-month-detail"></div>
+</div>
+
+<div class="result" aria-live="polite" id="cmp-box">
+<p style="margin:0">Compared with the gas car</p>
+<div id="r-cmp"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Cost per mile</strong>: energy bought from the grid for one mile, times your price per kWh. It includes charging loss unless you said your figure was already measured at the wall.</li>
+<li><strong>Full charge</strong>: the battery size divided by charging efficiency gives the kWh you pay for, times your rate. Most people charge from 20% to 80%, not 0% to 100%, so a typical session costs less.</li>
+<li><strong>Per month and per year</strong>: cost per mile times your miles. Public fast charging usually costs more per kWh and is not included unless you raise the rate.</li>
+<li><strong>Gas comparison</strong>: the same miles in a gas car at the MPG and price you entered.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">kWh per mile = kWh per 100 miles / 100 (or 1 / miles per kWh)<br>Wall kWh per mile = kWh per mile / charging efficiency<br>Cost per mile = wall kWh per mile x price per kWh<br>Full charge cost = battery kWh / efficiency x price per kWh<br>Gas cost per mile = price per gallon / MPG</div>
+<p>Example: an EPA label of 30 kWh per 100 miles (charging loss included) is 0.30 kWh per mile from the wall. At $0.1817 per kWh that is about $0.055 per mile, or about $55 for 1,000 miles. If 30 kWh per 100 miles is a dashboard figure instead, add the loss: at 90% efficiency the wall supplies 0.333 kWh per mile, about $0.061 per mile. A 28 MPG car at $3.50 per gallon costs $0.125 per mile, or $125 for 1,000 miles.</p>
+<p>The U.S. Department of Energy (fueleconomy.gov) gives a charging efficiency of often 84% to 93%. This tool uses 85% for Level 1 and 90% for Level 2 as planning picks inside that range. Your own charger and car may land outside that range, so adjust the percentage if you have a measured figure.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>These are estimates. Real efficiency changes with speed, temperature, heating and cooling, and tires.</li>
+<li>Time-of-use plans, demand charges and fixed fees can change what a kWh really costs you. Check your bill.</li>
+<li>The default price and MPG are examples, not your numbers. Overwrite them.</li>
+<li>Maintenance, insurance and the purchase price are not included.</li>
+</ul>
+</div>

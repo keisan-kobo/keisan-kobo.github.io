@@ -1,0 +1,51 @@
+{
+  "title": "RV Tank Calculator: How Many Days Fresh, Gray and Black Tanks Last",
+  "h1": "RV Tank Days Calculator (Fresh, Gray, Black)",
+  "short": "RV tank days",
+  "cardText": "How many days your RV's fresh, gray and black tanks last for the number of people, and which fills or empties first",
+  "description": "Estimate how many days your RV fresh, gray and black water tanks last: tank gallons, people and daily use per person. Shows which tank limits you first. Free, runs in your browser.",
+  "lead": "Enter your three tank sizes, how many people are on board and how much each person uses a day. You get the days each tank lasts and which one limits you first. The daily amounts are example inputs, so replace them with yours.",
+  "category": "vehicle",
+  "order": 4,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "RV low-flow showerheads", "q": "RV shower head low flow" },
+    { "label": "RV tank level monitors", "q": "RV tank level sensor monitor" },
+    { "label": "Portable waste tanks (tote tanks)", "q": "portable RV waste tote tank" },
+    { "label": "RV water filters and hoses", "q": "RV drinking water hose filter" }
+  ],
+  "related": ["rv-trip-fuel-cost", "electricity-cost", "battery-runtime", "solar-panel-size"],
+  "faq": [
+    {
+      "q": "How long will an RV fresh water tank last?",
+      "a": "It depends on how many people and how they use water. As an example, a 40-gallon tank at 90% usable holds 36 gallons. Two people using 8 gallons each a day empty it in about 2.3 days. Shorter showers stretch it."
+    },
+    {
+      "q": "Which tank usually fills first?",
+      "a": "It depends on the tank sizes and how you use water, so enter your own numbers. The table shows the days for each tank, and the result names the first one to fill or run out."
+    },
+    {
+      "q": "Where do the gallons per person per day come from?",
+      "a": "They are example inputs, not official figures. There is no government figure for RV use. For scale, the EPA says standard showerheads use 2.5 gallons per minute and the federal toilet standard is a maximum of 1.6 gallons per flush. RV fixtures are often lower-flow. Measure your own use over a few days and put that in."
+    },
+    {
+      "q": "Why is there a usable share below 100%?",
+      "a": "Tank sensors are often unreliable and many people avoid running the fresh tank to empty or filling the black tank to the top. The 90% is an example margin. Set it to your own habit."
+    }
+  ],
+  "sources": [
+    {
+      "name": "EPA WaterSense: Showerheads",
+      "url": "https://www.epa.gov/watersense/showerheads",
+      "note": "standard showerheads use 2.5 gallons per minute (home figure, for scale)"
+    },
+    {
+      "name": "EPA WaterSense: Residential toilets",
+      "url": "https://www.epa.gov/watersense/residential-toilets",
+      "note": "federal standard maximum 1.6 gallons per flush (home figure, for scale)"
+    }
+  ],
+  "gumroad": "rv",
+  "gumroadText": "Keep your RV maintenance log and trip budget in one spreadsheet, alongside planning estimates like the ones on this page."
+}

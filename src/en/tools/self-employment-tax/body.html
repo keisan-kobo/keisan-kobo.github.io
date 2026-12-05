@@ -1,0 +1,37 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Your 2026 numbers</legend>
+<div class="field"><label for="profit">Net profit from self-employment</label><div class="unit"><span>$</span><input type="number" id="profit" inputmode="decimal" step="any" value="100000"></div><span class="hint">Business income minus business expenses (Schedule C line 31, or your share of partnership income). $100,000 is a placeholder</span></div>
+<div class="field"><label for="w2">W-2 wages with Social Security and Medicare tax (optional)</label><div class="unit"><span>$</span><input type="number" id="w2" inputmode="decimal" min="0" step="any" placeholder="0 if none"></div><span class="hint">If you also have a job. Enter Box 5 (Medicare wages) from your W-2. The tool caps it at the wage base for Social Security</span></div>
+<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select><span class="hint">Only used for the 0.9% Additional Medicare Tax threshold</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated 2026 self-employment tax, including any Additional Medicare Tax</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Self-employment tax</strong>: your Social Security and Medicare tax as a self-employed person. It is separate from income tax, which this tool does not calculate.</li>
+<li><strong>Half of SE tax</strong>: you can deduct this amount when figuring adjusted gross income, which lowers income tax (not the SE tax itself).</li>
+<li><strong>Per quarter</strong>: the SE tax divided by 4, as a rough size for estimated payments. Your quarterly payments also need to cover income tax.</li>
+<li><strong>Additional Medicare Tax</strong>: 0.9% on earnings above a threshold. It is figured on Form 8959 and is not part of the half deduction.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Net earnings = net profit x 92.35%<br>Social Security = 12.4% x lesser of (net earnings, $184,500 - W-2 wages)<br>Medicare = 2.9% x net earnings<br>SE tax = Social Security + Medicare<br>Additional Medicare = 0.9% x (net earnings - (threshold - W-2 wages), if above zero)<br>Deduction = SE tax / 2</div>
+<p>Example: $100,000 of profit gives $92,350 of net earnings. Social Security is $11,451, Medicare is $2,678, so SE tax is about $14,130. The deduction for income tax is about $7,065. Thresholds for the 0.9% tax: $200,000 single or head of household, $250,000 married filing jointly, $125,000 married filing separately, each reduced by W-2 wages.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. It uses 2026 figures: the Social Security wage base of $184,500 and a $400 minimum. Check IRS Schedule SE and Form 8959 or a tax professional before you file or pay.</li>
+<li>Income tax is not calculated. Your quarterly payments must cover income tax as well as SE tax.</li>
+<li>Net profit should already be after business expenses. Do not enter gross income.</li>
+<li>Unusual cases are not handled: church employee income, farm optional methods, railroad retirement wages, a spouse's separate business, and net operating losses.</li>
+<li>Some states have their own taxes on self-employment income. They are not included.</li>
+</ul>
+</div>

@@ -1,0 +1,49 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Gym membership</legend>
+<div class="row2">
+<div class="field"><label for="fee">Monthly fee</label><div class="unit"><span>$</span><input type="number" id="fee" inputmode="decimal" min="0" step="any" value="40"><span>per month</span></div><span class="hint">$40 is only an example. Use your gym's price</span></div>
+<div class="field"><label for="join">Sign-up or annual fee</label><div class="unit"><span>$</span><input type="number" id="join" inputmode="decimal" min="0" step="any" value="50"></div><span class="hint">One-time cost up front. 0 if none. Annual fees are not repeated here</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="trip">Travel cost per visit</label><div class="unit"><span>$</span><input type="number" id="trip" inputmode="decimal" min="0" step="any" value="2"></div><span class="hint">Gas or fare for the round trip. 0 if you walk</span></div>
+<div class="field"><label for="visits">Visits per week</label><div class="unit"><input type="number" id="visits" inputmode="decimal" min="0" step="any" value="3"><span>per week</span></div><span class="hint">How often you really go</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Home gym</legend>
+<div class="row2">
+<div class="field"><label for="gear">Equipment cost (up front)</label><div class="unit"><span>$</span><input type="number" id="gear" inputmode="decimal" min="0" step="any" value="1500"></div><span class="hint">Rack, bar, plates, bench, floor mats. $1,500 is only an example</span></div>
+<div class="field"><label for="upkeep">Upkeep per year</label><div class="unit"><span>$</span><input type="number" id="upkeep" inputmode="decimal" min="0" step="any" value="100"><span>per year</span></div><span class="hint">Replacements, extra plates, repairs, electricity for any machines</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Home gym pays for itself after about</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">months</small></p>
+<div id="r-detail"></div>
+<div id="r-table"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Break-even</strong>: the month when your total spent on the home gym drops below the total spent on the membership. Before that month the gym is cheaper; after it, the home gym is.</li>
+<li><strong>Comparison table</strong>: total cost after 1, 3 and 5 years for each option. A positive "home gym saves" number means the home gym costs less by then.</li>
+<li><strong>No break-even</strong>: if the membership's monthly cost (fee plus travel) is no more than your home gym upkeep, the home gym never catches up on cost alone.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Visits per month = visits per week x 52 / 12<br>Gym monthly cost = monthly fee + travel per visit x visits per month<br>Gym total after m months = sign-up fee + gym monthly cost x m<br>Home total after m months = equipment cost + upkeep per year / 12 x m<br>Break-even months = (equipment cost - sign-up fee) / (gym monthly cost - upkeep per month)</div>
+<p>Example with the sample numbers: 3 visits a week is 13 visits a month, so travel is $2 x 13 = $26. The gym costs $40 + $26 = $66 a month. The home gym upkeep is $100 / 12 = $8.33 a month. Break-even is ($1,500 - $50) / ($66 - $8.33), about 25.1 months, which the tool rounds up to 26.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This compares money only. It leaves out classes, equipment variety, space, motivation, and the time you spend traveling. Cost is not the only reason to pick one.</li>
+<li>Equipment can often be resold, but this tool counts it as spent. If you expect to sell it later, your real cost is lower.</li>
+<li>Gym prices vary by city and tier, and many add annual fees or raise prices over time. Travel cost depends on your car and distance. The federal standard mileage rate (76 cents a mile for July to December 2026) is a tax deduction rate for business driving, not your actual cost, but it is a rough guide.</li>
+<li>All the prices shown are examples. Replace them with real quotes.</li>
+</ul>
+</div>

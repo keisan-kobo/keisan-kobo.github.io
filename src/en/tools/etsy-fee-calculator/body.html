@@ -1,0 +1,64 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. What the buyer pays</legend>
+<div class="row2">
+<div class="field"><label for="price">Item price</label><div class="unit"><span>$</span><input type="number" id="price" inputmode="decimal" min="0" step="any" value="25"></div></div>
+<div class="field"><label for="ship">Shipping you charge</label><div class="unit"><span>$</span><input type="number" id="ship" inputmode="decimal" min="0" step="any" value="5"></div><span class="hint">0 for free shipping</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="wrap">Gift wrap charge</label><div class="unit"><span>$</span><input type="number" id="wrap" inputmode="decimal" min="0" step="any" value="0"></div></div>
+<div class="field"><label for="tax">Sales tax collected</label><div class="unit"><input type="number" id="tax" inputmode="decimal" min="0" step="any" value="0"><span>%</span></div><span class="hint">Etsy charges the processing fee on the total including tax. Leave 0 if unsure</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Your costs</legend>
+<div class="row2">
+<div class="field"><label for="cost">Cost of the item</label><div class="unit"><span>$</span><input type="number" id="cost" inputmode="decimal" min="0" step="any" value="6"></div><span class="hint">Materials, labor, packaging. See the <a href="/en/tools/3d-print-cost/">3D print cost calculator</a></span></div>
+<div class="field"><label for="shipcost">Postage you pay</label><div class="unit"><span>$</span><input type="number" id="shipcost" inputmode="decimal" min="0" step="any" value="5"></div><span class="hint">Actual label cost per order</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="orders">Number of orders</label><div class="unit"><input type="number" id="orders" inputmode="numeric" min="1" step="1" value="1"><span>orders</span></div><span class="hint">One item per order. Totals appear if above 1</span></div>
+<div class="field"><label for="offsite">Offsite Ads</label><select id="offsite"><option value="none" selected>Not from an ad</option><option value="15">Ad sale, 15% (shop has never reached $10,000 in a 365-day period)</option><option value="12">Ad sale, 12% (shop has reached $10,000 in a 365-day period)</option></select><span class="hint">Charged only if a sale comes from an Etsy ad</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. Fee rates (change if Etsy changes them)</legend>
+<div class="row2">
+<div class="field"><label for="f-list">Listing fee</label><div class="unit"><span>$</span><input type="number" id="f-list" inputmode="decimal" min="0" step="any" value="0.20"></div><span class="hint">Counted once per sale here</span></div>
+<div class="field"><label for="f-trans">Transaction fee</label><div class="unit"><input type="number" id="f-trans" inputmode="decimal" min="0" step="any" value="6.5"><span>%</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="f-pp">Payment processing</label><div class="unit"><input type="number" id="f-pp" inputmode="decimal" min="0" step="any" value="3"><span>%</span></div></div>
+<div class="field"><label for="f-ppfix">Processing, per order</label><div class="unit"><span>$</span><input type="number" id="f-ppfix" inputmode="decimal" min="0" step="any" value="0.25"></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated profit per order, after Etsy fees and your costs</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Total Etsy fees</strong>: listing, transaction and payment processing fees, plus the Offsite Ads fee if you pick it.</li>
+<li><strong>Profit and margin</strong>: what is left of the buyer's payment after fees, the item cost and your postage cost. Margin is profit divided by what the buyer pays you, before tax.</li>
+<li><strong>Break-even item price</strong>: the item price at which profit is $0, with the same shipping and gift wrap charges.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Order total = item + shipping charged + gift wrap<br>Transaction fee = 6.5% x order total<br>Payment processing = 3% x (order total + sales tax) + $0.25<br>Listing fee = $0.20 per sale<br>Offsite Ads = 15% or 12% x order total, capped at $100 (only for ad sales)<br>Profit = order total - fees - item cost - postage you pay</div>
+<p>Example: $25 item, $5 shipping charged, $6 item cost, $5 postage, no ad. Order total is $30. Transaction fee is $1.95, processing is $1.15, listing fee is $0.20, so fees are $3.30. Profit is $30 - $3.30 - $11 = $15.70.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>These are estimates for U.S. sellers using Etsy Payments. Rates were checked on Etsy's help pages on 2026-12-06. Etsy can change them, and some other countries have different processing rates and extra fees. Check Etsy's current Fees &amp; Payments Policy and change the rates above if needed.</li>
+<li>The $0.20 listing fee is charged when a listing is created or renewed, whether or not it sells. A sale renews a multi-quantity listing, so it is counted once per sale here. Unsold listings still cost $0.20 every four months.</li>
+<li>Sales tax: Etsy collects and remits sales tax in many places. This tool does not add it to your revenue; it only counts it in the processing fee base. Etsy's Offsite Ads page is not clear about whether the ad fee uses the order total or the item price, so this tool uses item plus shipping and gift wrap.</li>
+<li>Not included: Etsy Ads (on-site ads), shipping label discounts, currency conversion fees, refunds, income tax and self-employment tax (see the <a href="/en/tools/self-employment-tax/">self-employment tax calculator</a>; not tax advice).</li>
+</ul>
+</div>

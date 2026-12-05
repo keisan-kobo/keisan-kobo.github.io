@@ -1,0 +1,50 @@
+{
+  "title": "Freelance Hourly Rate Calculator: What to Charge to Reach Your Income Goal",
+  "h1": "Freelance Hourly Rate Calculator",
+  "short": "Freelance hourly rate",
+  "cardText": "Turn a take-home goal, expenses, time off and billable hours into an hourly and day rate",
+  "description": "Estimate the hourly and day rate a freelancer needs: target take-home pay, expenses, tax estimate, weeks off and billable hours. Free, runs in your browser, nothing is sent anywhere.",
+  "lead": "Enter the income you want to keep, your expenses, a tax estimate and how many hours you can bill. You get an hourly rate, a day rate and the yearly revenue you need. These are estimates, not tax advice.",
+  "category": "money",
+  "order": 22,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Invoice and time-tracking books for freelancers", "q": "freelancer invoice book time tracking" },
+    { "label": "Business expense and mileage log books", "q": "business expense mileage log book" },
+    { "label": "Standing desks and ergonomic chairs for home offices", "q": "home office ergonomic chair" }
+  ],
+  "related": ["self-employment-tax", "rental-cash-flow", "rent-proration", "etsy-fee-calculator"],
+  "faq": [
+    {
+      "q": "Why is the hourly rate so much higher than a salary divided by 2,080 hours?",
+      "a": "A salary pays for holidays, sick days, admin time, insurance and half of payroll taxes. A freelancer covers all of those and can only invoice part of the working week, so the rate has to be higher."
+    },
+    {
+      "q": "What billable share should I use?",
+      "a": "It varies by work and stage of business. Time spent on sales, invoicing and learning is not billable. Many people start around 50 to 70 percent, but track your own hours to see your number."
+    },
+    {
+      "q": "What tax percentage should I enter?",
+      "a": "Add your estimated income tax and self-employment tax as a share of profit. Self-employment tax is about 14 percent of profit for most people (15.3 percent of 92.35 percent of net earnings, up to a cap). Income tax depends on your situation, so ask a tax professional."
+    },
+    {
+      "q": "Is this the rate I should quote a client?",
+      "a": "It is a floor to cover your goal. Your market, experience and the value to the client decide what you can charge above it."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS: Self-employment tax (Social Security and Medicare taxes)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+      "note": "self-employment tax is 15.3 percent: 12.4 percent Social Security plus 2.9 percent Medicare"
+    },
+    {
+      "name": "IRS: Estimated taxes",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
+      "note": "freelancers usually pay tax during the year through quarterly estimates"
+    }
+  ],
+  "gumroad": "freelancer",
+  "gumroadText": "Plan a budget around irregular freelance income in a spreadsheet. The free version covers the basics."
+}

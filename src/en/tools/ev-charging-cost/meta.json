@@ -1,0 +1,66 @@
+{
+  "title": "EV Charging Cost Calculator: Cost per Mile, Month and Year",
+  "h1": "EV Charging Cost Calculator",
+  "short": "EV charging cost",
+  "cardText": "What it costs to charge an EV at home per mile, per month and per full charge, with an optional gas car comparison",
+  "description": "Estimate the cost to charge an electric car at home: per mile, per full charge, per month and per year. Includes charging loss and an optional comparison with a gas car. Free, runs in your browser.",
+  "lead": "Enter your car's kWh per 100 miles (or miles per kWh), your price per kWh and your monthly miles. You get an estimated cost per mile, per month and per full charge, and an optional comparison with a gas car. These are estimates.",
+  "category": "vehicle",
+  "order": 1,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Level 2 EV chargers (240V)", "q": "level 2 EV charger 240V 40 amp" },
+    { "label": "Portable EV chargers", "q": "portable EV charger level 2 NEMA 14-50" },
+    { "label": "Smart plug energy monitors", "q": "plug in electricity usage monitor kill a watt" },
+    { "label": "EV charging cable organizers", "q": "EV charger cable holder wall mount" }
+  ],
+  "related": ["ev-charging-time", "electricity-cost", "rv-trip-fuel-cost", "watts-amps"],
+  "faq": [
+    {
+      "q": "How much does it cost to charge an EV at home?",
+      "a": "It depends on your car and your rate. As an example, a car with an EPA label of 30 kWh per 100 miles (charging loss included) at $0.1817 per kWh costs about $0.055 per mile, or about $55 for 1,000 miles. The U.S. Department of Energy gives an example of about $6 for a full charge of a 54 kWh battery. Use your own rate from your bill."
+    },
+    {
+      "q": "What is charging loss, and should I include it?",
+      "a": "Not all the energy from the wall reaches the battery. Some becomes heat in the charger and battery. fueleconomy.gov says battery charging efficiency is often 84% to 93%. EPA label figures (MPGe and kWh per 100 miles) are measured at the wall and already include it, so pick Yes. If your figure comes from a dashboard or trip computer, add the loss."
+    },
+    {
+      "q": "Is it cheaper to charge at night?",
+      "a": "Only if your utility has a time-of-use or EV plan with a lower overnight rate. Enter that off-peak rate in the price box. On a flat rate there is no difference, apart from how convenient it is."
+    },
+    {
+      "q": "Does this include public fast charging?",
+      "a": "Not by default. Public DC fast charging is usually priced higher per kWh than home electricity, and prices vary by network. To estimate it, enter the network's price per kWh and leave the efficiency near 90% as a rough figure."
+    }
+  ],
+  "sources": [
+    {
+      "name": "fueleconomy.gov: All-Electric Vehicles (how EVs work)",
+      "url": "https://www.fueleconomy.gov/feg/evtech.shtml",
+      "note": "battery charging efficiency often 84% to 93%"
+    },
+    {
+      "name": "U.S. EIA: Electric Power Monthly, average price by sector",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+      "note": "U.S. average residential price, 18.17 cents/kWh for September 2026 (preliminary), used as an example"
+    },
+    {
+      "name": "U.S. EIA: Gasoline and Diesel Fuel Update",
+      "url": "https://www.eia.gov/petroleum/gasdiesel/",
+      "note": "U.S. average regular gasoline, $3.505 per gallon on Nov 30, 2026, used as an example"
+    },
+    {
+      "name": "DOE AFDC: Charging at home",
+      "url": "https://afdc.energy.gov/fuels/electricity-charging-home",
+      "note": "full-charge cost example: about $6 for a 54 kWh battery at 10.7 cents per kWh"
+    },
+    {
+      "name": "fueleconomy.gov: Charging your plug-in electric car",
+      "url": "https://fueleconomy.gov/feg/charging.shtml",
+      "note": "Level 1 (120 V) and Level 2 (240/208 V) charging"
+    }
+  ],
+  "gumroad": "ev",
+  "gumroadText": "Log your home charging sessions and track your real cost per mile in a spreadsheet, using the same kind of estimates as this calculator."
+}

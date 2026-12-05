@@ -1,0 +1,46 @@
+{
+  "title": "Bowling Handicap Calculator: League Handicap by Average",
+  "h1": "Bowling Handicap Calculator",
+  "short": "Bowling handicap",
+  "cardText": "League handicap from average, basis and percentage, with team totals for up to 5 bowlers",
+  "description": "Work out a bowling league handicap from average, basis score (200, 210, 220) and percentage (80, 90, 100). Team totals for up to 5 bowlers, with scratch comparison. Free, runs in your browser.",
+  "lead": "Pick your league's basis score and percentage, then enter each bowler's average. You get the handicap in pins, the average plus handicap, and a team total. Your league's own rules decide the final numbers.",
+  "category": "fitness",
+  "order": 4,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Bowling balls", "q": "bowling ball" },
+    { "label": "Bowling shoes", "q": "bowling shoes" },
+    { "label": "Bowling wrist supports", "q": "bowling wrist support" },
+    { "label": "Bowling bags", "q": "bowling bag" }
+  ],
+  "related": ["one-rep-max", "barbell-plates", "home-gym-vs-membership"],
+  "faq": [
+    {
+      "q": "What is the bowling handicap formula?",
+      "a": "Handicap = (basis score minus your average) times the league percentage, with the fraction dropped. With a basis of 200 at 90%, a 167 average gives (200 - 167) x 0.9 = 29.7, so 29 pins."
+    },
+    {
+      "q": "What basis and percentage should I use?",
+      "a": "Use your league's. Common bases are 200, 210 and 220, and common percentages are 80, 90 and 100, but each league sets its own in its rules."
+    },
+    {
+      "q": "What if my average is higher than the basis?",
+      "a": "Your handicap is 0. Handicaps are not negative."
+    },
+    {
+      "q": "How is a team handicap figured?",
+      "a": "This tool adds up each bowler's own handicap. Some leagues instead compute handicap from the team's combined average, which can differ by a pin or two, so follow your league rules."
+    }
+  ],
+  "sources": [
+    {
+      "name": "USBC: Handicap Facts (PDF)",
+      "url": "https://images.bowl.com/bowl/media/legacy/internap/bowl/rules/pdfs/Handicap%20Facts.pdf",
+      "note": "defines handicapping and shows a basis-200 table at 80, 90 and 100%, in which fractions are dropped"
+    }
+  ],
+  "gumroad": "bowling",
+  "gumroadText": "Run a league in a spreadsheet: averages, handicaps and standings in one place."
+}

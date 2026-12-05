@@ -1,0 +1,51 @@
+{
+  "title": "RV Trip Fuel Cost Calculator: Gas, MPG and Campground",
+  "h1": "RV Trip Fuel Cost Calculator",
+  "short": "RV trip fuel cost",
+  "cardText": "Fuel gallons, fuel cost and total trip cost from miles, MPG and gas price, with a towing MPG drop and campground nights",
+  "description": "Estimate the fuel cost of an RV or road trip: miles, MPG, price per gallon, optional towing MPG loss and campground nights. Free, runs in your browser.",
+  "lead": "Enter the miles, your MPG and the fuel price. Add a towing MPG drop and campground nights if you want the whole trip. You get gallons, fuel cost and a trip total. These are estimates.",
+  "category": "vehicle",
+  "order": 3,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "RV trip planners and logbooks", "q": "RV trip planner logbook" },
+    { "label": "Tire pressure monitoring systems for RVs", "q": "RV tire pressure monitoring system" },
+    { "label": "RV fuel economy trackers (OBD2 readers)", "q": "OBD2 scanner fuel economy bluetooth" },
+    { "label": "Road atlases", "q": "road atlas United States" }
+  ],
+  "related": ["rv-tank-days", "ev-charging-cost", "electricity-cost", "ev-charging-time"],
+  "faq": [
+    {
+      "q": "How do I work out the fuel cost of a road trip?",
+      "a": "Divide the miles by your MPG to get gallons, then multiply by the price per gallon. For 450 miles at 14 MPG and $3.50 per gallon that is about 32 gallons and $112.50. Use the round trip option to double the distance."
+    },
+    {
+      "q": "How much does towing lower MPG?",
+      "a": "It depends on the trailer, speed, wind and terrain, and there is no single standard figure. fueleconomy.gov only gives related figures: about 1% per extra 100 pounds of weight, and 10% to 25% at 65 to 75 mph for a large blunt rooftop cargo box. Check your own fill-ups with the trailer attached and use that as your MPG."
+    },
+    {
+      "q": "What gas price should I use?",
+      "a": "Use an average of the prices along your route. The EIA publishes a weekly U.S. average for regular gasoline ($3.505 per gallon on Nov 30, 2026), but your state and route can be higher or lower. Diesel is priced differently."
+    },
+    {
+      "q": "Is campground cost included?",
+      "a": "Only the nights times the site price you enter. Taxes, resort fees, hookup charges, propane and food are not included."
+    }
+  ],
+  "sources": [
+    {
+      "name": "U.S. EIA: Gasoline and Diesel Fuel Update",
+      "url": "https://www.eia.gov/petroleum/gasdiesel/",
+      "note": "U.S. average regular gasoline, $3.505 per gallon on Nov 30, 2026, used as an example"
+    },
+    {
+      "name": "fueleconomy.gov: Driving More Efficiently",
+      "url": "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+      "note": "about 1% lower MPG per extra 100 lb; large rooftop cargo box 10% to 25% at 65 to 75 mph; no towing figure given"
+    }
+  ],
+  "gumroad": "rv",
+  "gumroadText": "Plan trip budgets and keep your RV maintenance log in one spreadsheet, using the same kind of estimates as this calculator."
+}

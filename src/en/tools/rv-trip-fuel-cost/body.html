@@ -1,0 +1,54 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. The drive</legend>
+<div class="row2">
+<div class="field"><label for="miles">Distance</label><div class="unit"><input type="number" id="miles" inputmode="decimal" min="0" step="any" value="450"><span>miles</span></div></div>
+<div class="field"><label for="trip">Trip type</label><select id="trip"><option value="one" selected>One way</option><option value="round">Round trip (distance x 2)</option></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="mpg">Fuel economy (no trailer)</label><div class="unit"><input type="number" id="mpg" inputmode="decimal" min="0" step="any" value="14"><span>MPG</span></div><span class="hint">14 is an example for a tow vehicle or motorhome. Use your own average.</span></div>
+<div class="field"><label for="gas">Fuel price</label><div class="unit"><span>$</span><input type="number" id="gas" inputmode="decimal" min="0" step="any" value="3.50"><span>per gal</span></div><span class="hint">Example: EIA U.S. average for regular gasoline, $3.505 on Nov 30, 2026. Diesel and local prices differ.</span></div>
+</div>
+<div class="field"><label for="tow">Extra fuel use when towing (optional)</label><div class="unit"><input type="number" id="tow" inputmode="decimal" min="0" max="95" step="any" value="0"><span>% lower MPG</span></div><span class="hint">Leave at 0 if the MPG above is already your towing figure. Otherwise enter how much lower it gets with the trailer on. No standard figure applies, so use your own trip records.</span></div>
+</fieldset>
+<fieldset>
+<legend>2. Campground (optional)</legend>
+<div class="row2">
+<div class="field"><label for="nights">Nights</label><div class="unit"><input type="number" id="nights" inputmode="numeric" min="0" step="1" value="3"><span>nights</span></div></div>
+<div class="field"><label for="camp">Site cost per night</label><div class="unit"><span>$</span><input type="number" id="camp" inputmode="decimal" min="0" step="any" value="45"><span>per night</span></div><span class="hint">45 is an example. Check your campground's rate and any fees.</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated fuel cost</p>
+<p class="big"><span id="r-fuel">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated trip total (fuel + campground)</p>
+<p class="big"><span id="r-total">—</span></p>
+<div id="r-total-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Fuel gallons</strong>: miles driven divided by the MPG you expect on this trip.</li>
+<li><strong>Fuel cost</strong>: gallons times your price per gallon. Prices vary along the route, so an average of the stations you expect to use is better than one price.</li>
+<li><strong>Trip total</strong>: fuel plus nights times the site cost. Food, tolls, propane, electric hookups billed by use, and campground fees are not included.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Miles driven = distance (x 2 for a round trip)<br>Effective MPG = MPG x (1 - towing loss %)<br>Fuel (gal) = miles driven / effective MPG<br>Fuel cost = gallons x price per gallon<br>Total = fuel cost + nights x cost per night</div>
+<p>Example: 450 miles one way at 14 MPG and $3.50 per gallon is 32.1 gallons, or $112.50. Three nights at $45 add $135, so the total is $247.50. Make it a round trip and the fuel doubles to $225.</p>
+<p>fueleconomy.gov notes that extra weight and rooftop cargo reduce fuel economy: about 1% per extra 100 pounds in a vehicle, and a large blunt rooftop box can cut it by 10% to 25% at 65 to 75 mph. It gives no single towing figure, which is why the towing box is yours to fill in from your own fill-ups.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>These are estimates. Speed, wind, hills, tire pressure and heat all change MPG. Highway speed has a large effect on a tall RV.</li>
+<li>Default MPG, fuel price and site cost are examples. Overwrite them.</li>
+<li>Generator fuel, propane and any rental fees are not included.</li>
+</ul>
+</div>

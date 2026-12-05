@@ -1,0 +1,65 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. The area</legend>
+<div class="row2">
+<div class="field"><label for="shape">Shape</label><select id="shape"><option value="rect" selected>Rectangle</option><option value="circle">Circle</option></select></div>
+<div class="field"><label for="material">Material</label><select id="material"></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="a" id="a-label">Length</label><div class="unit"><input type="number" id="a" inputmode="decimal" min="0" step="any" value="20"><span>ft</span></div></div>
+<div class="field" id="b-field"><label for="b">Width</label><div class="unit"><input type="number" id="b" inputmode="decimal" min="0" step="any" value="10"><span>ft</span></div></div>
+</div>
+<span class="hint">For an odd shape, split it into rectangles and circles, run each, and add the totals.</span>
+</fieldset>
+<fieldset>
+<legend>2. Depth</legend>
+<div class="row2">
+<div class="field"><label for="depth">Depth</label><div class="unit"><input type="number" id="depth" inputmode="decimal" min="0" step="any" value="3"><span>in</span></div><span class="hint" id="depth-hint"></span></div>
+<div class="field"><label for="extra">Extra for settling and waste</label><div class="unit"><input type="number" id="extra" inputmode="decimal" min="0" step="any" value="5"><span>%</span></div><span class="hint">5% is an example. Use 0 for the exact volume.</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. Bags and cost (optional)</legend>
+<div class="row2">
+<div class="field"><label for="bag">Bag size</label><select id="bag"><option value="2" selected>2 cu ft</option><option value="3">3 cu ft</option></select></div>
+<div class="field"><label for="p-bag">Price per bag</label><div class="unit"><span>$</span><input type="number" id="p-bag" inputmode="decimal" min="0" step="any" placeholder="e.g. 4.50"><span>per bag</span></div></div>
+</div>
+<div class="field"><label for="p-yd">Bulk price per cubic yard</label><div class="unit"><span>$</span><input type="number" id="p-yd" inputmode="decimal" min="0" step="any" placeholder="e.g. 40"><span>per cu yd</span></div><span class="hint">Leave a price empty to skip that cost. Prices vary by store, region and material. Delivery is not included.</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated amount needed</p>
+<p class="big"><span id="r-yd">—</span> <small>cubic yards</small></p>
+<div id="r-detail"></div>
+</div>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Bags</p>
+<p class="big"><span id="r-bags">—</span> <small id="r-bags-unit">bags</small></p>
+<div id="r-bags-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Cubic feet and cubic yards</strong>: the volume of a layer over your area. Bulk suppliers sell by the cubic yard (27 cubic feet).</li>
+<li><strong>Bags</strong>: the volume divided by the bag size, rounded up. Check the size printed on the bag, since sizes vary.</li>
+<li><strong>Cost</strong>: shown only when you enter a price. Bags and bulk are priced separately so you can compare.</li>
+<li><strong>Extra</strong>: the percentage added on top for uneven ground, settling and spillage.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Area = length x width (rectangle) or 3.1416 x (diameter / 2)^2 (circle)<br>Cubic feet = area (sq ft) x depth (in) / 12 x (1 + extra %)<br>Cubic yards = cubic feet / 27<br>Bags = cubic feet / bag size, rounded up</div>
+<p>Example: a 20 ft by 10 ft bed is 200 square feet. At 3 inches deep that is 200 x 3 / 12 = 50 cubic feet, or 1.85 cubic yards. With 5% extra, 52.5 cubic feet, 1.94 cubic yards, or 27 bags of 2 cubic feet, or 18 bags of 3 cubic feet.</p>
+<p>A quick check: one cubic yard covers 324 square feet at 1 inch deep, 108 square feet at 3 inches, and 81 square feet at 4 inches (324 divided by the depth in inches).</p>
+<p>Depth guide: Iowa State Extension says many chipped or shredded mulches are spread 2 to 4 inches thick. Penn State Extension says a new lawn typically needs at least 4 to 6 inches of topsoil, measured settled. For gravel, 2 to 4 inches for a garden path is only an example, so check with your supplier. Other uses such as driveways need more.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>These are estimates. Mulch settles and loose materials compact, and the actual volume in a bag can differ from the label.</li>
+<li>Keep mulch away from tree trunks and house walls. Piling it up against a trunk is not recommended; follow your local extension office's advice.</li>
+<li>Gravel and topsoil are heavy. Check what your vehicle or trailer can carry, or have it delivered.</li>
+<li>Sizes and prices are examples. Confirm bag size and price at the store.</li>
+</ul>
+</div>

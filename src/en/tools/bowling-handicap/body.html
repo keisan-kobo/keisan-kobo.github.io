@@ -1,0 +1,53 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. League rules</legend>
+<div class="row2">
+<div class="field"><label for="basissel">Basis (base score)</label><select id="basissel"><option value="200">200</option><option value="210">210</option><option value="220" selected>220</option><option value="other">Other</option></select><span class="hint">Set by your league. 220 is only a common choice</span></div>
+<div class="field"><label for="pctsel">Percentage</label><select id="pctsel"><option value="80">80%</option><option value="90" selected>90%</option><option value="100">100%</option><option value="other">Other</option></select><span class="hint">Also set by your league</span></div>
+</div>
+<div id="custom-row" hidden>
+<div class="row2">
+<div class="field"><label for="basis">Basis (custom)</label><input type="number" id="basis" inputmode="numeric" min="1" max="300" step="1" value="220"></div>
+<div class="field"><label for="pct">Percentage (custom)</label><div class="unit"><input type="number" id="pct" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div></div>
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Bowlers (up to 5)</legend>
+<p class="hint">Enter each league average. Leave a row blank to skip it. Names are optional. The values below are examples.</p>
+<div class="row2"><div class="field"><label for="n1">Name 1</label><input type="text" id="n1" placeholder="Bowler 1"></div><div class="field"><label for="a1">Average 1</label><input type="number" id="a1" inputmode="decimal" min="0" max="300" step="any" value="165"></div></div>
+<div class="row2"><div class="field"><label for="n2">Name 2</label><input type="text" id="n2" placeholder="Bowler 2"></div><div class="field"><label for="a2">Average 2</label><input type="number" id="a2" inputmode="decimal" min="0" max="300" step="any" value="180"></div></div>
+<div class="row2"><div class="field"><label for="n3">Name 3</label><input type="text" id="n3" placeholder="Bowler 3"></div><div class="field"><label for="a3">Average 3</label><input type="number" id="a3" inputmode="decimal" min="0" max="300" step="any" value="150"></div></div>
+<div class="row2"><div class="field"><label for="n4">Name 4</label><input type="text" id="n4" placeholder="Bowler 4"></div><div class="field"><label for="a4">Average 4</label><input type="number" id="a4" inputmode="decimal" min="0" max="300" step="any"></div></div>
+<div class="row2"><div class="field"><label for="n5">Name 5</label><input type="text" id="n5" placeholder="Bowler 5"></div><div class="field"><label for="a5">Average 5</label><input type="number" id="a5" inputmode="decimal" min="0" max="300" step="any"></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Handicap per game (first bowler)</p>
+<p class="big"><span id="r-main">—</span> <small>pins</small></p>
+<div id="r-detail"></div>
+<div id="r-table"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Handicap</strong>: pins added to a bowler's score each game so bowlers of different skill compete on a more even footing. A lower average gets a bigger handicap.</li>
+<li><strong>Scratch</strong>: the actual pins knocked down, with no handicap. If your average is at or above the basis, your handicap is 0.</li>
+<li><strong>Team line</strong>: the sum of each bowler's handicap and average. It shows what a team bowling exactly its averages would score with and without handicap. Some leagues work out team handicap differently, so follow your league rules.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Average = league average, fraction dropped<br>Handicap = (basis - average) x percentage, fraction dropped<br>If average >= basis, handicap = 0<br>Score with handicap = scratch score + handicap</div>
+<p>Example: basis 200, 90%, average 167. (200 - 167) x 0.90 = 29.7, so the handicap is 29. In the USBC handicap fact sheet's table (basis 200), a bowler averaging 167 gets 26 pins at 80% and 29 at 90%, which matches this rule. With a 220 basis at 90%, an average of 165 gives (220 - 165) x 0.90 = 49.5, so 49.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>The basis and percentage are chosen by each league, so use your league's numbers. Some leagues may also cap the handicap or use a different rounding rule. Check your league's bylaws.</li>
+<li>Rounding down is what the USBC example table shows. This tool drops fractions from both the average and the handicap.</li>
+<li>Handicap does not fully equalize competition. USBC's own fact sheet says that at 100% the higher-average side still holds an edge in studied leagues.</li>
+<li>This tool does not cover entering-average rules, absent-bowler scores or dropping the lowest score. Follow your league secretary for those.</li>
+</ul>
+</div>

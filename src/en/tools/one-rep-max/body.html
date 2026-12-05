@@ -1,0 +1,39 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your set</legend>
+<div class="row2">
+<div class="field"><label for="unit">Unit</label><select id="unit"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></div>
+<div class="field"><label for="weight">Weight lifted</label><div class="unit"><input type="number" id="weight" inputmode="decimal" min="0" step="any" value="185"><span class="u-unit">lb</span></div><span class="hint">Total on the bar, bar included. 185 is only an example</span></div>
+</div>
+<div class="field"><label for="reps">Reps completed</label><div class="unit"><input type="number" id="reps" inputmode="numeric" min="1" max="12" step="1" value="5"><span>reps</span></div><span class="hint">Clean reps to near failure, 1 to 12. Fewer reps (about 2 to 6) give a better estimate</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated one-rep max (average of three formulas)</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">lb</small></p>
+<div id="r-detail"></div>
+<div id="r-table"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Average</strong>: the mean of the Epley, Brzycki and Lombardi estimates. The three usually land within about 5 percent of each other at 2 to 6 reps.</li>
+<li><strong>Range</strong>: the lowest and highest of the three. A wide range means the estimate is shaky, which happens as reps go up.</li>
+<li><strong>% of 1RM table</strong>: working weights as a share of the estimated max. The last column rounds to the nearest 5 lb or 2.5 kg, which is easier to load.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">w = weight lifted, r = reps<br>Epley = w x (1 + r / 30)<br>Brzycki = w x 36 / (37 - r)<br>Lombardi = w x r<sup>0.10</sup><br>Average = (Epley + Brzycki + Lombardi) / 3<br>Weight at p% = Average x p / 100</div>
+<p>Example: 185 lb for 5 reps. Epley gives 185 x (1 + 5/30) = 215.8, Brzycki gives 185 x 36/32 = 208.1 and Lombardi gives 185 x 5<sup>0.1</sup> = 217.3. The average is about 213.8 lb. With 1 rep, all three return the weight you lifted.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li><strong>Safety</strong>: this is an estimate from a submaximal set. You do not need to test a true max to use it, and a max attempt is not required for training. If you do try heavy singles, use safety pins or a spotter and warm up first.</li>
+<li>Accuracy drops as reps rise. The formulas diverge after about 10 reps, and studies comparing them report that they work best with heavy loads close to a 1RM. That is why this tool stops at 12 reps.</li>
+<li>The estimate depends on the lift, your training history and how close to failure the set was. A set stopped well short of failure makes the estimate too low.</li>
+<li>These formulas were not built for every lifter or every exercise, and their accuracy can differ by person and lift. Treat any result as a starting point for choosing weights.</li>
+<li>Heavy training is not right for everyone. If you have an injury or a medical condition, check with a doctor or qualified coach first.</li>
+</ul>
+</div>

@@ -1,0 +1,51 @@
+{
+  "title": "One Rep Max Calculator (1RM): Epley, Brzycki, Lombardi",
+  "h1": "One Rep Max Calculator",
+  "short": "One rep max (1RM)",
+  "cardText": "Estimate your 1RM from any set of 1 to 12 reps, with a percent-of-max table",
+  "description": "Estimate your one-rep max from the weight and reps of a submaximal set using the Epley, Brzycki and Lombardi formulas, plus a percent-of-1RM table. Free, lb or kg, runs in your browser.",
+  "lead": "Enter the weight and reps from a hard set. You get three 1RM estimates, their average and a table of working weights from 50% to 100%. These are estimates, not a prescription.",
+  "category": "fitness",
+  "order": 1,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Weight plates", "q": "Olympic weight plates pair" },
+    { "label": "Barbell collars", "q": "barbell collars 2 inch" },
+    { "label": "Lifting chalk", "q": "gym lifting chalk" },
+    { "label": "Weightlifting belts", "q": "weightlifting belt" }
+  ],
+  "related": ["barbell-plates", "home-gym-vs-membership", "bowling-handicap"],
+  "faq": [
+    {
+      "q": "Which formula is most accurate?",
+      "a": "None is best for every lift or person. Epley and Brzycki agree at 10 reps, and Epley reads slightly higher below that. Lombardi comes out slightly above Epley at 2 to 5 reps and below it at higher reps. This tool shows all three and their average so you can see the spread."
+    },
+    {
+      "q": "Why does the tool stop at 12 reps?",
+      "a": "The formulas drift apart after about 10 reps, and research on repetition-based prediction finds them accurate mainly with heavy loads near a 1RM. A set of 2 to 6 reps gives a steadier estimate."
+    },
+    {
+      "q": "Do I need to test my true max?",
+      "a": "No. Estimating from a hard submaximal set avoids the risk of a maximal attempt. If you do test heavy, use safeties or a spotter."
+    },
+    {
+      "q": "How should I use the percent table?",
+      "a": "It lists a share of your estimated max, for example 80% for working sets. Percentages are a starting point; adjust by how the set feels. The rep ranges linked to each percentage vary by person, so this tool does not claim any."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: One-repetition maximum (Epley, Brzycki and Lombardi formulas)",
+      "url": "https://en.wikipedia.org/wiki/One-repetition_maximum",
+      "note": "formulas as used here; notes that they diverge after about 10 reps"
+    },
+    {
+      "name": "Macarilla et al., Journal of Human Kinetics 2022;82:201-212 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9465738",
+      "note": "gives the Epley and Brzycki equations; says they are accurate mainly with loads close to a 1RM"
+    }
+  ],
+  "gumroad": "homeGym",
+  "gumroadText": "Log your lifts and track strength progress over time in a spreadsheet."
+}

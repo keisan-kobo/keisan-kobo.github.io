@@ -1,0 +1,49 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Money you want and need</legend>
+<div class="field"><label for="take">Target take-home income per year</label><div class="unit"><span>$</span><input type="number" id="take" inputmode="decimal" min="0" step="any" value="80000"></div><span class="hint">What you want to keep after taxes. $80,000 is a placeholder</span></div>
+<div class="row2">
+<div class="field"><label for="exp">Business expenses per year</label><div class="unit"><span>$</span><input type="number" id="exp" inputmode="decimal" min="0" step="any" value="6000"></div><span class="hint">Software, equipment, insurance, health plan, retirement, etc.</span></div>
+<div class="field"><label for="tax">Tax and contribution estimate</label><div class="unit"><input type="number" id="tax" inputmode="decimal" min="0" max="99" step="any" value="30"><span>%</span></div><span class="hint">Income tax plus self-employment tax as a share of profit. 30% is only an example</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Your working year</legend>
+<div class="row2">
+<div class="field"><label for="off">Weeks off per year</label><div class="unit"><input type="number" id="off" inputmode="decimal" min="0" max="51" step="any" value="5"><span>weeks</span></div><span class="hint">Vacation, holidays and sick days</span></div>
+<div class="field"><label for="hpw">Hours worked per week</label><div class="unit"><input type="number" id="hpw" inputmode="decimal" min="0" step="any" value="40"><span>hours</span></div><span class="hint">Total, including admin and marketing</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="dpw">Days worked per week</label><div class="unit"><input type="number" id="dpw" inputmode="decimal" min="1" max="7" step="any" value="5"><span>days</span></div></div>
+<div class="field"><label for="bill">Billable share of your hours</label><div class="unit"><input type="number" id="bill" inputmode="decimal" min="1" max="100" step="any" value="60"><span>%</span></div><span class="hint">Time you can invoice. Many freelancers land well below 100%</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Hourly rate you need to charge (estimate)</p>
+<p class="big"><small>$</small><span id="r-main">—</span><small> per hour</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Hourly rate</strong>: the rate that reaches your take-home goal if you work and bill as entered. If you bill fewer hours than planned, you earn less.</li>
+<li><strong>Day rate</strong>: the hourly rate times the billable hours in one working day.</li>
+<li><strong>Revenue needed</strong>: the total you must invoice in a year, expenses and taxes included.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Profit before tax = take-home / (1 - tax %)<br>Revenue needed = profit before tax + business expenses<br>Billable hours = (52 - weeks off) x hours per week x billable %<br>Hourly rate = revenue needed / billable hours<br>Day rate = hourly rate x hours per week / days per week x billable %</div>
+<p>Example: $80,000 take-home at 30% tax needs about $114,286 of profit. Add $6,000 of expenses for $120,286 of revenue. With 47 weeks of 40 hours at 60% billable you bill 1,128 hours, so the rate is about $107 per hour.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice. The tax percentage is your own guess. Self-employment tax alone is about 14% of profit at moderate incomes; use the <a href="/en/tools/self-employment-tax/">self-employment tax calculator</a> and add your income tax.</li>
+<li>The model taxes profit (revenue minus expenses) at one flat rate. Real tax is progressive, so a different income level changes the rate.</li>
+<li>Rates in your market, client budgets and competition matter as much as this number. Treat it as a floor.</li>
+<li>Health insurance, retirement savings and unpaid time (sales, invoicing) are easy to forget. Put the first two in expenses or take-home, and lower the billable share for the third.</li>
+</ul>
+</div>

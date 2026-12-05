@@ -1,0 +1,45 @@
+{
+  "title": "Prorated Rent Calculator: Move-In and Move-Out, Actual Days, 30 Days or 365",
+  "h1": "Prorated Rent Calculator",
+  "short": "Prorated rent",
+  "cardText": "Rent for a partial month, by actual days, a 30-day month or yearly rent over 365",
+  "description": "Estimate prorated rent for a partial month at move-in or move-out. Choose actual days, a 30-day month or rent x 12 / 365. Leap years handled. Free, runs in your browser, nothing is sent anywhere.",
+  "lead": "Enter the monthly rent and the move-in or move-out date. You get the days charged, the daily rate and the prorated rent for three common methods. These are estimates; follow your lease.",
+  "category": "money",
+  "order": 21,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Landlord record books and rental logs", "q": "landlord rental property record keeping book" },
+    { "label": "Rent receipt books", "q": "rent receipt book" },
+    { "label": "Tenant move-in checklist forms", "q": "move in move out inspection checklist landlord" }
+  ],
+  "related": ["rental-cash-flow", "freelance-hourly-rate", "self-employment-tax", "etsy-fee-calculator"],
+  "faq": [
+    {
+      "q": "Which proration method should I use?",
+      "a": "Use what your lease says. If it does not say, dividing by the actual days in the month is the most common and the easiest to explain. A 30-day month and a 365-day year are also used, so write the method into the lease."
+    },
+    {
+      "q": "Is the move-in day counted?",
+      "a": "This tool counts it, so moving in on the 15th of a 30-day month is 16 days. Some landlords do not count it. Follow your lease."
+    },
+    {
+      "q": "How does it handle leap years?",
+      "a": "February has 29 days in a leap year, and the tool uses that. Under the 365-day method, the day count follows the actual calendar but the daily rate is always rent x 12 / 365."
+    },
+    {
+      "q": "Does state law set the rules?",
+      "a": "Some states and cities have rules on proration, deposits and notice. This tool does not check them. Read your lease and local landlord-tenant rules."
+    }
+  ],
+  "sources": [
+    {
+      "name": "HUD: Tenant rights, laws and protections",
+      "url": "https://www.hud.gov/topics/rental_assistance/tenantrights",
+      "note": "a starting point for finding your state's tenant rules; proration rules are set by your lease and local law"
+    }
+  ],
+  "gumroad": "landlord",
+  "gumroadText": "Keep rent payments, deposits and expenses for each rental in one spreadsheet."
+}

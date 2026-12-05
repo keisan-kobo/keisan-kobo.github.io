@@ -1,0 +1,46 @@
+{
+  "title": "3D Print Pricing Calculator: How Much to Charge for 3D Prints",
+  "h1": "3D Print Selling Price Calculator",
+  "short": "3D print selling price",
+  "cardText": "Turn print cost, your time and fees into a selling price from a margin or markup",
+  "description": "Work out how much to charge for 3D prints: filament, electricity, printer wear, failures, your post-processing time and packaging, then a price from a target margin or markup, with marketplace fees. Free, runs in your browser.",
+  "lead": "Enter your print cost inputs and the time you spend finishing each part. Pick a target margin or a markup multiple and add any marketplace fees. You get a suggested price and the profit it leaves. These are estimates.",
+  "category": "fab",
+  "order": 5,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "PLA filament, 1 kg spool", "q": "PLA filament 1.75mm 1kg" },
+    { "label": "Shipping mailers and boxes", "q": "small shipping boxes mailers" },
+    { "label": "Deburring and finishing tools for prints", "q": "3D print finishing tool kit" },
+    { "label": "Plug-in watt meters (measure real printer draw)", "q": "plug in electricity usage monitor" }
+  ],
+  "related": ["3d-print-cost", "filament-length-weight", "electricity-cost", "etsy-fee-calculator"],
+  "faq": [
+    {
+      "q": "What is the difference between margin and markup?",
+      "a": "Margin is profit as a share of the selling price. Markup is the price as a multiple of cost. A 50% margin equals a 2x markup, and a 2.5x markup equals a 60% margin."
+    },
+    {
+      "q": "Should I charge for my post-processing time?",
+      "a": "If you want to be paid for it, yes. Removing supports, sanding and packing take real time, and it is easy to forget. Enter the minutes and an hourly rate you consider fair."
+    },
+    {
+      "q": "How do marketplace fees work in the price?",
+      "a": "In margin mode the price is raised so that after the percentage fee and any fixed fee you still keep your margin. In markup mode the fees come out of the profit. Check your platform's current fee page, since fees change."
+    },
+    {
+      "q": "Is the suggested price what I should list at?",
+      "a": "It is a starting point that covers your costs and target profit. Look at what similar items sell for and adjust. A formula cannot tell you what buyers will pay."
+    }
+  ],
+  "sources": [
+    {
+      "name": "U.S. EIA, Electric Power Monthly, Table 5.6.A (average price of electricity to ultimate customers)",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+      "note": "basis of the default electricity rate (residential average, rounded to $0.18/kWh)"
+    }
+  ],
+  "gumroad": "printShop",
+  "gumroadText": "Track orders, costs and profit for a small print shop in a spreadsheet."
+}

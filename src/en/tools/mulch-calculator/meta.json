@@ -1,0 +1,51 @@
+{
+  "title": "Mulch Calculator: Cubic Yards and Bags (Mulch, Gravel, Topsoil)",
+  "h1": "Mulch Calculator (Cubic Yards and Bags)",
+  "short": "Mulch calculator",
+  "cardText": "Cubic feet, cubic yards and 2 or 3 cu ft bags of mulch, gravel or topsoil for a rectangular or round area",
+  "description": "Estimate how much mulch, gravel or topsoil you need: area, depth, cubic feet, cubic yards and bags (2 or 3 cu ft), with an optional cost. Free, runs in your browser.",
+  "lead": "Enter the size of the bed and the depth you want. You get the volume in cubic feet and cubic yards, the number of 2 or 3 cubic foot bags, and an optional cost. The depth guide is an estimate.",
+  "category": "life",
+  "order": 9,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Bagged mulch", "q": "bagged mulch 2 cu ft" },
+    { "label": "Landscape fabric", "q": "landscape fabric weed barrier" },
+    { "label": "Garden wheelbarrows", "q": "garden wheelbarrow" },
+    { "label": "Landscape edging", "q": "landscape edging no dig" }
+  ],
+  "related": ["paint-calculator", "rv-trip-fuel-cost", "electricity-cost", "watts-amps"],
+  "faq": [
+    {
+      "q": "How many bags of mulch are in a cubic yard?",
+      "a": "A cubic yard is 27 cubic feet, so 13.5 bags of 2 cubic feet or 9 bags of 3 cubic feet. Check the size printed on the bag, since some are labeled differently."
+    },
+    {
+      "q": "How much area does a cubic yard of mulch cover?",
+      "a": "324 square feet at 1 inch deep, 108 square feet at 3 inches and 81 square feet at 4 inches. Divide 324 by the depth in inches."
+    },
+    {
+      "q": "How deep should mulch be?",
+      "a": "Iowa State Extension says many chipped or shredded mulches are spread 2 to 4 inches thick. Your local extension office can advise on your plants and climate. Keep mulch away from trunks."
+    },
+    {
+      "q": "How deep should topsoil or gravel be?",
+      "a": "Penn State Extension says a new lawn typically needs at least 4 to 6 inches of topsoil, measured settled. For gravel, 2 to 4 inches for a garden path is only an example. Ask your supplier, and note that driveways need much more."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Iowa State Extension: How to determine the amount of mulch needed for a garden bed",
+      "url": "https://yardandgarden.extension.iastate.edu/how-to/how-determine-amount-mulch-needed-garden-bed",
+      "note": "volume = area x depth in feet; many chipped or shredded mulches are spread 2 to 4 inches thick"
+    },
+    {
+      "name": "Penn State Extension: Lawn Establishment",
+      "url": "https://extension.psu.edu/lawn-establishment",
+      "note": "typically a minimum of 4 to 6 inches (firmed or settled depth) of good-quality topsoil for turf"
+    }
+  ],
+  "gumroad": "homeMaint",
+  "gumroadText": "Track home maintenance jobs, supplies and appliance warranties in one spreadsheet, next to estimates like the ones on this page."
+}

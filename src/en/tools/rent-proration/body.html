@@ -1,0 +1,38 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>Rent and dates</legend>
+<div class="field"><label for="rent">Monthly rent</label><div class="unit"><span>$</span><input type="number" id="rent" inputmode="decimal" min="0" step="any" value="1500"></div><span class="hint">$1,500 is a placeholder. Use the rent in the lease</span></div>
+<div class="row2">
+<div class="field"><label for="mode">Prorating for</label><select id="mode"><option value="in" selected>Move-in (partial first month)</option><option value="out">Move-out (partial last month)</option></select></div>
+<div class="field"><label for="date">Date</label><input type="date" id="date" value="2026-12-15"><span class="hint">Move-in day or move-out day. That day is counted</span></div>
+</div>
+<div class="field"><label for="method">Daily rate method</label><select id="method"><option value="actual" selected>Actual days in that month</option><option value="30">30-day month</option><option value="365">Yearly rent / 365</option></select><span class="hint">Use the method your lease or state rule says. If it is silent, "actual days" is the common default. With the 30-day method, a 28-day February still divides by 30</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Prorated rent (estimate)</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Move-in</strong>: you charge from the move-in date to the end of that month, with the move-in day counted.</li>
+<li><strong>Move-out</strong>: you charge from the 1st through the move-out day, with that day counted.</li>
+<li><strong>Daily rate</strong>: depends on the method. The three methods can differ by a few dollars, so write the one you use into the lease.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Actual days: rent / days in the month x days charged<br>30-day month: rent / 30 x days charged<br>Yearly: rent x 12 / 365 x days charged<br>Move-in days = days in month - move-in day + 1<br>Move-out days = move-out day</div>
+<p>Example: $1,500 rent, moving in on February 15, 2028 (a leap year, 29 days). Days charged: 29 - 15 + 1 = 15. Daily rate: $1,500 / 29 = $51.72. Prorated rent: about $775.86. Dates are treated as plain calendar dates, so there is no time zone effect, and leap years are handled.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not legal advice. Some states and cities set rules for proration or for how deposits and last-month rent are handled. Check your lease and local landlord-tenant law.</li>
+<li>If the method gives more than one month's rent (for example 31 days at rent / 30), this tool caps the charge at one month.</li>
+<li>Amounts are rounded to the cent. Utilities, fees and deposits are not included.</li>
+<li>Some leases do not count the move-in day, or start all rent on the 1st. Follow your lease.</li>
+</ul>
+</div>

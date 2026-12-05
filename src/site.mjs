@@ -137,4 +137,9 @@ export const categoriesEn = [
 ];
 
 // 公開する英語ツール（src/en/tools/<slug>/）。検証合格したものだけ足す。
-export const publishedEn = ["power-station-runtime", "mah-to-wh", "solar-charge-time", "3d-print-cost", "filament-length-weight", "ups-runtime", "transfer-time", "monitor-size", "torque-converter", "tool-battery-wh", "battery-runtime", "solar-panel-size", "electricity-cost", "watts-amps", "paint-calculator"];
+export const publishedEn = ["power-station-runtime", "mah-to-wh", "solar-charge-time", "3d-print-cost", "filament-length-weight", "ups-runtime", "transfer-time", "monitor-size", "torque-converter", "tool-battery-wh", "battery-runtime", "solar-panel-size", "electricity-cost", "watts-amps", "paint-calculator",
+  // 英語 第3弾（2026-12-06〜）
+  "ev-charging-cost", "ev-charging-time", "rv-trip-fuel-cost", "rv-tank-days", "mulch-calculator",
+  "rental-cash-flow", "rent-proration", "freelance-hourly-rate", "self-employment-tax", "etsy-fee-calculator",
+  "one-rep-max", "barbell-plates", "home-gym-vs-membership", "bowling-handicap", "3d-print-selling-price",
+];

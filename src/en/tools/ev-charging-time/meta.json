@@ -1,0 +1,61 @@
+{
+  "title": "EV Charging Time Calculator: Level 1 and Level 2 (kW to Hours)",
+  "h1": "EV Charging Time Calculator (Level 1 / Level 2)",
+  "short": "EV charging time",
+  "cardText": "How many hours to charge an EV from one percentage to another on a 120 V or 240 V charger, with the onboard charger limit",
+  "description": "Estimate how long an EV takes to charge on Level 1 or Level 2: battery kWh, start and target percent, charger kW, onboard charger limit and efficiency. Free, runs in your browser.",
+  "lead": "Enter your battery size, where you start and where you want to stop, and your charger's power. You get the estimated hours and the time it will be done. This is for AC charging, and the result is an estimate.",
+  "category": "vehicle",
+  "order": 2,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Level 2 EV chargers (240V)", "q": "level 2 EV charger 48 amp" },
+    { "label": "Level 1 portable EV chargers (120V)", "q": "EV charger level 1 120V portable" },
+    { "label": "NEMA 14-50 outlets and adapters", "q": "NEMA 14-50 outlet EV charging" },
+    { "label": "EV charging extension cords", "q": "EV charging extension cable J1772" }
+  ],
+  "related": ["ev-charging-cost", "solar-charge-time", "battery-runtime", "watts-amps"],
+  "faq": [
+    {
+      "q": "How long does it take to charge an EV at home?",
+      "a": "For a 60 kWh battery from 20% to 80%, about 5.6 hours on a 7.2 kW Level 2 charger and about 21 hours on a 1.9 kW Level 1 outlet, at 90% efficiency. The U.S. DOE gives roughly 5 miles of range per hour on Level 1 and about 25 miles per hour on Level 2, on average."
+    },
+    {
+      "q": "Why is my car charging slower than the charger's rating?",
+      "a": "The car's onboard charger sets the maximum AC power it accepts, so an 11.5 kW charger cannot push a car with a 7.2 kW onboard charger faster than 7.2 kW. The battery's temperature and state of charge also reduce the rate. Enter the onboard limit above to see the effect."
+    },
+    {
+      "q": "Does this work for DC fast charging?",
+      "a": "No. DC fast charging power changes during the session and slows as the battery fills. The EPA recommends charging only to about 80% before continuing a trip. Use your car's own 10 to 80% time as a rough guide."
+    },
+    {
+      "q": "Why charge only to 80%?",
+      "a": "On a DC fast charger, the last part of the charge is much slower, so stopping near 80% saves time on a trip. At home, many owners also set a daily limit, but follow your car maker's advice for battery care."
+    }
+  ],
+  "sources": [
+    {
+      "name": "DOE AFDC: Electricity infrastructure (charging levels)",
+      "url": "https://afdc.energy.gov/fuels/electricity-stations",
+      "note": "Level 1 120 V at 1.9 kW; Level 2 240/208 V, residential units up to 30 A at 7.2 kW; miles of range per hour"
+    },
+    {
+      "name": "EPA: Plug-in Electric Vehicle Charging Basics",
+      "url": "https://www.epa.gov/greenvehicles/plug-electric-vehicle-charging-basics",
+      "note": "charging levels; DC fast charging slows as the battery fills, around 80% recommended"
+    },
+    {
+      "name": "fueleconomy.gov: Charging your plug-in electric car",
+      "url": "https://fueleconomy.gov/feg/charging.shtml",
+      "note": "about 5 miles per hour on Level 1 and 25 on Level 2 on average; rate depends on state of charge and temperature"
+    },
+    {
+      "name": "fueleconomy.gov: All-Electric Vehicles (how EVs work)",
+      "url": "https://www.fueleconomy.gov/feg/evtech.shtml",
+      "note": "battery charging efficiency often 84% to 93%"
+    }
+  ],
+  "gumroad": "ev",
+  "gumroadText": "Keep a log of your charging sessions and what each one cost in a spreadsheet, alongside estimates like the ones on this page."
+}

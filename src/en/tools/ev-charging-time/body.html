@@ -1,0 +1,54 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Your battery</legend>
+<div class="field"><label for="cap">Battery capacity</label><div class="unit"><input type="number" id="cap" inputmode="decimal" min="0" step="any" value="60"><span>kWh</span></div><span class="hint">60 kWh is an example. Use the usable capacity from your car's spec sheet if it lists one.</span></div>
+<div class="row2">
+<div class="field"><label for="start">Charge now</label><div class="unit"><input type="number" id="start" inputmode="decimal" min="0" max="100" step="any" value="20"><span>%</span></div></div>
+<div class="field"><label for="target">Charge to</label><div class="unit"><input type="number" id="target" inputmode="decimal" min="0" max="100" step="any" value="80"><span>%</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. Your charger</legend>
+<div class="field"><label for="charger">Charger power</label><select id="charger"></select></div>
+<div class="field"><label for="kw">Charger power in kW</label><div class="unit"><input type="number" id="kw" inputmode="decimal" min="0" step="any" value="7.2"><span>kW</span></div><span class="hint">Amps x volts / 1,000. Check the charger's label or settings for the amps it is set to.</span></div>
+<div class="row2">
+<div class="field"><label for="obc">Car's onboard charger limit (optional)</label><div class="unit"><input type="number" id="obc" inputmode="decimal" min="0" step="any" placeholder="e.g. 11"><span>kW</span></div><span class="hint">The car cannot take AC power faster than this, even on a bigger charger. Find it in the owner's manual or spec sheet.</span></div>
+<div class="field"><label for="eff">Charging efficiency</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div><span class="hint">fueleconomy.gov says often 84% to 93%.</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. When do you plug in? (optional)</legend>
+<div class="field"><label for="clock">Start time</label><input type="time" id="clock" value="22:00"></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated charging time</p>
+<p class="big"><span id="r-hours">—</span> <small>hours</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Estimated charging time</strong>: hours of AC charging to go from your start percentage to your target, at a steady power.</li>
+<li><strong>Power used</strong>: the lower of the charger's power and the car's onboard charger limit. An 11.5 kW charger does not charge a car with a 7.2 kW onboard charger any faster than 7.2 kW.</li>
+<li><strong>Energy from the wall</strong>: more than the energy added to the battery, because of charging loss.</li>
+<li><strong>Done at</strong>: the start time plus the charging time.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Energy added (kWh) = battery kWh x (target % - start %) / 100<br>Power used (kW) = lower of charger kW and onboard charger kW<br>Time (h) = energy added / (power used x efficiency)</div>
+<p>Example: a 60 kWh battery from 20% to 80% adds 36 kWh. On a 7.2 kW Level 2 charger at 90% efficiency, 7.2 x 0.9 = 6.48 kW reaches the battery, so 36 / 6.48 is about 5.6 hours. On a 1.9 kW Level 1 outlet it is 36 / 1.71, or about 21 hours.</p>
+<p>The U.S. Department of Energy (AFDC) lists Level 1 at 120 V and Level 2 at 240 V or 208 V. It uses 1.9 kW for Level 1 and says a typical residential Level 2 unit runs at up to 30 A and delivers 7.2 kW. Rates of 9.6 kW and 11.5 kW are 240 V at 40 A and 48 A.</p>
+
+<h2>DC fast charging</h2>
+<p>This tool is for AC charging at home or at a Level 2 station. DC fast charging does not run at one steady power. The EPA says charging slows as the battery fills and recommends charging only to around 80% before continuing a trip, because going beyond that tends to be significantly slower. For a fast charger, use the car's own 10 to 80% time from its spec sheet as a rough guide (an estimate, since temperature and the station also matter).</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>Real charging power changes with the car, the battery's temperature and the battery's state of charge. Many cars slow down near 100% even on AC. Treat the result as an estimate.</li>
+<li>A Level 2 charger must be on a circuit rated for it. Follow the charger maker's instructions, and ask a licensed electrician about wiring.</li>
+<li>Level 1 outlets can be shared with other loads. If the breaker trips, the circuit is already busy.</li>
+</ul>
+</div>

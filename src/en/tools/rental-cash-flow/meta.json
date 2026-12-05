@@ -1,0 +1,50 @@
+{
+  "title": "Rental Property Cash Flow Calculator: NOI, Cap Rate and Cash-on-Cash",
+  "h1": "Rental Property Cash Flow Calculator",
+  "short": "Rental cash flow",
+  "cardText": "Monthly cash flow, NOI, cap rate and cash-on-cash return for a rental, with the mortgage payment worked out",
+  "description": "Estimate rental property cash flow: rent, vacancy, expenses and mortgage to monthly and yearly cash flow, NOI, cap rate and cash-on-cash return. Free, runs in your browser, nothing is sent anywhere.",
+  "lead": "Enter rent, expenses, the purchase price and loan terms. You get monthly and yearly cash flow, NOI, cap rate, cash-on-cash return and a debt coverage ratio. These are estimates and leave out income tax and depreciation.",
+  "category": "money",
+  "order": 20,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Landlord record books and rental logs", "q": "landlord rental property record keeping book" },
+    { "label": "Rental lease agreement forms", "q": "residential lease agreement forms landlord" },
+    { "label": "Financial calculators", "q": "financial calculator real estate" }
+  ],
+  "related": ["rent-proration", "freelance-hourly-rate", "self-employment-tax", "electricity-cost"],
+  "faq": [
+    {
+      "q": "What is a good cap rate or cash-on-cash return?",
+      "a": "There is no single answer. It depends on the market, property type and interest rates. Compare properties in the same area using the same assumptions, and keep a margin for repairs and vacancy."
+    },
+    {
+      "q": "What is the difference between NOI and cash flow?",
+      "a": "NOI is rent collected minus operating expenses, before the mortgage. Cash flow is NOI minus the mortgage payment, so it depends on how you financed the purchase."
+    },
+    {
+      "q": "Should I put property tax and insurance in the expense lines if my lender escrows them?",
+      "a": "Yes, enter them once as expenses. The mortgage payment here is principal and interest only, so escrowed amounts are not counted twice."
+    },
+    {
+      "q": "Does this include taxes or depreciation?",
+      "a": "No. Income tax and depreciation depend on your situation, so check with a tax professional. See the IRS rental income guidance below."
+    }
+  ],
+  "sources": [
+    {
+      "name": "IRS Publication 527, Residential Rental Property",
+      "url": "https://www.irs.gov/publications/p527",
+      "note": "how rental income, expenses and depreciation are taxed; this calculator does not model them"
+    },
+    {
+      "name": "CFPB: What is a mortgage and how does it work?",
+      "url": "https://www.consumerfinance.gov/owning-a-home/",
+      "note": "background on mortgage payments and closing costs"
+    }
+  ],
+  "gumroad": "landlord",
+  "gumroadText": "Track rent, expenses and cash flow for each rental in a spreadsheet."
+}

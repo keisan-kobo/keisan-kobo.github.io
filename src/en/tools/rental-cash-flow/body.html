@@ -1,0 +1,67 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Income</legend>
+<div class="field"><label for="rent">Monthly rent</label><div class="unit"><span>$</span><input type="number" id="rent" inputmode="decimal" min="0" step="any" value="2000"></div><span class="hint">$2,000 is a placeholder. Use your own number</span></div>
+<div class="row2">
+<div class="field"><label for="vac">Vacancy allowance</label><div class="unit"><input type="number" id="vac" inputmode="decimal" min="0" max="100" step="any" value="5"><span>%</span></div><span class="hint">Share of the year the unit sits empty or rent goes unpaid</span></div>
+<div class="field"><label for="mgmt">Property management</label><div class="unit"><input type="number" id="mgmt" inputmode="decimal" min="0" max="100" step="any" value="0"><span>%</span></div><span class="hint">Of rent collected. 0 if you self-manage</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Operating expenses (not including the mortgage)</legend>
+<div class="row2">
+<div class="field"><label for="ptax">Property tax</label><div class="unit"><span>$</span><input type="number" id="ptax" inputmode="decimal" min="0" step="any" value="3000"></div><select id="ptax-per" aria-label="Period"><option value="year" selected>per year</option><option value="month">per month</option></select></div>
+<div class="field"><label for="ins">Insurance</label><div class="unit"><span>$</span><input type="number" id="ins" inputmode="decimal" min="0" step="any" value="1200"></div><select id="ins-per" aria-label="Period"><option value="year" selected>per year</option><option value="month">per month</option></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="hoa">HOA dues</label><div class="unit"><span>$</span><input type="number" id="hoa" inputmode="decimal" min="0" step="any" value="0"></div><select id="hoa-per" aria-label="Period"><option value="year">per year</option><option value="month" selected>per month</option></select></div>
+<div class="field"><label for="rep">Repairs and reserves</label><div class="unit"><span>$</span><input type="number" id="rep" inputmode="decimal" min="0" step="any" value="1500"></div><select id="rep-per" aria-label="Period"><option value="year" selected>per year</option><option value="month">per month</option></select><span class="hint">Maintenance, capital reserve. Many owners budget 1% of value or more; there is no fixed rule</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. Purchase and loan</legend>
+<div class="row2">
+<div class="field"><label for="price">Purchase price</label><div class="unit"><span>$</span><input type="number" id="price" inputmode="decimal" min="0" step="any" value="300000"></div></div>
+<div class="field"><label for="down">Down payment</label><div class="unit"><span>$</span><input type="number" id="down" inputmode="decimal" min="0" step="any" value="60000"></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="closing">Closing costs and initial repairs</label><div class="unit"><span>$</span><input type="number" id="closing" inputmode="decimal" min="0" step="any" value="6000"></div><span class="hint">Cash you put in besides the down payment</span></div>
+<div class="field"><label for="loan">Loan amount</label><div class="unit"><span>$</span><input type="number" id="loan" inputmode="decimal" min="0" step="any" placeholder="price minus down"></div><span class="hint">Leave blank to use price minus down payment. Enter 0 for an all-cash purchase</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="rate">Interest rate</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="6.5"><span>% per year</span></div><span class="hint">Placeholder. Use your quote</span></div>
+<div class="field"><label for="years">Loan term</label><div class="unit"><input type="number" id="years" inputmode="decimal" min="0" step="any" value="30"><span>years</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Estimated cash flow per month, after the mortgage ($)</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Cash flow</strong>: what is left each month after operating expenses and the mortgage payment. Negative means you cover the gap from your pocket.</li>
+<li><strong>NOI</strong> (net operating income): rent collected minus operating expenses, before the mortgage. It does not depend on how you finance the purchase.</li>
+<li><strong>Cap rate</strong>: NOI divided by the purchase price. Use it to compare properties without the loan.</li>
+<li><strong>Cash-on-cash</strong>: yearly cash flow divided by the cash you put in (down payment plus closing costs).</li>
+<li><strong>Debt service coverage</strong>: NOI divided by yearly mortgage payments. Lenders often look for a number above 1; the exact limit varies by lender.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Gross rent = monthly rent x 12<br>Rent collected = gross rent x (1 - vacancy %)<br>Management = rent collected x management %<br>NOI = rent collected - management - property tax - insurance - HOA - repairs<br>Payment = L x i / (1 - (1 + i)^-n), i = rate / 12, n = years x 12<br>Cash flow per year = NOI - payment x 12<br>Cap rate = NOI / price<br>Cash-on-cash = cash flow per year / (down payment + closing costs)</div>
+<p>Example: $2,000 rent, 5% vacancy and no management gives $22,800 collected. Minus $5,700 of expenses, NOI is $17,100. A $240,000 loan at 6.5% for 30 years is about $1,517 per month, or $18,204 per year, so cash flow is about -$1,104 per year.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is an estimate, not tax advice or investment advice. Income tax, depreciation, appreciation, principal paydown and selling costs are not included.</li>
+<li>The mortgage payment covers principal and interest only. If property tax and insurance are escrowed, they are already in the expense lines above, so do not enter them twice.</li>
+<li>Vacancy, repairs and management are the numbers people most often guess low. Test a worse case.</li>
+<li>Rent, rates and prices shown are placeholders, not market data.</li>
+</ul>
+</div>

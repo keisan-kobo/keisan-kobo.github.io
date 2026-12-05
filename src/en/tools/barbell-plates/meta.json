@@ -1,0 +1,46 @@
+{
+  "title": "Barbell Plate Calculator: What Plates to Load Per Side",
+  "h1": "Barbell Plate Calculator",
+  "short": "Barbell plates",
+  "cardText": "Which plates to load on each side for a target weight, with lb and kg sets and stock limits",
+  "description": "Find which plates go on each side of the barbell for a target weight. Choose lb or kg, pick your bar, and limit it to the plates you own. Free, runs in your browser.",
+  "lead": "Enter the total weight you want and pick your bar. You get the plates for each side, using the fewest plates. If you own a limited set, it shows the closest weights you can actually load.",
+  "category": "fitness",
+  "order": 2,
+  "updated": "2026-12-06",
+  "checked": "2026-12-06",
+  "amazon": [
+    { "label": "Olympic weight plates", "q": "Olympic weight plates pair 2 inch" },
+    { "label": "Fractional plates (small increments)", "q": "fractional weight plates 1.25 lb" },
+    { "label": "Olympic barbell", "q": "Olympic barbell 7 ft 45 lb" },
+    { "label": "Barbell collars", "q": "barbell collars 2 inch" }
+  ],
+  "related": ["one-rep-max", "home-gym-vs-membership", "bowling-handicap"],
+  "faq": [
+    {
+      "q": "How much does a standard barbell weigh?",
+      "a": "An Olympic men's bar is 20 kg (about 44 lb) and a women's bar is 15 kg (about 33 lb). Many US gyms label their bar 45 lb, and 35 lb bars are common. Check your own bar, since bars vary."
+    },
+    {
+      "q": "Do collars count toward the weight?",
+      "a": "Yes, if you want them counted. Light spring collars are small. Heavy collars add noticeable weight. Choose 'Other weight' and add them to the bar weight."
+    },
+    {
+      "q": "What if I only own a few plates?",
+      "a": "Enter how many of each plate you own in total. Plates load in pairs, so the tool uses whole pairs and shows the closest loads under and over your target if the exact weight is out of reach."
+    },
+    {
+      "q": "Why is my result a few pounds off on the scale?",
+      "a": "Plates are not always exactly their label weight. Cheap plates can differ by several percent, and the bar can differ from its label too."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: Barbell (standard bar weights and plate sizes)",
+      "url": "https://en.wikipedia.org/wiki/Barbell",
+      "note": "men's bar 20 kg, women's bar 15 kg; standard plate colors and weights"
+    }
+  ],
+  "gumroad": "homeGym",
+  "gumroadText": "Track your lifts and strength progress in a spreadsheet built for a home gym."
+}

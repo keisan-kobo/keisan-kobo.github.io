@@ -1,0 +1,74 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. Material</legend>
+<div class="row2">
+<div class="field"><label for="ppk">Filament price per kg</label><div class="unit"><span>$</span><input type="number" id="ppk" inputmode="decimal" min="0" step="any" value="20"><span>per kg</span></div><span class="hint">$20 is only a rough placeholder. Use what you paid</span></div>
+<div class="field"><label for="used">Filament used per print</label><div class="unit"><input type="number" id="used" inputmode="decimal" min="0" step="any" value="45"><span>g</span></div><span class="hint">The weight your slicer shows, supports included</span></div>
+</div>
+<div class="field"><label for="loss">Failed-print allowance</label><div class="unit"><input type="number" id="loss" inputmode="decimal" min="0" max="90" step="any" value="5"><span>%</span></div><span class="hint">Share of prints you expect to scrap. 0 is fine</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. Print time, electricity and printer</legend>
+<div class="row2">
+<div class="field"><label for="hh">Print time</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="3" aria-label="Hours"><span>h</span><input type="number" id="mm" inputmode="numeric" min="0" step="any" value="30" aria-label="Minutes"><span>min</span></div></div>
+<div class="field"><label for="watts">Average printer power</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="120"><span>W</span></div><span class="hint">A watt meter gives the real figure</span></div>
+</div>
+<div class="field"><label for="tariff">Electricity price</label><div class="unit"><span>$</span><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="0.18"><span>per kWh</span></div><span class="hint">Default: U.S. average residential price, rounded (EIA). Use your bill's rate</span></div>
+<div class="row2">
+<div class="field"><label for="mprice">Printer price</label><div class="unit"><span>$</span><input type="number" id="mprice" inputmode="decimal" min="0" step="any" placeholder="e.g. 400"></div></div>
+<div class="field"><label for="mlife">Expected printer life</label><div class="unit"><input type="number" id="mlife" inputmode="decimal" min="0" step="any" placeholder="e.g. 3000"><span>hours</span></div><span class="hint">Enter this along with the price</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. Your time and packaging</legend>
+<div class="row2">
+<div class="field"><label for="lmin">Post-processing time per print</label><div class="unit"><input type="number" id="lmin" inputmode="decimal" min="0" step="any" value="10"><span>min</span></div><span class="hint">Removing supports, sanding, cleanup, photos</span></div>
+<div class="field"><label for="rate">Your hourly rate</label><div class="unit"><span>$</span><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="15"><span>per hour</span></div><span class="hint">What you want to earn for that work. $15 is an example</span></div>
+</div>
+<div class="field"><label for="pack">Packaging per print</label><div class="unit"><span>$</span><input type="number" id="pack" inputmode="decimal" min="0" step="any" value="0.5"></div></div>
+</fieldset>
+
+<fieldset>
+<legend>4. Price target and fees</legend>
+<div class="row2">
+<div class="field"><label for="mode">Price by</label><select id="mode"><option value="margin">Target margin</option><option value="markup">Markup multiple</option></select></div>
+<div id="f-margin"><div class="field"><label for="margin">Target margin</label><div class="unit"><input type="number" id="margin" inputmode="decimal" min="0" max="99" step="any" value="40"><span>%</span></div><span class="hint">Profit as a share of the selling price</span></div></div>
+<div id="f-markup" hidden><div class="field"><label for="markup">Markup</label><div class="unit"><input type="number" id="markup" inputmode="decimal" min="1" step="any" value="2.5"><span>x cost</span></div><span class="hint">2.5 means price = 2.5 times cost</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fee">Marketplace fee</label><div class="unit"><input type="number" id="fee" inputmode="decimal" min="0" max="99" step="any" placeholder="e.g. 10"><span>%</span></div><span class="hint">Check your platform. Blank means none</span></div>
+<div class="field"><label for="fixed">Fixed fee per sale</label><div class="unit"><span>$</span><input type="number" id="fixed" inputmode="decimal" min="0" step="any" placeholder="e.g. 0.50"></div><span class="hint">Per-order or listing fees you pay. Blank means none</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">Suggested selling price per print</p>
+<p class="big"><small>$</small><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>How to read the results</h2>
+<ul>
+<li><strong>Total cost</strong>: filament, electricity, printer wear, failed-print allowance, packaging and your post-processing time, per print. This is what one good print costs you.</li>
+<li><strong>Selling price</strong>: the price that gives your target margin after the marketplace fee. It rounds up to the cent.</li>
+<li><strong>Profit</strong>: what is left after cost and fees. It already pays you for the post-processing time you entered, so it is on top of that wage.</li>
+</ul>
+
+<h2>How it works</h2>
+<div class="formula">Cost = (filament + electricity + printer wear) / (1 - failure rate) + packaging + labor<br>Labor = post-processing minutes / 60 x hourly rate<br>By margin: Price = (cost + fixed fee) / (1 - fee rate - margin)<br>By markup: Price = cost x markup<br>Profit = price - price x fee rate - fixed fee - cost<br>Margin = profit / price, Markup = price / cost</div>
+<p>Example with the sample numbers: filament, electricity, wear and failures come to about $1.03 per part, packaging is $0.50 and 10 minutes at $15 an hour is $2.50. Cost is about $4.03. A 40% margin with no fees gives $4.03 / 0.6, about $6.72. A markup of 2.5 instead gives about $10.07, a margin of 60%. Margin and markup are not the same thing: a 50% margin is a 2x markup.</p>
+<p>The cost part reuses the same math as our <a href="/en/tools/3d-print-cost/">3D print cost calculator</a>.</p>
+
+<h2>Notes</h2>
+<div class="box-warn">
+<ul>
+<li>This is a starting price, not a rule. Market prices for similar items, design value and what buyers will pay all matter, and may be higher or lower than the formula.</li>
+<li>Defaults are examples. Printer power, filament price and electricity rate vary a lot, so enter your own.</li>
+<li>Marketplace fees change, and some are charged on shipping and sales tax too. Check your platform's current fee page and enter the total as a percent and a fixed amount.</li>
+<li>Shipping, sales tax, income tax, design time, photos, software and workspace costs are not included. Add any you want counted to "Packaging per print".</li>
+<li>If you earn income from selling prints, it may be taxable. Ask a tax professional about your situation.</li>
+</ul>
+</div>
