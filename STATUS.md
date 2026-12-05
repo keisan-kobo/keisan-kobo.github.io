@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-06 夜（第5弾 日本語10本を公開。日本語40本・英語15本。12/16 まで待ち状態）
+最終更新: 2026-12-06 夜（第6弾：英語15本を開発中。会長指示「止まれと言うまで挑戦を続ける」で 12/16 の待ちは解除）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -44,6 +44,11 @@
 - BOOTH 還付チェックの案内枠：furusato-jougen・shotokuzei。YouTube 社の動画枠（meta の video）：teiden-sonae・denkidai・iryouhi-koujo・3d-print-cost・mah-wh。SUZURI は合う商品が見当たらず見送り
 - 注意：furusato-jougen は shotokuzei の calc.js を、shotokuzei は iryouhi-koujo の calc.js を読み込む（税制改正時は iryouhi-koujo から直す）。税金系は令和8年分（給与所得控除の最低74万円、基礎控除104/67/62万円）で計算
 - 2027年1月：国税庁の令和8年分 確定申告の案内が出たら iryouhi-koujo・shotokuzei・furusato-jougen・fukugyou-shinkoku・taishokukin-zei の値を再確認
+
+## 第6弾（2026-12-06 夜 着手。会長「止まれと言うまで、待ちにならず次の挑戦を続ける」→ グループ社長：英語版を15→30本に）
+- 英語15本（docs/en-plan.md「英語 第3弾」）：ev-charging-cost / ev-charging-time / rv-trip-fuel-cost / rv-tank-days / mulch-calculator / rental-cash-flow / rent-proration / freelance-hourly-rate / self-employment-tax / etsy-fee-calculator / one-rep-max / barbell-plates / home-gym-vs-membership / bowling-handicap / 3d-print-selling-price
+- 海外テンプレ社の Gumroad 商品キーを `src/site.mjs` に追加（ev, landlord, rv, homeGym, homeMaint, freelancer, paycheck, printShop, bowling）。英語カテゴリ vehicle・fitness を追加
+- 状態：開発担当3人で作成中 → 検証 → 公開。再開時は `src/en/tools/` の未公開フォルダーと `docs/verify/en-*.md` の有無で進み具合を判断
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
