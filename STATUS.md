@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-06 21:30（年始の固定費見直し3本（サブスク年額・固定費見直し・通信費乗り換え）を公開し、BOOTH 第12弾の無料版を案内。日本語71本・英語40本・sitemap 119。Search Console は会長の ouchicloudlab ログイン待ち（グループ社長経由））
+最終更新: 2026-12-07 00:45（BOOTH 第14弾 引っ越しシートの無料版を賃貸の初期費用に案内。日本語71本・英語40本・sitemap 119。Search Console は会長の ouchicloudlab ログイン待ち（グループ社長経由））
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
