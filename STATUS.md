@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-06 19:30（特別費の積立額ツールを公開し、BOOTH 第9弾（2027年家計簿）の無料版を案内。手取り・児童手当にも案内枠。日本語68本・英語40本。Search Console は会長の ouchicloudlab ログイン待ち（グループ社長経由））
+最終更新: 2026-12-06 20:00（BOOTH 第10弾（お年玉記録帳）の無料版を年齢早見・児童手当の2つ目の枠に追加。日本語68本・英語40本。Search Console は会長の ouchicloudlab ログイン待ち（グループ社長経由））
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
