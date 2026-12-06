@@ -10,8 +10,15 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "group": [],
+  "booth": "shukan",
+  "boothText": "新年の目標づくりに：できた日に✓を付けると、達成日数・達成率・連続日数が自動で出る習慣トラッカーのシートです（無料版は1月分・習慣5個）。",
   "amazon": [],
-  "related": ["nenrei-hayami", "wareki", "jidou-teate", "juken-hiyou"],
+  "related": [
+    "nenrei-hayami",
+    "wareki",
+    "jidou-teate",
+    "juken-hiyou"
+  ],
   "faq": [
     {
       "q": "「両端を含む」と「含まない」の違いは何ですか？",
