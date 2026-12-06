@@ -1,0 +1,49 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 固定費（月額）</legend>
+<div id="rows"></div>
+<p><button type="button" id="add-row" style="min-height:44px;padding:.5em 1em">行を追加</button></p>
+<p class="hint">今の月額と、見直し後の月額を入れます。使わない項目は両方とも空欄に、金額が変わらない項目は同じ額を入れてください。年額で払うものは12で割った額を入れてください。</p>
+</fieldset>
+
+<fieldset>
+<legend>2. 一時費用（任意）</legend>
+<div class="field"><label for="one-time">解約金・事務手数料などの合計</label><div class="unit"><input type="number" id="one-time" inputmode="decimal" min="0" step="any" placeholder="例：10000"><span>円</span></div>
+<p class="hint">見直しのために1回だけかかる費用の合計です。入れると、何か月で取り戻せるかが出ます。</p></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-head">月の削減額</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>見直す項目に、今の月額と見直し後の月額を入れます。行の名前は書き換えられ、追加・削除もできます。</li>
+<li>解約金や事務手数料などがあれば、合計を入れます。</li>
+<li>月・年の削減額、5年・10年の累計、一時費用を取り戻せる月数を見ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>月の削減額</strong>は、今の月額の合計から見直し後の月額の合計を引いた額です。</li>
+<li><strong>年・5年・10年</strong>は、月の削減額が変わらないと仮定した目安です。</li>
+<li><strong>回収できる月数</strong>は、一時費用を月の削減額で割り、切り上げた月数です。</li>
+<li>削減額が0円以下のときは、削減になっていないことを表示します。一時費用がある場合は回収できません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">月の削減額 ＝ 今の月額の合計 − 見直し後の月額の合計<br>年の削減額 ＝ 月の削減額 × 12（5年＝×60、10年＝×120）<br>回収できる月数 ＝ 一時費用 ÷ 月の削減額（切り上げ）<br>一時費用を引いた差額 ＝ 累計の削減額 − 一時費用</div>
+<p>例：月7,000円のものを4,000円にすると、月3,000円、年36,000円の削減です。一時費用が10,000円なら、10,000÷3,000＝3.33…で、4か月で取り戻せます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>金額は入力した値のとおりに計算するだけで、料金などの公的な数値は入っていません。料金は契約内容や請求書で確かめてください。</li>
+<li>電気・ガスのように月ごとに変わるものは、年間の平均などを入れた目安になります。</li>
+<li>料金の改定、割引の終了、契約の縛り期間は反映されません。5年・10年の累計は、金額が変わらないと仮定した目安です。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

@@ -153,6 +153,10 @@ export const published = [
   "nengajou-maisuu",
   // 新年（家計）
   "tokubetsuhi-tsumitate",
+  // 年始の固定費見直し
+  "subsc-nengaku",
+  "koteihi-minaoshi",
+  "tsuushinhi-hikaku",
 ];
 
 // ---------- 英語版（/en/） ----------

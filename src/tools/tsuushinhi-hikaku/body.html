@@ -1,0 +1,64 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 今のプラン</legend>
+<div class="field"><label for="now-monthly">月額料金</label><div class="unit"><input type="number" id="now-monthly" inputmode="decimal" min="0" step="any" value="8000"><span>円/月</span></div><span class="hint">家族の人数分の合計でもかまいません。初期値は計算例です</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 乗り換え先</legend>
+<div class="field"><label for="new-monthly">月額料金（ふだんの月額）</label><div class="unit"><input type="number" id="new-monthly" inputmode="decimal" min="0" step="any" value="5000"><span>円/月</span></div><span class="hint">今のプランと同じ人数分の合計で入れます</span></div>
+<div class="row2">
+<div class="field"><label for="promo-months">最初の特別料金の月数（任意）</label><div class="unit"><input type="number" id="promo-months" inputmode="numeric" min="0" step="1" placeholder="例：6"><span>か月</span></div><span class="hint">最初だけ月額が違う場合に入れます</span></div>
+<div class="field"><label for="promo-monthly">その間の月額（任意）</label><div class="unit"><input type="number" id="promo-monthly" inputmode="decimal" min="0" step="any" placeholder="例：2000"><span>円/月</span></div><span class="hint">月数を入れたときだけ使います</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. 一時的なお金と期間</legend>
+<div class="row2">
+<div class="field"><label for="one-time">一時費用（任意）</label><div class="unit"><input type="number" id="one-time" inputmode="decimal" min="0" step="any" value="10000"><span>円</span></div><span class="hint">解約金・事務手数料・端末代の差額など</span></div>
+<div class="field"><label for="bonus">一時的な特典（任意）</label><div class="unit"><input type="number" id="bonus" inputmode="decimal" min="0" step="any" placeholder="例：5000"><span>円</span></div><span class="hint">ポイント還元など。受け取り条件を確認してから入れてください</span></div>
+</div>
+<div class="field"><label for="months">比べる期間</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="1" max="120" step="1" value="24"><span>か月</span></div><span class="hint">1〜120か月。初期値は24か月</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">乗り換えの差額の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-main-unit"></small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>月ごとの累計差</h2>
+<p>一時費用と特典を含めた累計です。プラスなら、その月までで乗り換えたほうが安い計算です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>経過月数</th><th class="num">今のプラン</th><th class="num">乗り換え先</th><th class="num">累計差</th></tr></thead>
+<tbody id="tbl-rows"></tbody>
+</table></div>
+
+<h2>使い方</h2>
+<ul>
+<li>今のプランの月額と、乗り換え先の月額を入れます。家族分をまとめるときは、両方とも同じ人数の合計にそろえます。</li>
+<li>乗り換え先が「最初の数か月だけ安い（または高い）」場合は、特別料金の月数とその月額を入れます。</li>
+<li>解約金・事務手数料・端末代の差額などは「一時費用」に、ポイント還元などは「一時的な特典」に入れます。どちらも空欄で0円として扱います。</li>
+</ul>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>差額</strong>：今のプランの総額から、乗り換え先の総額（一時費用を足し、特典を引いたもの）を引いた額です。プラスなら乗り換えたほうが安く、マイナスなら今のままのほうが安い計算です。</li>
+<li><strong>1か月あたりの差</strong>：差額を比べる月数で割った平均です。特別料金のあとの毎月の差は、結果欄に別に出します。</li>
+<li><strong>回収できる月数</strong>：一時費用から特典を引いた額を、毎月の差の累計が上回り、期間の終わりまで下回らなくなる最初の月です。期間内に回収できないときは、その旨を表示します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">乗り換え先の総額 ＝ 毎月の月額の合計（最初の◯か月は特別料金）＋ 一時費用 − 一時的な特典<br>今のプランの総額 ＝ 月額 × 比べる月数<br>差額 ＝ 今のプランの総額 − 乗り換え先の総額<br>回収月数 ＝（一時費用 − 特典）が、毎月の差の累計に届く最初の月</div>
+<p>例：今 8,000円、乗り換え先 5,000円、一時費用 10,000円、24か月なら、今の総額は 192,000円、乗り換え先は 120,000 ＋ 10,000 ＝ 130,000円で、差額は 62,000円です。毎月の差は 3,000円なので、10,000 ÷ 3,000 ＝ 3.33 を切り上げて4か月で回収できます（数値は計算例）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>ポイント還元などの特典は、受け取り条件を確認してください。</strong>受け取りの時期や、一定期間の継続が条件になっていることがあります。条件を満たせない可能性があるときは、特典を0円にして比べると安全です。</li>
+<li>月額料金に含まれていないオプション・割引の条件（セット割、家族割など）、通話料、データ容量の違い、速度や通信品質の違いは、この計算に入っていません。</li>
+<li>解約金や事務手数料の有無・額は契約ごとに違います。契約書、利用中の会社の案内、乗り換え先の説明で確認して入れてください。</li>
+<li>端末代の分割払いが残っている場合の扱いも契約によります。残りの支払いを一時費用に入れるかどうかは、状況に合わせて決めてください。</li>
+<li>料金は税込で入れ、今と乗り換え先で税込・税抜をそろえてください。結果は入力した金額にもとづく<strong>目安</strong>です。</li>
+</ul>
+</div>
