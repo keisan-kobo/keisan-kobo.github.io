@@ -1,0 +1,87 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 出す相手の人数</legend>
+<div class="row2">
+<div class="field"><label for="p-family">親族</label><div class="unit"><input type="number" id="p-family" inputmode="numeric" min="0" step="1" value="10"><span>人</span></div></div>
+<div class="field"><label for="p-friend">友人</label><div class="unit"><input type="number" id="p-friend" inputmode="numeric" min="0" step="1" value="20"><span>人</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="p-work">会社・仕事</label><div class="unit"><input type="number" id="p-work" inputmode="numeric" min="0" step="1" value="10"><span>人</span></div></div>
+<div class="field"><label for="p-other">その他</label><div class="unit"><input type="number" id="p-other" inputmode="numeric" min="0" step="1" value="0"><span>人</span></div></div>
+</div>
+<p class="hint">合計：<strong id="p-total">40</strong>人。内訳を分けなくても、どれか1つに合計を入れれば足ります。喪中の連絡をもらった人は入れません。</p>
+</fieldset>
+
+<fieldset>
+<legend>2. 予備の枚数</legend>
+<div class="row2">
+<div class="field"><label for="reply">届いてから返す分</label><div class="unit"><input type="number" id="reply" inputmode="decimal" min="0" step="any" value="10"><select id="reply-mode" aria-label="返信予備の単位"><option value="percent" selected>％</option><option value="count">枚</option></select></div></div>
+<div class="field"><label for="spare">書き損じ・印刷ミス</label><div class="unit"><input type="number" id="spare" inputmode="decimal" min="0" step="any" value="5"><select id="spare-mode" aria-label="書き損じ予備の単位"><option value="percent" selected>％</option><option value="count">枚</option></select></div></div>
+</div>
+<p class="hint">％は「出す人数」に対する割合で、端数は切り上げます。</p>
+</fieldset>
+
+<fieldset>
+<legend>3. はがきの種類と印刷代</legend>
+<div class="field"><label for="type">はがき</label>
+<select id="type">
+<option value="nenga85" selected>年賀はがき（無地・インクジェット紙）85円</option>
+<option value="nenga80">年賀はがき 広告付（地域限定）80円</option>
+<option value="nenga90">年賀はがき 寄付金付絵入り 90円</option>
+<option value="normal85">通常はがき 85円</option>
+<option value="private85">私製はがき（規格内）＋ 85円分の切手</option>
+</select></div>
+<div class="field"><label for="print">1枚あたりの印刷代など（任意）</label><div class="unit"><input type="number" id="print" inputmode="decimal" min="0" step="any" value="0"><span>円</span></div></div>
+<p class="hint">印刷を頼まなければ0のままで構いません。私製はがきを使うときは、はがき本体の代金もここに入れます。印刷代は買う枚数すべてにかかるものとして計算します。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">買う枚数</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<div id="nenga-note" class="box-warn" hidden>
+<p style="margin:0 0 .4em"><strong>2027年用の年賀状の日程（日本郵便の発表）</strong></p>
+<ul>
+<li>年賀はがきの販売：2026年11月2日（月）9:00〜2027年1月15日（金）</li>
+<li>年賀状の引受開始：2026年12月20日（日）。これより前に出すと、通常郵便の標準的な送達日数で配達されます</li>
+<li>元日に届けるための差出日の目安：2026年12月27日（日）まで</li>
+<li>三が日の配達は、元日と1月3日（日）</li>
+</ul>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>買う枚数</strong>は「出す人数 ＋ 返信用の予備 ＋ 書き損じ・印刷ミスの予備」です。割合で入れた予備は、1枚に満たない端数も切り上げます。</li>
+<li><strong>はがき代</strong>は、買う枚数に、選んだはがきの1枚の値段を掛けた額です。</li>
+<li><strong>合計</strong>は、はがき代と印刷代などの合計。<strong>1人あたり</strong>は、合計を出す人数で割った額で、予備や印刷代も含みます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">予備の枚数（％で入れたとき）＝ 出す人数 × 割合 ÷ 100 の切り上げ<br>買う枚数 ＝ 出す人数 ＋ 返信用の予備 ＋ 書き損じの予備<br>合計 ＝ 買う枚数 ×（はがきの値段 ＋ 印刷代）<br>1人あたり ＝ 合計 ÷ 出す人数</div>
+<p>例：40人、返信用10％、書き損じ5％、年賀はがき（85円）、印刷代なし。返信用は 40×10％＝4枚、書き損じは 40×5％＝2枚。買う枚数は 40＋4＋2＝46枚、はがき代は 46×85＝3,910円、1人あたりは 3,910÷40＝97.75円です。</p>
+
+<h3>はがきの値段（日本郵便の公表値）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>種類</th><th class="num">1枚</th></tr></thead>
+<tbody>
+<tr><td>2027年用年賀はがき 無地・インクジェット紙</td><td class="num">85円</td></tr>
+<tr><td>2027年用年賀はがき 広告付（5種類、地域限定の販売）</td><td class="num">80円</td></tr>
+<tr><td>2027年用年賀はがき 寄付金付絵入り（全国版・地方版）</td><td class="num">90円</td></tr>
+<tr><td>通常はがき（はがきの料金は全国一律）</td><td class="num">85円</td></tr>
+</tbody>
+</table></div>
+<p class="small">私製はがきは、日本郵便が定める規格内なら、はがきとして出せます（規格を超えると第一種郵便物の扱いになります）。このツールでは、はがきの料金85円の切手を貼る前提にしています。大きさ・重さの規格は、下の「根拠」の日本郵便のページで確かめてください。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>書き損じたはがきは、手数料を払って交換できます。</strong>日本郵便の「切手類の交換手数料」の表には年賀はがきだけの行はないため、1枚あたりの手数料は郵便局の窓口で確かめてください（参考：郵便切手・通常はがきの行は、1回の交換請求の合計が99枚までなら1枚6円、100枚以上なら1枚13円）。印刷代を含む商品は、印刷代を除いた料額分での交換になります。汚れやき損があると交換できないことがあります。</li>
+<li><strong>喪中の連絡をもらった人には、年賀状を出さないのが一般的です。</strong>近親者のご不幸で使えなくなった年賀はがきは、販売期間内（2027年1月15日まで）に郵便局の窓口（簡易郵便局を除く）で、無料で普通切手類と交換できると日本郵便が案内しています。</li>
+<li>料金は2026年12月6日に日本郵便の公式ページで確認した値です。今後の改定や、地域限定の券種の販売状況は、公式の発表を確かめてください。</li>
+<li>印刷代は、プリンターのインク代・用紙代、印刷サービスの料金などで大きく変わります。このツールには値を入れていないので、ご自身の見積りの1枚あたりの額を入れてください。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

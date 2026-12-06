@@ -10,8 +10,16 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "group": [],
+  "booth": "nenga",
+  "boothText": "年賀状の準備に：住所録と「送った・届いた・喪中」を1つの Excel で管理できるシートです。「届いたのに未送付」「喪中なので出さない」を自動で一覧にします（無料版は30件まで）。",
   "amazon": [],
-  "related": ["wareki", "nissuu", "jidou-teate", "juken-hiyou"],
+  "related": [
+    "nengajou-maisuu",
+    "wareki",
+    "nissuu",
+    "jidou-teate",
+    "juken-hiyou"
+  ],
   "faq": [
     {
       "q": "早生まれは何月何日までですか？",

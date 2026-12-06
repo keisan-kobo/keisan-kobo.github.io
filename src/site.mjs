@@ -46,6 +46,7 @@ export const booth = {
   keihi: { name: "クリエイター・副業向け 確定申告の経費按分シート", price: "680円", free: "https://shushi-labo.booth.pm/items/9308220", paid: "https://shushi-labo.booth.pm/items/9308214" },
   fukugyou: { name: "会社員の副業 確定申告・住民税申告 判定シート 2026年分", price: "680円", free: "https://shushi-labo.booth.pm/items/9308576", paid: "https://shushi-labo.booth.pm/items/9308566" },
   furusato: { name: "ふるさと納税 寄付管理・ワンストップ特例 申請チェックシート 2026", price: "680円", free: "https://shushi-labo.booth.pm/items/9308922", paid: "https://shushi-labo.booth.pm/items/9308915" },
+  nenga: { name: "年賀状・喪中はがき 住所録＆送受信管理シート 2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9309759", paid: "https://shushi-labo.booth.pm/items/9309714" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
@@ -144,6 +145,8 @@ export const published = [
   "aircon-tatami",
   "kashitsuki-tatami",
   "ofuro-kosuto",
+  // 年末（年賀状）
+  "nengajou-maisuu",
 ];
 
 // ---------- 英語版（/en/） ----------
