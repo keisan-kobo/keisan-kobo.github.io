@@ -10,6 +10,8 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "group": [],
+  "booth": "kakeibo",
+  "boothText": "手取りがわかったら、家計簿で毎月の使い道を確認できます。日付・費目・金額を入れると、費目×月の集計と予算との比較が出る Excel のシートです（無料版は1〜2月分・記録120行）。",
   "amazon": [
     {
       "label": "年収・手取りの本を探す",
@@ -17,6 +19,7 @@
     }
   ],
   "related": [
+    "tokubetsuhi-tsumitate",
     "shotokuzei",
     "furusato-jougen",
     "fukugyou-shinkoku",

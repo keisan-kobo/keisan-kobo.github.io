@@ -10,6 +10,8 @@
   "updated": "2026-12-06",
   "checked": "2026-12-06",
   "group": [],
+  "booth": "kakeibo",
+  "boothText": "児童手当や子どもの行事費をふくめた家計を、月ごとに集計できる家計簿のシートです。製品版には特別費の積立（年額÷12）やボーナスの配分もあります（無料版は1〜2月分）。",
   "amazon": [
     {
       "label": "学資保険・教育費の本を探す",
@@ -17,6 +19,7 @@
     }
   ],
   "related": [
+    "tokubetsuhi-tsumitate",
     "juken-hiyou",
     "nenrei-hayami",
     "shotokuzei",
