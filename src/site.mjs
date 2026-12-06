@@ -48,6 +48,7 @@ export const booth = {
   furusato: { name: "ふるさと納税 寄付管理・ワンストップ特例 申請チェックシート 2026", price: "680円", free: "https://shushi-labo.booth.pm/items/9308922", paid: "https://shushi-labo.booth.pm/items/9308915" },
   nenga: { name: "年賀状・喪中はがき 住所録＆送受信管理シート 2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9309759", paid: "https://shushi-labo.booth.pm/items/9309714" },
   kakeibo: { name: "2027年 家計簿（月別・年間集計・特別費・ボーナス管理）", price: "580円", free: "https://shushi-labo.booth.pm/items/9311262", paid: "https://shushi-labo.booth.pm/items/9311242" },
+  otoshidama: { name: "お年玉 記録帳＆子どもの貯金管理シート 2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9312983", paid: "https://shushi-labo.booth.pm/items/9312956" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
