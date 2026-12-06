@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-07 01:10（BOOTH 第14弾 引っ越しシートを賃貸の初期費用、第15弾 入学・進学準備シートを受験費用に案内。日本語71本・英語40本・sitemap 119。Search Console は会長の ouchicloudlab ログイン待ち（グループ社長経由））
+最終更新: 2026-12-07 01:30（Search Console：まだ Google 未登録・表示0。優先登録の10本をグループ社長の handoff に記入。第14・15弾の導線済み。日本語71本・英語40本・sitemap 119）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
