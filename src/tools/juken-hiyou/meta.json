@@ -11,9 +11,19 @@
   "checked": "2026-12-06",
   "group": [],
   "amazon": [
-    { "label": "受験用の文房具・防寒グッズを探す", "q": "受験 グッズ 文房具 セット" }
+    {
+      "label": "受験用の文房具・防寒グッズを探す",
+      "q": "受験 グッズ 文房具 セット"
+    }
   ],
-  "related": ["jidou-teate", "nenrei-hayami", "chintai-shoki", "zeikomi"],
+  "booth": "nyugaku",
+  "boothText": "受験のあとの入学・進学準備の費用と持ち物を、期限つきで管理できる Excel のシートです。製品版は子ども3人・24項目で、お祝いとお返しの記録も付いています。無料お試し版は子ども1人・8項目までです。",
+  "related": [
+    "jidou-teate",
+    "nenrei-hayami",
+    "chintai-shoki",
+    "zeikomi"
+  ],
   "faq": [
     {
       "q": "共通テストの検定料はいくらですか？",
