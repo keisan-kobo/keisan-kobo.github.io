@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-07 15:30（フリマの利益計算・ポイントの円換算と有効期限の2本を公開し、BOOTH 第26・27弾を案内。BOOTH 手数料にも第27弾。日本語79本・英語40本・sitemap 127。Search Console 残り4本は12/8 にグループ社長がリクエスト）
+最終更新: 2026-12-07 16:35（巡回16:20の指示で第28・29弾の連動ツール3本（保証期限・家電の買い替え積立・目標体重ペース）を開発中。BOOTH 枠は仮置き、URL は handoff で後日）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
