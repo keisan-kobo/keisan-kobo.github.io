@@ -1,0 +1,31 @@
+import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { simulate } from "./calc.js";
+
+const form = $("#calc-form");
+const v = (id) => {
+  const n = num(id);
+  return Number.isNaN(n) ? "" : n;
+};
+
+function update() {
+  const r = simulate({ principal: v("principal"), rate: v("rate"), count: v("count"), startYear: v("sy"), startMonth: v("sm") });
+  if (!r.valid) {
+    setText("r-main", "—");
+    setHTML("r-detail", escapeHTML(r.reason));
+    setHTML("tbl-year", `<tr><td colspan="5">入力を確かめてください。</td></tr>`);
+    return;
+  }
+  setText("r-main", fmt(r.payment));
+  setHTML(
+    "r-detail",
+    `<dl><dt>総返済額</dt><dd>約 ${fmt(r.total)} 円</dd>` +
+      `<dt>利息の合計</dt><dd>約 ${fmt(r.totalInterest)} 円</dd>` +
+      `<dt>完済の年月</dt><dd>${r.end.year}年${r.end.month}月（${r.count}回目）</dd>` +
+      `<dt>最終回の額</dt><dd>約 ${fmt(r.last)} 円</dd></dl>` +
+      `<p class="note">目安です。実際の額は返還の通知・スカラネット・パーソナル等で確認してください。</p>`
+  );
+  const n = (x) => `<td class="num">${fmt(x)}</td>`;
+  setHTML("tbl-year", r.years.map((y) => `<tr><td>${y.year}年</td><td class="num">${y.count}</td>${n(y.payment)}${n(y.interest)}${n(y.balance)}</tr>`).join(""));
+}
+
+live(form, update);

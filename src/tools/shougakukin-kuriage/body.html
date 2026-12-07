@@ -1,0 +1,57 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 返還の条件</legend>
+<div class="row2">
+<div class="field"><label for="principal">借入総額</label><div class="unit"><input type="number" id="principal" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">初期値は計算例です</span></div>
+<div class="field"><label for="rate">年利（固定）</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="1"><span>%</span></div><span class="hint">例。無利子なら 0</span></div>
+</div>
+<div class="field"><label for="count">返還回数（月数）</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="2" step="1" value="180"><span>回</span></div><span class="hint">例。実際の回数は返還の通知などで確認してください</span></div>
+<div class="row2">
+<div class="field"><label for="sy">返還開始の年（西暦）</label><div class="unit"><input type="number" id="sy" inputmode="numeric" min="1900" step="1" value="2027"><span>年</span></div></div>
+<div class="field"><label for="sm">返還開始の月</label><div class="unit"><input type="number" id="sm" inputmode="numeric" min="1" max="12" step="1" value="10"><span>月</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 繰上げ返還</legend>
+<div class="row2">
+<div class="field"><label for="after">繰上げの時期</label><div class="unit"><input type="number" id="after" inputmode="numeric" min="1" step="1" value="36"><span>回払った後</span></div><span class="hint">例</span></div>
+<div class="field"><label for="prepay">繰上げの金額</label><div class="unit"><input type="number" id="prepay" inputmode="numeric" min="1" step="1" value="500000"><span>円</span></div><span class="hint">例</span></div>
+</div>
+<p class="hint">毎月返還・元利均等・年利は固定。繰上げ後の毎月の額は変わらず、回数が減る前提（期間短縮型）です。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">短くなる回数（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>回</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>借入総額、年利、返還回数（月数）、返還開始の年月を入れます。初期値は計算例なので、お手元の書類やスカラネット・パーソナルの内容に書き換えてください。</li>
+<li>繰上げの時期（何回払った後か）と、繰上げの金額を入れます。</li>
+<li>短くなる回数、新しい完済の年月、減る利息が出ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>短くなる回数</strong>：繰上げをしない場合の返還回数から、繰上げをした場合の返還回数を引いた数です。</li>
+<li><strong>新しい完済の年月</strong>：返還開始の月を1回目として数えた月です。最終回の額は、ほとんどの場合は毎月の額以下になります。</li>
+<li><strong>減る利息</strong>：繰上げをしない場合の利息の合計から、繰上げをした場合の利息の合計を引いた差です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">毎月の額 ＝ 借入総額 × i ÷ （1 − （1 ＋ i）<sup>−n</sup>）（i＝年利÷12、n＝返還回数。円未満四捨五入。年利0%なら 借入総額 ÷ n）<br>毎月の利息 ＝ 前月末の残高 × i（円未満切り捨て）<br>繰上げ後の残高 ＝ k 回払った後の残高 − 繰上げの金額<br>以後も毎月の額は同じまま払い続け、残高がなくなる月（最終回は「残高＋その月の利息」）で完済<br>短くなる回数 ＝ n − 新しい返還回数、減る利息 ＝ 繰上げなしの利息の合計 − 繰上げありの利息の合計</div>
+<p>JASSO の繰上返還のページでは、一部繰上返還をした場合は繰り上げた分の返還期間が短縮され、翌月からの返還は通常どおり、と説明されています。これに合わせ、毎月の額は変えずに回数を減らす計算にしています。どの回に充てられるかなどの細かい扱いは、このページでは確認できていません。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。実際の額・回数・完済月は、返還の通知・スカラネット・パーソナル等で確認してください。月額の端数や利息の計算方法が JASSO の実際の方式と同じかは確認できていません。</li>
+<li>初期値（借入総額・年利・返還回数・開始年月・繰上げの時期と金額）はすべて計算例で、制度の金額や現在の利率を示すものではありません。</li>
+<li>繰上げの申込の方法・時期・振替日は JASSO の案内に従います。返還期限猶予・減額返還の適用期間中は繰上返還ができない旨が案内されています。</li>
+<li>手元の資金を減らしすぎないかは別に考える必要があります。このツールは、繰上げをすすめるものではありません。</li>
+<li>通常の返済シミュレーションは<a href="/tools/shougakukin-hensai/">奨学金の返済シミュレーター</a>で確認できます。</li>
+</ul>
+</div>

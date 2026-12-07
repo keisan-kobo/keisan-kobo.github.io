@@ -1,0 +1,87 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 共通の条件</legend>
+<div class="row2">
+<div class="field"><label for="price">車両の支払額</label><div class="unit"><input type="number" id="price" inputmode="numeric" min="0" step="1" value="2500000"><span>円</span></div><span class="hint">初期値は例です。見積書の額に書き換えてください</span></div>
+<div class="field"><label for="years">比べる期間</label><div class="unit"><input type="number" id="years" inputmode="decimal" min="0.1" step="any" value="5"><span>年</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fees">購入時の諸費用</label><div class="unit"><input type="number" id="fees" inputmode="numeric" min="0" step="1" value="150000"><span>円</span></div><span class="hint">登録費用・税金など。現金・ローン・残価設定型に加えます（例）</span></div>
+<div class="field"><label for="resale">期間終了時の想定売却額</label><div class="unit"><input type="number" id="resale" inputmode="numeric" min="0" step="1" value="800000"><span>円</span></div><span class="hint">車が手元に残る方法の「実質」にだけ使う参考値（例）</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. ローン</legend>
+<div class="row2">
+<div class="field"><label for="loanDown">頭金</label><div class="unit"><input type="number" id="loanDown" inputmode="numeric" min="0" step="1" value="300000"><span>円</span></div></div>
+<div class="field"><label for="loanRate">年利（固定）</label><div class="unit"><input type="number" id="loanRate" inputmode="decimal" min="0" step="any" value="3"><span>%</span></div><span class="hint">例。契約書の実質年率で</span></div>
+</div>
+<p class="hint">回数は「比べる期間」×12回、毎月返済・ボーナス払いなしです。</p>
+</fieldset>
+
+<fieldset>
+<legend>3. 残価設定型</legend>
+<div class="row2">
+<div class="field"><label for="zDown">頭金</label><div class="unit"><input type="number" id="zDown" inputmode="numeric" min="0" step="1" value="300000"><span>円</span></div></div>
+<div class="field"><label for="zRate">年利（固定）</label><div class="unit"><input type="number" id="zRate" inputmode="decimal" min="0" step="any" value="4"><span>%</span></div><span class="hint">例</span></div>
+</div>
+<div class="field"><label for="zResidual">残価（最終回に据え置く額）</label><div class="unit"><input type="number" id="zResidual" inputmode="numeric" min="0" step="1" value="1000000"><span>円</span></div><span class="hint">例。契約書の残価の額を入れます。頭金を引いた借入額以下にしてください</span></div>
+<div class="field"><label>最終回の選び方</label>
+<div class="choices" role="radiogroup" aria-label="最終回の選び方">
+<label><input type="radio" name="zEnd" value="buy"> 買い取る（残価を支払い、車が手元に残る）</label>
+<label><input type="radio" name="zEnd" value="return" checked> 返却する（残価の支払いなし）</label>
+<label><input type="radio" name="zEnd" value="switch"> 新車に乗り換える（残価の支払いなし。新車の支払いは含まない）</label>
+</div></div>
+<div class="field"><label for="zExtra">返却・乗り換え時の追加費用</label><div class="unit"><input type="number" id="zExtra" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">走行距離の超過や車両の状態で別途かかる額がある場合に入れます（例は 0 円）</span></div>
+</fieldset>
+
+<fieldset>
+<legend>4. リース</legend>
+<div class="row2">
+<div class="field"><label for="leaseMonthly">月額</label><div class="unit"><input type="number" id="leaseMonthly" inputmode="numeric" min="0" step="1" value="40000"><span>円</span></div><span class="hint">例</span></div>
+<div class="field"><label for="leaseUpfront">契約時の費用</label><div class="unit"><input type="number" id="leaseUpfront" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">頭金・登録費用など（例）</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="leaseOther">その他の費用</label><div class="unit"><input type="number" id="leaseOther" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">月額に含まれない保険・精算金など（例）</span></div>
+<div class="field"><label for="leaseBuyout">満了時に買い取る場合の支払額</label><div class="unit"><input type="number" id="leaseBuyout" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">0 なら返却（車は残らない）。契約で買取が認められている場合だけ入れます</span></div>
+</div>
+<p class="hint">リースの月数は「比べる期間」×12か月です。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">同じ期間の支払総額の目安</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>車両の支払額と比べる期間を入れます。</li>
+<li>ローン、残価設定型、リースの条件を、見積書や契約書の数字に書き換えます（初期値はすべて例です）。</li>
+<li>表で、毎月の額、支払総額、期間終了時に車が手元に残るかどうかを見比べます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>支払総額</strong>：頭金・毎月の支払い・最終回の支払い・諸費用の合計です。車が残る方法と残らない方法を同じ金額で並べるだけなので、どれがよいかは判定しません。</li>
+<li><strong>手元に車が残るか</strong>：現金とローンは残ります。残価設定型は、最終回に買い取る場合だけ残ります。リースは、満了時の買取額を入れた場合だけ残ります。</li>
+<li><strong>実質（想定売却額を引く）</strong>：車が残る方法だけ、入れた想定売却額を引いた参考値です。売却額は不確かなので、数字を変えて幅を見てください。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">現金 ＝ 車両の支払額 ＋ 諸費用<br>ローン ＝ 頭金 ＋ 毎月の返済額 × 回数 ＋ 諸費用　（元利均等、月利 i ＝ 年利 ÷ 12、n ＝ 期間×12）<br>毎月の返済額 ＝ 借入額 × i ÷ （1 − （1＋i）<sup>−n</sup>）<br>残価設定型 ＝ 頭金 ＋ 毎月の返済額 × 回数 ＋ 最終回の支払い ＋ 諸費用<br>毎月の返済額 ＝ （借入額 − 残価 ÷ （1＋i）<sup>n</sup>）× i ÷ （1 − （1＋i）<sup>−n</sup>）　←残価にも利息がかかる前提<br>最終回の支払い ＝ 買取なら残価、返却・乗り換えなら追加費用<br>リース ＝ 月額 × 月数 ＋ 契約時の費用 ＋ その他の費用 ＋ 満了時の買取額</div>
+<p>端数は、利息を毎月円未満切り捨て、毎月の返済額を円未満四捨五入とし、最終回で精算します。例：借入額 220万円・年3%・60回なら毎月は約39,531円です。</p>
+<p>残価設定型で「残価にも利息がかかる」としたのは、このツール上の計算の仮定です。残価の据え置き部分の利息の扱いは契約によって違うため、契約書の毎月の額と総額で確かめてください。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安・試算</strong>です。金額はすべて入力値で、相場や税額、保険料、残価率は入っていません。</li>
+<li>残価設定型では、最終回の条件（返却・買い取りなどの選び方、走行距離や車両の状態による追加費用）が契約ごとに決まっています。業界団体（自動車公正取引協議会）の広告表示の決まりでも、残価設定ローンの支払例には月々の額だけでなく、これらの終了時の条件を表示する必要があるとされています。契約前に確認してください。</li>
+<li>カーリースは、原則として中途解約できず、解約できても解約料が生じることがあります。走行距離などの制約も多いとされています。契約満了時の条件を契約前に確認してください。</li>
+<li>期間中の保険・車検・燃料などの維持費、新車に乗り換えた後の支払いは含みません（リースの月額に維持費が含まれる契約もあるため、含まれる範囲を確認してください）。</li>
+<li>ボーナス併用払い、ローンの継続（残価の再ローン）、途中解約、繰り上げ返済は計算していません。</li>
+<li>このツールは特定の買い方をすすめるものではなく、金融商品の勧誘や助言でもありません。</li>
+</ul>
+</div>

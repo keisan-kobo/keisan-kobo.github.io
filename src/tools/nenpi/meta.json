@@ -13,10 +13,21 @@
   "boothText": "給油・走行距離・メンテナンスの記録から、燃費と車の維持費を集計できる Excel シートです。無料版から試せます。",
   "group": [],
   "amazon": [
-    { "label": "車載用の燃費計・OBD2メーターを探す", "q": "OBD2 メーター 燃費" },
-    { "label": "タイヤ空気圧ゲージを探す", "q": "タイヤ 空気圧 ゲージ" }
+    {
+      "label": "車載用の燃費計・OBD2メーターを探す",
+      "q": "OBD2 メーター 燃費"
+    },
+    {
+      "label": "タイヤ空気圧ゲージを探す",
+      "q": "タイヤ 空気圧 ゲージ"
+    }
   ],
-  "related": ["denkidai", "pace-speed", "zeikomi"],
+  "related": [
+    "kuruma-kounyu-hikaku",
+    "kuruma-norikae",
+    "denkidai",
+    "pace-speed"
+  ],
   "faq": [
     {
       "q": "満タン法とは何ですか？",

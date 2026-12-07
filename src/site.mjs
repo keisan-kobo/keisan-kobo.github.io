@@ -188,6 +188,11 @@ export const published = [
   "kinri-joushou",
   "kuriage-hensai",
   "kinenbi-hizuke",
+  // 奨学金・車
+  "shougakukin-hensai",
+  "shougakukin-kuriage",
+  "kuruma-kounyu-hikaku",
+  "kuruma-norikae",
 ];
 
 // ---------- 英語版（/en/） ----------

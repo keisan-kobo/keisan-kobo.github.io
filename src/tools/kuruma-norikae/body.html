@@ -1,0 +1,77 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 今の車</legend>
+<div class="row2">
+<div class="field"><label for="oldMaint">年間の維持費</label><div class="unit"><input type="number" id="oldMaint" inputmode="numeric" min="0" step="1" value="200000"><span>円/年</span></div><span class="hint">車検・修理の想定・税・保険などの合計。燃料代は別に計算します（例）</span></div>
+<div class="field"><label for="oldKmpl">燃費</label><div class="unit"><input type="number" id="oldKmpl" inputmode="decimal" min="0" step="any" value="10"><span>km/L</span></div><span class="hint">例。満タン法の実測値がおすすめ</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="oldSell">今売った場合の想定額</label><div class="unit"><input type="number" id="oldSell" inputmode="numeric" min="0" step="1" value="300000"><span>円</span></div><span class="hint">査定などで確かめた額（例）</span></div>
+<div class="field"><label for="oldGrow">維持費の年ごとの増加額（任意）</label><div class="unit"><input type="number" id="oldGrow" inputmode="numeric" min="0" step="1" value="20000"><span>円/年</span></div><span class="hint">修理費が年々増える想定など。0 なら一定（例）</span></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 新しい車</legend>
+<div class="row2">
+<div class="field"><label for="newPrice">購入額</label><div class="unit"><input type="number" id="newPrice" inputmode="numeric" min="0" step="1" value="2000000"><span>円</span></div><span class="hint">諸費用を含めた支払額（例）</span></div>
+<div class="field"><label for="newMaint">年間の維持費</label><div class="unit"><input type="number" id="newMaint" inputmode="numeric" min="0" step="1" value="150000"><span>円/年</span></div><span class="hint">例</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="newKmpl">燃費</label><div class="unit"><input type="number" id="newKmpl" inputmode="decimal" min="0" step="any" value="18"><span>km/L</span></div><span class="hint">例</span></div>
+<div class="field"><label for="newGrow">維持費の年ごとの増加額（任意）</label><div class="unit"><input type="number" id="newGrow" inputmode="numeric" min="0" step="1" value="0"><span>円/年</span></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. 共通</legend>
+<div class="row2">
+<div class="field"><label for="km">年間走行距離</label><div class="unit"><input type="number" id="km" inputmode="numeric" min="0" step="1" value="8000"><span>km/年</span></div></div>
+<div class="field"><label for="fuelPrice">燃料単価</label><div class="unit"><input type="number" id="fuelPrice" inputmode="decimal" min="0" step="any" value="170"><span>円/L</span></div><span class="hint">例。給油のレシートの単価で</span></div>
+</div>
+<div class="field"><label for="years">見る年数</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="1" max="50" step="1" value="10"><span>年</span></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">累計が逆転する年数の目安</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit"></small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>年ごとの累計費用</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>年</th><th class="num">今の車（累計）</th><th class="num">新しい車（累計）</th><th class="num">差（新−今）</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>使い方</h2>
+<ol>
+<li>今の車の年間の維持費・燃費・今売った場合の想定額を入れます。</li>
+<li>新しい車の購入額・年間の維持費・燃費を入れます。</li>
+<li>年間の走行距離と燃料単価を入れると、年ごとの累計費用と、新しい車の累計が今の車を下回る年数が出ます（初期値はすべて例です）。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>累計費用</strong>：今の車は、毎年の維持費と燃料代を足していった額です。新しい車は、最初に「購入額 − 今の車を売った額」を持ち出し、そこに毎年の維持費と燃料代を足していった額です。</li>
+<li><strong>差（新−今）</strong>：マイナスなら、その年までの累計は新しい車のほうが少ない、という意味です。</li>
+<li><strong>逆転する年数</strong>：期間末で新しい車の累計が少ないとき、差が最後に 0 以下に変わった年です（いったん逆転して戻る入力では、最後の逆転を示します）。年の途中は直線で補った目安です。期間末で新しい車の累計が多いときは「入力の期間内では逆転しない」、0年目から期間末まで一度も多くならないときは「最初から」と出ます。「入力の期間内では逆転しない」ときは、見る年数を延ばすか、入力を見直してください。</li>
+<li>どちらがよいかは判定しません。安全性・快適さ・使い勝手など、お金に表れない点は含まれていません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">燃料代（年）＝ 年間走行距離 ÷ 燃費 × 燃料単価<br>k年目の費用 ＝ 年間の維持費 ＋ 増加額 ×（k−1）＋ 燃料代<br>今の車の累計 ＝ k年目までの費用の合計<br>新しい車の累計 ＝ （購入額 − 今の車を売った額）＋ k年目までの費用の合計<br>逆転 ＝ 新しい車の累計 − 今の車の累計 が初めて 0 以下になる年</div>
+<p>例：年8,000km・燃料170円/L のとき、燃費10km/L の車の燃料代は年136,000円、燃費18km/L なら年約75,556円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安・試算</strong>です。金額はすべて入力値で、相場・税額・保険料・査定額は入っていません。</li>
+<li>新しい車を何年か後に売る額（下取り・売却）は含めていません。含める場合は、購入額から差し引いた額を入れて試してください。</li>
+<li>購入のローンの利息、車検や税の改定、燃料単価の変動、走行距離の変化は考えていません。</li>
+<li>計算は購入して乗り換える前提です。乗り換え先をカーリースにする場合は、中途解約や契約満了時の条件など契約の内容が異なります（下の国民生活センターの資料を参照）。</li>
+<li>維持費の増加額は直線的に増えるとした仮定です。実際の修理費は年によってばらつきます。</li>
+<li>このツールは買い替えをすすめるものではなく、買い替えない選択もすすめません。</li>
+</ul>
+</div>

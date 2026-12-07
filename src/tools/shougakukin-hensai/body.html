@@ -1,0 +1,55 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 返還の条件</legend>
+<div class="row2">
+<div class="field"><label for="principal">借入総額</label><div class="unit"><input type="number" id="principal" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">初期値は計算例です</span></div>
+<div class="field"><label for="rate">年利（固定）</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="1"><span>%</span></div><span class="hint">例。無利子なら 0</span></div>
+</div>
+<div class="field"><label for="count">返還回数（月数）</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="180"><span>回</span></div><span class="hint">例。実際の回数は返還の通知などで確認してください</span></div>
+<div class="row2">
+<div class="field"><label for="sy">返還開始の年（西暦）</label><div class="unit"><input type="number" id="sy" inputmode="numeric" min="1900" step="1" value="2027"><span>年</span></div></div>
+<div class="field"><label for="sm">返還開始の月</label><div class="unit"><input type="number" id="sm" inputmode="numeric" min="1" max="12" step="1" value="10"><span>月</span></div></div>
+</div>
+<p class="hint">毎月返還・元利均等・年利は固定として計算します。ボーナス月の加算（併用返還）や、所得に応じて額が決まる方式は計算できません。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">毎月の返還額（目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>年ごとの残高（簡易）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>年</th><th class="num">回数</th><th class="num">返還額</th><th class="num">うち利息</th><th class="num">年末残高</th></tr></thead>
+<tbody id="tbl-year"></tbody>
+</table></div>
+
+<h2>使い方</h2>
+<ol>
+<li>借入総額、年利、返還回数（月数）、返還開始の年月を入れます。初期値は計算例なので、お手元の書類やスカラネット・パーソナルの内容に書き換えてください。</li>
+<li>毎月の額、総返済額、利息の合計、完済の年月が出ます。下の表で、年ごとの残高を確認できます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>毎月の返還額</strong>：元利均等で計算した額です。最終回は端数を精算するため、数円〜数百円ずれることがあります。</li>
+<li><strong>利息の合計</strong>：総返済額から借入総額を引いた額です。年利を 0 にすると 0 円になります。</li>
+<li><strong>完済の年月</strong>：返還開始の月を1回目として、返還回数ぶん進めた月です。</li>
+<li><strong>年ごとの残高</strong>：暦年（1月〜12月）ごとに、その年に払う額・利息・年末の残高を集計しています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">月利 i ＝ 年利 ÷ 12、返還回数 n<br>毎月の額 ＝ 借入総額 × i ÷ （1 − （1 ＋ i）<sup>−n</sup>）（円未満四捨五入。年利0%なら 借入総額 ÷ n）<br>毎月の利息 ＝ 前月末の残高 × i（円未満切り捨て）、元金 ＝ 毎月の額 − 利息<br>最終回は残高をすべて払って精算<br>総返済額 ＝ 借入総額 ＋ 利息の合計</div>
+<p>JASSO の説明では、第二種奨学金は「割賦方法に応じた返還回数で、元利均等により返還する」とされています。一方、第二種の利率には、貸与終了時に決まった利率が返還完了まで続く「利率固定方式」と、おおむね5年ごとに見直す「利率見直し方式」があります（どちらを選んだかは書類等で確認してください）。このツールは年利が変わらない前提なので、見直し方式の場合は、見直し後の利率で入れ直して目安にしてください。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。実際の額は、返還の通知・スカラネット・パーソナル等で確認してください。月額の端数や利息の計算方法が JASSO の実際の方式と同じかは確認できていません。</li>
+<li>初期値（借入総額・年利・返還回数・開始年月）はすべて計算例で、制度の金額や現在の利率を示すものではありません。</li>
+<li>減額返還・返還期限猶予・所得連動返還方式などを使う場合は、この計算とは異なります。返還が難しいときは、早めに JASSO へ相談してください。</li>
+<li>奨学金以外のローンは、<a href="/tools/loan-hensai/">ローン返済シミュレーション</a>が使えます。</li>
+</ul>
+</div>
