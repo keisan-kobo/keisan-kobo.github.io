@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-07 22:30（第32・33弾の連動ツール4本（奨学金の返済・繰上げ、車の買い方比較・乗り続けるか買い替えか）を公開。BOOTH 枠は仮置きで、URL が handoff に届いたら差し替え＋nenpi・loan-kansai の2つ目の枠。日本語89本・英語40本・sitemap 137）
+最終更新: 2026-12-07 23:30（第32・33弾の BOOTH 案内を6ページに反映：奨学金2本・loan-kansai→第32弾、車の2本・nenpi→第33弾。日本語89本・英語40本・sitemap 137）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
