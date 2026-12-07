@@ -1,0 +1,51 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>ボーナスの手取り</legend>
+<div class="field"><label for="take-home">手取りの額（明細の差引支給額など）</label><div class="unit"><input type="text" id="take-home" inputmode="numeric" autocomplete="off" value="500000"><span>円</span></div></div>
+<p class="hint">税・社会保険料は計算しません。引かれた後の額を入れてください。</p>
+</fieldset>
+<fieldset>
+<legend>配分する枠（初期値は例です）</legend>
+<div id="rows"></div>
+<p><button type="button" id="add-row" class="sub" style="min-height:44px;padding:.5em 1em">枠の行を足す</button></p>
+<p class="hint">行ごとに「％」か「金額」を選べます。％は小数第2位まで、金額は整数の円です。値が空欄の行は無視します。名前は書き換えられます。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">配分の合計</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+<p id="r-action" hidden><button type="button" id="fill-reserve" class="sub" style="min-height:44px;padding:.5em 1em">未配分を「予備」の枠に回す</button></p>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>ボーナスの手取り（差引支給額など）を入れます。</li>
+<li>枠ごとに名前を決め、「％」か「金額」を選んで値を入れます。行は足したり削除したりできます。</li>
+<li>各枠の金額・割合と、未配分（配り残し）または超過（配りすぎ）を確認します。</li>
+<li>未配分があるときは、ボタンで「予備」の枠に回せます（予備の行がなければ追加されます）。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>各枠の金額</strong>は、％で入れた枠は手取り×％（円未満切り捨て）、金額で入れた枠は入れた額です。</li>
+<li><strong>割合</strong>は、各枠の金額が手取りの何％かです（表示は小数第1位）。</li>
+<li><strong>配分の合計</strong>は各枠の金額の合計です。<strong>未配分</strong>は手取り−合計で、プラスなら配り残しです。合計が手取りを超えたときは<strong>超過</strong>として表示します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">％の枠の金額 ＝ 手取り × ％ ÷ 100（円未満切り捨て）<br>金額の枠の金額 ＝ 入れた額<br>配分の合計 ＝ 各枠の金額の合計<br>未配分 ＝ 手取り － 配分の合計（マイナスなら超過）<br>割合 ＝ 枠の金額 ÷ 手取り × 100</div>
+<p><strong>端数の扱い</strong>：％の枠だけ、円未満を切り捨てます。切り捨てた分はほかの枠へ配り直さず、未配分に残ります。計算は整数で行い、小数の誤差は入れません。</p>
+<p>例：手取り500,000円で、先取り貯金30％なら150,000円、家族5％なら25,000円です。手取り333,333円の5％は16,666.65円なので、16,666円になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>入れた配分を計算するだけのツールです。どの配分が良いかの判断や、税金・投資・保険・ローンの助言はしません。</li>
+<li>手取りの額は、利用する人が明細などで確認して入れてください。税・社会保険料は計算しません。</li>
+<li>枠は30行までです。金額・手取りの上限は10億円です。</li>
+<li>総務省統計局の家計調査の用語（可処分所得・貯蓄）は、手取りの考え方を確認する参考です。このツールの計算には使っていません。</li>
+<li>入力した値はブラウザの外には送られません。ページを閉じると消えるため、必要なら結果をメモしてください。</li>
+</ul>
+</div>

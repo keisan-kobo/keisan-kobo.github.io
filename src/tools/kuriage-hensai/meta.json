@@ -16,11 +16,10 @@
   "booth2Text": "ボーナスの一部を繰上げに回すか考えるときに：ボーナスの手取り見込みを、先取り貯金・返済・大きな買い物・帰省/旅行・ごほうびなどの枠に％か金額で配分し、使った実績と枠ごとの残りを記録できる Excel シートです（無料版は冬のボーナス1回分）。",
   "amazon": [],
   "related": [
+    "bonus-haibun",
     "loan-hensai",
     "kinri-joushou",
-    "loan-kansai",
-    "jutaku-loan-koujo",
-    "tedori-nenshu"
+    "loan-kansai"
   ],
   "faq": [
     {

@@ -208,6 +208,8 @@ export const published = [
   "kenpo-taishokugo",
   // 生活費の分担
   "seikatsuhi-buntan",
+  // ボーナス
+  "bonus-haibun",
 ];
 
 // ---------- 英語版（/en/） ----------
