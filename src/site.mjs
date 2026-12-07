@@ -53,6 +53,8 @@ export const booth = {
   subsc: { name: "2027年 サブスク・固定費・年払い 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9314873", paid: "https://shushi-labo.booth.pm/items/9314829" },
   hikkoshi: { name: "引っ越し 費用・見積もり比較＆手続きチェックシート", price: "580円", free: "https://shushi-labo.booth.pm/items/9317372", paid: "https://shushi-labo.booth.pm/items/9317352" },
   nyugaku: { name: "入学・進学準備 費用＆持ち物チェックシート 2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9317461", paid: "https://shushi-labo.booth.pm/items/9317449" },
+  kaigo: { name: "家族の介護費用・通院・服薬 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9319272", paid: "https://shushi-labo.booth.pm/items/9319247" },
+  bichiku: { name: "防災備蓄・ローリングストック 賞味期限＆買い足し管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9319292", paid: "https://shushi-labo.booth.pm/items/9319287" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
