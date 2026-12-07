@@ -1,0 +1,74 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 任意継続の保険料</legend>
+<div class="field"><label>入力のしかた</label>
+<div class="choices" role="radiogroup" aria-label="任意継続の入力方法">
+<label><input type="radio" name="nmode" value="monthly" checked> 月額を直接入れる</label>
+<label><input type="radio" name="nmode" value="zaishoku"> 在職中の本人負担額から出す（×2）</label>
+</div></div>
+<div class="field"><label for="ninni" id="ninni-label">任意継続の保険料（月額）</label><div class="unit"><input type="number" id="ninni" inputmode="decimal" min="0" step="any" placeholder="例 28000" value="28000"><span>円／月</span></div><span class="hint" id="ninni-hint">協会けんぽ・健康保険組合から届く通知や、窓口で聞いた額を入れます</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 国民健康保険の保険料</legend>
+<div class="field"><label>入力のしかた</label>
+<div class="choices" role="radiogroup" aria-label="国保の入力方法">
+<label><input type="radio" name="kmode" value="monthly" checked> 月額で入れる</label>
+<label><input type="radio" name="kmode" value="yearly"> 年額で入れる</label>
+</div></div>
+<div class="field"><label for="kokuho" id="kokuho-label">国民健康保険の保険料（月額）</label><div class="unit"><input type="number" id="kokuho" inputmode="decimal" min="0" step="any" placeholder="例 25000" value="25000"><span id="kokuho-unit">円／月</span></div><span class="hint">市区町村の試算や通知の額を入れます。年額なら12で割って月額にします</span></div>
+</fieldset>
+
+<fieldset>
+<legend>3. 比べる月数と、扶養の行</legend>
+<div class="field"><label for="months">比べる月数</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="1" max="24" step="1" value="12"><span>か月</span></div><span class="hint">1〜24。任意継続に入れる期間は最長2年（24か月）です</span></div>
+<div class="field"><div class="choices"><label><input type="checkbox" id="fuyou"> 家族の扶養に入る場合の行（0円）も並べる</label></div><span class="hint">扶養に入れるかどうかは、このツールでは判断しません</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">月数ぶんの保険料の差（国保 − 任意継続）</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>任意継続の保険料を入れます。月額が分かればそのまま、分からなければ在職中の給与明細にある本人負担の健康保険料（介護保険料が引かれている人は、その分を含めた額）を入れて「×2」で出します。</li>
+<li>国民健康保険の保険料を、市区町村の試算や通知の額で入れます。</li>
+<li>比べる月数を入れます。扶養の行を並べたいときは、チェックを入れます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>月額・期間の合計</strong>：入れた保険料に、比べる月数をかけた額です。</li>
+<li><strong>差</strong>：2つの合計の引き算です。プラスなら、先に書いた側のほうが合計が大きい、という意味です。どちらが良いかの判定ではありません。</li>
+<li><strong>扶養の行</strong>：本人の保険料が0円として並べるだけです。扶養の条件を満たすかどうかは、ご家族の勤め先の健康保険に確認してください。</li>
+</ul>
+
+<h2>退職後の健康保険の制度（出典あり）</h2>
+<p>退職後の健康保険には、任意継続・国民健康保険・家族の扶養の3つの選択肢があります（協会けんぽ）。協会けんぽの任意継続について、公式ページに次のように書かれています（2026-12-08 に確認）。</p>
+<ul>
+<li><strong>加入の条件</strong>：退職日までに被保険者期間が継続して2か月以上あること。</li>
+<li><strong>申出の期限</strong>：退職日の翌日から20日以内（20日目が土日祝日の場合は翌営業日）。郵送の場合も20日以内に届く必要があります。</li>
+<li><strong>加入できる期間</strong>：2年間。就職して他の健康保険に入ったとき、保険料を納付期限までに納めなかったときなどは、資格を失います。</li>
+<li><strong>保険料</strong>：退職後は事業主負担分も本人が負担するため、退職時の健康保険料の2倍になります。ただし標準報酬月額には上限があります。住所の都道府県が退職前と異なる場合は、2倍にならないことがあります。</li>
+</ul>
+<p>国民健康保険には、倒産・解雇などで離職した人（雇用保険の特定受給資格者）と、雇い止めや正当な理由のある自己都合で離職した人（特定理由離職者）について、失業時からその翌年度末までの間、前年の給与所得を30/100として保険料を計算する軽減措置があります（厚生労働省）。詳細は市区町村の窓口で確認してください。</p>
+<p>健康保険組合の任意継続は、組合ごとの決まりがあります。このページでは確認していないため、組合の窓口で確認してください。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">任意継続の月額 ＝ 入力した月額　（または 在職中の本人負担の健康保険料 × 2）<br>国民健康保険の月額 ＝ 入力した月額　（または 年額 ÷ 12）<br>期間の合計 ＝ 月額 × 比べる月数（円未満は四捨五入）<br>差 ＝ 国民健康保険の合計 − 任意継続の合計</div>
+<p>例：任意継続が月28,000円、国保が年額270,000円（月22,500円）で12か月を比べると、合計は 336,000円と270,000円で、差は −66,000円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>目安です。制度は変わることがあり、個別の扱いは協会けんぽ・健康保険組合・市区町村の窓口で確認してください。</li>
+<li>「×2」の出し方は、退職時の標準報酬月額が上限を超えていた人には当てはまりません。協会けんぽのページには「退職時の標準報酬月額が32万円を超えていた場合は、32万円で計算」と書かれています（2026年12月8日に確認。年度の記載はないため、最新の額は協会けんぽの案内で確認してください）。この場合は2倍よりも低くなります。</li>
+<li>在職中の保険料は、給与明細の「健康保険料」の本人負担額です。介護保険料が別の項目になっている人は、40歳から64歳の間は介護分が加わる点に注意して、窓口で聞いた額を月額で入れるほうが確実です。</li>
+<li>国保の保険料は、世帯の人数や前年の所得などで決まり、住んでいる市区町村で異なります。軽減措置の対象かどうか、手続きや必要書類は、市区町村の窓口で確認してください。</li>
+<li>任意継続の保険料は、加入中に40歳・65歳になる場合、都道府県の保険料率が変わった場合、他の都道府県に転出した場合などに変わることがあります（協会けんぽの案内による）。</li>
+<li>傷病手当金・出産手当金など、保険料以外の給付の扱いには違いがあります。このツールは保険料だけを並べます。</li>
+</ul>
+</div>

@@ -202,6 +202,8 @@ export const published = [
   "kyouikuhi-mokuyasu",
   "kyouikuhi-tsumitate",
   "nisa-waku",
+  // 退職・転職
+  "kenpo-taishokugo",
 ];
 
 // ---------- 英語版（/en/） ----------

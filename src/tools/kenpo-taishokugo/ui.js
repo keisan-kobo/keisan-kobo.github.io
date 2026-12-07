@@ -1,0 +1,53 @@
+import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { kenpoTaishokugo } from "./calc.js";
+
+const form = $("#calc-form");
+const yen = (n) => fmt(Math.round(n)) + "円";
+const signed = (n) => (n < 0 ? "−" + fmt(-n) : n > 0 ? "+" + fmt(n) : "0") + "円";
+const NAMES = { ninni: "任意継続", kokuho: "国民健康保険", fuyou: "家族の扶養に入る場合" };
+const radio = (name) => form.querySelector(`input[name="${name}"]:checked`).value;
+
+function update() {
+  const nmode = radio("nmode");
+  const kmode = radio("kmode");
+  $("#ninni-label").textContent = nmode === "zaishoku" ? "在職中の本人負担の健康保険料（月額）" : "任意継続の保険料（月額）";
+  $("#ninni-hint").textContent =
+    nmode === "zaishoku"
+      ? "給与明細の本人負担の健康保険料（介護保険料が引かれている人は、その分を含めた額）。×2 して使います"
+      : "協会けんぽ・健康保険組合から届く通知や、窓口で聞いた額を入れます";
+  $("#kokuho-label").textContent = kmode === "yearly" ? "国民健康保険の保険料（年額）" : "国民健康保険の保険料（月額）";
+  $("#kokuho-unit").textContent = kmode === "yearly" ? "円／年" : "円／月";
+
+  const r = kenpoTaishokugo({
+    ninniMode: nmode,
+    ninniValue: num("ninni"),
+    kokuhoMode: kmode,
+    kokuhoValue: num("kokuho"),
+    months: num("months"),
+    fuyou: $("#fuyou").checked,
+  });
+  if (!r.valid) {
+    setText("r-main", "—");
+    setHTML("r-detail", escapeHTML(r.reason));
+    return;
+  }
+  if (r.empty) {
+    setText("r-main", "—");
+    setHTML("r-detail", `<p class="small">任意継続か国民健康保険の保険料を入れてください。</p>`);
+    return;
+  }
+  const d = r.diffs.find((x) => x.left === "kokuho" && x.right === "ninni");
+  setText("r-main", d ? signed(d.value) : "—");
+  const list = r.items
+    .map((i) => `<dt>${NAMES[i.key]}</dt><dd>月額 ${yen(i.monthly)}　→　${r.months}か月の合計 <strong>${yen(i.total)}</strong></dd>`)
+    .join("");
+  const diffs = r.diffs.length
+    ? `<dl>${r.diffs.map((x) => `<dt>差（${NAMES[x.left]} − ${NAMES[x.right]}）</dt><dd>${signed(x.value)}</dd>`).join("")}</dl>`
+    : `<p class="small">2つ以上の行があると、差が出ます。</p>`;
+  setHTML(
+    "r-detail",
+    `<dl>${list}</dl>${diffs}<p class="small">保険料の目安です。どちらが良いかの判定ではありません。制度は変わることがあり、個別の扱いは協会けんぽ・健康保険組合・市区町村の窓口で確認してください。</p>`
+  );
+}
+
+live(form, update);
