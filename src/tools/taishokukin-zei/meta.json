@@ -7,13 +7,23 @@
   "lead": "退職金の額と勤続年数を入れると、退職所得控除と所得税・住民税の目安、手取りの目安が出ます。勤続5年以下の特例も自動で切り替えます。",
   "category": "money",
   "order": 34,
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "checked": "2026-12-06",
   "group": [],
+  "booth": "taishoku",
+  "boothText": "退職日を入れると、健康保険（任意継続・国民健康保険・扶養）・国民年金・住民税・雇用保険などの手続きの期限日（目安）と持ち物が一覧になる Excel シートです（無料版は主要12項目）。期限は目安で、個別の扱いは窓口で確認してください。",
   "amazon": [
-    { "label": "退職金・老後資金の本を探す", "q": "退職金 税金 本" }
+    {
+      "label": "退職金・老後資金の本を探す",
+      "q": "退職金 税金 本"
+    }
   ],
-  "related": ["shotokuzei", "furusato-jougen", "iryouhi-koujo", "fukugyou-shinkoku"],
+  "related": [
+    "shotokuzei",
+    "furusato-jougen",
+    "iryouhi-koujo",
+    "fukugyou-shinkoku"
+  ],
   "faq": [
     {
       "q": "退職金はいくらまで税金がかかりませんか？",
