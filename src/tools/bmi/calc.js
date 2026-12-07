@@ -36,8 +36,10 @@ const inRange = (x, min, max) => typeof x === "number" && Number.isFinite(x) && 
 
 export function bmiValue(heightCm, weightKg) {
   if (!inRange(heightCm, HEIGHT_MIN, HEIGHT_MAX) || !inRange(weightKg, WEIGHT_MIN, WEIGHT_MAX)) return NaN;
-  const m = heightCm / 100;
-  return weightKg / (m * m);
+  // 境界ちょうど（160cm・64kg＝25.0 など）が浮動小数点の誤差で下の区分にならないよう、
+  // cm のまま整数寄りに割り、小数第9位で丸める（2026-12-07 検証の指摘で修正）
+  const v = (weightKg * 10000) / (heightCm * heightCm);
+  return Math.round(v * 1e9) / 1e9;
 }
 
 export function classify(bmi) {

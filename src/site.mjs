@@ -176,6 +176,10 @@ export const published = [
   // フリマ・ポイント
   "furima-rieki",
   "point-kanzan",
+  // 家電の保証・買い替え・体重
+  "hoshou-kigen",
+  "kaden-tsumitate",
+  "taijuu-pace",
 ];
 
 // ---------- 英語版（/en/） ----------

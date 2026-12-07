@@ -1,0 +1,59 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 身長と体重（18歳以上の方向け）</legend>
+<div class="field"><label for="cm">身長</label><div class="unit"><input type="number" id="cm" inputmode="decimal" min="100" max="250" step="any" value="170"><span>cm</span></div></div>
+<div class="row2">
+<div class="field"><label for="kg">今の体重</label><div class="unit"><input type="number" id="kg" inputmode="decimal" min="20" max="300" step="any" value="70"><span>kg</span></div></div>
+<div class="field"><label for="tg">目標体重</label><div class="unit"><input type="number" id="tg" inputmode="decimal" min="20" max="300" step="any" value="65"><span>kg</span></div></div>
+</div>
+<p class="hint">初期値は入力例です。増量が目標のときは、今より大きい体重を入れます。</p>
+</fieldset>
+<fieldset>
+<legend>2. 期間（どちらか）</legend>
+<div class="choices" role="radiogroup" aria-label="期間の入れ方">
+<label><input type="radio" name="period" value="weeks" checked>週数で入れる</label>
+<label><input type="radio" name="period" value="date">目標日で入れる</label>
+</div>
+<div class="field" id="f-weeks"><label for="weeks">週数</label><div class="unit"><input type="number" id="weeks" inputmode="decimal" min="1" max="520" step="any" value="20"><span>週</span></div></div>
+<div class="field" id="f-date" style="display:none"><label for="tdate">目標日（今日は日本時間で数えます）</label><input type="date" id="tdate"></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">1週間あたりの体重の変化</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<div id="r-note" aria-live="polite"></div>
+
+<h2>使い方</h2>
+<ol>
+<li>身長、今の体重、目標体重を入れます。</li>
+<li>期間を、週数か目標日のどちらかで入れます。</li>
+<li>体重差、1週間・1か月あたりのペース、今と目標の BMI と区分を見ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>体重差</strong>：目標体重から今の体重を引いた値です。マイナスは減量、プラスは増量です。</li>
+<li><strong>1週間あたり・1か月あたり</strong>：体重差を期間で割った、平均のペースです。実際の体重は、日によっても週によっても上下します。</li>
+<li><strong>BMI と区分</strong>：日本肥満学会の区分です。BMI ツールと同じ基準で、病気かどうかを決めるものではありません。</li>
+<li>このツールは、ペースが速すぎる・遅すぎるといった判定をしません。出るのは計算した数字だけです。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">体重差 ＝ 目標体重 − 今の体重<br>1週間あたり ＝ 体重差 ÷ 週数（目標日のときは 日数 ÷ 7）<br>1か月あたり ＝ 体重差 ÷ 日数 × (365 ÷ 12)<br>BMI ＝ 体重(kg) ÷ 身長(m) ÷ 身長(m)</div>
+<p>例：身長170cm、今70kg、目標65kg、20週。体重差は−5kg、1週間あたり−0.25kg、1か月あたり−5 ÷ 140日 × 30.42 ＝ 約−1.09kgです。BMI は今が約24.2（普通体重）、目標が約22.5（普通体重）です。</p>
+<p>目標日で入れたときは、今日（日本時間）から目標日までの日数を使います。表示は小数第2位までに丸めています。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>このツールは病気の診断でも、治療や医療効果を示すものでもありません。</strong>期間と体重から割り算をするだけです。ペースが体に合っているかは分かりません。</li>
+<li><strong>持病のある方、妊娠中・授乳中の方、服薬中の方、体調に不安のある方などは、減量や増量を始める前に医師に相談してください。</strong>18歳未満の子どもには使えません。</li>
+<li>目標の BMI が 18.5 未満（低体重の区分）になるときは、画面に注意を出します。</li>
+<li>このページでは、「安全なペース」などの基準は載せていません。公的な資料で、本文から直接確認できたものがないためです。</li>
+<li>BMI は筋肉と脂肪を区別できません。体格を見る目安として使ってください。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

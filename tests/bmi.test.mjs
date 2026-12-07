@@ -96,3 +96,23 @@ test("目標 BMI の体重幅：200cm・30歳→74〜99.6kg、200cm・70歳→86
   assert.equal(calc({ heightCm: 200, weightKg: 80, age: 17 }).targetRange, null);
   assert.equal(calc({ heightCm: 200, weightKg: 80 }).targetRange, null);
 });
+
+test("境界ちょうどの BMI は上の区分（浮動小数点の誤差対策・2026-12-07）", () => {
+  assert.equal(bmiValue(160, 64), 25);
+  assert.equal(classify(bmiValue(160, 64)).key, "ob1");
+  assert.equal(bmiValue(160, 47.36), 18.5);
+  assert.equal(classify(bmiValue(160, 47.36)).key, "normal");
+  // 0.1cm・0.1kg 刻みで、BMI がちょうど境界になる組み合わせ（整数で判定）は、すべて上の区分になる
+  let n = 0;
+  for (let h10 = 1000; h10 <= 2500; h10++) {
+    for (const b2 of [37, 50, 60, 70, 80]) { // 境界×2（18.5→37）
+      const num = b2 * h10 * h10; // w10 × 200000 と等しければちょうど
+      if (num % 200000 !== 0) continue;
+      const w10 = num / 200000;
+      if (w10 < 200 || w10 > 3000) continue;
+      n++;
+      assert.equal(classify(bmiValue(h10 / 10, w10 / 10)).from, b2 / 2, `${h10 / 10}cm ${w10 / 10}kg`);
+    }
+  }
+  assert.ok(n > 0);
+});
