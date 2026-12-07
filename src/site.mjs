@@ -63,6 +63,8 @@ export const booth = {
   taijuu: { name: "体重・体脂肪・歩数 記録シート2027（目標までの進み具合とグラフ）", price: "580円", free: "https://shushi-labo.booth.pm/items/9322166", paid: "https://shushi-labo.booth.pm/items/9322125" },
   jutaku: { name: "住宅ローン返済予定表・繰上げ返済・金利上昇シミュレーション", price: "580円", free: "https://shushi-labo.booth.pm/items/9324287", paid: "https://shushi-labo.booth.pm/items/9324267" },
   kinenbi: { name: "誕生日・記念日・プレゼント予算帳2027（家族・友人・季節の贈り物）", price: "580円", free: "https://shushi-labo.booth.pm/items/9324244", paid: "https://shushi-labo.booth.pm/items/9324220" },
+  shougakukin: { name: "奨学金 返済管理シート（返済予定表・繰上げ返済・残高の見える化）", price: "580円", free: "https://shushi-labo.booth.pm/items/9325270", paid: "https://shushi-labo.booth.pm/items/9325246" },
+  kuruma: { name: "車の買い替え・購入方法 総額比較シート（現金・ローン・残価設定・リース・乗り続ける）", price: "580円", free: "https://shushi-labo.booth.pm/items/9325321", paid: "https://shushi-labo.booth.pm/items/9325303" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
