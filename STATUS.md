@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-08 02:10（第34・35弾の連動ツール3本（教育費の目安・教育費の積立・NISA の枠の残り）を公開。BOOTH 枠は仮置きで、URL が handoff に届いたら差し替え＋juken-hiyou・jidou-teate・ideco-setsuzei・kabu-zei の2つ目の枠。日本語92本・英語40本・sitemap 140）
+最終更新: 2026-12-08 02:40（第34・35弾の BOOTH 案内を6ページに反映：教育費2本・juken-hiyou→第34弾、nisa-waku・ideco-setsuzei・kabu-zei→第35弾。日本語92本・英語40本・sitemap 140）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
