@@ -59,6 +59,8 @@ export const booth = {
   family: { name: "家族のお金の一覧表（口座・保険・カード・ローン・サブスク）引き継ぎシート", price: "580円", free: "https://shushi-labo.booth.pm/items/9320168", paid: "https://shushi-labo.booth.pm/items/9320151" },
   point: { name: "ポイント・マイル・電子マネー残高＆有効期限 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9321068", paid: "https://shushi-labo.booth.pm/items/9321047" },
   furima: { name: "フリマアプリ 売上・手数料・送料・利益 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9321024", paid: "https://shushi-labo.booth.pm/items/9320989" },
+  kaden: { name: "家電・住宅設備の購入日・保証期限・買い替え時期 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9322203", paid: "https://shushi-labo.booth.pm/items/9322189" },
+  taijuu: { name: "体重・体脂肪・歩数 記録シート2027（目標までの進み具合とグラフ）", price: "580円", free: "https://shushi-labo.booth.pm/items/9322166", paid: "https://shushi-labo.booth.pm/items/9322125" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
