@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-07 18:10（第30・31弾：既存の loan-hensai・jutaku-loan-koujo（→第30弾）、nissuu（→第31弾）に案内枠。新ツール3本（金利上昇・繰上げ返済比較・記念日の日付）を開発中）
+最終更新: 2026-12-07 18:50（第30・31弾：住宅ローン2本（金利上昇・繰上げ返済比較）と記念日の日付を公開し案内枠。既存の loan-hensai・jutaku-loan-koujo・nissuu にも。日本語85本・英語40本・sitemap 133）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
