@@ -1,0 +1,51 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>今のローンの条件</legend>
+<div class="field"><label for="balance">今の借入残高</label><div class="unit"><input type="number" id="balance" inputmode="numeric" min="0" step="1" value="1000000"><span>円</span></div></div>
+<div class="row2">
+<div class="field"><label for="rate">年利</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="3"><span>%</span></div><span class="hint">0% も入れられます</span></div>
+<div class="field"><label for="payment">毎月の返済額</label><div class="unit"><input type="number" id="payment" inputmode="numeric" min="0" step="1" value="50000"><span>円</span></div></div>
+</div>
+<div class="field"><label for="extra">毎月の上乗せ額（任意）</label><div class="unit"><input type="number" id="extra" inputmode="numeric" min="0" step="1" value="10000"><span>円</span></div><span class="hint">繰上げ返済を毎月続けた場合の目安です。空欄なら比べません</span></div>
+<p class="hint">元利均等（毎月一定額）で、金利は固定、来月から毎月1回返すものとして計算します。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">完済までの月数（目安）</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>今の借入残高、年利、毎月の返済額を入れます。残高は返済予定表や、借入先の画面で確かめた値を使います。</li>
+<li>繰上げ返済を毎月続けた場合を見たいときは、上乗せ額を入れます。</li>
+<li>完済までの月数、完済予定の年月、利息の合計、総返済額を見ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>完済までの月数</strong>は、今月の残高が入力値で、来月から毎月1回返すとして数えた回数です。</li>
+<li><strong>完済予定の年月</strong>は、今月からその月数が過ぎた月です。実際の引き落とし日や、返済が何月からかで前後します。</li>
+<li><strong>利息の合計</strong>は、残りの返済で払う利息だけです。<strong>総返済額</strong>は、残高と利息の合計です。手数料などは含みません。</li>
+<li><strong>最終回</strong>は、残りがその月の返済額に満たないため、少ない額になります。</li>
+<li><strong>上乗せの比較</strong>は、上乗せありの月数と利息を、なしの場合と並べたものです。</li>
+<li>毎月の返済額が利息以下のときは、残高が減らないため「完済できない」と表示します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">月利 i ＝ 年利 ÷ 12<br>各月の利息 ＝ 前月末の残高 × i（円未満切り捨て）<br>各月の元金 ＝ 毎月の返済額（＋上乗せ）− 利息<br>残高 ＝ 前月の残高 − 元金<br>これを残高が0になるまで繰り返し、回数を数える（最大600か月）</div>
+<p>例（説明用の仮の数値）：残高1,000,000円、年利3%、毎月50,000円。月利は0.25%で、1回目の利息は2,500円、元金は47,500円。これを続けると21回で終わり、利息の合計は約27,000円です。毎月10,000円を上乗せすると18回になり、3か月短く、利息は約4,500円減ります。</p>
+<p>端数は、入力の金額を円未満で四捨五入し、利息は毎月円未満切り捨てとしています。金利0%のときは、利息0円で返済額ごとに残高が減ります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。金融機関によって、利息の日割り、円未満の処理、最終回の調整が異なり、数円〜数十円ずれることがあります。実際の額は返済予定表で確かめてください。</li>
+<li>変動金利、金利の見直し、ボーナス併用払い、据置期間は計算していません。</li>
+<li>繰上げ返済には、手数料がかかったり、最低額・申込みの期限があったりします。住宅ローン控除を受けているときは、返済期間が短くなると控除に影響することがあります。借入先で確かめてください。</li>
+<li>上乗せを繰上げ返済でまとめて払う場合と、毎月払う場合では、利息の額が少し違います。ここでは毎月払う前提です。</li>
+<li>このツールは金融商品の勧誘や助言ではありません。入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

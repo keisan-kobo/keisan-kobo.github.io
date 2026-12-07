@@ -167,6 +167,10 @@ export const published = [
   "bousai-bichiku",
   "rolling-stock",
   "kaigo-iryou-hiyou",
+  // 団体会計・家族のお金
+  "kaihi-kurikoshi",
+  "hoken-nenbarai",
+  "loan-kansai",
 ];
 
 // ---------- 英語版（/en/） ----------

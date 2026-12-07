@@ -1,0 +1,74 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>会費</legend>
+<div class="choices">
+<label><input type="radio" name="unit" value="year" checked> 年額</label>
+<label><input type="radio" name="unit" value="month"> 月額 × 月数</label>
+</div>
+<div class="row2" style="margin-top:12px">
+<div class="field"><label for="fee" id="fee-label">1人（1世帯）あたりの会費（年額）</label><div class="unit"><input type="text" id="fee" inputmode="numeric" autocomplete="off" placeholder="例 3000"><span>円</span></div></div>
+<div class="field" id="months-field" hidden><label for="months">徴収する月数</label><div class="unit"><input type="text" id="months" inputmode="numeric" autocomplete="off" value="12"><span>か月</span></div></div>
+</div>
+<div class="field"><label for="members">会員数（人または世帯）</label><div class="unit"><input type="text" id="members" inputmode="numeric" autocomplete="off" placeholder="例 80"><span>人</span></div></div>
+<div class="choices" style="margin-top:12px">
+<label><input type="radio" name="countMode" value="paid" checked> 納入済みの人数を入れる</label>
+<label><input type="radio" name="countMode" value="unpaid"> 未納の人数を入れる</label>
+</div>
+<div class="field"><label for="count" id="count-label">納入済みの人数</label><div class="unit"><input type="text" id="count" inputmode="numeric" autocomplete="off" placeholder="例 72"><span>人</span></div></div>
+</fieldset>
+<fieldset>
+<legend>前年度からの繰越金</legend>
+<div class="field"><label for="carry">前年度繰越金</label><div class="unit"><input type="text" id="carry" inputmode="numeric" autocomplete="off" placeholder="例 50000"><span>円</span></div></div>
+<p class="hint">前年度が赤字だった場合は、マイナス（例 -3000）で入れられます。</p>
+</fieldset>
+<fieldset>
+<legend>会費以外の収入</legend>
+<div id="income-rows"></div>
+<p><button type="button" id="add-income" class="sub" style="min-height:44px;padding:.5em 1em">収入の行を足す</button></p>
+</fieldset>
+<fieldset>
+<legend>支出</legend>
+<div id="expense-rows"></div>
+<p><button type="button" id="add-expense" class="sub" style="min-height:44px;padding:.5em 1em">支出の行を足す</button></p>
+<p class="hint">科目名は自由に書き換えられます。同じ科目名の行は、割合の表でまとめて数えます。金額は整数で入れます（円未満・小数・マイナスはエラー）。金額が空欄の行は無視します。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">次年度繰越金</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>会費（年額、または月額と月数）と会員数を入れ、納入済み（または未納）の人数を入れます。</li>
+<li>前年度の繰越金、会費以外の収入（補助金・寄付・雑収入など）、支出を行ごとに入れます。行は足せます。</li>
+<li>次年度へ繰り越す額、未納額、支出の科目別の割合を見ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li>納入済み（または未納）の人数を空欄にすると0人として計算します。収入・支出の行は30行までです。</li>
+<li><strong>会費の予定総額</strong>は、全員が納めた場合の会費の合計です。<strong>納入済み額</strong>と<strong>未納額</strong>に分けて出します。<strong>未納率</strong>は、未納の人数を会員数で割った割合です。</li>
+<li><strong>収入合計</strong>は、納入済みの会費と会費以外の収入の合計です。前年度繰越金は含みません。</li>
+<li><strong>次年度繰越金</strong>は、前年度繰越金に収入合計を足し、支出合計を引いた額です。マイナスのときは「赤字」と表示します。</li>
+<li><strong>未納分がすべて入った場合</strong>の繰越金も、参考として出します。</li>
+<li><strong>支出の科目別割合</strong>は、科目の合計を支出合計で割った値です（小数第1位で表示。四捨五入のため合計が100%にならないことがあります）。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">会費の予定総額 ＝ 会費（年額） × 会員数<br>（月額のとき）会費（年額） ＝ 月額 × 月数<br>納入済み額 ＝ 会費（年額） × 納入済みの人数<br>未納額 ＝ 会費（年額） × 未納の人数<br>収入合計 ＝ 納入済み額 ＋ 会費以外の収入の合計<br>次年度繰越金 ＝ 前年度繰越金 ＋ 収入合計 － 支出合計<br>会員1人あたりの支出 ＝ 支出合計 ÷ 会員数</div>
+<p>収支報告書は、「前年度繰越金＋本年度収入－本年度支出＝次年度繰越金」の形で整理できます。自治体が公開している決算書の例では、前年度繰越金を収入の部の1項目として載せ、収入合計から支出合計を引いた余剰金を次年度へ繰り越す形になっています。このツールは前年度繰越金を分けて表示しますが、足し引きの結果は同じです。</p>
+<p>例：会費3,000円、会員80人、納入済み72人、前年度繰越50,000円、補助金20,000円、支出合計230,000円の場合。納入済み額は216,000円、収入合計は236,000円で、次年度繰越金は 50,000＋236,000－230,000＝56,000円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>入れた金額を足し引きするだけのツールです。税や法令の数値は使っていません。団体の規約や総会の決議、通帳・領収書と照らして確認してください。</li>
+<li>科目の分け方や様式は団体ごとに違います。自治体が出している決算書の例も、様式ではなく参考として示されているものがあります。</li>
+<li>未納分は、実際に納められるまで収入に入れていません。繰越金は納入済みの会費だけで計算しています。</li>
+<li>予算（見込み）の確認に使うときは、「納入済み」を見込みの人数に置き換えて入れてください。</li>
+<li>入力した値はブラウザの外には送られません。ページを閉じると消えるため、必要なら結果をメモしてください。</li>
+</ul>
+</div>
