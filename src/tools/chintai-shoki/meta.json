@@ -23,12 +23,10 @@
   "booth2": "buntan",
   "booth2Text": "二人暮らしを始めたあとの生活費の分け方に：2〜3人の共通費を折半・収入比・割合などで分担し、立替を記録すると「月末に誰が誰にいくら払うか」が出る Excel シートです（無料版は2人暮らし・共通費10行まで）。",
   "related": [
+    "seikatsuhi-buntan",
     "tatami-m2",
     "monitor-size",
-    "desk-height",
-    "shotokuzei",
-    "jutaku-loan-koujo",
-    "loan-hensai"
+    "desk-height"
   ],
   "faq": [
     {

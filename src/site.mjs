@@ -205,6 +205,8 @@ export const published = [
   "nisa-waku",
   // 退職・転職
   "kenpo-taishokugo",
+  // 生活費の分担
+  "seikatsuhi-buntan",
 ];
 
 // ---------- 英語版（/en/） ----------

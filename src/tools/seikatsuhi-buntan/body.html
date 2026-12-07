@@ -1,0 +1,84 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>人数と名前</legend>
+<div class="choices">
+<label><input type="radio" name="people" value="2" checked> 2人</label>
+<label><input type="radio" name="people" value="3"> 3人</label>
+</div>
+<div class="row2" style="margin-top:12px">
+<div class="field"><label for="name0">1人目の名前（任意）</label><input type="text" id="name0" maxlength="12" placeholder="A"></div>
+<div class="field"><label for="name1">2人目の名前（任意）</label><input type="text" id="name1" maxlength="12" placeholder="B"></div>
+</div>
+<div class="field" id="name2-field" hidden><label for="name2">3人目の名前（任意）</label><input type="text" id="name2" maxlength="12" placeholder="C"></div>
+</fieldset>
+<fieldset>
+<legend>分担方式</legend>
+<div class="choices">
+<label><input type="radio" name="method" value="equal"> 折半（人数で等分）</label>
+<label><input type="radio" name="method" value="income" checked> 収入比</label>
+<label><input type="radio" name="method" value="ratio"> 割合（％）</label>
+</div>
+<div id="income-box" style="margin-top:12px">
+<div class="field"><label for="income0" id="income0-l">Aの収入（手取りの月収など）</label><div class="unit"><input type="text" id="income0" inputmode="numeric" autocomplete="off" value="300000"><span>円</span></div></div>
+<div class="field"><label for="income1" id="income1-l">Bの収入</label><div class="unit"><input type="text" id="income1" inputmode="numeric" autocomplete="off" value="200000"><span>円</span></div></div>
+<div class="field" id="income2-field" hidden><label for="income2" id="income2-l">Cの収入</label><div class="unit"><input type="text" id="income2" inputmode="numeric" autocomplete="off" value="250000"><span>円</span></div></div>
+</div>
+<div id="ratio-box" style="margin-top:12px" hidden>
+<div class="field"><label for="ratio0" id="ratio0-l">Aの割合</label><div class="unit"><input type="text" id="ratio0" inputmode="decimal" autocomplete="off" value="60"><span>％</span></div></div>
+<div class="field"><label for="ratio1" id="ratio1-l">Bの割合</label><div class="unit"><input type="text" id="ratio1" inputmode="decimal" autocomplete="off" value="40"><span>％</span></div></div>
+<div class="field" id="ratio2-field" hidden><label for="ratio2" id="ratio2-l">Cの割合</label><div class="unit"><input type="text" id="ratio2" inputmode="decimal" autocomplete="off"><span>％</span></div></div>
+<p class="hint">合計をちょうど100％にしてください（小数第2位まで）。</p>
+</div>
+</fieldset>
+<fieldset>
+<legend>共通費（1か月分など）</legend>
+<div id="expense-rows"></div>
+<p><button type="button" id="add-expense" class="sub" style="min-height:44px;padding:.5em 1em">共通費の行を足す</button></p>
+<p class="hint">費目名は自由に書き換えられます。金額は整数の円で入れます。金額が空欄の行は無視します。</p>
+</fieldset>
+<fieldset>
+<legend>立替の記録（任意）</legend>
+<div id="paid-rows"></div>
+<p><button type="button" id="add-paid" class="sub" style="min-height:44px;padding:.5em 1em">立替の行を足す</button></p>
+<p class="hint">共通費を実際に誰がいくら払ったかを入れます。立替の合計が共通費の合計と同じになると、精算が出ます。入れなければ負担額だけを表示します。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">各自の負担額</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>人数（2人か3人）を選び、必要なら名前を入れます。</li>
+<li>分担方式を選びます。収入比なら各自の収入（手取りの月収など）、割合なら各自の％を入れます。</li>
+<li>共通費を行ごとに入れます。行は足したり削除したりできます。</li>
+<li>精算まで見るときは、実際に払った人と金額を「立替の記録」に入れます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>各自の負担額</strong>は、共通費の合計を選んだ方式で分けた額です。合計は必ず共通費の合計と一致します。</li>
+<li><strong>差引</strong>は、立て替えた額から負担額を引いた値です。プラスは受け取る側、マイナスは払う側です。</li>
+<li><strong>精算</strong>は「誰が誰にいくら払うか」です。送金の回数は最大でも人数より1回少なくなります（最小回数を保証するものではありません）。</li>
+<li>立替の合計が共通費の合計と違うときは、負担額だけを出し、差額を表示します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">共通費の合計 ＝ 各行の金額の合計<br>折半 ＝ 各自の重み 1 ずつ<br>収入比 ＝ 各自の重み は各自の収入<br>割合 ＝ 各自の重み は各自の％（合計100％）<br>各自の負担（切り捨て前） ＝ 共通費の合計 × 自分の重み ÷ 重みの合計<br>差引 ＝ 自分が立て替えた額 － 自分の負担額</div>
+<p><strong>端数の扱い</strong>：各自の負担を円未満切り捨てで出し、共通費の合計との差（0円以上、人数未満の円）を、円未満の端数が大きい人から順に1円ずつ足します。端数が同じ場合は入力順で先の人です。これで各自の負担の合計が共通費の合計と必ず一致します。</p>
+<p><strong>精算の方法</strong>：差引がマイナスの人（払う側）を金額の大きい順に、プラスの人（受け取る側）の金額の大きい順へ払う形で組み合わせます。</p>
+<p>例：共通費155,000円（家賃90,000円・光熱費15,000円・食費50,000円）、収入がAさん30万円・Bさん20万円の収入比（3：2）なら、負担はAさん93,000円・Bさん62,000円です。Aさんが90,000円、Bさんが65,000円を立て替えていたなら、Aさんが3,000円をBさんに払うと精算できます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>決めた方式で計算するだけのツールです。どの分け方がよいかの判断や、税・法律の判断はしません。</li>
+<li>収入比に何を使うか（額面か手取りか、ボーナスを含めるか）は、利用する人が揃えて入れてください。</li>
+<li>費目の分け方は家計ごとに違います。総務省統計局の家計調査は、支出を用途別に区分した収支項目分類を使っています。費目を考えるときの参考にはなりますが、このツールの計算には使っていません。</li>
+<li>共通費の行・立替の行は、それぞれ30行までです。負の金額（返金など）は入れられないため、差し引いた額を入れてください。</li>
+<li>入力した値はブラウザの外には送られません。ページを閉じると消えるため、必要なら結果をメモしてください。</li>
+</ul>
+</div>
