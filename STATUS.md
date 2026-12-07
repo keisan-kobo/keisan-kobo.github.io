@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-07 17:15（第28・29弾の連動ツール3本（保証期限・家電の買い替え積立・目標体重ペース）を公開。BOOTH 枠は仮置きで、URL が handoff に届いたら差し替え＋kaden-kaikae・bmi の2つ目の枠。BMI の境界判定の誤差も修正。日本語82本・英語40本・sitemap 130）
+最終更新: 2026-12-07 17:45（第28・29弾の BOOTH 案内を5ページに反映：保証期限・買い替え積立・家電の買い替え→第28弾、目標体重ペース・BMI→第29弾。日本語82本・英語40本・sitemap 130）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
