@@ -1,0 +1,68 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>出品の一覧</legend>
+<div id="rows"></div>
+<p><button type="button" id="add-row" style="min-height:44px;padding:.5em 1em">行を追加</button></p>
+<p class="hint">販売価格が空欄の行は計算に入れません。送料・梱包資材費・仕入れ値の空欄は0円です（不用品なら仕入れ値は0）。手数料率の初めの数字は使い方を示す例で、特定のサービスの料率ではありません。使うサービスの案内を見て書き換えてください。</p>
+</fieldset>
+<fieldset>
+<legend>出金・振込の手数料（任意）</legend>
+<div class="field"><label for="payout">合計から1回だけ引く金額</label><div class="unit"><input type="number" id="payout" inputmode="decimal" min="0" step="any"><span>円</span></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">利益の合計</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>利益を残すための販売価格（逆算）</h2>
+<form id="rev-form" class="calc" autocomplete="off">
+<div class="row2">
+<div class="field"><label for="v-target">残したい利益</label><div class="unit"><input type="number" id="v-target" inputmode="decimal" min="0" step="any"><span>円</span></div></div>
+<div class="field"><label for="v-rate">販売手数料率</label><div class="unit"><input type="number" id="v-rate" inputmode="decimal" min="0" step="any" value="10"><span>%</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="v-ship">送料</label><div class="unit"><input type="number" id="v-ship" inputmode="decimal" min="0" step="any"><span>円</span></div></div>
+<div class="field"><label for="v-pack">梱包資材費</label><div class="unit"><input type="number" id="v-pack" inputmode="decimal" min="0" step="any"><span>円</span></div></div>
+</div>
+<div class="field"><label for="v-cost">仕入れ値</label><div class="unit"><input type="number" id="v-cost" inputmode="decimal" min="0" step="any"><span>円</span></div></div>
+</form>
+<div class="result" aria-live="polite">
+<p style="margin:0">必要な販売価格（目安）</p>
+<p class="big" id="v-main">—</p>
+<div id="v-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>品名、販売価格、手数料率、送料、梱包資材費、仕入れ値を入れます。出品が複数なら「行を追加」で足します。</li>
+<li>出金や振込で手数料がかかるときは、任意の欄に入れます。</li>
+<li>行ごとの利益・利益率と、合計を見ます。赤字の行は「赤字」と表示します。</li>
+<li>逆算では、残したい利益と費用を入れると、必要な販売価格が出ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>手元に残る金額</strong>は、販売価格から手数料・送料・梱包資材費を引いた額です。仕入れ値はまだ引いていません。</li>
+<li><strong>利益</strong>は、手元に残る金額からさらに仕入れ値を引いた額です。マイナスなら赤字です。</li>
+<li><strong>利益率</strong>は、利益を販売価格で割った割合です。販売価格が0円の行は出ません。</li>
+<li><strong>合計</strong>は、各行の合計から、任意の出金・振込の手数料を1回分引いた額です。合計の利益率は、合計の利益を販売価格の合計で割っています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">販売手数料 ＝ 販売価格 × 手数料率 ÷ 100（円未満は切り上げ）<br>手元に残る金額 ＝ 販売価格 − 販売手数料 − 送料 − 梱包資材費<br>利益 ＝ 手元に残る金額 − 仕入れ値<br>利益率 ＝ 利益 ÷ 販売価格<br>合計の利益 ＝ 各行の利益の合計 − 出金・振込の手数料<br>逆算の価格 ＝ 「価格 − 手数料 − 送料 − 梱包資材費 − 仕入れ値 ≧ 残したい利益」を満たす最小の円単位の価格</div>
+<p>例：販売価格1,000円、手数料率10%、送料200円、梱包資材費50円、仕入れ値0円なら、手数料は100円、手元に残る金額は650円、利益は650円、利益率は65%です。</p>
+<p>端数は、販売手数料の円未満を切り上げています。サービスによって切り上げ・切り捨て・四捨五入など扱いが違うことがあるため、手数料は目安です。計算は整数にそろえて行うので、1,000円×7%のようなときに1円ずれることはありません。逆算は、手数料の切り上げを含めて条件を満たす最小の価格を1円単位で探します。金額は1,000万円まで入れられます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>手数料率・送料・梱包資材費は、入力した値のとおりに計算するだけです。料率や送料は、サービス・発送方法・サイズ・時期で変わります。使うサービスの最新の案内で確かめてください。</li>
+<li>手数料の端数の扱いはサービスによって違うことがあります。実際の額と1円単位でずれることがあります。</li>
+<li>値引き、クーポン、ポイント、返品・返金、売れ残りは反映されません。</li>
+<li>個人間の取引では、利用規約の確認や、追跡できる方法での発送などが勧められています。出典の公的機関のページも見てください。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

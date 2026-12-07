@@ -173,6 +173,9 @@ export const published = [
   "kaihi-kurikoshi",
   "hoken-nenbarai",
   "loan-kansai",
+  // フリマ・ポイント
+  "furima-rieki",
+  "point-kanzan",
 ];
 
 // ---------- 英語版（/en/） ----------
