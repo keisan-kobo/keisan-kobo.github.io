@@ -16,7 +16,12 @@
       "q": "確定申告 本 株 投資"
     }
   ],
-  "related": ["ideco-setsuzei", "shotokuzei", "fukugyou-shinkoku", "iryouhi-koujo"],
+  "related": [
+    "nisa-waku",
+    "ideco-setsuzei",
+    "shotokuzei",
+    "fukugyou-shinkoku"
+  ],
   "faq": [
     {
       "q": "株の利益にかかる税率はいくらですか？",

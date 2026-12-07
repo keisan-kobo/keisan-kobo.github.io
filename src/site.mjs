@@ -195,6 +195,10 @@ export const published = [
   "shougakukin-kuriage",
   "kuruma-kounyu-hikaku",
   "kuruma-norikae",
+  // 教育費・NISA
+  "kyouikuhi-mokuyasu",
+  "kyouikuhi-tsumitate",
+  "nisa-waku",
 ];
 
 // ---------- 英語版（/en/） ----------

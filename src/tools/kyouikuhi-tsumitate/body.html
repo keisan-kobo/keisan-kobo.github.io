@@ -1,0 +1,66 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 金額</legend>
+<div class="field"><label for="target">教育費の目標額</label><div class="unit"><input type="number" id="target" inputmode="numeric" min="0" step="any" placeholder="例：3000000" value="3000000"><span>円</span></div>
+<span class="hint">目標額は、<a href="/tools/kyouikuhi-mokuyasu/">教育費の目安（進路パターン別）</a>の結果を参考に決められます。</span></div>
+<div class="field"><label for="saved">今ある貯蓄（任意）</label><div class="unit"><input type="number" id="saved" inputmode="numeric" min="0" step="any" placeholder="例：500000" value="500000"><span>円</span></div>
+<span class="hint">教育費に充てるつもりの額です。</span></div>
+<div class="field"><label for="other">児童手当などをためる月額（任意）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="any" placeholder="例：10000"><span>円</span></div>
+<span class="hint">教育費としてためる額を、ご自身で入れてください。制度の金額は自動では入りません。</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 必要になる時期</legend>
+<div class="field"><label>入れ方</label>
+<div class="choices" role="radiogroup" aria-label="期間の入れ方">
+<label><input type="radio" name="pm" value="age" checked> 子どもの年齢で入れる</label>
+<label><input type="radio" name="pm" value="ym"> あと何年何か月で入れる</label>
+</div></div>
+<div class="row2" id="w-age">
+<div class="field"><label for="cur">子どもの今の年齢</label><div class="unit"><input type="number" id="cur" inputmode="numeric" min="0" step="1" placeholder="例：4" value="4"><span>歳</span></div></div>
+<div class="field"><label for="tgt">お金が必要になる年齢</label><div class="unit"><input type="number" id="tgt" inputmode="numeric" min="0" step="1" placeholder="例：18" value="18"><span>歳</span></div></div>
+</div>
+<div class="row2" id="w-ym" hidden>
+<div class="field"><label for="yy">年</label><div class="unit"><input type="number" id="yy" inputmode="numeric" min="0" step="1" placeholder="例：10"><span>年</span></div></div>
+<div class="field"><label for="mm">か月</label><div class="unit"><input type="number" id="mm" inputmode="numeric" min="0" step="1" placeholder="例：6"><span>か月</span></div></div>
+</div>
+<p class="hint" id="age-hint">年齢の差×12か月で数えます。誕生月までは考えない目安です。大学入学は18歳の春が目安です。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">毎月の積立額</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>教育費の目標額を入れます。決めにくいときは、<a href="/tools/kyouikuhi-mokuyasu/">教育費の目安（進路パターン別）</a>の結果を参考にします。</li>
+<li>今ある貯蓄と、児童手当などをためる月額があれば入れます（任意）。</li>
+<li>お金が必要になる時期を、子どもの年齢か、あと何年何か月かで入れます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>毎月の積立額</strong>は、今ある貯蓄と児童手当などでたまる分を引いたうえで、足りない額を月数で割った額です。</li>
+<li><strong>年額</strong>は、毎月の積立額×12です。</li>
+<li><strong>期間</strong>は、お金が必要になるまでの月数（年・か月）です。</li>
+<li>児童手当などの月額を入れた場合は、「積立＋児童手当などの月額」の合計も出します。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">期間（月数）＝ （必要になる年齢 − 今の年齢）× 12　または　年 × 12 ＋ か月<br>児童手当などでたまる額 ＝ 月額 × 月数<br>足りない額 ＝ 目標額 − 今ある貯蓄 − 児童手当などでたまる額<br>毎月の積立額 ＝ 足りない額 ÷ 月数（円未満は切り上げ）<br>年額 ＝ 毎月の積立額 × 12</div>
+<p>例：目標額300万円、今ある貯蓄50万円、期間12年（144か月）、児童手当などを月1万円ためる場合。1万円×144か月＝144万円、足りない額は300万円−50万円−144万円＝106万円。106万円÷144か月＝7,361.1…円で、切り上げて月7,362円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>利息なし（0%）の単純な割り算です。預金の利息や運用による増減は考えていないため、実際の結果とは異なります。運用の利回りの予想はしていません。</li>
+<li>円未満は切り上げています。そのため、期間後にたまる額は目標額より多くなることがあります（多くなる額は最大で「月数−1」円。144か月なら143円まで）。</li>
+<li>目標額は物価や進路で変わります。進路が決まっていない間は、いくつかの進路で目標額を試してみてください。</li>
+<li>児童手当の金額は自動では入りません。ためる額は、実際に教育費として別にする額を入れてください。支給額の目安は<a href="/tools/jidou-teate/">児童手当の計算</a>で確かめられます。</li>
+<li>必要になる時期が複数ある場合（高校入学・大学入学など）は、時期ごとに目標額を分けて計算してください。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

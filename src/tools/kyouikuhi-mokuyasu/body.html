@@ -1,0 +1,90 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 子どもの年齢（任意）</legend>
+<div class="field"><label for="age">今年度の4月1日時点の年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="0" max="30" step="1" placeholder="例：4"><span>歳</span></div>
+<span class="hint">入れると「これから必要な額」が出ます（今年度の分を含む）。空欄なら、全期間の総額だけ出します。</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 幼稚園〜高校の進路</legend>
+<div class="row2">
+<div class="field"><label for="st-kindergarten">幼稚園（3年）</label><select id="st-kindergarten"><option value="none">通わない</option><option value="public">公立</option><option value="private" selected>私立</option></select></div>
+<div class="field"><label for="st-elementary">小学校（6年）</label><select id="st-elementary"><option value="public" selected>公立</option><option value="private">私立</option></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="st-junior">中学校（3年）</label><select id="st-junior"><option value="public" selected>公立</option><option value="private">私立</option></select></div>
+<div class="field"><label for="st-high">高校・全日制（3年）</label><select id="st-high"><option value="public" selected>公立</option><option value="private">私立</option></select></div>
+</div>
+<p class="hint">金額は、文部科学省「令和5年度子供の学習費調査」の平均です。</p>
+</fieldset>
+
+<fieldset>
+<legend>3. 大学</legend>
+<div class="field"><label for="u-mode">大学の選び方</label>
+<select id="u-mode">
+<option value="none">大学に進まない（または入れない）</option>
+<option value="national">国立大学（標準額の授業料・入学料）</option>
+<option value="private" selected>私立大学（初年度納付金の平均）</option>
+<option value="custom">自分で金額を入れる（公立大学など）</option>
+</select></div>
+<div class="field" id="w-cat"><label for="u-cat">私立大学の学部の系統</label>
+<select id="u-cat"><option value="all">全体の平均</option><option value="bunka">文科系</option><option value="rika">理科系</option><option value="ika">医歯系</option><option value="other">その他（家政・芸術・体育・保健）</option></select></div>
+<div class="field" id="w-years"><label for="u-years">在学年数</label><div class="unit"><input type="number" id="u-years" inputmode="numeric" min="1" max="8" step="1" value="4"><span>年</span></div>
+<span class="hint">学部は4年。医学部・歯学部・薬学部（6年制）などは6年。</span></div>
+<div class="row2" id="w-custom" hidden>
+<div class="field"><label for="u-first">初年度の費用</label><div class="unit"><input type="number" id="u-first" inputmode="numeric" min="0" step="1"><span>円</span></div><span class="hint">入学料・授業料などの合計</span></div>
+<div class="field"><label for="u-later">2年目以降の年額</label><div class="unit"><input type="number" id="u-later" inputmode="numeric" min="0" step="1"><span>円</span></div></div>
+</div>
+<div class="field" id="w-later" hidden><label for="u-later-p">私立大学の2年目以降の年額（任意）</label><div class="unit"><input type="number" id="u-later-p" inputmode="numeric" min="0" step="1" placeholder="空欄なら目安で計算"><span>円</span></div>
+<span class="hint">空欄の場合は、初年度納付金の平均から入学料の平均を引いた額が毎年かかるとした目安です（公式の2年目以降の平均ではありません）。</span></div>
+<div class="field" id="w-living"><label for="living">生活費・仕送りの月額（任意）</label><div class="unit"><input type="number" id="living" inputmode="numeric" min="0" step="1" placeholder="例：80000"><span>円</span></div>
+<span class="hint">大学の在学中の分として、月額×12か月×在学年数を足します。金額はご家庭の見込みを入れてください。</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">教育費の総額の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>段階ごとの内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th class="num">年額 × 年数</th><th class="num">小計</th><th class="num">これから</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="hint" id="rows-note"></p>
+
+<h2>使い方</h2>
+<ol>
+<li>子どもの年齢（今年度の4月1日時点の満年齢）を入れます。任意です。</li>
+<li>幼稚園から高校までを、公立か私立かで選びます。</li>
+<li>大学の選び方を決めます。生活費・仕送りの月額を入れると、大学の在学中の分も足されます。</li>
+</ol>
+<p>出た総額は、<a href="/tools/kyouikuhi-tsumitate/">教育費の積立額の計算</a>の「目標額」の参考にできます。児童手当の額は<a href="/tools/jidou-teate/">児童手当の計算</a>で確かめられます。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>総額</strong>は、段階ごとの「学習費総額の年額 × 年数」と、大学の費用、生活費・仕送りの合計です。</li>
+<li><strong>これから必要な額</strong>は、年齢を入れたとき、今年度の分を含めた残りの学年の分です。すでに終えた学年は引いています。</li>
+<li>「学習費総額」の中身は、<strong>学校教育費</strong>（授業料・入学金・修学旅行費・学用品費・通学費など）、<strong>学校給食費</strong>、<strong>学校外活動費</strong>（塾・習い事・体験活動などの経費）です。調査の定義によります。</li>
+<li>各段階の金額は、<strong>調査の平均で、家庭によって大きく異なる目安</strong>です。塾や習い事の費用が大きい家庭もあれば、ほとんどかからない家庭もあります。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">各段階の小計 ＝ 学習費総額の年額（公立または私立の平均）× 年数<br>年数：幼稚園3年・小学校6年・中学校3年・高校3年<br>大学（国立）＝ 入学料 282,000円 ＋ 授業料の年額 535,800円 × 在学年数<br>大学（私立）＝ 初年度納付金 ＋ 2年目以降の年額 ×（在学年数 − 1）<br>生活費・仕送り ＝ 月額 × 12 × 大学の在学年数<br>総額 ＝ 各段階の小計の合計<br>私立大学の2年目以降（空欄のとき）＝ 初年度の総計 − 入学料の平均（ツールの仮定による目安）</div>
+<p>年齢の数え方：今年度の4月1日時点の満年齢で、年少3歳、小1は6歳、中1は12歳、高1は15歳、大1は18歳とします。年齢から進んだ年数を引いて、今年度を含む残りの学年を数えます。</p>
+<p>例：公立の小学校・中学校・高校、4歳の子どもなら、小学校 366,599円×6年＋中学校 542,450円×3年＋高校 596,954円×3年が「これから」の学校分です。幼稚園に通わない場合は幼稚園分は入りません。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>幼稚園〜高校の金額は、令和5年度（令和5年4月〜令和6年3月）の調査の<strong>平均</strong>です。文部科学省は令和3年度・令和5年度の数値を令和8年1月16日に訂正しており、このツールは訂正後の数値を使っています。物価の変化などで、将来の額は変わります。</li>
+<li>年額は、その学校種の全学年をならした平均です。実際の額は学年によって異なるため、学年ごとの金額を足した合計とは少し違う場合があります。令和3年度の調査から、学校教育費に入学金・入学時に納付した施設整備費等・入学検定料が含まれています。</li>
+<li>国立大学の授業料・入学料は、国が定める<strong>標準額</strong>です。実際の額は各国立大学法人が定め、標準額と異なる大学があります。教科書代・施設費・検定料などは含みません。</li>
+<li>私立大学は、令和7年度入学者の初年度納付金の<strong>平均</strong>（授業料・入学料・施設設備費・実験実習料など）です。大学・学部で大きく違います。2年目以降の公式の平均は使っておらず、空欄なら目安の計算です。</li>
+<li>幼稚園の金額は、公立・私立で園の種類や通う年数が異なります。高校は、全日制の調査の平均です。通信制や、大学院、短期大学、専門学校は含みません。</li>
+<li>就学支援金・奨学金・各自治体の助成などの制度は、差し引いていません。受験費用は<a href="/tools/juken-hiyou/">受験費用の計算</a>、奨学金は<a href="/tools/shougakukin-hensai/">奨学金の返済シミュレーター</a>で確かめてください。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

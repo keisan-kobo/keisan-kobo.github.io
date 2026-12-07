@@ -19,10 +19,10 @@
   "booth": "nyugaku",
   "boothText": "受験のあとの入学・進学準備の費用と持ち物を、期限つきで管理できる Excel のシートです。製品版は子ども3人・24項目で、お祝いとお返しの記録も付いています。無料お試し版は子ども1人・8項目までです。",
   "related": [
+    "kyouikuhi-mokuyasu",
     "jidou-teate",
     "nenrei-hayami",
-    "chintai-shoki",
-    "zeikomi"
+    "chintai-shoki"
   ],
   "faq": [
     {

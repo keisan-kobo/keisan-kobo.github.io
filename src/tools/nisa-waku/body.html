@@ -1,0 +1,62 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 今年の買付額</legend>
+<div class="field"><label for="thisT">今年のつみたて投資枠の買付額</label><div class="unit"><input type="number" id="thisT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">1月からの買付の合計（積立設定の予定分は含めず、約定した分）</span></div>
+<div class="field"><label for="thisG">今年の成長投資枠の買付額</label><div class="unit"><input type="number" id="thisG" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+<div class="field"><label for="month">今月</label><select id="month"></select><span class="hint">今月を含む残りの月数で、毎月の額を出します</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 前年までの買付の簿価</legend>
+<div class="field"><label for="prevT">つみたて投資枠で買った簿価の合計（前年まで）</label><div class="unit"><input type="number" id="prevT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">買ったときの取得金額の合計です。時価ではありません</span></div>
+<div class="field"><label for="prevG">成長投資枠で買った簿価の合計（前年まで）</label><div class="unit"><input type="number" id="prevG" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+</fieldset>
+
+<fieldset>
+<legend>3. 売却した分の簿価（任意）</legend>
+<div class="field"><label for="soldPrevT">前年までに売却：つみたて投資枠分</label><div class="unit"><input type="number" id="soldPrevT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">すでに枠が復活している分です</span></div>
+<div class="field"><label for="soldPrevG">前年までに売却：成長投資枠分</label><div class="unit"><input type="number" id="soldPrevG" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+<div class="field"><label for="soldThisT">今年売却：つみたて投資枠分</label><div class="unit"><input type="number" id="soldThisT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">枠の復活は翌年以降です（今年の枠は増えません）</span></div>
+<div class="field"><label for="soldThisG">今年売却：成長投資枠分</label><div class="unit"><input type="number" id="soldThisG" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">今年、あと投資できる額（年間枠と生涯の残りの小さいほう）の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>内訳</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th class="num">つみたて</th><th class="num">成長</th><th class="num">合計</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+
+<h2>2027年以降の制度改正</h2>
+<p>金融庁の NISA 特設ウェブサイトによると、2027年1月から、つみたて投資枠の年齢要件が撤廃され、0歳から17歳までの未成年者も NISA 口座を開設できるようになります。未成年者が使えるのはつみたて投資枠のみで、年間投資枠は60万円、非課税保有限度額は600万円です。このツールは、18歳以上の成人の枠（年間360万円・生涯1,800万円）で計算します。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>今年の残り</strong>：年間の上限から、今年の買付額を引いた額です。つみたて投資枠と成長投資枠は別々に数えます。</li>
+<li><strong>生涯の残り</strong>：1,800万円（成長投資枠は1,200万円）から、簿価残高を引いた額です。簿価残高は、買付の簿価の合計から売却した簿価を引いて出します。</li>
+<li><strong>今年あと投資できる額</strong>：年間の残りと生涯の残りの小さいほうです。年間の枠が余っていても、生涯の残りが少なければ、そこまでになります。</li>
+<li><strong>売却分の復活</strong>：今年売却した簿価の分は、翌年以降に枠が復活します。表の「翌年の生涯の残り」は、その復活を足した目安です。</li>
+<li><strong>毎月の額</strong>：今年あと投資できる額を、今月を含む残りの月数で割り、円未満を切り捨てた額です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">今年の残り（つみたて）＝ 1,200,000 −今年の買付額　（成長は 2,400,000 −今年の買付額）<br>簿価残高 ＝ 前年までの買付の簿価 − 前年までに売却した簿価 ＋ 今年の買付額<br>生涯の残り ＝ 18,000,000 − 簿価残高の合計　（成長投資枠は 12,000,000 − 成長の簿価残高）<br>今年あと投資できる額 ＝ min（今年の残り, 生涯の残り）<br>毎月の額 ＝ 今年あと投資できる額 ÷（13 − 今月）　円未満切り捨て<br>翌年の生涯の残り ＝ 今年の生涯の残り ＋ 今年売却した簿価</div>
+<p>例：今年、つみたて投資枠に90万円、成長投資枠に100万円を買い、前年までの簿価はつみたて300万円・成長200万円、売却なし、今月が7月の場合。つみたての年間残りは30万円、成長は140万円です。生涯の残りは、1,800万円−（390万円＋300万円）＝1,110万円で、成長は1,200万円−300万円＝900万円。年間枠のほうが小さいため、今年あと投資できる額は170万円で、7月から12月の6か月で割ると、毎月の額は28万3,333円（つみたて 5万円、成長 23万3,333円）です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>このページは<strong>投資助言ではありません</strong>。特定の銘柄・商品の購入や売却をすすめるものではなく、利回りの予想もしていません。</li>
+<li>これは目安です。<strong>実際の残りは、金融機関の画面（NISA 口座の投資枠の残り）で確認してください。</strong>約定日と受渡日の違いや、金融機関ごとの扱いで、数え方がずれることがあります。</li>
+<li>簿価は買ったときの取得金額で、時価ではありません。入力する簿価は、金融機関の画面や取引報告書で確認してください。</li>
+<li>売却しても、同じ年のうちに枠は復活しません。復活は翌年以降です。</li>
+<li>入力した買付額が年間の上限を超えるときは、注意を表示し、残りは 0 円として計算します。</li>
+<li>税の個別の判断は、このツールでは扱いません。制度は改正されることがあります。最新の内容は金融庁の NISA 特設ウェブサイトで確認してください。</li>
+</ul>
+</div>
