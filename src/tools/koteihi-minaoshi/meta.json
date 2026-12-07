@@ -41,5 +41,7 @@
       "url": "https://www.caa.go.jp/policies/policy/consumer_policy/caution/internet/",
       "note": "契約・解約に関する注意喚起のページ。このツールの計算には数値を使っていません"
     }
-  ]
+  ],
+  "booth2": "family",
+  "booth2Text": "口座・保険・ローン・引き落とし・サブスクを家族が分かる形で1冊にまとめ、月の固定支出の合計も出せる、同じ運営者の Excel シートもあります（無料お試し版あり。暗証番号やパスワードは書かない設計です）。"
 }

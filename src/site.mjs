@@ -55,6 +55,8 @@ export const booth = {
   nyugaku: { name: "入学・進学準備 費用＆持ち物チェックシート 2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9317461", paid: "https://shushi-labo.booth.pm/items/9317449" },
   kaigo: { name: "家族の介護費用・通院・服薬 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9319272", paid: "https://shushi-labo.booth.pm/items/9319247" },
   bichiku: { name: "防災備蓄・ローリングストック 賞味期限＆買い足し管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9319292", paid: "https://shushi-labo.booth.pm/items/9319287" },
+  dantai: { name: "PTA・町内会・自治会・サークル 会計帳＆収支報告書シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9320199", paid: "https://shushi-labo.booth.pm/items/9320183" },
+  family: { name: "家族のお金の一覧表（口座・保険・カード・ローン・サブスク）引き継ぎシート", price: "580円", free: "https://shushi-labo.booth.pm/items/9320168", paid: "https://shushi-labo.booth.pm/items/9320151" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
