@@ -184,6 +184,10 @@ export const published = [
   "hoshou-kigen",
   "kaden-tsumitate",
   "taijuu-pace",
+  // 住宅ローン・記念日
+  "kinri-joushou",
+  "kuriage-hensai",
+  "kinenbi-hizuke",
 ];
 
 // ---------- 英語版（/en/） ----------

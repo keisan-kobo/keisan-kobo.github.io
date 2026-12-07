@@ -1,0 +1,59 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 借入の条件</legend>
+<div class="row2">
+<div class="field"><label for="principal">借入額</label><div class="unit"><input type="number" id="principal" inputmode="numeric" min="0" step="1" value="30000000"><span>円</span></div></div>
+<div class="field"><label for="years">返済期間</label><div class="unit"><input type="number" id="years" inputmode="decimal" min="1" step="any" value="35"><span>年</span></div></div>
+</div>
+<div class="field"><label for="rate">年利（固定）</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="1.5"><span>%</span></div><span class="hint">初期値は計算例です。実際の金利に書き換えてください</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 繰上げ返済</legend>
+<div class="row2">
+<div class="field"><label for="ay">繰上げの時期（年）</label><div class="unit"><input type="number" id="ay" inputmode="numeric" min="0" step="1" value="5"><span>年</span></div></div>
+<div class="field"><label for="am">と（か月）</label><div class="unit"><input type="number" id="am" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月後</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="prepay">繰上げの金額</label><div class="unit"><input type="number" id="prepay" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div></div>
+<div class="field"><label for="fee">手数料（任意）</label><div class="unit"><input type="number" id="fee" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">かからなければ 0</span></div>
+</div>
+<p class="hint">元利均等・ボーナス払いなし。「○年○か月後」は、その回数分を返したあとに、毎月の返済と同じ日に繰上げる想定です。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">繰上げをしない場合の毎月の返済額（試算・目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+<div id="r-table" aria-live="polite"></div>
+
+<h2>使い方</h2>
+<ol>
+<li>借入額・返済期間・年利を入れます。初期値は計算例なので、ご自身の条件に書き換えてください。</li>
+<li>繰上げの時期（何年何か月後か）と金額を入れます。手数料がかかる場合は、その額を入れます。</li>
+<li>期間短縮型と返済額軽減型を並べて、期間・毎月の額・利息の合計と、繰上げをしない場合との差が出ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>期間短縮型</strong>：毎月の返済額は今までどおりで、返済期間が短くなる方法です（住宅金融支援機構の説明では「月々の返済額は今までどおりの額にし、返済額に応じて借入期間を短縮する方法」）。</li>
+<li><strong>返済額軽減型</strong>：返済期間は今までどおりで、毎月の返済額が少なくなる方法です（同じく「借入期間は今までどおりの期間にし、月々の返済額を少なくする方法」）。</li>
+<li><strong>減る利息</strong>：「繰上げをしない場合の利息の合計」から、各方式の利息の合計を引いた差です。手数料を入れたときは、手数料を引いた額も並べて出します。</li>
+<li>どちらの方式が自分に合うかは、毎月の家計の余裕や今後の予定で変わります。このツールは優劣を判定しません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">月利 i ＝ 年利 ÷ 12、返済回数 n ＝ 期間（か月）、繰上げまでの回数 k<br>毎月の返済額 ＝ 借入額 × i ÷ （1 − （1 ＋ i）<sup>−n</sup>）（円未満四捨五入）。利息は 前月末の残高 × i（円未満切り捨て）<br>繰上げ後の残高 ＝ k 回返した後の残高 − 繰上げ額<br>期間短縮型：毎月の額は変えず、完済まで返す<br>返済額軽減型：新しい毎月の額 ＝ 繰上げ後の残高 × i ÷ （1 − （1 ＋ i）<sup>−（n−k）</sup>）（円未満四捨五入）、残りの期間 n−k は変えない<br>減る利息 ＝ 繰上げをしない場合の利息の合計 − その方式の利息の合計</div>
+<p>端数の扱い：期間短縮型の最終回は、残高が毎月の額の元金分以下になった月に「残高＋その月の利息」だけを払って完済します。そのため、最終回の額は毎月の額以下です（ちょうど同額になることもあります）。返済額軽減型は、最終月に残高を精算します。</p>
+<p>例：3,000万円・35年・年1.5%で、5年後に500万円を繰上げると、繰上げをしない場合の毎月の返済額は 91,855円です。期間短縮型では約81か月短くなり、返済額軽減型では毎月の額が 74,599円になります（それぞれの利息の差は、画面の結果で確認できます）。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>試算・目安</strong>です。実際の返済額や完済時期は、金融機関の返済予定表で確認してください。利息の日割り計算や、繰上げ日と返済日のずれは反映していません。</li>
+<li>金利の初期値は計算例で、現在の金利や相場を示すものではありません。金利は固定として計算しています。</li>
+<li>繰上げ返済の受付の最低額・手数料・手続きの時期は、金融機関や窓口で異なります。たとえば【フラット35】の窓口の手続では繰上げできる額は100万円以上、「住・My Note」では10万円以上と案内されています（2026-12-07 確認。最新の条件は公式ページで確認してください）。</li>
+<li>繰上げのあとの税制（住宅ローン控除など）への影響は計算していません。手元の資金を減らしすぎないかも、別に考える必要があります。このツールは金融商品の勧誘や助言ではありません。</li>
+</ul>
+</div>

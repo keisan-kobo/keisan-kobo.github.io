@@ -1,0 +1,57 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 借入の条件</legend>
+<div class="row2">
+<div class="field"><label for="principal">借入額</label><div class="unit"><input type="number" id="principal" inputmode="numeric" min="0" step="1" value="30000000"><span>円</span></div></div>
+<div class="field"><label for="years">返済期間</label><div class="unit"><input type="number" id="years" inputmode="decimal" min="1" step="any" value="35"><span>年</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 金利と、変わる時期</legend>
+<div class="row2">
+<div class="field"><label for="rate0">当初の年利</label><div class="unit"><input type="number" id="rate0" inputmode="decimal" min="0" step="any" value="1"><span>%</span></div><span class="hint">初期値は計算例です。実際の金利に書き換えてください</span></div>
+<div class="field"><label for="changeYears">何年後に変わる</label><div class="unit"><input type="number" id="changeYears" inputmode="decimal" min="0" step="any" value="5"><span>年後</span></div><span class="hint">5.5 なら 5年6か月後</span></div>
+</div>
+<div class="field"><label for="rate1">変わった後の年利</label><div class="unit"><input type="number" id="rate1" inputmode="decimal" min="0" step="any" value="2.5"><span>%</span></div><span class="hint">初期値は計算例です。上がる場合も下がる場合も入れられます</span></div>
+<p class="hint">元利均等・ボーナス払いなし・毎月返済として計算します。金利が変わった時点で、残高と残りの期間から毎月の返済額を計算し直します。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">金利が変わったあとの毎月の返済額（試算・目安）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>借入額と返済期間を入れます。</li>
+<li>当初の年利、金利が変わる時期（何年後か）、変わった後の年利を入れます。初期値は計算例なので、ご自身の条件に書き換えてください。</li>
+<li>変更前と変更後の毎月の返済額、その差、変更時点の残高、総返済額と利息の比較が出ます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>毎月の返済額の差</strong>：変更後の額から変更前の額を引いたものです。プラスなら増え、マイナスなら減ります。年額は月額の12倍です。</li>
+<li><strong>変更時点の残高</strong>：金利が変わる月までに返した後に残っている元金です。この残高と残りの期間で、新しい返済額を計算します。</li>
+<li><strong>総返済額・利息の比較</strong>：「金利が変わらない場合」は当初の金利のまま最後まで払った場合、「変わる場合」は入力どおりに途中で金利が変わった場合です。差は、その2つの利息の合計の差です。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">月利 i ＝ 年利 ÷ 12、返済回数 n ＝ 期間（か月）、変更までの回数 k<br>変更前の返済額 ＝ 借入額 × i₀ ÷ （1 − （1 ＋ i₀）<sup>−n</sup>）（円未満四捨五入）<br>変更時点の残高 ＝ k 回返した後の残高（毎月の利息は 前月末の残高 × i₀、円未満切り捨て）<br>変更後の返済額 ＝ 変更時点の残高 × i₁ ÷ （1 − （1 ＋ i₁）<sup>−（n−k）</sup>）（円未満四捨五入）</div>
+<p>最終回は、残っている残高と利息をすべて払って精算します（そのため最終回の額は毎月の額と数円〜数十円ずれることがあります）。年利0%のときは、残高を残りの回数で割ります。</p>
+<p>例：3,000万円・35年・当初年1%で5年後に年2.5%へ変わるとすると、変更前は毎月 84,686円、変更時点の残高は約2,633万円で、変更後は毎月 104,033円（差は月 19,347円、年 232,164円）です。この例では、利息の合計が金利が変わらない場合より約696万円多くなります。</p>
+
+<h2>変動金利の「5年ルール・125%ルール」について</h2>
+<p>変動金利の住宅ローンでは、毎月の返済額の見直しは5年ごとに行われ、見直し後の返済額は変更前の1.25倍が限度とされているケースが一般的、と住宅金融支援機構の【フラット35】のサイトで説明されています。金利が大きく上がって利息が返済額を超えた場合、超えた分の利息は繰り延べられ（未払利息）、1.25倍を超えた分も支払わなくてよいわけではない、とも説明されています。</p>
+<p>このツールは、このルールを<strong>計算に入れていません</strong>。金利が変わった時点で返済額を計算し直す簡易モデルです。ルールの有無・見直しの時期・未払利息の精算方法は、商品や金融機関ごとに異なります。契約内容を確認してください。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>試算・目安</strong>です。実際の返済額は、金融機関の返済予定表で確認してください。</li>
+<li>金利の初期値は計算例で、現在の金利や相場を示すものではありません。</li>
+<li>金利は1回だけ変わるとして計算しています。複数回の変更、固定期間の終了時の優遇の変化、ボーナス払い、繰上げ返済、手数料・保証料・保険料は含みません。</li>
+<li>どちらが良い・悪いを判断するものではありません。金利が変わったときの負担を知るための試算です。このツールは金融商品の勧誘や助言ではありません。</li>
+</ul>
+</div>
