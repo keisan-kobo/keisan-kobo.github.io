@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-07 02:00（Search Console：優先10本のうち6本を登録リクエスト済み（グループ社長）、残り4本（暖房・灯油・ポータブル電源・賃貸）は12/8。7サイト・はてなに外部リンクを依頼済み。robots・sitemap・canonical は正常を確認。日本語71本・英語40本・sitemap 119）
+最終更新: 2026-12-07 10:40（巡回の指示で防災備蓄・ローリングストック・介護/通院費の集計の3本を開発中（開発担当2人）。BOOTH 第22・23弾の URL 待ちで案内枠は仮置き。Search Console 残り4本は12/8 にグループ社長がリクエスト）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
