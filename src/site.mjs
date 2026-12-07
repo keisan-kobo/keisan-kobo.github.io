@@ -68,6 +68,7 @@ export const booth = {
   kyouiku: { name: "子どもの教育費 積立計画シート（進路別の必要額・月々の積立・学資の進み具合）", price: "580円", free: "https://shushi-labo.booth.pm/items/9326128", paid: "https://shushi-labo.booth.pm/items/9326116" },
   nisa: { name: "NISA・iDeCo 積立記録帳2027（入金・評価額・年間投資枠の残り）", price: "580円", free: "https://shushi-labo.booth.pm/items/9326095", paid: "https://shushi-labo.booth.pm/items/9326076" },
   taishoku: { name: "退職・転職 お金と手続きチェックシート（保険・年金・住民税・失業給付）", price: "580円", free: "https://shushi-labo.booth.pm/items/9326876", paid: "https://shushi-labo.booth.pm/items/9326873" },
+  buntan: { name: "共働き・同棲カップルの生活費 分担シート 2027（立替の月末精算・共同口座）", price: "580円", free: "https://shushi-labo.booth.pm/items/9327099", paid: "https://shushi-labo.booth.pm/items/9327089" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
