@@ -159,6 +159,10 @@ export const published = [
   "subsc-nengaku",
   "koteihi-minaoshi",
   "tsuushinhi-hikaku",
+  // 防災・介護
+  "bousai-bichiku",
+  "rolling-stock",
+  "kaigo-iryou-hiyou",
 ];
 
 // ---------- 英語版（/en/） ----------

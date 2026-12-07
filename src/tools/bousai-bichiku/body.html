@@ -1,0 +1,41 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="row2">
+<div class="field"><label for="people">人数</label><div class="unit"><input type="number" id="people" inputmode="numeric" min="1" step="1" value="2"><span>人</span></div><span class="hint">農水省のガイドは人数を年齢で分けていません。乳幼児・高齢者などは下の「注意点」も見てください。</span></div>
+<div class="field"><label for="days">備える日数</label><div class="unit"><input type="number" id="days" inputmode="numeric" min="1" step="1" value="7"><span>日</span></div>
+<div class="choices" style="margin-top:6px"><button type="button" class="sub" data-days="3">3日</button><button type="button" class="sub" data-days="7">1週間</button><button type="button" class="sub" data-days="14">2週間</button></div></div>
+</div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">水の備蓄量の目安（飲料水＋調理用水）</p>
+<p class="big"><span id="r-water">—</span> <small>L</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>食料の目安（公式の例を人数・日数で比例させたもの）</h2>
+<div id="r-food" aria-live="polite"></div>
+<p class="hint">農林水産省のガイドにある「家庭備蓄の例（1週間分・大人2人）」の数を、人数×日数で比例させ、端数は切り上げています。ガイド自体が示す量ではなく、そこからの比例計算の目安です。ほかに、日持ちする野菜・梅干し・のり・インスタントみそ汁・調味料・菓子類などを「適宜」とする例が載っています。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>水</strong>：ガイドは「1人1日3リットル程度（飲料水＋調理用水）」とし、飲料水としては1人1日1リットルが必要としています。この数字は3Lで計算した合計です。</li>
+<li><strong>食料</strong>：ガイドの例（大人2人・1週間分＝14人日）と同じ品目を、人数×日数で14人日に対する割合に直した数です。品目や量は、普段の食事や好みに合わせて入れ替えてかまいません。</li>
+<li><strong>日数</strong>：ガイドは「最低3日分〜1週間分×人数分が望ましい」とし、地域の状況に応じて2週間分など多めに備えることも大切としています。要配慮者向けのガイドは「少なくとも2週間分」を推奨しています。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">水（L）＝ 3L × 人数 × 日数<br>ペットボトル（2L）＝ 水（L）÷ 2 を切り上げ<br>各品目 ＝ 公式の例の数 × 人数 × 日数 ÷ 14 を切り上げ</div>
+<p>例：2人・7日なら水は 3 × 2 × 7 ＝ 42L で、2Lペットボトル 21本です（公式の例は大人2人・1週間で「2L×6本×4箱」＝24本・48Lです）。3人・3日なら 27L、2Lで 14本（13.5本を切り上げ）です。</p>
+<p>備蓄した食品は、普段の食事で使って買い足す「ローリングストック」で回すと賞味期限を切らしにくくなります。品目ごとの使い方は<a href="/tools/rolling-stock/">ローリングストックの入れ替え周期</a>で計算できます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>数字はすべて<strong>目安</strong>です。年齢・体調・季節・食べる量で必要量は変わります。</li>
+<li>水は、湯せんや食器・食品を洗う分が別に必要とガイドに書かれています。「3リットル」は飲料水と調理用水の合計です。</li>
+<li>乳幼児（粉ミルク・哺乳びん・離乳食）、高齢者、かむ・飲み込む力が弱い方、慢性疾患やアレルギーのある方は、食品の種類や量が変わります。農林水産省の「要配慮者のための災害時に備えた食品ストックガイド」を見てください。このツールは年齢別の量を計算しません。</li>
+<li>ガイドは、調理用に「カセットコンロとカセットボンベ（1人1週間でおよそ6本程度）」も備えるよう案内しています。</li>
+<li>ペット、トイレ、薬、電気の備えは含みません。電気は<a href="/tools/teiden-sonae/">停電・車中泊の備え 必要電力量計算</a>を使ってください。</li>
+<li>保存水の賞味期限は5〜10年、通常のミネラルウォーターは約2年程度（ガイドの記載）です。期限を確認してください。</li>
+</ul>
+</div>
