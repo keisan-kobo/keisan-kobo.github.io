@@ -57,6 +57,8 @@ export const booth = {
   bichiku: { name: "防災備蓄・ローリングストック 賞味期限＆買い足し管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9319292", paid: "https://shushi-labo.booth.pm/items/9319287" },
   dantai: { name: "PTA・町内会・自治会・サークル 会計帳＆収支報告書シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9320199", paid: "https://shushi-labo.booth.pm/items/9320183" },
   family: { name: "家族のお金の一覧表（口座・保険・カード・ローン・サブスク）引き継ぎシート", price: "580円", free: "https://shushi-labo.booth.pm/items/9320168", paid: "https://shushi-labo.booth.pm/items/9320151" },
+  point: { name: "ポイント・マイル・電子マネー残高＆有効期限 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9321068", paid: "https://shushi-labo.booth.pm/items/9321047" },
+  furima: { name: "フリマアプリ 売上・手数料・送料・利益 管理シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9321024", paid: "https://shushi-labo.booth.pm/items/9320989" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
