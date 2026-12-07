@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-08 02:40（第34・35弾の BOOTH 案内を6ページに反映：教育費2本・juken-hiyou→第34弾、nisa-waku・ideco-setsuzei・kabu-zei→第35弾。日本語92本・英語40本・sitemap 140）
+最終更新: 2026-12-08 05:05（第37弾：既存の退職金の税金・失業保険（主枠）・年収の手取り（2つ目の枠）に案内を入れて公開。新ツール「退職後の健康保険 任意継続と国保の比較」を開発中）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
