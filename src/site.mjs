@@ -211,6 +211,8 @@ export const published = [
   "seikatsuhi-buntan",
   // ボーナス
   "bonus-haibun",
+  // ペット保険
+  "pet-hoken",
 ];
 
 // ---------- 英語版（/en/） ----------

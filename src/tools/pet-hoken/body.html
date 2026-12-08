@@ -1,0 +1,82 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<p class="hint">初期値はすべて架空の例です。実在の保険料や補償内容ではありません。お手元の契約内容（保険証券・重要事項説明書）に書き換えてください。</p>
+<fieldset>
+<legend>保険料・補償割合・免責</legend>
+<div class="field"><label for="premium">月額保険料</label><div class="unit"><input type="text" id="premium" inputmode="numeric" autocomplete="off" value="3500"><span>円</span></div></div>
+<div class="row2">
+<div class="field"><label for="rate">補償割合</label><div class="unit"><input type="text" id="rate" inputmode="decimal" autocomplete="off" value="70"><span>％</span></div></div>
+<div class="field"><label for="deductible">免責額（1回あたり。なしは0）</label><div class="unit"><input type="text" id="deductible" inputmode="numeric" autocomplete="off" value="0"><span>円</span></div></div>
+</div>
+<div class="field"><label for="annual-limit">年間の限度額（空欄は限度なし）</label><div class="unit"><input type="text" id="annual-limit" inputmode="numeric" autocomplete="off" value="500000"><span>円</span></div></div>
+</fieldset>
+<fieldset>
+<legend>通院</legend>
+<div class="row2">
+<div class="field"><label for="count-tsuin">想定の年間回数</label><div class="unit"><input type="text" id="count-tsuin" inputmode="numeric" autocomplete="off" value="6"><span>回</span></div></div>
+<div class="field"><label for="cost-tsuin">1回の費用</label><div class="unit"><input type="text" id="cost-tsuin" inputmode="numeric" autocomplete="off" value="8000"><span>円</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="limit-tsuin">1回の限度額（空欄は限度なし）</label><div class="unit"><input type="text" id="limit-tsuin" inputmode="numeric" autocomplete="off" value="10000"><span>円</span></div></div>
+<div class="field"><label for="climit-tsuin">年間回数の限度（空欄は限度なし）</label><div class="unit"><input type="text" id="climit-tsuin" inputmode="numeric" autocomplete="off" value="20"><span>回</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>入院</legend>
+<div class="row2">
+<div class="field"><label for="count-nyuin">想定の年間回数</label><div class="unit"><input type="text" id="count-nyuin" inputmode="numeric" autocomplete="off" value="1"><span>回</span></div></div>
+<div class="field"><label for="cost-nyuin">1回の費用</label><div class="unit"><input type="text" id="cost-nyuin" inputmode="numeric" autocomplete="off" value="80000"><span>円</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="limit-nyuin">1回の限度額（空欄は限度なし）</label><div class="unit"><input type="text" id="limit-nyuin" inputmode="numeric" autocomplete="off" value="100000"><span>円</span></div></div>
+<div class="field"><label for="climit-nyuin">年間回数の限度（空欄は限度なし）</label><div class="unit"><input type="text" id="climit-nyuin" inputmode="numeric" autocomplete="off" value=""><span>回</span></div></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>手術</legend>
+<div class="row2">
+<div class="field"><label for="count-shujutsu">想定の年間回数</label><div class="unit"><input type="text" id="count-shujutsu" inputmode="numeric" autocomplete="off" value="0"><span>回</span></div></div>
+<div class="field"><label for="cost-shujutsu">1回の費用</label><div class="unit"><input type="text" id="cost-shujutsu" inputmode="numeric" autocomplete="off" value="200000"><span>円</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="limit-shujutsu">1回の限度額（空欄は限度なし）</label><div class="unit"><input type="text" id="limit-shujutsu" inputmode="numeric" autocomplete="off" value="150000"><span>円</span></div></div>
+<div class="field"><label for="climit-shujutsu">年間回数の限度（空欄は限度なし）</label><div class="unit"><input type="text" id="climit-shujutsu" inputmode="numeric" autocomplete="off" value=""><span>回</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">年間の保険金と保険料の差（目安）</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>月額保険料、補償割合、免責額（1回あたり）を入れます。年間の限度額があれば入れます。</li>
+<li>通院・入院・手術ごとに、想定する年間の回数と1回の費用を入れます。1回の限度額や年間回数の限度が契約にあれば入れ、なければ空欄にします。</li>
+<li>年間の保険金、保険料、その差額、自己負担の合計を確認します。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>差額</strong>は、年間の保険金から年間の保険料を引いた額です。マイナスは、この想定では保険料のほうが多いという意味です。</li>
+<li><strong>自己負担の合計（保険なし）</strong>は、想定した医療費の全額です。<strong>（保険あり）</strong>は、医療費から保険金を引いた額に、年間の保険料を足した額です。</li>
+<li><strong>同じになる医療費の目安</strong>は、想定の1回の費用を全部同じ倍率にしたとき、年間の保険金が年間の保険料に届く医療費です。回数・免責・限度は変えません。倍率は1000倍までで探し、届かないときはその旨を表示します。</li>
+<li>入れた想定での計算結果で、将来の医療費や加入の判断を示すものではありません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1回の保険金 ＝ min（（1回の費用 － 免責額）× 補償割合 ÷ 100（円未満切り捨て）, 1回の限度額）　※（費用－免責）が0未満なら0<br>種類ごとの年間 ＝ 1回の保険金 × min（想定の回数, 年間回数の限度）<br>年間の保険金 ＝ min（3種類の合計, 年間の限度額）<br>年間の保険料 ＝ 月額保険料 × 12<br>差額 ＝ 年間の保険金 － 年間の保険料<br>自己負担（保険なし） ＝ 医療費の合計<br>自己負担（保険あり） ＝ 医療費の合計 － 年間の保険金 ＋ 年間の保険料</div>
+<p><strong>順番と端数</strong>：次の順番はこのツールの仮定です。このツールは、免責額を引く → 補償割合を掛ける（円未満は切り捨て）→ 1回の限度額で頭打ち → 年間回数の限度を適用 → 年間の限度額で頭打ち、の順で計算します。商品によって、免責の扱い、割合を掛ける順、限度の数え方（1日あたり・1回の傷病あたり・年間など）、端数処理は違います。</p>
+<p>例：1回8,000円、補償割合70％、免責0円なら、1回の保険金は5,600円です。これを年6回なら33,600円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>保険金の支払い条件や、対象外になりうる項目（予防・加入前に発症した病気など）は、商品ごとの約款・重要事項説明書で確認してください。</li>
+<li>通院・入院・手術の分け方、限度の数え方、待機期間、更新時の条件も商品で違います。このツールは待機期間や更新は計算しません。</li>
+<li>このツールは入れた想定の計算だけで、加入するかどうかの判定や商品の評価はしません。</li>
+<li>金額は整数の円で入れてください。回数は年365回まで、1回の費用は1,000万円までです。</li>
+<li>入力した値はブラウザの外には送られません。ページを閉じると消えます。</li>
+</ul>
+</div>
