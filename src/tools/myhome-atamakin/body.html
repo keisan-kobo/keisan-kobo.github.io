@@ -1,0 +1,90 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 物件と頭金</legend>
+<div class="field"><label for="price">物件価格</label><div class="unit"><input type="number" id="price" inputmode="numeric" min="0" step="any" placeholder="例：40000000" value="40000000"><span>円</span></div>
+<span class="hint">初期値は例です。ご自身の予定額に変えてください。</span></div>
+<div class="field"><label>新築か中古か</label>
+<div class="choices" role="radiogroup" aria-label="新築か中古か">
+<label><input type="radio" name="kind" value="new" checked> 新築</label>
+<label><input type="radio" name="kind" value="used"> 中古</label>
+</div></div>
+<div class="field"><label>頭金の入れ方</label>
+<div class="choices" role="radiogroup" aria-label="頭金の入れ方">
+<label><input type="radio" name="dm" value="rate" checked> 割合（％）</label>
+<label><input type="radio" name="dm" value="amount"> 額（円）</label>
+</div></div>
+<div class="field" id="w-rate"><label for="downRate">頭金の割合</label><div class="unit"><input type="number" id="downRate" inputmode="decimal" min="0" max="100" step="any" placeholder="例：10" value="10"><span>％</span></div></div>
+<div class="field" id="w-amount" hidden><label for="downAmount">頭金の額</label><div class="unit"><input type="number" id="downAmount" inputmode="numeric" min="0" step="any" placeholder="例：4000000"><span>円</span></div></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 諸費用・そのほかの費用</legend>
+<div class="field"><label for="costRate">諸費用の率（物件価格に対する％）</label><div class="unit"><input type="number" id="costRate" inputmode="decimal" min="0" max="100" step="any" placeholder="初期値 5"><span>％</span></div>
+<span class="hint">空欄なら初期値（<span id="cost-default">5％</span>）で計算します。この初期値はこのツールの目安で、公的な基準ではありません。</span></div>
+<div class="field"><label for="costEstimate">諸費用の見積額（任意）</label><div class="unit"><input type="number" id="costEstimate" inputmode="numeric" min="0" step="any" placeholder="例：2000000"><span>円</span></div>
+<span class="hint">入れると、率よりこちらを優先します。</span></div>
+<div class="field"><label for="moving">引越し費用（任意）</label><div class="unit"><input type="number" id="moving" inputmode="numeric" min="0" step="any" placeholder="例：200000" value="200000"><span>円</span></div></div>
+<div class="field"><label for="furniture">家具・家電の予算（任意）</label><div class="unit"><input type="number" id="furniture" inputmode="numeric" min="0" step="any" placeholder="例：500000" value="500000"><span>円</span></div></div>
+<div class="field"><label for="reserve">予備費（任意）</label><div class="unit"><input type="number" id="reserve" inputmode="numeric" min="0" step="any" placeholder="例：300000" value="300000"><span>円</span></div></div>
+</fieldset>
+
+<fieldset>
+<legend>3. 貯金と期間</legend>
+<div class="field"><label for="saved">今の貯金（任意）</label><div class="unit"><input type="number" id="saved" inputmode="numeric" min="0" step="any" placeholder="例：2000000" value="2000000"><span>円</span></div>
+<span class="hint">この購入に充てるつもりの額です。</span></div>
+<div class="row2">
+<div class="field"><label for="yy">目標まで 年</label><div class="unit"><input type="number" id="yy" inputmode="numeric" min="0" step="1" placeholder="例：3" value="3"><span>年</span></div></div>
+<div class="field"><label for="mm">か月</label><div class="unit"><input type="number" id="mm" inputmode="numeric" min="0" step="1" placeholder="例：0" value="0"><span>か月</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="bonus">ボーナス時の上乗せ（任意）</label><div class="unit"><input type="number" id="bonus" inputmode="numeric" min="0" step="any" placeholder="例：100000"><span>円/回</span></div></div>
+<div class="field"><label for="bonusTimes">年の回数</label><div class="unit"><input type="number" id="bonusTimes" inputmode="numeric" min="0" max="12" step="1" placeholder="例：2" value="2"><span>回</span></div></div>
+</div>
+<p class="hint">入力欄の数値はすべて例です。上乗せの額が空欄なら、ボーナス分は0円として計算します。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">毎月の積立額</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2>使い方</h2>
+<ol>
+<li>物件価格と、新築か中古かを選び、頭金を割合（％）か額で入れます。</li>
+<li>諸費用は、率（空欄なら初期値）か、見積書の金額で入れます。見積額を入れた場合は、率より見積額を使います。</li>
+<li>引越し・家具家電・予備費、今の貯金、目標までの期間を入れます。ボーナス時に回せる額があれば、1回の額と年の回数を入れます。</li>
+</ol>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>必要な自己資金</strong>は、頭金・諸費用・引越し・家具家電・予備費の合計で、内訳も表示します。</li>
+<li><strong>毎月の積立額</strong>は、必要な自己資金から今の貯金とボーナス時の上乗せを引いた額を、月数で割ったものです。</li>
+<li><strong>借入の目安額</strong>は、物件価格から頭金を引いた額です。参考表示で、審査の結果や借りられる額ではありません。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">頭金 ＝ 物件価格 × 割合（または入力した額）<br>諸費用 ＝ 物件価格 × 率（見積額があれば見積額）<br>必要な自己資金 ＝ 頭金 ＋ 諸費用 ＋ 引越し ＋ 家具家電 ＋ 予備費<br>ボーナス分 ＝ 1回の額 × 回数（回数 ＝ 年の回数 × 月数 ÷ 12、端数は切り捨て）<br>毎月の積立額 ＝ （必要な自己資金 − 今の貯金 − ボーナス分）÷ 月数（円未満は切り上げ）<br>借入の目安額 ＝ 物件価格 − 頭金</div>
+<p>例：物件価格4,000万円・新築、頭金10％（400万円）、諸費用5％（200万円）、引越し20万円、家具家電50万円、予備費30万円なら、自己資金は700万円です。今の貯金200万円、3年（36か月）で貯める場合は、500万円÷36か月＝138,888.9…円で、切り上げて月138,889円です。</p>
+
+<h2>諸費用に含まれうる項目</h2>
+<p>諸費用は、物件価格とは別にかかる費用の総称で、内容は契約や物件で変わります。次の項目は、公的な資料で確認できたものです（確認日：2026-12-08。金額は載せていません）。</p>
+<ul>
+<li><strong>印紙税</strong>：不動産売買契約書や金銭消費貸借契約書は、印紙税の「第1号文書」に分類されます。税額は契約金額に応じて決まります（<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7140.htm" rel="noopener">国税庁 No.7140</a>）。</li>
+<li><strong>登記の登録免許税</strong>：土地の所有権の移転、建物の所有権の保存、住宅取得資金の貸付け等に係る抵当権の設定などの登記が、税額表に載っています。税率は改正されることがあります（<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm" rel="noopener">国税庁 No.7191</a>）。</li>
+<li><strong>ローンの融資手数料</strong>：【フラット35】の案内では、融資手数料は取扱金融機関ごとに異なるとされています（<a href="https://www.flat35.com/loan/lineup/hosyo/index.html" rel="noopener">住宅金融支援機構【フラット35】</a>）。</li>
+</ul>
+<p>このほか、保証料、火災保険料、司法書士への報酬などが見積書に入ることがありますが、ここでは金額や取り扱いを示しません。申込先や見積書で確認してください。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>諸費用の率（新築5％・中古8％）は、このツールの目安の初期値です。公的な基準ではありません。実際は物件や契約で大きく異なります。見積もりをもらったら、見積額を入れて確かめてください。</li>
+<li>借入の目安額は、物件価格から頭金を引いただけの参考表示です。審査や借入可能額を示すものではありません。</li>
+<li>利息なし（0%）の単純な割り算です。預金の利息や運用による増減は考えていません。</li>
+<li>円未満は切り上げています。そのため、期間後にたまる額は必要額より少し多くなることがあります。</li>
+<li>印紙税・登録免許税などには期限つきの軽減措置があります。契約時点の内容は、国税庁・法務局や契約先で確認してください。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>

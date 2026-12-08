@@ -16,11 +16,10 @@
   "booth2Text": "物件価格・新築/中古・頭金の割合から、頭金・諸費用（目安率）・引越し・家具家電を合わせた自己資金を逆算し、目標の年月までの毎月の積立額と予定/実績を記録できる Excel シートです（無料版は積立記録12か月）。審査結果や借入可能額を示すものではありません。",
   "amazon": [],
   "related": [
+    "myhome-atamakin",
     "loan-hensai",
     "kuriage-hensai",
-    "loan-kansai",
-    "jutaku-loan-koujo",
-    "tedori-nenshu"
+    "loan-kansai"
   ],
   "faq": [
     {

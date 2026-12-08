@@ -214,6 +214,8 @@ export const published = [
   "bonus-haibun",
   // ペット保険
   "pet-hoken",
+  // マイホーム
+  "myhome-atamakin",
 ];
 
 // ---------- 英語版（/en/） ----------
