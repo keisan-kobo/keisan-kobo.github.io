@@ -10,6 +10,8 @@
   "updated": "2026-12-02",
   "booth": "denkiYear",
   "boothText": "このツールと同じ式（目安単価31円/kWh）で家電ごとの年間電気代をまとめ、買い替え前後の比較までできる Excel シートです。",
+  "booth2": "kounetsu",
+  "booth2Text": "電気・ガス・水道の使用量と請求額を月ごとに記録し、単価（請求額÷使用量）・前年同月比・季節別・家族1人あたり・目標額との差を出せる Excel シートです（無料版は電気のみ・1〜3月の前年比較）。料金の計算や事業者の比較はしません。",
   "group": [
     "dengen"
   ],
@@ -28,13 +30,10 @@
     }
   ],
   "related": [
+    "kounetsuhi-zennen-hikaku",
     "danbou-hikaku",
     "kaden-kaikae",
-    "led-denkidai",
-    "portable-power-capacity",
-    "teiden-sonae",
-    "nas-raid",
-    "watt-ampere"
+    "led-denkidai"
   ],
   "faq": [
     {
