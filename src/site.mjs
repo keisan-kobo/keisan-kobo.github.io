@@ -217,6 +217,8 @@ export const published = [
   "pet-hoken",
   // マイホーム
   "myhome-atamakin",
+  // 税金・保険料の取り分け
+  "zeikin-toriwake",
 ];
 
 // ---------- 英語版（/en/） ----------
