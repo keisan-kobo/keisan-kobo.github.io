@@ -74,6 +74,7 @@ export const booth = {
   myhome: { name: "マイホーム購入 頭金・諸費用 貯蓄計画シート（自己資金の逆算・積立記録・返済チェック）", price: "580円", free: "https://shushi-labo.booth.pm/items/9328715", paid: "https://shushi-labo.booth.pm/items/9328702" },
   zeikin: { name: "税金・保険料の年間支払いカレンダー2027（住民税・固定資産税・自動車税・国保・年金・保険）", price: "580円", free: "https://shushi-labo.booth.pm/items/9329446", paid: "https://shushi-labo.booth.pm/items/9329422" },
   kounetsu: { name: "光熱費（電気・ガス・水道）記録＆前年比較シート2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9330156", paid: "https://shushi-labo.booth.pm/items/9330123" },
+  shuzen: { name: "住まいのメンテナンス（修繕）積立計画シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9330899", paid: "https://shushi-labo.booth.pm/items/9330881" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
@@ -222,6 +223,8 @@ export const published = [
   "zeikin-toriwake",
   // 光熱費の前年比較
   "kounetsuhi-zennen-hikaku",
+  // 住まいの修繕の積立
+  "shuzen-tsumitate",
 ];
 
 // ---------- 英語版（/en/） ----------
