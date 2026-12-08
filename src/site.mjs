@@ -70,6 +70,7 @@ export const booth = {
   taishoku: { name: "退職・転職 お金と手続きチェックシート（保険・年金・住民税・失業給付）", price: "580円", free: "https://shushi-labo.booth.pm/items/9326876", paid: "https://shushi-labo.booth.pm/items/9326873" },
   buntan: { name: "共働き・同棲カップルの生活費 分担シート 2027（立替の月末精算・共同口座）", price: "580円", free: "https://shushi-labo.booth.pm/items/9327099", paid: "https://shushi-labo.booth.pm/items/9327089" },
   bonus: { name: "ボーナスの使い道 配分計画シート 夏冬5年（手取り見込み→貯蓄・返済・ごほうび）", price: "580円", free: "https://shushi-labo.booth.pm/items/9327505", paid: "https://shushi-labo.booth.pm/items/9327478" },
+  pet: { name: "ペット保険 比較・元が取れるか計算シート 犬・猫（最大4プラン・年齢別保険料・想定医療費）", price: "580円", free: "https://shushi-labo.booth.pm/items/9328125", paid: "https://shushi-labo.booth.pm/items/9328106" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
