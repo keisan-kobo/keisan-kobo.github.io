@@ -72,6 +72,7 @@ export const booth = {
   bonus: { name: "ボーナスの使い道 配分計画シート 夏冬5年（手取り見込み→貯蓄・返済・ごほうび）", price: "580円", free: "https://shushi-labo.booth.pm/items/9327505", paid: "https://shushi-labo.booth.pm/items/9327478" },
   pet: { name: "ペット保険 比較・元が取れるか計算シート 犬・猫（最大4プラン・年齢別保険料・想定医療費）", price: "580円", free: "https://shushi-labo.booth.pm/items/9328125", paid: "https://shushi-labo.booth.pm/items/9328106" },
   myhome: { name: "マイホーム購入 頭金・諸費用 貯蓄計画シート（自己資金の逆算・積立記録・返済チェック）", price: "580円", free: "https://shushi-labo.booth.pm/items/9328715", paid: "https://shushi-labo.booth.pm/items/9328702" },
+  zeikin: { name: "税金・保険料の年間支払いカレンダー2027（住民税・固定資産税・自動車税・国保・年金・保険）", price: "580円", free: "https://shushi-labo.booth.pm/items/9329446", paid: "https://shushi-labo.booth.pm/items/9329422" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
