@@ -75,6 +75,8 @@ export const booth = {
   zeikin: { name: "税金・保険料の年間支払いカレンダー2027（住民税・固定資産税・自動車税・国保・年金・保険）", price: "580円", free: "https://shushi-labo.booth.pm/items/9329446", paid: "https://shushi-labo.booth.pm/items/9329422" },
   kounetsu: { name: "光熱費（電気・ガス・水道）記録＆前年比較シート2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9330156", paid: "https://shushi-labo.booth.pm/items/9330123" },
   shuzen: { name: "住まいのメンテナンス（修繕）積立計画シート", price: "580円", free: "https://shushi-labo.booth.pm/items/9330899", paid: "https://shushi-labo.booth.pm/items/9330881" },
+  kakutei: { name: "確定申告 書類そろえチェックシート2027（ケース別の必要書類・入手先・提出前チェック）", price: "480円", free: "https://shushi-labo.booth.pm/items/9357771", paid: "https://shushi-labo.booth.pm/items/9357751" },
+  juken: { name: "受験費用・入学金 支払いスケジュール管理シート2027", price: "580円", free: "https://shushi-labo.booth.pm/items/9359626", paid: "https://shushi-labo.booth.pm/items/9359615" },
 };
 
 // Gumroad（英語ページ用の自作シートの案内。free があれば無料版を主ボタンにする）
