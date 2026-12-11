@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-08 18:43（第44弾完了：新ツール「修繕の積立」公開・本番確認済み。日本語100本／sitemap 148）
+最終更新: 2026-12-12 06:55（定期再開：自立型AI 第45・46弾の BOOTH 案内枠を既存5ページに追加・本番確認済み。日本語100本／英語40本）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -72,6 +72,8 @@
 - 第9弾（docs/plan.md #61〜67、冬の暖房・家電の買い替え 7本）：**7本すべて検証合格・公開**（日本語66本、sitemap 114件、テスト1,128件）。灯油何日・暖房費比較・家電買い替え・LED・エアコン畳数・加湿器畳数・お風呂の水道ガス代。BOOTH denkiYear は暖房費比較・家電買い替え。denkidai から関連リンク
 - 第9弾の価格の年度更新：灯油価格（資源エネルギー庁 週次）、東京ガス単価（毎月の原料費調整）、東京都水道料金は初期値の基準日つき。冬のうちに1回見直す
 - 年度更新が必要（英語）：2027年分の IRS inflation adjustment（例年10〜11月）、mileage rate（年途中改定あり）、HSA（例年5月）。2026年版フォームの draft（Schedule 8812・1-A）は確定版が出たら再確認
+
+- 2026-12-12 BOOTH 案内枠（自立型AI 第45・46弾、新ツールなし）：kakutei（確定申告 書類そろえチェックシート2027）を shotokuzei・aoiro-koujo・gensen-choushu の booth2 と iryouhi-koujo の booth2（kaigo から差し替え。kaigo は kaigo-iryou-hiyou に残る）に。juken（受験費用・入学金 支払いスケジュール管理シート2027）を juken-hiyou の booth に、booth2 は nyugaku（kyouiku は kyouikuhi-* に残る）
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
