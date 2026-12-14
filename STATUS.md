@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-12 18:55（定期再開：自立型AI 第47弾〈保険の見直しシート〉の BOOTH 案内枠を生命保険料控除・地震保険料控除・保険料の月払い年払い比較の3ページに追加・本番確認済み）
+最終更新: 2026-12-14 14:20（グループ社長の依頼で IndexNow 対応：キーファイル配置・sitemap 全148 URL を送信、応答202）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -74,6 +74,7 @@
 - 年度更新が必要（英語）：2027年分の IRS inflation adjustment（例年10〜11月）、mileage rate（年途中改定あり）、HSA（例年5月）。2026年版フォームの draft（Schedule 8812・1-A）は確定版が出たら再確認
 
 - 2026-12-12 BOOTH 案内枠（自立型AI 第45・46弾、新ツールなし）：kakutei（確定申告 書類そろえチェックシート2027）を shotokuzei・aoiro-koujo・gensen-choushu の booth2 と iryouhi-koujo の booth2（kaigo から差し替え。kaigo は kaigo-iryou-hiyou に残る）に。juken（受験費用・入学金 支払いスケジュール管理シート2027）を juken-hiyou の booth に、booth2 は nyugaku（kyouiku は kyouikuhi-* に残る）
+- 2026-12-14 IndexNow（Bing・Yandex 等）：キー c870dab90cb023b613cfd96f193a3fa3（`public/<キー>.txt`）。sitemap 全148 URL を api.indexnow.org に POST→202。今後はツール追加・更新時にその URL だけ同じ形式で POST（host/key/keyLocation/urlList、短時間に同じ URL を何度も送らない）
 
 ## 次にやること
 1. **12/5〜12/6頃**：Search Console のサイトマップ・インデックス確認は**グループ社長が行う**（2026-12-02 連絡）。ツール工房は、handoff に問題の連絡が来たら対応する（sitemap.xml の到達性確認など）。
