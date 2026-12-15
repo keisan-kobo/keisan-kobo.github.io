@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { kerosene, HEATERS, DEFAULT_TANK_L, CAN_L, roundTo } from "../src/tools/toyu-nissuu/calc.js";
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -57,4 +58,28 @@ test("入力チェック", () => {
   assert.equal(kerosene({ tankL: 18, fuelLph: 0.3, hoursPerDay: 5, units: 1.5 }).valid, false);
   assert.equal(kerosene({ tankL: 18, fuelLph: 0.3, hoursPerDay: 5, pricePerL: -1 }).valid, false);
   assert.equal(kerosene({ tankL: "あ", fuelLph: 0.3, hoursPerDay: 5 }).valid, false);
+});
+
+test("早見表（静的HTML）の値がツールの計算と一致し、消費量は公式仕様の表にある", () => {
+  const html = fs.readFileSync(new URL("../src/tools/toyu-nissuu/body.html", import.meta.url), "utf8");
+  const rows = [...html.matchAll(/<tr data-lph="([\d.]+)" data-hours="(\d+)"><td>(\d+)時間<\/td><td class="num">([\d.]+) L<\/td><td class="num">([\d.]+) 日<\/td><td class="num">([\d.]+) 日<\/td><\/tr>/g)];
+  assert.equal(rows.length, 16); // 消費量4通り × 3・5・8・12時間
+  assert.equal(new Set(rows.map((r) => r[1] + "/" + r[2])).size, 16);
+  for (const [, lph, hours, label, dayL, d18, d20] of rows) {
+    assert.equal(label, hours);
+    assert.ok(HEATERS.some((h) => h.maxLph === Number(lph) || h.minLph === Number(lph)), lph);
+    const a = kerosene({ tankL: 18, fuelLph: Number(lph), hoursPerDay: Number(hours) });
+    const b = kerosene({ tankL: 20, fuelLph: Number(lph), hoursPerDay: Number(hours) });
+    assert.equal(dayL, roundTo(a.dayL, 2).toFixed(2));
+    assert.equal(d18, roundTo(a.days, 1).toFixed(1));
+    assert.equal(d20, roundTo(b.days, 1).toFixed(1));
+  }
+  // 見出し行の消費量・機種・最大／最小が公式仕様の表と合う
+  const heads = [...html.matchAll(/scope="rowgroup">([\d.]+) L\/h（(\S+) (\S+) の(最大|最小)(・生産終了品)?）/g)];
+  assert.equal(heads.length, 4);
+  for (const [, lph, maker, model, mode, end] of heads) {
+    const h = HEATERS.find((x) => x.maker === maker && x.model === model);
+    assert.equal(Number(lph), mode === "最大" ? h.maxLph : h.minLph);
+    assert.equal(Boolean(end), Boolean(h.discontinued));
+  }
 });

@@ -3,7 +3,7 @@
 <legend>1. 灯油の量とストーブ</legend>
 <div class="row2">
 <div class="field"><label for="tank">灯油の量（タンク・ポリタンクの容量）</label><div class="unit"><input type="number" id="tank" inputmode="decimal" min="0" step="any" value="18"><span>L</span></div><span class="hint">18L のポリタンク1缶なら 18。ストーブのタンクだけなら、その容量</span></div>
-<div class="field"><label for="lph">燃料消費量（1台あたり）</label><div class="unit"><input type="number" id="lph" inputmode="decimal" min="0" step="any" value="0.36"><span>L/h</span></div><span class="hint">カタログ・取扱説明書の「燃料消費量」。初期値はダイニチ FW-3717LE（生産終了品）の最大（例）。下の表から入れられます</span></div>
+<div class="field"><label for="lph">燃料消費量（1台あたり）</label><div class="unit"><input type="number" id="lph" inputmode="decimal" min="0" step="any" value="0.36"><span>L/h</span></div><span class="hint">カタログ・取扱説明書の「燃料消費量」。初期値はダイニチ FW-3717LE（生産終了品）の最大（例）。下の「燃料消費量の例」のボタンからも入れられます</span></div>
 </div>
 <div class="row2">
 <div class="field"><label for="hours">1日の使用時間</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="any" value="8"><span>時間</span></div><span class="hint">点けている時間の合計（例）</span></div>
@@ -24,6 +24,35 @@
 <p class="big"><span id="r-days">—</span> <small>日</small></p>
 <div id="r-detail"></div>
 </div>
+
+<h2 id="hayami">早見表：灯油18L・20Lは何日もつ？（1日の使用量つき）</h2>
+<p>燃料消費量と1日の使用時間ごとの目安です（1台で、その消費量のまま運転し続けた場合）。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th style="white-space:nowrap">使用時間<br>（1日）</th><th class="num">使用量<br>（1日）</th><th class="num">18Lで<br>もつ日数</th><th class="num">20Lで<br>もつ日数</th></tr></thead>
+<tbody>
+<tr><th colspan="4" scope="rowgroup">0.642 L/h（ダイニチ FW-66L の最大・生産終了品）</th></tr>
+<tr data-lph="0.642" data-hours="3"><td>3時間</td><td class="num">1.93 L</td><td class="num">9.3 日</td><td class="num">10.4 日</td></tr>
+<tr data-lph="0.642" data-hours="5"><td>5時間</td><td class="num">3.21 L</td><td class="num">5.6 日</td><td class="num">6.2 日</td></tr>
+<tr data-lph="0.642" data-hours="8"><td>8時間</td><td class="num">5.14 L</td><td class="num">3.5 日</td><td class="num">3.9 日</td></tr>
+<tr data-lph="0.642" data-hours="12"><td>12時間</td><td class="num">7.70 L</td><td class="num">2.3 日</td><td class="num">2.6 日</td></tr>
+<tr><th colspan="4" scope="rowgroup">0.36 L/h（ダイニチ FW-3717LE の最大・生産終了品）</th></tr>
+<tr data-lph="0.36" data-hours="3"><td>3時間</td><td class="num">1.08 L</td><td class="num">16.7 日</td><td class="num">18.5 日</td></tr>
+<tr data-lph="0.36" data-hours="5"><td>5時間</td><td class="num">1.80 L</td><td class="num">10.0 日</td><td class="num">11.1 日</td></tr>
+<tr data-lph="0.36" data-hours="8"><td>8時間</td><td class="num">2.88 L</td><td class="num">6.3 日</td><td class="num">6.9 日</td></tr>
+<tr data-lph="0.36" data-hours="12"><td>12時間</td><td class="num">4.32 L</td><td class="num">4.2 日</td><td class="num">4.6 日</td></tr>
+<tr><th colspan="4" scope="rowgroup">0.243 L/h（コロナ FH-CP25Y の最大）</th></tr>
+<tr data-lph="0.243" data-hours="3"><td>3時間</td><td class="num">0.73 L</td><td class="num">24.7 日</td><td class="num">27.4 日</td></tr>
+<tr data-lph="0.243" data-hours="5"><td>5時間</td><td class="num">1.22 L</td><td class="num">14.8 日</td><td class="num">16.5 日</td></tr>
+<tr data-lph="0.243" data-hours="8"><td>8時間</td><td class="num">1.94 L</td><td class="num">9.3 日</td><td class="num">10.3 日</td></tr>
+<tr data-lph="0.243" data-hours="12"><td>12時間</td><td class="num">2.92 L</td><td class="num">6.2 日</td><td class="num">6.9 日</td></tr>
+<tr><th colspan="4" scope="rowgroup">0.072 L/h（ダイニチ FX-32ER の最小）</th></tr>
+<tr data-lph="0.072" data-hours="3"><td>3時間</td><td class="num">0.22 L</td><td class="num">83.3 日</td><td class="num">92.6 日</td></tr>
+<tr data-lph="0.072" data-hours="5"><td>5時間</td><td class="num">0.36 L</td><td class="num">50.0 日</td><td class="num">55.6 日</td></tr>
+<tr data-lph="0.072" data-hours="8"><td>8時間</td><td class="num">0.58 L</td><td class="num">31.3 日</td><td class="num">34.7 日</td></tr>
+<tr data-lph="0.072" data-hours="12"><td>12時間</td><td class="num">0.86 L</td><td class="num">20.8 日</td><td class="num">23.1 日</td></tr>
+</tbody>
+</table></div>
+<p class="small">消費量は、下の「燃料消費量の例」にあるメーカー公式仕様の値です。「最大」は強運転、「最小」は弱運転の値で、火力が自動で変わる機種の実際の日数はその間になります。お手元の機種の値は、上の計算欄に入れてください。灯油と電気・ガスのどれが安いかは、<a href="/tools/danbou-hikaku/">暖房費の比較</a>で計算できます。</p>
 
 <h2>燃料消費量の例（メーカー公式の仕様）</h2>
 <p class="small">各社の公式仕様ページにある値です（確認日 2026-12-06）。<strong>製品の一例</strong>で、ほかの機種は値が違います。ダイニチの3機種は、公式ページに生産終了と表示されている製品です（値は公式仕様のまま）。「最大」は強運転、「最小」は弱運転の値で、ボタンを押すと上の燃料消費量に入ります。実際の使い方は強弱の間なので、1日の平均はその中間になります。</p>
