@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-15 22:22（おうちクラウド Lab の記事への直リンク4本を追加・公開）
+最終更新: 2026-12-16 00:26（サクッとツールへのリンク4本を追加・公開）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -79,6 +79,7 @@
 - 2026-12-15 年末需要の手入れ（グループ社長の依頼、新ツールなし）：nengajou-maisuu（12/12までに表示18・10.5位）と furusato-jougen（29・20.9位）に早見表・冒頭の答え・タイトル改善、toyu-nissuu からでんげんラボの停電時の暖房記事へ1リンク。公開済み（本番200）、3 URL を IndexNow に送信（200）。早見表は静的 HTML なので、calc.js（furusato は shotokuzei・iryouhi-koujo も）を変えたら表と冒頭文も直す（テストで検出）。ふるさと納税の特例分の税率は地方税法314条の7第11項で確認ずみ（docs/verify/furusato-jougen.md）。効果は 12/22 ごろグループ社長が確認
 - 2026-12-15 暖房ページの手入れ（グループ社長の依頼、新ツールなし）：danbou-hikaku に冒頭の答え・早見表（COP 2・3・4）・灯油との境目の COP（約2.2）・タイトル変更、toyu-nissuu に 1L・10L の表と FAQ 2問（タイトルと既存の表はそのまま）。公開済み（本番200）、2 URL を IndexNow に送信（200）。灯油や電気・ガスの初期値を変えたら、早見表・冒頭文・説明文・FAQ も直す（テストで検出）。効果は 12/22 ごろグループ社長が確認
 - 2026-12-15 本体サイトへの導線（グループ社長の依頼）：ups-runtime・nas-raid・transfer-time・denkidai の「注意点」に、おうちクラウド Lab の記事への直リンクを各1本追加（下の関連サイト欄のトップへのリンクは残した）。公開済み（本番200）、4 URL を IndexNow に送信（200）
+- 2026-12-16 サクッとツール（ouchicloudlab.github.io/tools/）への導線（グループ社長の依頼）：zeikomi→inshizei、jikyu-nenshu→zangyodai、paint-amount→menseki-taiseki、exercise-calorie→shinpakusu-zone の4本。公開済み（本番200）、4 URL を IndexNow に送信（200）。takuhai-size（ゆうパケットの判定誤り）と ampere-keiyaku（200V の扱いが要確認）は見送り。詳細は依頼メモ
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
