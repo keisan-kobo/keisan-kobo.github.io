@@ -7,7 +7,7 @@
   "lead": "Enter your filing status, your taxable income before gains, and your net long-term and short-term gains. You get an estimate of the 2026 federal tax on the gains, including the 3.8% investment income tax. State tax is not included. Not tax or investment advice.",
   "category": "money",
   "order": 32,
-  "updated": "2026-12-06",
+  "updated": "2026-12-16",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Tax organizers and document folders", "q": "tax document organizer folder" },
@@ -49,5 +49,8 @@
       "url": "https://www.irs.gov/taxtopics/tc409",
       "note": "checked 2026-12-06: long-term means held more than one year; short-term gains taxed as ordinary income; 28% and 25% special rates; $3,000 loss limit"
     }
-  ]
+  ],
+  "gumroad": "taxDocs",
+  "gumroadLabel": "Related spreadsheet (made by us)",
+  "gumroadText": "Waiting on a 1099-B? Track which tax forms have arrived and where you put them. The free version has 25 rows. It does not calculate tax."
 }

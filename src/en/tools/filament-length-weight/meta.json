@@ -8,7 +8,7 @@
   "lead": "Pick a diameter and material, then enter a length or a weight. You also get the length of a 1 kg spool and an estimate of what is left on a half-used spool. These are estimates.",
   "category": "fab",
   "order": 2,
-  "updated": "2026-12-02",
+  "updated": "2026-12-16",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -72,6 +72,7 @@
       "note": "TPU density 1.21 g/cm3"
     }
   ],
-  "gumroad": "filament",
-  "gumroadText": "Track spools, remaining filament and print jobs in one spreadsheet."
+  "gumroad": "print3d",
+  "gumroadLabel": "Related spreadsheet (made by us)",
+  "gumroadText": "Turn grams into a cost: enter the filament weight and print time to get the cost per print. The free version covers one job at a time."
 }

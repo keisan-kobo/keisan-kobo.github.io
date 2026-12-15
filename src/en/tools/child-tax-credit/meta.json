@@ -7,7 +7,7 @@
   "lead": "Enter your filing status, modified AGI and the number of children under 17 and other dependents. You get an estimate of the 2026 Child Tax Credit after the income phase-out, and how much of it can be refundable. Tax year 2026, returns filed in 2027. Not tax advice.",
   "category": "money",
   "order": 28,
-  "updated": "2026-12-06",
+  "updated": "2026-12-16",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Tax preparation guides and organizers", "q": "tax organizer folder personal" },
@@ -55,6 +55,7 @@
       "note": "checked 2026-12-06: valid SSN rule (only one filer on a joint return needs one), $200,000 / $400,000 modified AGI limits, child under 17 at the end of the year"
     }
   ],
-  "gumroad": "paycheck",
-  "gumroadText": "Plan a family budget around your paycheck and tax refund. A free version covers the basics."
+  "gumroad": "taxDocs",
+  "gumroadLabel": "Related spreadsheet (made by us)",
+  "gumroadText": "Filing for a family? Track which tax forms have arrived for each person in one list. The free version has 25 rows and up to 3 household names. It does not calculate tax or credits."
 }

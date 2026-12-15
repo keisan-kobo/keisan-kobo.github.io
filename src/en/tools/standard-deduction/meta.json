@@ -7,7 +7,7 @@
   "lead": "Pick your filing status and say whether you or your spouse are 65 or older or blind. You get an estimate of the standard deduction for tax year 2026 (returns filed in 2027). The new senior deduction is shown separately because it is a different deduction. Not tax advice.",
   "category": "money",
   "order": 26,
-  "updated": "2026-12-06",
+  "updated": "2026-12-16",
   "checked": "2026-12-06",
   "amazon": [
     {
@@ -79,6 +79,7 @@
       "note": "checked 2026-12-06: senior deduction $6,000 per person, reduced by 6% of MAGI over $75,000 ($150,000 joint)"
     }
   ],
-  "gumroad": "paycheck",
-  "gumroadText": "Plan your take-home pay and yearly tax picture in a spreadsheet. A free version covers the basics."
+  "gumroad": "taxDocs",
+  "gumroadLabel": "Related spreadsheet (made by us)",
+  "gumroadText": "Keep one list of the W-2s, 1099s and other tax forms you are waiting for, and what has arrived. The free version has 25 rows. It does not calculate tax."
 }

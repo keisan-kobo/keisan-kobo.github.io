@@ -7,7 +7,7 @@
   "lead": "Pick self-only or family coverage, add your age and what has gone into your HSA. You get the 2026 limit, the amount still allowed and a rough federal income tax saving. This is an estimate, not tax advice.",
   "category": "money",
   "order": 30,
-  "updated": "2026-12-06",
+  "updated": "2026-12-16",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Tax organizers and document folders", "q": "tax document organizer folder" },
@@ -50,6 +50,7 @@
       "note": "checked 2026-12-06: month-by-month limit, family coverage rules, employer contributions reduce the limit, last-month rule and testing period (2025 edition; 2026 edition not yet published)"
     }
   ],
-  "gumroad": "paycheck",
-  "gumroadText": "Plan where each paycheck goes, including savings accounts like an HSA. The free version covers the basics."
+  "gumroad": "hsaExpense",
+  "gumroadLabel": "Related spreadsheet (made by us)",
+  "gumroadText": "Keep a log of medical bills and receipts you may reimburse from your HSA later. The free version has 25 rows. It does not check contribution limits; use this calculator for that."
 }

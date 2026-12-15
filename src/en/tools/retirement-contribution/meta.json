@@ -7,7 +7,7 @@
   "lead": "Enter your age and what you have put into a 401(k) and an IRA this year. You get the 2026 limits, the room left and a rough income tax saving for Traditional contributions. This is an estimate, not tax or investment advice.",
   "category": "money",
   "order": 31,
-  "updated": "2026-12-06",
+  "updated": "2026-12-16",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Tax organizers and document folders", "q": "tax document organizer folder" },
@@ -50,6 +50,7 @@
       "note": "checked 2026-12-06: the rule generally applies to contributions in taxable years beginning after Dec. 31, 2026; a reasonable, good faith interpretation is allowed before 2027"
     }
   ],
-  "gumroad": "paycheck",
-  "gumroadText": "Plan where each paycheck goes, including retirement savings. The free version covers the basics."
+  "gumroad": "netWorth",
+  "gumroadLabel": "Related spreadsheet (made by us)",
+  "gumroadText": "Type your retirement and other balances once a month and watch your net worth over time. The free version covers 8 accounts and 12 months."
 }

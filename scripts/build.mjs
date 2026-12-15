@@ -349,7 +349,7 @@ function buildLang(L, tools) {
         const main = g.free
           ? `<a class="btn" href="${esc(g.free)}" rel="noopener" target="_blank">Try the free version (Gumroad)</a> <a href="${esc(g.url)}" rel="noopener" target="_blank">Full version (${esc(g.price)})</a>`
           : `<a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">See it on Gumroad (${esc(g.price)})</a>`;
-        extra.push(`<aside class="promo"><p class="promo-label">Spreadsheet version (made by us)</p><p><strong>${esc(g.name)}</strong></p><p>${esc(text)}</p><p>${main}</p></aside>`);
+        extra.push(`<aside class="promo"><p class="promo-label">${esc(m.gumroadLabel || "Spreadsheet version (made by us)")}</p><p><strong>${esc(g.name)}</strong></p><p>${esc(text)}</p><p>${main}</p></aside>`);
       }
     } else if (m.gumroad && !isEn) errors.push(`${tool.slug}: gumroad は英語ツールのみ`);
     // Amazon（検索リンク）。英語は amazonTag が入るまで出さない
