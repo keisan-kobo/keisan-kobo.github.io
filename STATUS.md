@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-16 02:07（英語6ページの Gumroad 案内枠を直して公開）
+最終更新: 2026-12-16 04:25（toyu-nissuu に家計簿シートの案内枠を追加して公開）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -81,6 +81,7 @@
 - 2026-12-15 本体サイトへの導線（グループ社長の依頼）：ups-runtime・nas-raid・transfer-time・denkidai の「注意点」に、おうちクラウド Lab の記事への直リンクを各1本追加（下の関連サイト欄のトップへのリンクは残した）。公開済み（本番200）、4 URL を IndexNow に送信（200）
 - 2026-12-16 サクッとツール（ouchicloudlab.github.io/tools/）への導線（グループ社長の依頼）：zeikomi→inshizei、jikyu-nenshu→zangyodai、paint-amount→menseki-taiseki、exercise-calorie→shinpakusu-zone の4本。公開済み（本番200）、4 URL を IndexNow に送信（200）。takuhai-size（ゆうパケットの判定誤り）と ampere-keiyaku（200V の扱いが要確認）は見送り。詳細は依頼メモ
 - 2026-12-16 英語6ページの Gumroad 案内枠（グループ社長の依頼）：standard-deduction・child-tax-credit・capital-gains-tax→taxDocs、hsa-contribution→hsaExpense、retirement-contribution→netWorth、filament-length-weight→print3d（キー3つを新設。枠の見出しは meta の gumroadLabel で変えられる）。公開済み（本番200）、6 URL を IndexNow に送信（200）。/en/ は Search Console で表示0回・入口も未認識。日本語104ページから英語側への静的リンクは既にあり、追加なし。登録リクエストはグループ社長が行う。新しい英語ツールは作らない
+- 2026-12-16 toyu-nissuu に BOOTH 家計簿（kakeibo）の案内枠を追加（グループ社長の依頼。タイトル・早見表・計算は変更なし）。枠の見出しは meta の boothLabel で変えられる（未指定なら従来どおり「Excel 版もあります」）。公開済み（本番200）、1 URL を IndexNow に送信（200）
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
