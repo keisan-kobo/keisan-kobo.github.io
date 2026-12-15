@@ -1,5 +1,7 @@
+import fs from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
+import { rateOf } from "../src/tools/iryouhi-koujo/calc.js";
 import { limitFromResident, limitFromIncome, SELF_PAY, TAX_RATES } from "../src/tools/furusato-jougen/calc.js";
 
 // 根拠：総務省 ふるさと納税ポータル（控除の仕組み）。上限＝所得割額×20%÷(90%−所得税率×1.021)＋2,000円。手計算は検証担当が独立に作成。
@@ -79,4 +81,36 @@ test("所得税の課税所得が0でも住民税の所得割がある人は、�
   assert.equal(r.est.taxable, 0);
   assert.equal(r.pct, 0);
   assert.equal(r.limit, 3777); // 8,000×0.2÷0.84895＝1,884.6＋2,000。0%なら 1,600÷0.9＝1,777.7＋2,000＝3,777
+});
+
+test("早見表（静的HTML）がツールの計算と一致し、総務省の目安表との差が説明どおり", () => {
+  const html = fs.readFileSync(new URL("../src/tools/furusato-jougen/body.html", import.meta.url), "utf8");
+  const rows = [...html.matchAll(/<tr data-man="(\d+)"><td>([\d,]+)万円<\/td><td class="num">([\d,]+)円<\/td><td class="num">([\d,]+)円<\/td><\/tr>/g)];
+  const n = (s) => Number(s.replaceAll(",", ""));
+  // 総務省の目安表（独身又は共働き／夫婦）
+  const soumu = { 300: [28000, 19000], 350: [34000, 26000], 400: [42000, 33000], 450: [52000, 41000], 500: [61000, 49000], 550: [69000, 60000], 600: [77000, 69000], 650: [97000, 77000], 700: [108000, 86000], 750: [118000, 109000], 800: [129000, 120000], 900: [151000, 141000], 1000: [176000, 166000] };
+  assert.deepEqual(rows.map((r) => r[1]), Object.keys(soumu));
+  const big = [];
+  for (const [, man, label, single, spouse] of rows) {
+    assert.equal(n(label), Number(man));
+    const a = limitFromIncome({ revenue: man * 10000 });
+    const b = limitFromIncome({ revenue: man * 10000, general: 1 });
+    assert.equal(n(single), a.limit);
+    assert.equal(n(spouse), b.limit);
+    if (Math.abs(a.limit - soumu[man][0]) > 2300) big.push(man + "独身");
+    if (Math.abs(b.limit - soumu[man][1]) > 2300) big.push(man + "配偶者");
+  }
+  // 差が約2,300円を超えるのは、本文で説明している3か所だけ（基礎控除の引き上げで所得税率が1段下がる年収）
+  assert.deepEqual(big, ["500独身", "550配偶者", "650独身"]);
+  for (const t of ["年収500万円：57,480円（総務省 61,000円）", "年収650万円：85,469円（総務省 97,000円）", "年収550万円：57,362円（総務省 60,000円）"]) assert.ok(html.includes(t), t);
+});
+
+test("特例分の税率：地方税法314条の7第11項（住民税の課税所得−人的控除差調整額）で決めても、早見表の年収では同じ税率", () => {
+  for (const man of [300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900, 1000]) {
+    for (const general of [0, 1]) {
+      const e = limitFromIncome({ revenue: man * 10000, general }).est;
+      const base = e.residentTaxable - (50000 + 50000 * general) - Math.max(0, e.basicTax - 480000);
+      assert.equal(rateOf(base), e.pct, man + "/" + general);
+    }
+  }
 });

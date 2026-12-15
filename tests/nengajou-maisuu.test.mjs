@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { calcNenga, ceilCount, reserveCount, POSTCARDS } from "../src/tools/nengajou-maisuu/calc.js";
@@ -62,4 +63,21 @@ test("公式の料金（日本郵便、2026-12-06確認）", () => {
   assert.equal(POSTCARDS.nenga80.price, 80);
   assert.equal(POSTCARDS.nenga90.price, 90);
   assert.equal(POSTCARDS.normal85.price, 85);
+});
+
+test("早見表（静的HTML）と冒頭の答えが、ツールの計算と一致", () => {
+  const read = (f) => fs.readFileSync(new URL("../src/tools/nengajou-maisuu/" + f, import.meta.url), "utf8");
+  const rows = [...read("body.html").matchAll(/<tr data-people="(\d+)"><td>(\d+)人<\/td><td class="num">(\d+)枚<\/td><td class="num"><strong>(\d+)枚<\/strong><\/td><td class="num">([\d,]+)円<\/td><\/tr>/g)];
+  assert.deepEqual(rows.map((r) => Number(r[1])), [10, 20, 30, 40, 50, 100]);
+  for (const [, p, label, extra, buy, yen] of rows) {
+    const r = calcNenga({ people: Number(p), reply: P(10), spare: P(5), type: "nenga85" });
+    assert.equal(label, p);
+    assert.equal(Number(extra), r.reply + r.spare);
+    assert.equal(Number(buy), r.buy);
+    assert.equal(yen, r.postage.toLocaleString("en-US"));
+  }
+  // 手計算：10人＝10+1+1、50人＝50+5+3（2.5→3）、100人＝100+10+5
+  assert.deepEqual(rows.map((r) => Number(r[4])), [12, 23, 35, 46, 58, 115]);
+  const meta = JSON.parse(read("meta.json"));
+  for (const s of [meta.lead, meta.description]) assert.ok(s.includes("46枚") && s.includes("3,910円"));
 });

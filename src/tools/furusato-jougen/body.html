@@ -9,10 +9,10 @@
 <div class="field"><label for="revenue">給与の年収（源泉徴収票の「支払金額」）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div><span class="hint">給与を1か所から受けている会社員向け。令和8年分（2026年）の目安です</span></div>
 <div class="field"><label for="social">社会保険料（源泉徴収票）</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" placeholder="空欄＝年収×15%の目安"><span>円</span></div><span class="hint">わからなければ空欄（年収の約15%で計算）</span></div>
 <div class="row2">
-<div class="field"><label for="n-general">一般の扶養親族（人）</label><input type="number" id="n-general" inputmode="numeric" min="0" step="1" value="0"></div>
+<div class="field"><label for="n-general">一般の扶養親族・配偶者（人）</label><input type="number" id="n-general" inputmode="numeric" min="0" step="1" value="0"><span class="hint">配偶者控除を受ける人は、配偶者も1人と数えます（70歳未満の配偶者で、ご本人の合計所得が900万円以下のとき、控除額が同じため）</span></div>
 <div class="field"><label for="n-specific">特定扶養親族（人・19〜22歳）</label><input type="number" id="n-specific" inputmode="numeric" min="0" step="1" value="0"></div>
 </div>
-<div class="field"><label for="other">その他の所得控除（配偶者控除・生命保険料控除・iDeCo など）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+<div class="field"><label for="other">その他の所得控除（生命保険料控除・iDeCo など）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
 </div>
 
 <div id="mode-direct" hidden>
@@ -27,6 +27,50 @@
 <div id="r-detail"></div>
 </div>
 
+<h2 id="hayami">早見表：年収別の控除上限額の目安（令和8年分）</h2>
+<p>前提は次のとおりです。条件が違う人は、上の計算欄に入れてください。</p>
+<ul>
+<li>収入は1か所からの給与だけ。社会保険料は年収の15%と仮定</li>
+<li>「独身・共働き」は、配偶者控除・配偶者特別控除も扶養控除も受けない人</li>
+<li>「配偶者控除あり」は、70歳未満の配偶者の配偶者控除（所得税38万円・住民税33万円）だけを受ける人</li>
+<li>住宅ローン控除、医療費控除、生命保険料控除、iDeCo などは含みません（あると上限は下がることがあります）</li>
+</ul>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>給与の年収</th><th class="num">独身・共働き</th><th class="num">配偶者控除あり</th></tr></thead>
+<tbody>
+<tr data-man="300"><td>300万円</td><td class="num">28,267円</td><td class="num">19,904円</td></tr>
+<tr data-man="350"><td>350万円</td><td class="num">34,746円</td><td class="num">26,383円</td></tr>
+<tr data-man="400"><td>400万円</td><td class="num">42,167円</td><td class="num">33,803円</td></tr>
+<tr data-man="450"><td>450万円</td><td class="num">49,823円</td><td class="num">41,460円</td></tr>
+<tr data-man="500"><td>500万円</td><td class="num">57,480円</td><td class="num">49,705円</td></tr>
+<tr data-man="550"><td>550万円</td><td class="num">69,176円</td><td class="num">57,362円</td></tr>
+<tr data-man="600"><td>600万円</td><td class="num">77,322円</td><td class="num">69,051円</td></tr>
+<tr data-man="650"><td>650万円</td><td class="num">85,469円</td><td class="num">77,197円</td></tr>
+<tr data-man="700"><td>700万円</td><td class="num">108,208円</td><td class="num">86,346円</td></tr>
+<tr data-man="750"><td>750万円</td><td class="num">118,987円</td><td class="num">109,502円</td></tr>
+<tr data-man="800"><td>800万円</td><td class="num">129,766円</td><td class="num">120,281円</td></tr>
+<tr data-man="900"><td>900万円</td><td class="num">152,761円</td><td class="num">143,276円</td></tr>
+<tr data-man="1000"><td>1,000万円</td><td class="num">177,194円</td><td class="num">167,708円</td></tr>
+</tbody>
+</table></div>
+<p class="small">このツールの計算値で、<strong>目安</strong>です。中学生以下の子どもは扶養控除の対象外なので、人数に入れません。</p>
+<h3>総務省の目安表との違い</h3>
+<p>総務省の目安一覧（社会保険料は同じく年収の15%と仮定）と比べると、多くの年収で差は約2,300円以内です。次の3つは、この表のほうが大きく下回ります。</p>
+<ul>
+<li>独身・共働きの年収500万円：57,480円（総務省 61,000円）</li>
+<li>独身・共働きの年収650万円：85,469円（総務省 97,000円）</li>
+<li>配偶者控除ありの年収550万円：57,362円（総務省 60,000円）</li>
+</ul>
+<p>令和8年分は所得税の基礎控除が引き上げられ、これらの年収では計算に使う所得税率が1段下がる（500万円・550万円は10%→5%、650万円は20%→10%）ためです。総務省の表の額まで寄附すると、自己負担が2,000円を超える見込みです。</p>
+
+<h2 id="shimekiri">2026年分の締め切り</h2>
+<ul>
+<li>控除は<strong>1月〜12月の1年単位</strong>で計算されます。2026年分（令和8年分）の上限に対応するのは、2026年12月31日までの寄附です。</li>
+<li>申し込みの日と入金・決済の日がずれると、どちらの年の寄附になるかは支払い方法や寄附先の扱いで変わることがあります。年末に寄附するときは、寄附先や申込サイトの案内で年内扱いの条件を確かめ、届いた受領証の日付も確認してください。</li>
+<li>ワンストップ特例の申請書の締め切りは、寄附先の案内で確かめてください。申請後に住所などが変わったときの変更届は、翌年の1月10日までに寄附先へ出します。</li>
+<li>ワンストップ特例を使わない人は、翌年の確定申告に寄附金を含めます。</li>
+</ul>
+
 <h2>結果の見方</h2>
 <ul>
 <li><strong>控除上限額</strong>：この額までのふるさと納税なら、自己負担は2,000円で、残りが所得税の還付と翌年度の住民税の減額で戻る目安です。</li>
@@ -37,16 +81,16 @@
 <h2>計算の考え方</h2>
 <div class="formula">控除上限額 ＝ 住民税の所得割額 × 20% ÷（100% − 10% − 所得税率 × 1.021）＋ 2,000円</div>
 <p>例：所得割額が 235,500円、所得税率が5%なら、235,500 × 0.2 ÷（0.9 − 0.05 × 1.021）＋ 2,000 ＝ 約 57,480円です（年収500万円・独身・社会保険料は年収の15%としたときの目安）。</p>
-<p>年収から出す場合の「住民税の所得割額」は、給与所得から社会保険料・基礎控除（43万円）・扶養控除などを引いた課税所得の10%から、調整控除を引いた額です。所得税率は、令和8年分の所得税の課税所得から決めています。</p>
+<p>年収から出す場合の「住民税の所得割額」は、給与所得から社会保険料・基礎控除（43万円）・扶養控除などを引いた課税所得の10%から、調整控除を引いた額です。所得税率は、令和8年分の所得税の課税所得から決めています。住民税の特例分に使う税率は、法律上は住民税の課税所得から「人的控除差調整額」を引いて決めますが、基礎控除の引き上げ分もこの調整額に含まれるため、ふつうは所得税の税率と同じになります（地方税法 第314条の7 第11項）。</p>
 
 <h2>注意点</h2>
 <div class="box-warn">
 <ul>
-<li>これは<strong>目安</strong>です。ふるさと納税の上限額は、住宅ローン控除・医療費控除・配偶者控除の区分・自営業の所得などで変わります。住宅ローン控除で所得税が少ない人は、上限が下がることがあります。</li>
+<li>これは<strong>目安</strong>です。ふるさと納税の上限額は、住宅ローン控除・医療費控除・配偶者の年齢や所得・自営業の所得などで変わります。住宅ローン控除で所得税が少ない人は、上限が下がることがあります。</li>
 <li>ワンストップ特例制度は、確定申告が不要な給与所得者などが、寄附先が5団体以内のときに使えます。確定申告をする人（医療費控除など）は、ワンストップ特例の申請が無効になるため、寄附金も申告に含めます。</li>
 <li>控除は、所得税の還付（申告の場合）と住民税の減額で戻ります。ワンストップ特例では、所得税の還付はなく、全額が住民税の減額になります。</li>
 <li>正確な上限は、お住まいの市区町村のシミュレーションや、翌年度の住民税決定通知書、源泉徴収票で確認してください。令和9年度の住民税の制度改正は、総務省の案内で確認してください。</li>
-<li>令和8年分は所得税の基礎控除が引き上げられたため、同じ年収でも、以前の総務省の目安表（例：独身・年収500万円で約6.1万円）より小さく出ることがあります。</li>
+<li>令和8年分は所得税の基礎控除が引き上げられたため、同じ年収でも、総務省の目安表（例：独身・年収500万円で61,000円）より小さく出ることがあります（<a href="#hayami">早見表</a>の下に説明があります）。</li>
 <li>返礼品の価値と寄附額の差は、このツールでは扱いません。</li>
 </ul>
 </div>
