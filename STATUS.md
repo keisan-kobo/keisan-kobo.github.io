@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-15 14:20（年賀状・ふるさと納税に早見表を追加・公開）
+最終更新: 2026-12-15 16:18（作業中：暖房費の比較に早見表、灯油1L・10L。グループ社長の依頼）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）

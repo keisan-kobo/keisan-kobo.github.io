@@ -1,3 +1,19 @@
+<h2 id="hayami">早見表：暖房費はどれが安い？（安い順）</h2>
+<p>2kW の熱を出し続けた場合の目安です（1日は8時間、30日は毎日8時間使うとき）。電気 31円/kWh、灯油 144.3円/L（2026年11月30日調査の全国平均）、都市ガス 184.03円/m³（東京ガス 2027年1月検針分、基本料金は別）で、ヒーター類の効率は 100% と仮定しています。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>熱源</th><th class="num">熱1kWh<br>あたり</th><th class="num">1時間</th><th class="num">1日<br>8時間</th><th class="num">同じく<br>30日</th></tr></thead>
+<tbody>
+<tr data-key="aircon" data-cop="4"><td style="white-space:nowrap">エアコン<br>COP 4</td><td class="num">7.8円</td><td class="num">15.5円</td><td class="num">124円</td><td class="num">3,720円</td></tr>
+<tr data-key="aircon" data-cop="3"><td style="white-space:nowrap">エアコン<br>COP 3</td><td class="num">10.3円</td><td class="num">20.7円</td><td class="num">165円</td><td class="num">4,960円</td></tr>
+<tr data-key="kerosene" data-cop=""><td>灯油</td><td class="num">14.2円</td><td class="num">28.4円</td><td class="num">227円</td><td class="num">6,813円</td></tr>
+<tr data-key="citygas" data-cop=""><td style="white-space:nowrap">都市ガス</td><td class="num">14.7円</td><td class="num">29.4円</td><td class="num">236円</td><td class="num">7,067円</td></tr>
+<tr data-key="aircon" data-cop="2"><td style="white-space:nowrap">エアコン<br>COP 2</td><td class="num">15.5円</td><td class="num">31.0円</td><td class="num">248円</td><td class="num">7,440円</td></tr>
+<tr data-key="electric" data-cop=""><td style="white-space:nowrap">電気<br>ヒーター</td><td class="num">31.0円</td><td class="num">62.0円</td><td class="num">496円</td><td class="num">14,880円</td></tr>
+</tbody>
+</table></div>
+<p><strong>エアコンと灯油の境目は COP 約2.2</strong>です（31 ÷ 灯油の1kWh あたりの費用）。COP がこれより高ければエアコン、低ければ灯油のほうが安くなります。都市ガスとの境目は COP 約2.1です。</p>
+<p class="small">COP は「電気の何倍の熱を出せるか」を表す値で、2・3・4 は<strong>仮定</strong>です。外が寒いほど下がります。金額は丸める前の値から計算しています。LPガスは販売店ごとに単価が違うため表に入れていません。検針票の単価を、下の「5. LPガス」に入れると比べられます。</p>
+
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>1. 必要な暖房能力</legend>

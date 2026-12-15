@@ -113,6 +113,11 @@ export function compare(p = {}) {
   return { valid: true, rows, cheapestKey: oks.length ? oks.find((r) => r.perKwh === min).key : null, hasPower: powerKw !== null };
 }
 
+// エアコンと燃料の費用が同じになる COP（電気単価 ÷ 燃料の1kWh の熱あたりの費用）。これより COP が高ければエアコンが安い
+export function breakEvenCop(elecPrice, fuelPerKwh) {
+  return elecPrice >= 0 && fuelPerKwh > 0 ? elecPrice / fuelPerKwh : NaN;
+}
+
 // 表示用の丸め
 export function roundTo(n, digits = 0) {
   if (!Number.isFinite(n)) return NaN;

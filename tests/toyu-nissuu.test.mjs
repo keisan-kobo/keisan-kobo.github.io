@@ -76,10 +76,33 @@ test("早見表（静的HTML）の値がツールの計算と一致し、消費�
   }
   // 見出し行の消費量・機種・最大／最小が公式仕様の表と合う
   const heads = [...html.matchAll(/scope="rowgroup">([\d.]+) L\/h（(\S+) (\S+) の(最大|最小)(・生産終了品)?）/g)];
-  assert.equal(heads.length, 4);
+  assert.equal(heads.length, 8); // 18L・20L の表と 1L・10L の表に4つずつ
   for (const [, lph, maker, model, mode, end] of heads) {
     const h = HEATERS.find((x) => x.maker === maker && x.model === model);
     assert.equal(Number(lph), mode === "最大" ? h.maxLph : h.minLph);
     assert.equal(Boolean(end), Boolean(h.discontinued));
   }
+});
+
+test("1L・10L の表と文・FAQ がツールの計算と一致する", () => {
+  const read = (f) => fs.readFileSync(new URL("../src/tools/toyu-nissuu/" + f, import.meta.url), "utf8");
+  const html = read("body.html");
+  const faq = JSON.parse(read("meta.json")).faq;
+  const c = (tankL, fuelLph, hoursPerDay) => kerosene({ tankL, fuelLph, hoursPerDay });
+  const s = (n) => roundTo(n, 1).toFixed(1);
+  const rows = [...html.matchAll(/scope="rowgroup">([\d.]+) L\/h（(\S+) (\S+) の(最大|最小)(・生産終了品)?）<\/th><\/tr>\n<tr data-small-lph="([\d.]+)"><td class="num">([\d.]+) 時間<\/td><td class="num">([\d.]+) 時間<\/td><td class="num">([\d.]+) 日<\/td><td class="num">([\d.]+) 日<\/td><\/tr>/g)];
+  assert.equal(rows.length, 4);
+  for (const [, label, maker, model, mode, end, lph, h1, h10, d5, d8] of rows) {
+    assert.equal(lph, label);
+    const h = HEATERS.find((x) => x.maker === maker && x.model === model);
+    const l = Number(lph);
+    assert.equal(l, mode === "最大" ? h.maxLph : h.minLph);
+    assert.equal(Boolean(end), Boolean(h.discontinued));
+    assert.deepEqual([h1, h10, d5, d8], [s(c(1, l, 8).hours), s(c(10, l, 8).hours), s(c(10, l, 5).days), s(c(10, l, 8).days)]);
+  }
+  assert.ok(html.includes(`1L で約${s(c(1, 0.36, 8).hours)}時間、10L で約${s(c(10, 0.36, 8).hours)}時間です。10L は、1日8時間なら約${s(c(10, 0.36, 8).days)}日、5時間なら約${s(c(10, 0.36, 5).days)}日`));
+  const a1 = faq.find((x) => x.q.includes("1リットルで")).a;
+  for (const l of [0.36, 0.243, 0.072]) assert.ok(a1.includes(`${l}L/h なら約 ${s(c(1, l, 8).hours)} 時間`), String(l));
+  const a10 = faq.find((x) => x.q.includes("10リットル")).a;
+  for (const x of [`約 ${s(c(10, 0.36, 8).hours)} 時間`, `1日8時間使うと約 ${s(c(10, 0.36, 8).days)} 日`, `1日5時間なら約 ${s(c(10, 0.36, 5).days)} 日`]) assert.ok(a10.includes(x), x);
 });

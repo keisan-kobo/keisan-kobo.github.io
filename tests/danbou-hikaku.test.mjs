@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { compare, DEFAULTS, MJ_PER_KWH } from "../src/tools/danbou-hikaku/calc.js";
+import fs from "node:fs";
+import { compare, breakEvenCop, roundTo, DEFAULTS, MJ_PER_KWH } from "../src/tools/danbou-hikaku/calc.js";
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 const row = (r, k) => r.rows.find((x) => x.key === k);
@@ -65,4 +66,38 @@ test("空欄の熱源は未入力として比べない／入力エラー", () =>
   assert.equal(compare({ ...DEFAULTS, powerKw: 0 }).valid, false);
   const r3 = compare({ ...DEFAULTS, powerKw: "" });
   assert.equal(row(r3, "electric").perHour, null);
+});
+
+const read = (f) => fs.readFileSync(new URL("../src/tools/danbou-hikaku/" + f, import.meta.url), "utf8");
+const jp = (n, d = 0) => roundTo(n, d).toLocaleString("ja-JP", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+test("早見表（静的HTML）がツールの計算と一致し、安い順に並ぶ", () => {
+  const rows = [...read("body.html").matchAll(/<tr data-key="(\w+)" data-cop="(\d*)"><td(?: style="white-space:nowrap")?>(.+?)<\/td><td class="num">([\d.,]+)円<\/td><td class="num">([\d.,]+)円<\/td><td class="num">([\d.,]+)円<\/td><td class="num">([\d.,]+)円<\/td><\/tr>/g)];
+  assert.deepEqual(rows.map((r) => r[1] + r[2]).sort(), ["aircon2", "aircon3", "aircon4", "citygas", "electric", "kerosene"]);
+  let prev = 0;
+  for (const [, key, cop, name, kwh, hour, day, month] of rows) {
+    const x = row(compare({ ...DEFAULTS, cop: cop ? Number(cop) : DEFAULTS.cop }), key);
+    if (cop) assert.equal(name, `エアコン<br>COP ${cop}`);
+    assert.deepEqual([kwh, hour, day, month], [jp(x.perKwh, 1), jp(x.perHour, 1), jp(x.perHour * 8), jp(x.perHour * 8 * 30)], name);
+    assert.ok(x.perKwh >= prev, "安い順");
+    prev = x.perKwh;
+  }
+});
+
+test("境目の COP：手計算 31÷14.1934＝2.184（灯油）、31÷14.7224＝2.106（都市ガス）。境目で費用が同じになり、本文・説明文と合う", () => {
+  const base = compare({ ...DEFAULTS });
+  const k = breakEvenCop(DEFAULTS.elecPrice, row(base, "kerosene").perKwh);
+  const g = breakEvenCop(DEFAULTS.elecPrice, row(base, "citygas").perKwh);
+  close(k, 2.184, 1e-3);
+  close(g, 2.1056, 1e-3);
+  close(row(compare({ ...DEFAULTS, cop: k }), "aircon").perKwh, row(base, "kerosene").perKwh);
+  assert.ok(Number.isNaN(breakEvenCop(31, 0)));
+  const body = read("body.html");
+  const meta = JSON.parse(read("meta.json"));
+  assert.ok(body.includes(`エアコンと灯油の境目は COP 約${jp(k, 1)}`));
+  assert.ok(body.includes(`都市ガスとの境目は COP 約${jp(g, 1)}`));
+  for (const s of [meta.description, meta.lead, meta.faq[0].a]) assert.ok(s.includes(`約${jp(k, 1)}`) && s.includes(`灯油${DEFAULTS.keroPrice}円/L`), s);
+  for (const [key, d] of [["aircon", 1], ["kerosene", 1], ["electric", 0]]) assert.ok(meta.lead.includes(`約${jp(row(base, key).perHour, d)}円`), key);
+  // 早見表の前提の文と初期値
+  for (const s of [`電気 ${DEFAULTS.elecPrice}円/kWh`, `灯油 ${DEFAULTS.keroPrice}円/L`, `都市ガス ${DEFAULTS.gasPrice}円/m³`, `${DEFAULTS.powerKw}kW の熱`]) assert.ok(body.includes(s), s);
 });
