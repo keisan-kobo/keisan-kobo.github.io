@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-16 23:21（サクッとツールのプライバシーポリシーを実態に合わせて公開。待ちに戻る）
+最終更新: 2026-12-16 23:22（表示上位ページへの案内追加は対象なしで見送り。グループ社長の返事待ち）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -90,6 +90,7 @@
 - 2026-12-16 サクッとツール（ouchicloudlab.github.io/tools/、けいさん工房とは別サイト）の AdSense 不合格対策（グループ社長の依頼）：全81ページに noindex,follow（URL・ページはそのまま）。takuhai-size・ampere-keiyaku・zangyodai・inshizei の誤りを修正。公開済み（81/81 で200と noindex を確認）。ソースは `C:\Users\flanc\ClaudeCode開発\練習\ボウリング関係\ClaudeCode提案アプリ\benri-tools`（GitHub: ouchicloudlab/tools、main に push で公開）。noindex は `src/lib/config.mjs` の `site.noindex` で切り替え。変更前は git タグ before-noindex-2026-12-16（手元のみ、コミット 0ce2b97）。AdSense の再申請はグループ社長が判断（ツール工房は押さない）。inshizei の軽減税額は2027年4月に見直し
 - 2026-12-16 運営者情報の点検（グループ社長の依頼）：サクッとツール（about・contact・disclaimer）とけいさん工房（日英の about・privacy、共通の「同じ運営グループ」表記）を、個人運営・作成と点検は主に生成AI、に合わせて修正し公開。今後も根拠のない経歴・体験・確認の文は書かない
 - 2026-12-16 プライバシーポリシーの点検（グループ社長の依頼）：サクッとツールは、アナリティクスを「利用しています」、広告を「現在は表示していない。AdSense のタグは設置済み」、入力内容は localStorage にも保存しない、に修正し公開（about の収益欄も）。**AdSense の広告が始まったら privacy と about を直す。** けいさん工房は計測・広告タグなしを確認し、記述は正しいので変更なし
+- 2026-12-16 表示上位5本への案内追加（グループ社長の依頼）：**変更なしで見送り。** 記録に表示回数があるのは toyu-nissuu 175・furusato-jougen 29・nisa-waku 22・nengajou-maisuu 18・hoshou-kigen 18・danbou-hikaku 16・kaden-kaikae 15 の7本だけで、すべて 12/22・12/23 の効果確認の対象（触らない条件）。7本とも BOOTH の案内は既にある。BOOTH もグループの記事への案内もないのは13本：aircon-tatami / desk-height / haigusha-koujo / ikukyu-kyufu / kashitsuki-tatami / kiso-taisha / led-denkidai / monitor-size / pace-speed / protein / shussan-teate / tatami-m2 / waribiki（表示回数は不明）。8位以下の表示データをもらうか、12/23 の確認後に再開
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
