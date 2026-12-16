@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-16 12:20（furusato-jougen にワンストップ特例の期限を追加して公開）
+最終更新: 2026-12-16 14:59（4ページの結果のすぐ下に商品リンクを追加、power-strip のこたつを500Wに変更して公開。待ちに戻る）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -83,6 +83,8 @@
 - 2026-12-16 英語6ページの Gumroad 案内枠（グループ社長の依頼）：standard-deduction・child-tax-credit・capital-gains-tax→taxDocs、hsa-contribution→hsaExpense、retirement-contribution→netWorth、filament-length-weight→print3d（キー3つを新設。枠の見出しは meta の gumroadLabel で変えられる）。公開済み（本番200）、6 URL を IndexNow に送信（200）。/en/ は Search Console で表示0回・入口も未認識。日本語104ページから英語側への静的リンクは既にあり、追加なし。登録リクエストはグループ社長が行う。新しい英語ツールは作らない
 - 2026-12-16 toyu-nissuu に BOOTH 家計簿（kakeibo）の案内枠を追加（グループ社長の依頼。タイトル・早見表・計算は変更なし）。枠の見出しは meta の boothLabel で変えられる（未指定なら従来どおり「Excel 版もあります」）。公開済み（本番200）、1 URL を IndexNow に送信（200）
 - 2026-12-16 furusato-jougen にワンストップ特例の申請期限（2026年分）の見出し・4自治体の表・FAQ 1問を追加（グループ社長の依頼。タイトル・計算は変更なし）。4自治体の公式ページの本文で確認ずみ（docs/verify/furusato-jougen.md）。公開済み（本番200）、1 URL を IndexNow に送信（200）。期限の記載は 2027年1月12日を過ぎたら見直す
+- 2026-12-16 計算結果のすぐ下の商品リンク（グループ社長の依頼）：toyu-nissuu（ポリタンク・給油ポンプ）、danbou-hikaku（窓の断熱シート）、nengajou-maisuu（はがき印刷のインク）、hoshou-kigen（書類ファイル）に「広告」つきで1行ずつ追加。仕組みは meta の amazonNear と body.html の <!-- AMAZON_NEAR -->（対でないとビルドが止まる）。税金・投資の furusato-jougen・iryouhi-koujo・nisa-waku は追加なし。power-strip のこたつは NITE の目安に合わせ 300W→500W、本文の例も変更。公開済み（本番200）、5 URL を IndexNow に送信（200）
+- power-strip の未対応：同じ NITE の表で電子レンジ（30Lクラス）1,500W・電気ケトル 1,200〜1,400W。初期値は 1300W・1200W のまま（依頼の範囲外。直すかはグループ社長の返事待ち）
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
