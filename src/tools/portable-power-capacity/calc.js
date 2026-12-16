@@ -10,8 +10,8 @@ export const PRESETS = [
   { name: "冷蔵庫（平均の消費電力）", w: 35, hours: 24 },
   { name: "テレビ（32型前後）", w: 60, hours: 3 },
   { name: "Wi-Fiルーター", w: 10, hours: 24 },
-  { name: "電気ケトル", w: 1200, hours: 0.1 },
-  { name: "電子レンジ", w: 1300, hours: 0.1 },
+  { name: "電気ケトル", w: 1400, hours: 0.1 },
+  { name: "電子レンジ", w: 1500, hours: 0.1 },
   { name: "炊飯器（炊飯中）", w: 350, hours: 0.75 },
   { name: "ドライヤー", w: 1200, hours: 0.15 },
 ];

@@ -7,7 +7,7 @@
   "lead": "使う家電を選んで、消費電力（W）と1日の使用時間を入れるだけ。必要な容量（Wh）・定格出力・使用時間の目安がすぐ出ます。",
   "category": "power",
   "order": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-16",
   "booth": "power",
   "boothText": "家電リストの保存や、気になる機種の容量・価格・Wh単価の比較までまとめてできる Excel シートです。",
   "group": ["dengen"],
@@ -24,7 +24,8 @@
   ],
   "sources": [
     { "name": "Jackery Japan「ポータブル電源の容量の選び方」", "url": "https://www.jackery.jp/blogs/power-station/portable-power-capacity", "note": "家電ごとの容量の選び方" },
-    { "name": "Anker Japan「ポータブル電源の容量の目安」", "url": "https://www.ankerjapan.com/blogs/magazine/capacity-power", "note": "ロスを考えて表示容量に80%を掛ける目安" }
+    { "name": "Anker Japan「ポータブル電源の容量の目安」", "url": "https://www.ankerjapan.com/blogs/magazine/capacity-power", "note": "ロスを考えて表示容量に80%を掛ける目安" },
+    { "name": "NITE「テーブルタップなどの配線器具をチェックしましょう」（2017年1月26日、PDF）", "url": "https://www.nite.go.jp/data/000083717.pdf", "note": "12ページの「主な電気製品の消費電力の目安」で、電子レンジ（30Lクラス）1,500W、電気ケトル 1,200〜1,400W、ヘアドライヤー 600〜1,200W、炊飯器 350〜1,200W。2026年12月16日確認" }
   ],
   "checked": "2026-12-02"
 }

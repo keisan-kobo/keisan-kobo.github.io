@@ -71,8 +71,10 @@ test("台数・日数・割合：2台、0台、台数空欄は1、日数0.5、�
   close(needEnergy([{ w: 10, hours: 5, count: "" }], 1, 1).dailyWh, 50);
   close(needEnergy(EX, 0.5, 0.8).requiredWh, 800);
   close(needEnergy(EX, 3, 1).requiredWh, 3840);
-  close(needEnergy([{ w: 1200, hours: 0.1 }], 1, 0.8).dailyWh, 120);
-  close(needEnergy([{ w: 1200, hours: 0.1 }], 1, 0.8).peakW, 1200);
+  const kettle = PRESETS.find((p) => p.name.startsWith("電気ケトル"));
+  assert.equal(kettle.w, 1400); // NITE の目安 1,200〜1,400W の上の値
+  close(needEnergy([kettle], 1, 0.8).dailyWh, 140);
+  close(needEnergy([kettle], 1, 0.8).peakW, 1400);
 });
 
 test("空欄・0・負・不正：行は飛ばす／全行が無効なら valid=false", () => {

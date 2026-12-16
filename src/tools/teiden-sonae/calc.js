@@ -10,7 +10,7 @@ export const PRESETS = [
   { name: "ラジオ（AC電源の機種の目安）", w: 5, hours: 5 },
   { name: "Wi-Fiルーター", w: 10, hours: 24 },
   { name: "ノートパソコン", w: 60, hours: 3 },
-  { name: "電気ケトル（少しだけ湯を沸かす）", w: 1200, hours: 0.1 },
+  { name: "電気ケトル（少しだけ湯を沸かす）", w: 1400, hours: 0.1 },
 ];
 
 const toNum = (v) => (v === undefined || v === null || v === "" ? NaN : Number(v));

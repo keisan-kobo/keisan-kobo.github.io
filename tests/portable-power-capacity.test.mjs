@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { PRESETS, requiredCapacity, runtimeHours, sizeClass, ceilWh } from "../src/tools/portable-power-capacity/calc.js";
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -100,8 +101,25 @@ test("runtimeHours：1000Wh・100W・80% → 8時間", () => {
   close(runtimeHours(1000, 100, 0.8), 8);
 });
 
-test("runtimeHours：500Wh・電気ケトル1200W・80% → 1/3時間", () => {
-  close(runtimeHours(500, 1200, 0.8), 400 / 1200);
+test("runtimeHours：500Wh・電気ケトル1400W・80% → 2/7時間", () => {
+  close(runtimeHours(500, 1400, 0.8), 2 / 7);
+});
+
+test("プリセット：NITE の目安（電子レンジ1500W・ケトル1400W・ドライヤー1200W）と本文が一致し、power-strip ともそろう", async () => {
+  const w = (list, n) => list.find((p) => p.name.includes(n)).w;
+  const strip = (await import("../src/tools/power-strip/calc.js")).PRESETS;
+  const body = readFileSync(new URL("../src/tools/portable-power-capacity/body.html", import.meta.url), "utf8");
+  for (const [n, v] of [["電子レンジ", 1500], ["電気ケトル", 1400], ["ドライヤー", 1200]]) {
+    assert.equal(w(PRESETS, n), v);
+    assert.equal(w(strip, n), v);
+    assert.ok(body.includes(`${n} ${v}W`), n);
+  }
+  assert.ok(body.includes(`初期値の ${w(PRESETS, "炊飯器")}W`));
+  // 電子レンジ＋ケトルを各0.1時間：150＋140＝290Wh、÷0.8＝362.5Wh、同時なら2900W
+  const r = requiredCapacity(PRESETS.filter((p) => /レンジ|ケトル/.test(p.name)), 0.8, 1);
+  close(r.loadWh, 290);
+  close(r.requiredWh, 362.5);
+  close(r.peakW, 2900);
 });
 
 test("runtimeHours：効率100%と境界", () => {
