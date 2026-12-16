@@ -3,13 +3,15 @@
 <legend>1. 返還の条件</legend>
 <div class="row2">
 <div class="field"><label for="principal">借入総額</label><div class="unit"><input type="number" id="principal" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">初期値は計算例です</span></div>
-<div class="field"><label for="rate">年利（固定）</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="1"><span>%</span></div><span class="hint">例。無利子なら 0</span></div>
+<div class="field"><label for="rate">年利（固定）</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="2.423"><span>%</span></div><span class="hint">無利子（第一種）なら 0。初期値は、2026年3月に貸与が終わった人の第二種・利率固定方式の例</span></div>
 </div>
-<div class="field"><label for="count">返還回数（月数）</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="180"><span>回</span></div><span class="hint">例。実際の回数は返還の通知などで確認してください</span></div>
+<div class="field"><label for="count">返還回数（月数）</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="204"><span>回</span></div>
+<div class="choices" style="margin-top:6px"><button type="button" class="sub" id="auto-count">借入総額から回数を入れる</button></div><span class="hint">JASSO の「奨学金返還年数算出表」（月賦返還）で計算します。第一種と第二種を両方借りて貸与終了月が同じ場合は、合計額で回数が決まります</span></div>
 <div class="row2">
 <div class="field"><label for="sy">返還開始の年（西暦）</label><div class="unit"><input type="number" id="sy" inputmode="numeric" min="1900" step="1" value="2027"><span>年</span></div></div>
 <div class="field"><label for="sm">返還開始の月</label><div class="unit"><input type="number" id="sm" inputmode="numeric" min="1" max="12" step="1" value="10"><span>月</span></div></div>
 </div>
+<div class="choices"><label><input type="checkbox" id="grace" checked> 返還が始まるまで（据置期間）の利息を含める</label></div>
 <p class="hint">毎月返還・元利均等・年利は固定として計算します。ボーナス月の加算（併用返還）や、所得に応じて額が決まる方式は計算できません。</p>
 </fieldset>
 </form>
@@ -20,6 +22,23 @@
 <div id="r-detail"></div>
 </div>
 
+<h2 id="hayami">早見表：借りた額別の毎月の返還額と総額</h2>
+<p>返還回数は JASSO の算出表（月賦返還）で決めています。無利子は第一種の定額返還方式、年1〜3%は第二種の目安です（第二種の基本月額の利率は年3.0%が上限）。据置期間の利息を含みます。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>借入総額</th><th class="num">返還期間</th><th class="num">無利子</th><th class="num">年1%</th><th class="num">年2%</th><th class="num">年3%</th></tr></thead>
+<tbody>
+<tr data-principal="1440000"><td>144万円</td><td class="num">13年（156回）</td><td class="num"><strong>9,230円</strong><br><span class="small">総額 約144.0万円</span></td><td class="num"><strong>9,892円</strong><br><span class="small">総額 約154.3万円</span></td><td class="num"><strong>10,580円</strong><br><span class="small">総額 約165.1万円</span></td><td class="num"><strong>11,293円</strong><br><span class="small">総額 約176.2万円</span></td></tr>
+<tr data-principal="2000000"><td>200万円</td><td class="num">14年（168回）</td><td class="num"><strong>11,904円</strong><br><span class="small">総額 約200.0万円</span></td><td class="num"><strong>12,820円</strong><br><span class="small">総額 約215.4万円</span></td><td class="num"><strong>13,774円</strong><br><span class="small">総額 約231.4万円</span></td><td class="num"><strong>14,768円</strong><br><span class="small">総額 約248.1万円</span></td></tr>
+<tr data-principal="2400000"><td>240万円</td><td class="num">15年（180回）</td><td class="num"><strong>13,333円</strong><br><span class="small">総額 約240.0万円</span></td><td class="num"><strong>14,428円</strong><br><span class="small">総額 約259.7万円</span></td><td class="num"><strong>15,574円</strong><br><span class="small">総額 約280.3万円</span></td><td class="num"><strong>16,769円</strong><br><span class="small">総額 約301.9万円</span></td></tr>
+<tr data-principal="3000000"><td>300万円</td><td class="num">17年（204回）</td><td class="num"><strong>14,705円</strong><br><span class="small">総額 約300.0万円</span></td><td class="num"><strong>16,069円</strong><br><span class="small">総額 約327.8万円</span></td><td class="num"><strong>17,503円</strong><br><span class="small">総額 約357.1万円</span></td><td class="num"><strong>19,007円</strong><br><span class="small">総額 約387.7万円</span></td></tr>
+<tr data-principal="3840000"><td>384万円</td><td class="num">20年（240回）</td><td class="num"><strong>16,000円</strong><br><span class="small">総額 約384.0万円</span></td><td class="num"><strong>17,737円</strong><br><span class="small">総額 約425.7万円</span></td><td class="num"><strong>19,581円</strong><br><span class="small">総額 約470.0万円</span></td><td class="num"><strong>21,531円</strong><br><span class="small">総額 約516.8万円</span></td></tr>
+<tr data-principal="4800000"><td>480万円</td><td class="num">20年（240回）</td><td class="num"><strong>20,000円</strong><br><span class="small">総額 約480.0万円</span></td><td class="num"><strong>22,172円</strong><br><span class="small">総額 約532.1万円</span></td><td class="num"><strong>24,478円</strong><br><span class="small">総額 約587.5万円</span></td><td class="num"><strong>26,914円</strong><br><span class="small">総額 約645.9万円</span></td></tr>
+<tr data-principal="5000000"><td>500万円</td><td class="num">20年（240回）</td><td class="num"><strong>20,833円</strong><br><span class="small">総額 約500.0万円</span></td><td class="num"><strong>23,096円</strong><br><span class="small">総額 約554.3万円</span></td><td class="num"><strong>25,498円</strong><br><span class="small">総額 約612.0万円</span></td><td class="num"><strong>28,035円</strong><br><span class="small">総額 約672.9万円</span></td></tr>
+<tr data-principal="5760000"><td>576万円</td><td class="num">20年（240回）</td><td class="num"><strong>24,000円</strong><br><span class="small">総額 約576.0万円</span></td><td class="num"><strong>26,606円</strong><br><span class="small">総額 約638.6万円</span></td><td class="num"><strong>29,373円</strong><br><span class="small">総額 約705.0万円</span></td><td class="num"><strong>32,297円</strong><br><span class="small">総額 約775.1万円</span></td></tr>
+</tbody>
+</table></div>
+<p class="small">月3万円を4年間借りると144万円、5万円なら240万円、8万円なら384万円、10万円なら480万円、12万円なら576万円です。</p>
+
 <h2>年ごとの残高（簡易）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>年</th><th class="num">回数</th><th class="num">返還額</th><th class="num">うち利息</th><th class="num">年末残高</th></tr></thead>
@@ -28,27 +47,29 @@
 
 <h2>使い方</h2>
 <ol>
-<li>借入総額、年利、返還回数（月数）、返還開始の年月を入れます。初期値は計算例なので、お手元の書類やスカラネット・パーソナルの内容に書き換えてください。</li>
+<li>借入総額、年利、返還回数（月数）、返還開始の年月を入れます。回数が分からないときは「借入総額から回数を入れる」を押します。初期値は計算例なので、お手元の書類やスカラネット・パーソナルの内容に書き換えてください。</li>
 <li>毎月の額、総返済額、利息の合計、完済の年月が出ます。下の表で、年ごとの残高を確認できます。</li>
 </ol>
 
 <h2>結果の見方</h2>
 <ul>
 <li><strong>毎月の返還額</strong>：元利均等で計算した額です。最終回は端数を精算するため、数円〜数百円ずれることがあります。</li>
-<li><strong>利息の合計</strong>：総返済額から借入総額を引いた額です。年利を 0 にすると 0 円になります。</li>
+<li><strong>利息の合計</strong>：総返済額から借入総額を引いた額です。年利を 0 にすると 0 円になります。有利子の場合は、貸与が終わってから返還が始まるまでの据置期間の利息も入っています（在学中は利息がかかりません）。</li>
+<li><strong>早く返したとき</strong>：まとめて返すと減る利息と完済の時期は、<a href="/tools/shougakukin-kuriage/">奨学金の繰上返還シミュレーター</a>で計算できます。</li>
 <li><strong>完済の年月</strong>：返還開始の月を1回目として、返還回数ぶん進めた月です。</li>
 <li><strong>年ごとの残高</strong>：暦年（1月〜12月）ごとに、その年に払う額・利息・年末の残高を集計しています。</li>
 </ul>
 
 <h2>計算の考え方</h2>
-<div class="formula">月利 i ＝ 年利 ÷ 12、返還回数 n<br>毎月の額 ＝ 借入総額 × i ÷ （1 − （1 ＋ i）<sup>−n</sup>）（円未満四捨五入。年利0%なら 借入総額 ÷ n）<br>毎月の利息 ＝ 前月末の残高 × i（円未満切り捨て）、元金 ＝ 毎月の額 − 利息<br>最終回は残高をすべて払って精算<br>総返済額 ＝ 借入総額 ＋ 利息の合計</div>
+<div class="formula">月利 i ＝ 年利 ÷ 12、返還回数 n<br>毎月の額 ＝ 借入総額 × i ÷ （1 − （1 ＋ i）<sup>−n</sup>）（円未満切り捨て。年利0%なら 借入総額 ÷ n）<br>据置期間の利息 ＝ 借入総額 × 年利 × 179日 ÷ 365 を n 回に分けて、毎月の額に足す<br>毎月の利息 ＝ 前月末の残高 × i（円未満切り捨て）、元金 ＝ 毎月の額（据置期間の分を除く） − 利息<br>最終回は残高をすべて払って精算<br>総返済額 ＝ 借入総額 ＋ 利息の合計</div>
+<p>JASSO は細かい計算式を公表していないため、公表されている返還例と合うように式を決めました。たとえば480万円・240回・年1.0%は、JASSO の例が月22,172円・返還総額5,321,420円で、このツールの月額も22,172円です。確かめた21件（120万〜720万円）で、月額の差は1円以内でした。179日は、3月に貸与が終わり10月に返還が始まる場合の例に合わせた値です。</p>
 <p>JASSO の説明では、第二種奨学金は「割賦方法に応じた返還回数で、元利均等により返還する」とされています。一方、第二種の利率には、貸与終了時に決まった利率が返還完了まで続く「利率固定方式」と、おおむね5年ごとに見直す「利率見直し方式」があります（どちらを選んだかは書類等で確認してください）。このツールは年利が変わらない前提なので、見直し方式の場合は、見直し後の利率で入れ直して目安にしてください。</p>
 
 <h2>注意点</h2>
 <div class="box-warn">
 <ul>
-<li>結果は<strong>目安</strong>です。実際の額は、返還の通知・スカラネット・パーソナル等で確認してください。月額の端数や利息の計算方法が JASSO の実際の方式と同じかは確認できていません。</li>
-<li>初期値（借入総額・年利・返還回数・開始年月）はすべて計算例で、制度の金額や現在の利率を示すものではありません。</li>
+<li>結果は<strong>目安</strong>です。実際の額は、返還の通知・スカラネット・パーソナル等で確認してください。月額は JASSO の公表例と1円以内で合いますが、総返済額は端数の扱いで数十円ほどずれることがあります。</li>
+<li>初期値（借入総額・年利・返還回数・開始年月）はすべて計算例です。利率は貸与が終わった月に決まるため、人によって違います。</li>
 <li>減額返還・返還期限猶予・所得連動返還方式などを使う場合は、この計算とは異なります。返還が難しいときは、早めに JASSO へ相談してください。</li>
 <li>奨学金以外のローンは、<a href="/tools/loan-hensai/">ローン返済シミュレーション</a>が使えます。</li>
 </ul>
