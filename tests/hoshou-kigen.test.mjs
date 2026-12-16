@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { warrantyEnd, daysBetween, todayJST, calcRow, calcAll } from "../src/tools/hoshou-kigen/calc.js";
 
 const T = "2026-12-07";
@@ -106,4 +107,17 @@ test("全行の並び：期限内は近い順→期限切れは新しい順", ()
   assert.equal(r.invalidCount, 1);
   assert.equal(r.activeCount, 3);
   assert.equal(r.expiredCount, 2);
+});
+
+test("早見表（本文）：2026-04-01 購入の6か月・1年・3年・5年が calc と一致", () => {
+  const html = readFileSync(new URL("../src/tools/hoshou-kigen/body.html", import.meta.url), "utf8");
+  const table = html.match(/<table id="hayami-table">[\s\S]*?<\/table>/)[0];
+  const rows = [...table.matchAll(/<tr><td>.*?（?(\d+)か月）?<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)];
+  const jp = (s) => s.split("-").map(Number).reduce((a, v, i) => a + v + "年月日"[i], "");
+  assert.deepEqual(rows.map((r) => Number(r[1])), [6, 12, 36, 60]);
+  for (const r of rows) {
+    assert.equal(r[2], jp(warrantyEnd("2026-04-01", Number(r[1]), "day1").expiry));
+    assert.equal(r[3], jp(warrantyEnd("2026-04-01", Number(r[1]), "same").expiry));
+  }
+  assert.deepEqual([rows[1][2], rows[1][3]], ["2027年3月31日", "2027年4月1日"]); // 手計算
 });

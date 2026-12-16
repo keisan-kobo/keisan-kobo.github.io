@@ -1,14 +1,14 @@
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>1. 今年の買付額</legend>
-<div class="field"><label for="thisT">今年のつみたて投資枠の買付額</label><div class="unit"><input type="number" id="thisT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">1月からの買付の合計（積立設定の予定分は含めず、約定した分）</span></div>
+<div class="field"><label for="thisT">今年のつみたて投資枠の買付額</label><div class="unit"><input type="number" id="thisT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint"><strong>受渡日</strong>が今年の1月1日〜12月31日に入る買付の合計です（約定日の年ではありません）。買付手数料は含めません</span></div>
 <div class="field"><label for="thisG">今年の成長投資枠の買付額</label><div class="unit"><input type="number" id="thisG" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
 <div class="field"><label for="month">今月</label><select id="month"></select><span class="hint">今月を含む残りの月数で、毎月の額を出します</span></div>
 </fieldset>
 
 <fieldset>
 <legend>2. 前年までの買付の簿価</legend>
-<div class="field"><label for="prevT">つみたて投資枠で買った簿価の合計（前年まで）</label><div class="unit"><input type="number" id="prevT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">買ったときの取得金額の合計です。時価ではありません</span></div>
+<div class="field"><label for="prevT">つみたて投資枠で買った簿価の合計（前年まで）</label><div class="unit"><input type="number" id="prevT" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">受渡日が前年12月31日までの買付の、取得金額の合計です。時価ではありません</span></div>
 <div class="field"><label for="prevG">成長投資枠で買った簿価の合計（前年まで）</label><div class="unit"><input type="number" id="prevG" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
 </fieldset>
 
@@ -33,12 +33,23 @@
 <tbody id="tbl"></tbody>
 </table></div>
 
+<h2>2026年の枠を使える最終日</h2>
+<p><strong>2026年の年間投資枠に入るのは、受渡日が2026年12月31日までの買付です。</strong>注文した日や約定日が年内でも、受渡日が年を越すと2027年の枠になります。12月31日は東京証券取引所の休業日なので、最後の営業日は12月30日（水）です。約定から受渡までの日数は商品で違います。</p>
+<div class="table-wrap"><table id="saishubi-table">
+<thead><tr><th>商品</th><th>年内の枠に入る最終日</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">国内株式</td><td>楽天証券の案内では、12月28日（月）15:30まで。夜間取引や金額指定の注文は、締切が別です</td></tr>
+<tr><td style="white-space:nowrap">投資信託</td><td>銘柄と金融機関で違います。楽天証券の案内では、申込受付日から数えて4営業日目に受渡の銘柄は12月25日（金）15:30、6営業日目は12月23日（水）15:30、9営業日目は12月18日（金）15:30まで</td></tr>
+</tbody>
+</table></div>
+<p>上の日時は楽天証券の例で、2026年12月16日に確認したものです。ほかの金融機関では締切が違うことがあります。積立の設定は、これより早く締め切られる場合があります。<strong>口座のある金融機関の「年末年始の取引」や「NISA の取引スケジュール」の案内と、投資信託の銘柄ページにある受渡日</strong>で確かめてください。このツールの「毎月の額」は月数で割るだけなので、この締切は計算に入っていません。</p>
+
 <h2>2027年以降の制度改正</h2>
 <p>金融庁の NISA 特設ウェブサイトによると、2027年1月から、つみたて投資枠の年齢要件が撤廃され、0歳から17歳までの未成年者も NISA 口座を開設できるようになります。未成年者が使えるのはつみたて投資枠のみで、年間投資枠は60万円、非課税保有限度額は600万円です。このツールは、18歳以上の成人の枠（年間360万円・生涯1,800万円）で計算します。</p>
 
 <h2>結果の見方</h2>
 <ul>
-<li><strong>今年の残り</strong>：年間の上限から、今年の買付額を引いた額です。つみたて投資枠と成長投資枠は別々に数えます。</li>
+<li><strong>今年の残り</strong>：年間の上限から、今年の買付額（受渡日が今年のもの）を引いた額です。つみたて投資枠と成長投資枠は別々に数えます。</li>
 <li><strong>生涯の残り</strong>：1,800万円（成長投資枠は1,200万円）から、簿価残高を引いた額です。簿価残高は、買付の簿価の合計から売却した簿価を引いて出します。</li>
 <li><strong>今年あと投資できる額</strong>：年間の残りと生涯の残りの小さいほうです。年間の枠が余っていても、生涯の残りが少なければ、そこまでになります。</li>
 <li><strong>売却分の復活</strong>：今年売却した簿価の分は、翌年以降に枠が復活します。表の「翌年の生涯の残り」は、その復活を足した目安です。</li>
@@ -53,7 +64,7 @@
 <div class="box-warn">
 <ul>
 <li>このページは<strong>投資助言ではありません</strong>。特定の銘柄・商品の購入や売却をすすめるものではなく、利回りの予想もしていません。</li>
-<li>これは目安です。<strong>実際の残りは、金融機関の画面（NISA 口座の投資枠の残り）で確認してください。</strong>約定日と受渡日の違いや、金融機関ごとの扱いで、数え方がずれることがあります。</li>
+<li>これは目安です。<strong>実際の残りは、金融機関の画面（NISA 口座の投資枠の残り）で確認してください。</strong>年間投資枠は受渡日の年で数えます。年末の買付は、約定日が年内でも翌年の枠になることがあります。</li>
 <li>簿価は買ったときの取得金額で、時価ではありません。入力する簿価は、金融機関の画面や取引報告書で確認してください。</li>
 <li>売却しても、同じ年のうちに枠は復活しません。復活は翌年以降です。</li>
 <li>入力した買付額が年間の上限を超えるときは、注意を表示し、残りは 0 円として計算します。</li>

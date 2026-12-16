@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { calc, TSUMITATE_ANNUAL, GROWTH_ANNUAL, ANNUAL_TOTAL, LIFETIME_TOTAL, LIFETIME_GROWTH } from "../src/tools/nisa-waku/calc.js";
 
 // 根拠：金融庁 NISA特設ウェブサイト（年間120万/240万、生涯1,800万・成長1,200万、簿価管理、売却分は翌年以降に復活）
@@ -120,4 +121,14 @@ test("総枠が詰まった状態でつみたて分を売却すると、翌年�
   // 翌年の簿価：つみたて300万・成長900万 → 総枠の残り600万、成長の残り300万
   assert.equal(r.nextLifeRem, 6000000);
   assert.equal(r.nextLifeRemG, 3000000);
+});
+
+test("本文：年間投資枠は受渡日の年で数える（約定した分、と書かない）", () => {
+  const html = readFileSync(new URL("../src/tools/nisa-waku/body.html", import.meta.url), "utf8");
+  assert.ok(!html.includes("約定した分"));
+  assert.ok(html.includes("受渡日が2026年12月31日までの買付"));
+  // 締切の曜日が正しいこと
+  for (const m of html.matchAll(/12月(\d+)日（(.)）/g)) {
+    assert.equal("日月火水木金土"[new Date(Date.UTC(2026, 11, Number(m[1]))).getUTCDay()], m[2], m[0]);
+  }
 });
