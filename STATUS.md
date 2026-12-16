@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-16 18:28（nisa-waku・hoshou-kigen・kaden-kaikae の手入れを公開。待ちに戻る）
+最終更新: 2026-12-16 23:16（サクッとツール全81ページの noindex と誤り修正を公開。待ちに戻る）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -87,6 +87,7 @@
 - 2026-12-16 power-strip の電子レンジ 1300W→1500W、電気ケトル 1200W→1400W（グループ社長の判断。NITE の目安、ケトルは幅の上の値）。本文の例・注意点・出典・テストもそろえた。公開済み（本番200）、1 URL を IndexNow に送信（200）。portable-power-capacity と teiden-sonae も同日に変更（次の行）
 - 2026-12-16 portable-power-capacity（ケトル1400W・レンジ1500W）と teiden-sonae（ケトル1400W）を power-strip とそろえた（グループ社長の依頼）。出典（NITE）と確認日を追記。炊飯器 350W は同じ表の 350〜1,200W の下の値なので据え置き、定格出力の注意を本文に追加。英語版 power-station-runtime は独自の米国向けの値なので未変更。公開済み（本番200）、2 URL を IndexNow に送信（200）
 - 2026-12-16 1ページ目に出始めた3ページの手入れ（グループ社長の依頼）：nisa-waku の誤りを修正（年間枠は約定日でなく受渡日の年。日証協 Q&A で確認）し、「2026年の枠を使える最終日」と繰り越しの FAQ を追加。hoshou-kigen に「保証期間1年の数え方」の早見表（題名も変更）、kaden-kaikae に元が取れる年数の早見表を追加。早見表は静的 HTML なので calc.js を変えたら表も直す（テストで検出）。公開済み（本番200）、3 URL を IndexNow に送信（200）。効果は 12/23 ごろグループ社長が確認
+- 2026-12-16 サクッとツール（ouchicloudlab.github.io/tools/、けいさん工房とは別サイト）の AdSense 不合格対策（グループ社長の依頼）：全81ページに noindex,follow（URL・ページはそのまま）。takuhai-size・ampere-keiyaku・zangyodai・inshizei の誤りを修正。公開済み（81/81 で200と noindex を確認）。ソースは `C:\Users\flanc\ClaudeCode開発\練習\ボウリング関係\ClaudeCode提案アプリ\benri-tools`（GitHub: ouchicloudlab/tools、main に push で公開）。noindex は `src/lib/config.mjs` の `site.noindex` で切り替え。変更前は git タグ before-noindex-2026-12-16（手元のみ、コミット 0ce2b97）。AdSense の再申請はグループ社長が判断（ツール工房は押さない）。inshizei の軽減税額は2027年4月に見直し
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
