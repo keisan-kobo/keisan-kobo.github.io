@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { moveInDays, chintaiShoki } from "../src/tools/chintai-shoki/calc.js";
 
 // 根拠：昭和45年建設省告示第1552号 第四（貸借の媒介）。合計で借賃1月分×1.1以内、居住用は承諾がなければ一方から借賃×0.55以内。
@@ -76,4 +77,30 @@ test("入力エラー", () => {
   assert.equal(chintaiShoki({ rent: -1 }).valid, false);
   assert.equal(chintaiShoki({ rent: 80000, moveIn: "2027-02-30" }).valid, false);
   assert.equal(chintaiShoki({ rent: 80000, mgmt: -5 }).valid, false);
+});
+
+test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
+  const read = (f) => fs.readFileSync(new URL("../src/tools/chintai-shoki/" + f, import.meta.url), "utf8");
+  const run = (rent, m, broker) => chintaiShoki({ rent, depositMonths: m, keyMonths: m, broker, advance: true, guaranteePct: 50, insurance: 15000, keyFee: 20000 });
+  const yen = (n) => n.toLocaleString("en-US") + "円";
+  const body = read("body.html");
+  const rows = [...body.matchAll(/<tr data-rent="(\d+)"><td>(\d+)万円<\/td>(.*?)<\/tr>/g)];
+  assert.deepEqual(rows.map((r) => Number(r[1])), [50000, 60000, 70000, 80000, 100000]);
+  for (const [, rent, man, cells] of rows) {
+    assert.equal(Number(man) * 10000, Number(rent));
+    const got = [...cells.matchAll(/<strong>([\d,]+円)<\/strong>（約([\d.]+)か月分）<br><span class="small">仲介1か月分＋税なら ([\d,]+円)/g)];
+    assert.equal(got.length, 2);
+    got.forEach((g, i) => {
+      const r = run(Number(rent), 1 - i, "half");
+      assert.equal(g[1], yen(r.total));
+      assert.ok(Math.abs(Number(g[2]) - r.months) <= 0.05 + 1e-9);
+      assert.equal(g[3], yen(run(Number(rent), 1 - i, "full").total));
+    });
+  }
+  const meta = JSON.parse(read("meta.json"));
+  for (const s of [meta.lead, meta.description]) for (const m of [1, 0]) assert.ok(s.includes(yen(run(70000, m, "half").total)));
+  assert.equal(run(70000, 1, "full").total - run(70000, 1, "half").total, 38500);
+  assert.ok(meta.lead.includes("38,500円") && body.includes("38,500円"));
+  // 本文と FAQ の「約4.4〜4.8か月分」「約2.4〜2.8か月分」
+  assert.deepEqual([run(100000, 1).months, run(50000, 1).months, run(100000, 0).months, run(50000, 0).months], [4.4, 4.75, 2.4, 2.75]);
 });

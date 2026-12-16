@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { BRACKETS, FUKKO, MED_CAP, SELFMED_BASE, SELFMED_CAP, rateOf, incomeTax, salaryIncome, medicalDeduction, selfMedDeduction, effect, refund } from "../src/tools/iryouhi-koujo/calc.js";
 
 // 根拠：国税庁 タックスアンサー No.1120 / 1129 / 2260 / 1410（令和8年4月1日現在法令等）
@@ -216,4 +217,21 @@ test("修正確認：総所得金額等 1,999,999円 → 差し引く額の表�
   const m = medicalDeduction(200000, 0, 1999999);
   assert.equal(m.threshold, 100000);
   assert.equal(m.deduction, 100000); // 200,000 − 99,999.95 = 100,000.05 → 100,000
+});
+
+test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
+  const read = (f) => fs.readFileSync(new URL("../src/tools/iryouhi-koujo/" + f, import.meta.url), "utf8");
+  const run = (paid, pct) => refund({ paid, reimbursed: 0, income: 2000000, pct }).med;
+  const yen = (n) => n.toLocaleString("en-US") + "円";
+  const rows = [...read("body.html").matchAll(/<tr data-paid="(\d+)"><td>(\d+)万円<\/td>(.*?)<\/tr>/g)];
+  assert.deepEqual(rows.map((r) => Number(r[1])), [150000, 200000, 300000, 500000]);
+  for (const [, p, man, cells] of rows) {
+    const paid = Number(p);
+    assert.equal(Number(man) * 10000, paid);
+    const got = [...cells.matchAll(/([\d,]+円)/g)].map((g) => g[1]);
+    assert.deepEqual(got, [run(paid, 5).deduction, run(paid, 5).refund, run(paid, 10).refund, run(paid, 20).refund, run(paid, 5).resident].map(yen));
+  }
+  const { lead, description } = JSON.parse(read("meta.json"));
+  for (const s of [lead, description]) assert.ok(s.includes("約" + yen(run(200000, 10).refund)) && s.includes("約" + yen(run(200000, 10).resident)));
+  assert.ok(lead.includes("約" + yen(run(300000, 10).refund)) && lead.includes("約" + yen(run(300000, 10).resident)));
 });
