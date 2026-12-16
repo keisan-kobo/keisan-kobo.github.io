@@ -84,11 +84,11 @@ test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
   const run = (rent, m, broker) => chintaiShoki({ rent, depositMonths: m, keyMonths: m, broker, advance: true, guaranteePct: 50, insurance: 15000, keyFee: 20000 });
   const yen = (n) => n.toLocaleString("en-US") + "円";
   const body = read("body.html");
-  const rows = [...body.matchAll(/<tr data-rent="(\d+)"><td>(\d+)万円<\/td>(.*?)<\/tr>/g)];
+  const rows = [...body.matchAll(/<tr data-rent="(\d+)"><td[^>]*>(\d+)万円<\/td>(.*?)<\/tr>/g)];
   assert.deepEqual(rows.map((r) => Number(r[1])), [50000, 60000, 70000, 80000, 100000]);
   for (const [, rent, man, cells] of rows) {
     assert.equal(Number(man) * 10000, Number(rent));
-    const got = [...cells.matchAll(/<strong>([\d,]+円)<\/strong>（約([\d.]+)か月分）<br><span class="small">仲介1か月分＋税なら ([\d,]+円)/g)];
+    const got = [...cells.matchAll(/<strong>([\d,]+円)<\/strong><br>約([\d.]+)か月分<br><span class="small">仲介1か月なら<br>([\d,]+円)/g)];
     assert.equal(got.length, 2);
     got.forEach((g, i) => {
       const r = run(Number(rent), 1 - i, "half");

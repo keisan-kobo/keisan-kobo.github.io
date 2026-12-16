@@ -223,13 +223,14 @@ test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
   const read = (f) => fs.readFileSync(new URL("../src/tools/iryouhi-koujo/" + f, import.meta.url), "utf8");
   const run = (paid, pct) => refund({ paid, reimbursed: 0, income: 2000000, pct }).med;
   const yen = (n) => n.toLocaleString("en-US") + "円";
-  const rows = [...read("body.html").matchAll(/<tr data-paid="(\d+)"><td>(\d+)万円<\/td>(.*?)<\/tr>/g)];
+  const rows = [...read("body.html").matchAll(/<tr data-paid="(\d+)"><td[^>]*>(\d+)万円<\/td>(.*?)<\/tr>/g)];
   assert.deepEqual(rows.map((r) => Number(r[1])), [150000, 200000, 300000, 500000]);
   for (const [, p, man, cells] of rows) {
     const paid = Number(p);
     assert.equal(Number(man) * 10000, paid);
-    const got = [...cells.matchAll(/([\d,]+円)/g)].map((g) => g[1]);
-    assert.deepEqual(got, [run(paid, 5).deduction, run(paid, 5).refund, run(paid, 10).refund, run(paid, 20).refund, run(paid, 5).resident].map(yen));
+    const got = [...cells.matchAll(/>([\d,]+)</g)].map((g) => g[1] + "円");
+    assert.ok(read("body.html").includes(`${man}万円で${run(paid, 5).deduction / 10000}万円`));
+    assert.deepEqual(got, [run(paid, 5).refund, run(paid, 10).refund, run(paid, 20).refund, run(paid, 5).resident].map(yen));
   }
   const { lead, description } = JSON.parse(read("meta.json"));
   for (const s of [lead, description]) assert.ok(s.includes("約" + yen(run(200000, 10).refund)) && s.includes("約" + yen(run(200000, 10).resident)));
