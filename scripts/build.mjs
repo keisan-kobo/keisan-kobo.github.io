@@ -361,6 +361,16 @@ function buildLang(L, tools) {
         .map((a) => `<li><a href="${esc(amazonUrl(L, a.q))}" rel="${rel}" target="_blank">${esc(t.amazonItem(a.label))}</a></li>`)
         .join("")}</ul>${lines}</aside>`);
     }
+    // 計算結果のすぐ下の商品リンク（1行）。meta.amazonNear = { text, links: [{label, q}] } と、body.html の <!-- AMAZON_NEAR --> の両方が必要
+    const NEAR = "<!-- AMAZON_NEAR -->";
+    const nearCount = tool.body.split(NEAR).length - 1;
+    if (nearCount !== (m.amazonNear ? 1 : 0)) errors.push(`${tag}${tool.slug}: meta.amazonNear と body.html の ${NEAR} は1つずつ対で置いてください`);
+    if (m.amazonNear && (isEn || !hasAmazon)) errors.push(`${tag}${tool.slug}: amazonNear は、amazon（広告の明記つきの枠）がある日本語ツールだけで使えます`);
+    const nearHtml = m.amazonNear
+      ? `<p class="near-shop"><span class="ad">広告</span>${esc(m.amazonNear.text)}${m.amazonNear.links
+          .map((a) => `<a href="${esc(amazonUrl(L, a.q))}" rel="sponsored noopener" target="_blank">${esc(t.amazonItem(a.label))}</a>`)
+          .join("、")}</p>`
+      : "";
     // 関連ツール（まだ無いものは黙って飛ばす）
     const related = (m.related || []).filter((x) => toolBySlug[x]);
     if (related.length) extra.push(`<section><h2>${t.related}</h2><div class="cards">${related.map((x) => toolCard(L, toolBySlug[x])).join("")}</div></section>`);
@@ -427,7 +437,7 @@ function buildLang(L, tools) {
 <h1>${esc(m.h1)}</h1>
 <p class="lead">${esc(m.lead || m.description)}</p>
 <p class="meta small">${t.updated}${esc(m.updated)}${m.hasAmazon !== false && hasAmazon ? t.adsNote : ""}</p>
-${tool.body}
+${tool.body.replace(NEAR, () => nearHtml)}
 ${faqHtml}
 ${extra.join("\n")}
 </article>`;

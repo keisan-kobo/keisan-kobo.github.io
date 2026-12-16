@@ -19,19 +19,27 @@ test("定格：100V、15A=1500W、12A=1200W、10A=1000W、7A=700W。表示 W が
   assert.ok(Number.isNaN(capacityW({ amps: -15 })));
 });
 
-test("手計算1（本文）：ドライヤー1200+こたつ300=1500W は 15A で 100%（caution、超過ではない）、ケトル1200W を足すと 2700W=180% over", () => {
+test("手計算1（本文）：ドライヤー1200+こたつ500=1700W は 15A で 113% over（200W 超過）、ケトル1200W を足すと 2900W=193%。合計1500W ちょうどは caution", () => {
   const t = totalWatts([{ w: 1200, count: 1 }, { w: 300, count: 1 }]).total;
   assert.equal(t, 1500);
   const j = judge(t, 1500);
   assert.equal(j.ratio, 1);
   assert.equal(j.level, "caution");
   assert.equal(j.marginW, 0);
-  const t2 = totalWatts([{ w: 1200 }, { w: 300 }, { w: 1200 }]).total;
-  assert.equal(t2, 2700);
+  const kotatsu = PRESETS.find((p) => p.name === "こたつ").w;
+  assert.equal(kotatsu, 500); // NITE の目安（https://www.nite.go.jp/data/000083717.pdf 12ページ）
+  const t1 = totalWatts([{ w: 1200 }, { w: kotatsu }]).total;
+  assert.equal(t1, 1700);
+  const j1 = judge(t1, 1500);
+  assert.equal(j1.level, "over");
+  assert.equal(Math.round(j1.ratio * 100), 113);
+  assert.equal(j1.marginW, -200);
+  const t2 = totalWatts([{ w: 1200 }, { w: kotatsu }, { w: 1200 }]).total;
+  assert.equal(t2, 2900);
   const j2 = judge(t2, 1500);
   assert.equal(j2.level, "over");
-  close(j2.ratio, 1.8);
-  assert.equal(j2.marginW, -1200);
+  assert.equal(Math.round(j2.ratio * 100), 193);
+  assert.equal(j2.marginW, -1400);
 });
 
 test("判定の境界：79.99%=ok、80%（1200/1500）=caution、100%=caution、100.0007%=over", () => {
