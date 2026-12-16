@@ -71,7 +71,7 @@ const LANGS = {
       checked: "確認日：",
       related: "関連ツール",
       group: "関連サイト",
-      groupNote: "同じ運営グループのサイトです。",
+      groupNote: "同じ運営者のサイトです。",
       faq: "よくある質問",
       updated: "更新日：",
       adsNote: "　｜　このページには広告（Amazonアソシエイト）を含みます",
