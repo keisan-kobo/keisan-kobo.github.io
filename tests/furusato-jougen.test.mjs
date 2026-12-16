@@ -114,3 +114,14 @@ test("特例分の税率：地方税法314条の7第11項（住民税の課税�
     }
   }
 });
+
+test("ワンストップ特例の期限：2027年1月10日は日曜・12日は火曜。表の4自治体が出典と一致", () => {
+  assert.equal(new Date(Date.UTC(2027, 0, 10)).getUTCDay(), 0);
+  assert.equal(new Date(Date.UTC(2027, 0, 12)).getUTCDay(), 2);
+  const html = fs.readFileSync(new URL("../src/tools/furusato-jougen/body.html", import.meta.url), "utf8");
+  const meta = JSON.parse(fs.readFileSync(new URL("../src/tools/furusato-jougen/meta.json", import.meta.url), "utf8"));
+  const table = html.match(/<table id="onestop-table">[\s\S]*?<\/table>/)[0];
+  const urls = [...table.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(urls.length, 4);
+  for (const u of urls) assert.ok(meta.sources.some((s) => s.url === u), u);
+});
