@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-16 04:25（toyu-nissuu に家計簿シートの案内枠を追加して公開）
+最終更新: 2026-12-16 12:20（furusato-jougen にワンストップ特例の期限を追加して公開）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -82,6 +82,7 @@
 - 2026-12-16 サクッとツール（ouchicloudlab.github.io/tools/）への導線（グループ社長の依頼）：zeikomi→inshizei、jikyu-nenshu→zangyodai、paint-amount→menseki-taiseki、exercise-calorie→shinpakusu-zone の4本。公開済み（本番200）、4 URL を IndexNow に送信（200）。takuhai-size（ゆうパケットの判定誤り）と ampere-keiyaku（200V の扱いが要確認）は見送り。詳細は依頼メモ
 - 2026-12-16 英語6ページの Gumroad 案内枠（グループ社長の依頼）：standard-deduction・child-tax-credit・capital-gains-tax→taxDocs、hsa-contribution→hsaExpense、retirement-contribution→netWorth、filament-length-weight→print3d（キー3つを新設。枠の見出しは meta の gumroadLabel で変えられる）。公開済み（本番200）、6 URL を IndexNow に送信（200）。/en/ は Search Console で表示0回・入口も未認識。日本語104ページから英語側への静的リンクは既にあり、追加なし。登録リクエストはグループ社長が行う。新しい英語ツールは作らない
 - 2026-12-16 toyu-nissuu に BOOTH 家計簿（kakeibo）の案内枠を追加（グループ社長の依頼。タイトル・早見表・計算は変更なし）。枠の見出しは meta の boothLabel で変えられる（未指定なら従来どおり「Excel 版もあります」）。公開済み（本番200）、1 URL を IndexNow に送信（200）
+- 2026-12-16 furusato-jougen にワンストップ特例の申請期限（2026年分）の見出し・4自治体の表・FAQ 1問を追加（グループ社長の依頼。タイトル・計算は変更なし）。4自治体の公式ページの本文で確認ずみ（docs/verify/furusato-jougen.md）。公開済み（本番200）、1 URL を IndexNow に送信（200）。期限の記載は 2027年1月12日を過ぎたら見直す
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
@@ -90,4 +91,5 @@
 2. **12/22頃**：グループ社長が Search Console で、手入れしたページ（toyu-nissuu・danbou-hikaku・nengajou-maisuu・furusato-jougen）の効果を確認する。12/16 の判断は前倒し済み（グループ社長 12/15）：新ツールは作らず、表示の出ているページの手入れを続ける。
 3. **英語版**：Amazon.com タグ設定済み。英語は10本で一区切り（グループ社長：10本そろったら 12/16 まで待ちで可）。追加は英語ページの表示回数を見て判断。
 4. 医療費控除（iryouhi-koujo）は 2027年1月中に、令和8年分の確定申告の案内（国税庁）が出たら値を再確認。
-5. それまでは待ち。
+5. **2027/1/13 以降**：furusato-jougen のワンストップ特例の期限（2026年分）の書き方を見直す。
+6. それまでは待ち。
