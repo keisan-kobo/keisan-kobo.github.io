@@ -19,7 +19,7 @@ test("定格：100V、15A=1500W、12A=1200W、10A=1000W、7A=700W。表示 W が
   assert.ok(Number.isNaN(capacityW({ amps: -15 })));
 });
 
-test("手計算1（本文）：ドライヤー1200+こたつ500=1700W は 15A で 113% over（200W 超過）、ケトル1200W を足すと 2900W=193%。合計1500W ちょうどは caution", () => {
+test("手計算1（本文）：ドライヤー1200+こたつ500=1700W は 15A で 113% over（200W 超過）、ケトル1400W を足すと 3100W=207%。合計1500W ちょうどは caution", () => {
   const t = totalWatts([{ w: 1200, count: 1 }, { w: 300, count: 1 }]).total;
   assert.equal(t, 1500);
   const j = judge(t, 1500);
@@ -34,12 +34,15 @@ test("手計算1（本文）：ドライヤー1200+こたつ500=1700W は 15A �
   assert.equal(j1.level, "over");
   assert.equal(Math.round(j1.ratio * 100), 113);
   assert.equal(j1.marginW, -200);
-  const t2 = totalWatts([{ w: 1200 }, { w: kotatsu }, { w: 1200 }]).total;
-  assert.equal(t2, 2900);
+  const kettle = PRESETS.find((p) => p.name === "電気ケトル").w;
+  assert.equal(kettle, 1400); // 同じ表の 1,200〜1,400W の上の値
+  assert.equal(PRESETS.find((p) => p.name === "電子レンジ").w, 1500); // 同じ表の 30Lクラス
+  const t2 = totalWatts([{ w: 1200 }, { w: kotatsu }, { w: kettle }]).total;
+  assert.equal(t2, 3100);
   const j2 = judge(t2, 1500);
   assert.equal(j2.level, "over");
-  assert.equal(Math.round(j2.ratio * 100), 193);
-  assert.equal(j2.marginW, -1400);
+  assert.equal(Math.round(j2.ratio * 100), 207);
+  assert.equal(j2.marginW, -1600);
 });
 
 test("判定の境界：79.99%=ok、80%（1200/1500）=caution、100%=caution、100.0007%=over", () => {
