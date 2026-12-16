@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-16 15:00（power-strip の電子レンジ・電気ケトルの値を変更して公開。待ちに戻る）
+最終更新: 2026-12-16 16:19（portable-power-capacity・teiden-sonae の電気ケトル・電子レンジの初期値をそろえて公開。待ちに戻る）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -84,7 +84,8 @@
 - 2026-12-16 toyu-nissuu に BOOTH 家計簿（kakeibo）の案内枠を追加（グループ社長の依頼。タイトル・早見表・計算は変更なし）。枠の見出しは meta の boothLabel で変えられる（未指定なら従来どおり「Excel 版もあります」）。公開済み（本番200）、1 URL を IndexNow に送信（200）
 - 2026-12-16 furusato-jougen にワンストップ特例の申請期限（2026年分）の見出し・4自治体の表・FAQ 1問を追加（グループ社長の依頼。タイトル・計算は変更なし）。4自治体の公式ページの本文で確認ずみ（docs/verify/furusato-jougen.md）。公開済み（本番200）、1 URL を IndexNow に送信（200）。期限の記載は 2027年1月12日を過ぎたら見直す
 - 2026-12-16 計算結果のすぐ下の商品リンク（グループ社長の依頼）：toyu-nissuu（ポリタンク・給油ポンプ）、danbou-hikaku（窓の断熱シート）、nengajou-maisuu（はがき印刷のインク）、hoshou-kigen（書類ファイル）に「広告」つきで1行ずつ追加。仕組みは meta の amazonNear と body.html の <!-- AMAZON_NEAR -->（対でないとビルドが止まる）。税金・投資の furusato-jougen・iryouhi-koujo・nisa-waku は追加なし。power-strip のこたつは NITE の目安に合わせ 300W→500W、本文の例も変更。公開済み（本番200）、5 URL を IndexNow に送信（200）
-- 2026-12-16 power-strip の電子レンジ 1300W→1500W、電気ケトル 1200W→1400W（グループ社長の判断。NITE の目安、ケトルは幅の上の値）。本文の例・注意点・出典・テストもそろえた。公開済み（本番200）、1 URL を IndexNow に送信（200）。portable-power-capacity（ケトル1200W・レンジ1300W）と teiden-sonae（ケトル1200W）は別ツールで計算例に影響するため未変更
+- 2026-12-16 power-strip の電子レンジ 1300W→1500W、電気ケトル 1200W→1400W（グループ社長の判断。NITE の目安、ケトルは幅の上の値）。本文の例・注意点・出典・テストもそろえた。公開済み（本番200）、1 URL を IndexNow に送信（200）。portable-power-capacity と teiden-sonae も同日に変更（次の行）
+- 2026-12-16 portable-power-capacity（ケトル1400W・レンジ1500W）と teiden-sonae（ケトル1400W）を power-strip とそろえた（グループ社長の依頼）。出典（NITE）と確認日を追記。炊飯器 350W は同じ表の 350〜1,200W の下の値なので据え置き、定格出力の注意を本文に追加。英語版 power-station-runtime は独自の米国向けの値なので未変更。公開済み（本番200）、2 URL を IndexNow に送信（200）
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
