@@ -16,7 +16,7 @@
     { "label": "ブックスタンド・ディスプレイ用品を探す", "q": "同人誌 ディスプレイ スタンド" },
     { "label": "梱包用品（OPP袋・クッション封筒）を探す", "q": "OPP袋 クッション封筒 梱包" }
   ],
-  "related": ["booth-fee", "zeikomi", "iryouhi-koujo"],
+  "related": ["booth-fee", "zeikomi", "iryouhi-koujo", "furima-rieki"],
   "faq": [
     {
       "q": "損益分岐の部数はどう出していますか？",

@@ -84,6 +84,9 @@ const LANGS = {
       aboutBox: "ポータブル電源・3Dプリンター・電動工具・家計など、買う前や使う前に「結局いくつ必要？いくらかかる？」を確かめたい場面の計算ツールを集めています。計算式と前提はそれぞれのページに書き、根拠にした公式資料へのリンクを付けています。",
       title: (t, s) => `${t}｜${s.name}`,
       homeTitle: (s) => `${s.name}｜${s.tagline}`,
+      // 共有画像（1200×630）。元の HTML は scripts/og/
+      ogImage: "/assets/og-ja.png",
+      ogImageAlt: (s) => `${s.name}：${s.tagline}`,
       currency: "JPY",
       switchLabel: "日本語",
     },
@@ -124,6 +127,8 @@ const LANGS = {
       aboutBox: "Calculators for the questions that come up before you buy or build: how much capacity do I need, what will it cost, how long will it last. Each page shows the formula and assumptions and links to the sources behind them.",
       title: (t, s) => `${t} | ${s.name}`,
       homeTitle: (s) => `${s.name} | ${s.tagline}`,
+      ogImage: "/assets/og-en.png",
+      ogImageAlt: (s) => `${s.name}: ${s.tagline}`,
       currency: "USD",
       switchLabel: "English",
     },
@@ -223,7 +228,11 @@ ${alt ? alt + "\n" : ""}${noindex ? '<meta name="robots" content="noindex">\n' :
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:site_name" content="${esc(s.name)}">
 <meta property="og:locale" content="${L.locale}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${esc(ORIGIN + t.ogImage)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(t.ogImageAlt(s))}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -569,6 +578,7 @@ copyDir(path.join(root, "public"), dist);
 }
 
 // ---------- 内部リンクのチェック ----------
+for (const L of Object.values(LANGS)) internalLinks.push([`共有画像（${L.code}）`, L.t.ogImage]);
 for (const [from, href] of internalLinks) {
   const clean = href.split("?")[0];
   const target = clean.endsWith("/") ? path.join(dist, clean, "index.html") : path.join(dist, clean);

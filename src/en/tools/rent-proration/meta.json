@@ -14,7 +14,7 @@
     { "label": "Rent receipt books", "q": "rent receipt book" },
     { "label": "Tenant move-in checklist forms", "q": "move in move out inspection checklist landlord" }
   ],
-  "related": ["rental-cash-flow", "freelance-hourly-rate", "self-employment-tax", "etsy-fee-calculator"],
+  "related": ["rental-cash-flow", "freelance-hourly-rate", "self-employment-tax", "etsy-fee-calculator", "rental-depreciation"],
   "faq": [
     {
       "q": "Which proration method should I use?",

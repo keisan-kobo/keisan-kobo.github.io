@@ -21,7 +21,8 @@
     "iryouhi-koujo",
     "furusato-jougen",
     "jikyu-nenshu",
-    "kojin-jigyouzei"
+    "kojin-jigyouzei",
+    "furima-rieki"
   ],
   "booth": "fukugyou",
   "boothText": "副業の収支を入れると所得を集計し、「給与以外の所得20万円」の目安と、所得税の確定申告・住民税の申告が必要かの目安を表示する Excel のシートです（判定は目安）。",

@@ -14,7 +14,7 @@
     { "label": "Rental lease agreement forms", "q": "residential lease agreement forms landlord" },
     { "label": "Financial calculators", "q": "financial calculator real estate" }
   ],
-  "related": ["rent-proration", "freelance-hourly-rate", "self-employment-tax", "electricity-cost"],
+  "related": ["rent-proration", "freelance-hourly-rate", "self-employment-tax", "electricity-cost", "rental-depreciation"],
   "faq": [
     {
       "q": "What is a good cap rate or cash-on-cash return?",
