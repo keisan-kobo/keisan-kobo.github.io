@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-16 23:22（表示上位ページへの案内追加は対象なしで見送り。グループ社長の返事待ち）
+最終更新: 2026-12-16 23:24（desk-height・monitor-size・pace-speed に記事への案内を追加。待ちに戻る）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -91,6 +91,11 @@
 - 2026-12-16 運営者情報の点検（グループ社長の依頼）：サクッとツール（about・contact・disclaimer）とけいさん工房（日英の about・privacy、共通の「同じ運営グループ」表記）を、個人運営・作成と点検は主に生成AI、に合わせて修正し公開。今後も根拠のない経歴・体験・確認の文は書かない
 - 2026-12-16 プライバシーポリシーの点検（グループ社長の依頼）：サクッとツールは、アナリティクスを「利用しています」、広告を「現在は表示していない。AdSense のタグは設置済み」、入力内容は localStorage にも保存しない、に修正し公開（about の収益欄も）。**AdSense の広告が始まったら privacy と about を直す。** けいさん工房は計測・広告タグなしを確認し、記述は正しいので変更なし
 - 2026-12-16 表示上位5本への案内追加（グループ社長の依頼）：**変更なしで見送り。** 記録に表示回数があるのは toyu-nissuu 175・furusato-jougen 29・nisa-waku 22・nengajou-maisuu 18・hoshou-kigen 18・danbou-hikaku 16・kaden-kaikae 15 の7本だけで、すべて 12/22・12/23 の効果確認の対象（触らない条件）。7本とも BOOTH の案内は既にある。BOOTH もグループの記事への案内もないのは13本：aircon-tatami / desk-height / haigusha-koujo / ikukyu-kyufu / kashitsuki-tatami / kiso-taisha / led-denkidai / monitor-size / pace-speed / protein / shussan-teate / tatami-m2 / waribiki（表示回数は不明）。8位以下の表示データをもらうか、12/23 の確認後に再開
+- 2026-12-16 案内のない13本のうち3本に、同じ運営者の記事への案内を本文「結果の見方」に1本ずつ追加（グループ社長の依頼）。公開済み（コミット d4ba8f5、ページとリンク先の200・スマホ幅375pxを確認）、3 URL を IndexNow に送信（200）。計算・題名は変更なし。ページ下部のサイトトップへのリンクは以前からあり、そのまま
+  - desk-height → desk-lab standing-desk-comparison（昇降範囲）。変更前：該当の文なし（1項目を追加）
+  - monitor-size → desk-lab standing-desk-top-size-guide（2台並べるときの机の幅）。変更前：「…（本体の幅は外枠の分だけ大きくなります）。」で終わり（後ろに1文を追加）
+  - pace-speed → gym treadmill-mansion-comparison（機種ごとの最高速度）。変更前：該当の文なし（1項目を追加）
+  - protein は見送り：おうちジムに、たんぱく質・食事の記事がない。残り9本と合わせ、12/23 の効果確認とページ別の表示回数を待って判断
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
