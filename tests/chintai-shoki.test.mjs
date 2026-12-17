@@ -101,6 +101,10 @@ test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
   for (const s of [meta.lead, meta.description]) for (const m of [1, 0]) assert.ok(s.includes(yen(run(70000, m, "half").total)));
   assert.equal(run(70000, 1, "full").total - run(70000, 1, "half").total, 38500);
   assert.ok(meta.lead.includes("38,500円") && body.includes("38,500円"));
+  // FAQ「敷金・礼金なしの物件の初期費用は？」の額
+  const faq = meta.faq.find((f) => f.q.includes("敷金・礼金なし")).a;
+  for (const [man, rent] of [["5万円", 50000], ["7万円", 70000], ["10万円", 100000]]) assert.ok(faq.includes(man + "で" + yen(run(rent, 0, "half").total)));
+  assert.ok(faq.includes("家賃7万円で" + yen(run(70000, 0, "full").total)));
   // 本文と FAQ の「約4.4〜4.8か月分」「約2.4〜2.8か月分」
   assert.deepEqual([run(100000, 1).months, run(50000, 1).months, run(100000, 0).months, run(50000, 0).months], [4.4, 4.75, 2.4, 2.75]);
 });
