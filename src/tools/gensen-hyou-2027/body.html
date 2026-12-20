@@ -1,0 +1,78 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<div class="field"><label for="pay">社会保険料などを引いた後の、1か月の給料</label><div class="unit"><input type="number" id="pay" inputmode="numeric" min="0" step="1" value="300000"><span>円</span></div><span class="hint">給与明細の「総支給額」から、非課税の通勤手当と、健康保険・厚生年金・雇用保険の保険料を引いた額です。「課税対象額」と書かれていることもあります</span></div>
+<div class="field"><label for="dep">扶養親族等の数</label><div class="unit"><input type="number" id="dep" inputmode="numeric" min="0" max="20" step="1" value="0"><span>人</span></div><span class="hint">会社に出した「扶養控除等申告書」の数です。16歳未満の子どもは数えません。分からないときは下の「扶養親族等の数」を見てください</span></div>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">毎月の給料から引かれる所得税は</p>
+<p class="big"><span id="r-main">—</span> <small id="r-unit">円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：給料から引かれる所得税（扶養0人）</h2>
+<p>「給料」は、社会保険料などを引いた後の1か月の額です。</p>
+<div class="table-wrap"><table id="hayami-0">
+<thead><tr><th>給料<br><span class="small">（引いた後）</span></th><th class="num">2026年</th><th class="num">2027年</th><th class="num">差</th></tr></thead>
+<tbody>
+<tr data-pay="150000" data-dep="0"><td>15万円</td><td class="num">2,420円</td><td class="num">2,080円</td><td class="num">−340円</td></tr>
+<tr data-pay="200000" data-dep="0"><td>20万円</td><td class="num">4,340円</td><td class="num">4,170円</td><td class="num">−170円</td></tr>
+<tr data-pay="250000" data-dep="0"><td>25万円</td><td class="num">6,110円</td><td class="num">5,940円</td><td class="num">−170円</td></tr>
+<tr data-pay="300000" data-dep="0"><td>30万円</td><td class="num">7,930円</td><td class="num">7,760円</td><td class="num">−170円</td></tr>
+<tr data-pay="350000" data-dep="0"><td>35万円</td><td class="num">11,730円</td><td class="num">11,390円</td><td class="num">−340円</td></tr>
+<tr data-pay="400000" data-dep="0"><td>40万円</td><td class="num">15,650円</td><td class="num">15,320円</td><td class="num">−330円</td></tr>
+<tr data-pay="500000" data-dep="0"><td>50万円</td><td class="num">28,190円</td><td class="num">27,520円</td><td class="num">−670円</td></tr>
+<tr data-pay="600000" data-dep="0"><td>60万円</td><td class="num">45,390円</td><td class="num">44,720円</td><td class="num">−670円</td></tr>
+<tr data-pay="700000" data-dep="0"><td>70万円</td><td class="num">63,590円</td><td class="num">62,910円</td><td class="num">−680円</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="hayami-fuyou2">扶養2人の場合</h3>
+<div class="table-wrap"><table id="hayami-2">
+<thead><tr><th>給料<br><span class="small">（引いた後）</span></th><th class="num">2026年</th><th class="num">2027年</th><th class="num">差</th></tr></thead>
+<tbody>
+<tr data-pay="150000" data-dep="2"><td>15万円</td><td class="num">0円</td><td class="num">0円</td><td class="num">0円</td></tr>
+<tr data-pay="200000" data-dep="2"><td>20万円</td><td class="num">1,100円</td><td class="num">940円</td><td class="num">−160円</td></tr>
+<tr data-pay="250000" data-dep="2"><td>25万円</td><td class="num">2,880円</td><td class="num">2,710円</td><td class="num">−170円</td></tr>
+<tr data-pay="300000" data-dep="2"><td>30万円</td><td class="num">4,700円</td><td class="num">4,530円</td><td class="num">−170円</td></tr>
+<tr data-pay="350000" data-dep="2"><td>35万円</td><td class="num">6,780円</td><td class="num">6,620円</td><td class="num">−160円</td></tr>
+<tr data-pay="400000" data-dep="2"><td>40万円</td><td class="num">9,190円</td><td class="num">8,850円</td><td class="num">−340円</td></tr>
+<tr data-pay="500000" data-dep="2"><td>50万円</td><td class="num">17,520円</td><td class="num">17,180円</td><td class="num">−340円</td></tr>
+<tr data-pay="600000" data-dep="2"><td>60万円</td><td class="num">32,470円</td><td class="num">31,780円</td><td class="num">−690円</td></tr>
+<tr data-pay="700000" data-dep="2"><td>70万円</td><td class="num">50,660円</td><td class="num">49,980円</td><td class="num">−680円</td></tr>
+</tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>天引きの差</strong>：同じ給料・同じ扶養の人数で、2026年と2027年の国の表（源泉徴収税額表）を比べた差です。</li>
+<li><strong>12か月分の差</strong>：1か月の差を12倍した額です。1年の税額の差ではありません。</li>
+<li>1年分の所得税は、12月の年末調整（または確定申告）で計算し直します。毎月の天引きが減ると、その分、年末調整で戻る額が少なくなることがあります。</li>
+<li>年収から1年分の手取りを見たいときは、<a href="/tools/tedori-nenshu/">年収から手取りの目安</a>を使ってください。</li>
+</ul>
+
+<h2>なぜ変わる？</h2>
+<p>国税庁の資料では、所得税の基礎控除の引上げと、給与所得控除の最低額の引上げにともなって、2027年（令和9年）分からの源泉徴収税額表が改正された、と説明されています。</p>
+<p>この引上げは2026年分の所得税から始まっていますが、2026年の毎月の天引きには改正前の表が使われ、12月の年末調整でまとめて精算する形でした。2027年は、毎月の天引きの表に反映されます。</p>
+<p>2027年からは「防衛特別所得税」も加わりますが、その分「復興特別所得税」の率が下がり、2つを合わせた率（所得税額の2.1%）は変わりません。</p>
+
+<h2 id="fuyou">扶養親族等の数</h2>
+<ul>
+<li>会社に出した「給与所得者の扶養控除等申告書」に書いた、源泉控除対象配偶者と、源泉控除対象親族（16歳以上の扶養親族など）の合計です。</li>
+<li>本人が障害者・寡婦・ひとり親・勤労学生に当てはまるときは、それぞれ1人を足します。</li>
+<li>扶養する家族に障害のある人がいるときも足します（この場合は16歳未満も対象です）。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">74万円未満：国税庁の「月額表」の甲欄から、給料と扶養の人数に当てはまる税額をそのまま読む<br>74万円以上：表にある基準の額の税額 ＋ 基準を超えた額 × 表の率（1円未満は切り捨て）<br>扶養が7人を超えるとき：7人の税額から、超えた1人ごとに1,610円を引く</div>
+<p>例：引いた後の給料が300,000円、扶養0人の場合。どちらの年も「299,000円以上302,000円未満」の行で、2026年は7,930円、2027年は7,760円です。差は月170円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>天引きの差が、そのまま1年の手取りの増減になるとは限りません。</strong>1年の所得税は、年末調整や確定申告で決まります。</li>
+<li>社会保険料と住民税は計算に入っていません。これらが変わると、手取りも変わります。</li>
+<li>対象は、扶養控除等申告書を出している会社からの<strong>毎月の給料</strong>（月額表の甲欄）だけです。賞与、申告書を出していない会社の給料（乙欄）、日払い・週払いの給料（日額表）は扱いません。</li>
+<li>会社が給与ソフトなどで計算している場合は、国が認めた別の計算方法が使われ、表の額と少し違うことがあります。</li>
+<li>扶養に入れる家族の条件も変わっているため、扶養の人数が2026年と変わることがあります。このページは、人数が同じ場合の比較です。</li>
+</ul>
+</div>
