@@ -163,7 +163,7 @@ export const published = [
   "loan-hensai",
   "jikyu-nenshu",
   "waribiki",
-  // 第8弾（2026-12-06〜）※ shouhizei-2wari は公開見送り（端数処理が未確認）
+  // 第8弾（2026-12-06〜）※ shouhizei-2wari は端数処理を確認して 2026-12-21 に公開
   "gensen-choushu",
   "kojin-jigyouzei",
   "aoiro-koujo",

@@ -113,7 +113,7 @@ test("早見表・事業区分の表・冒頭・説明文がツールの計算�
   const html = read("body.html");
   const yen = (n) => n.toLocaleString("ja-JP");
   const run = (sales, year, type = 5) => compare({ sales, salesBasis: "incl", type, year });
-  const rows = [...html.matchAll(/<tr data-sales="(\d+)"><td>(\d[\d,]*)万円<\/td><td class="num">([\d,]+)円<\/td><td class="num">([\d,]+)円<\/td><td class="num">([\d,]+)円<\/td><\/tr>/g)];
+  const rows = [...html.matchAll(/<tr data-sales="(\d+)"><td style="white-space:nowrap">(\d[\d,]*)万円<\/td><td class="num">([\d,]+)円<\/td><td class="num">([\d,]+)円<\/td><td class="num">([\d,]+)円<\/td><\/tr>/g)];
   assert.equal(rows.length, 4);
   for (const [, s, man, ...v] of rows) {
     assert.equal(Number(man.replace(/,/g, "")) * 10000, Number(s));
@@ -123,12 +123,12 @@ test("早見表・事業区分の表・冒頭・説明文がツールの計算�
   assert.equal(types.length, 6);
   for (const [, t, pct, a, b] of types) {
     assert.equal(100 - DEEMED[t].rate, Number(pct));
-    const word = (year, n) => {
+    const word = (year) => {
       const r = run(5500000, year, Number(t));
       const d = m(r, "kani").total - m(r, "special").total;
-      return d < 0 ? "簡易課税が少ない" : d === 0 ? "同じ" : `${n}割特例が少ない`;
+      return d < 0 ? "<strong>少ない</strong>" : d === 0 ? "同じ" : "多い";
     };
-    assert.deepEqual([a, b], [word("r8", 2), word("r9", 3)]);
+    assert.deepEqual([a, b], [word("r8"), word("r9")]);
   }
   const meta = JSON.parse(read("meta.json"));
   for (const s of [meta.lead, meta.description]) assert.ok(s.includes("2割特例で100,000円") && s.includes("3割特例で150,000円"));

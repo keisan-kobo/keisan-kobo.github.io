@@ -31,7 +31,7 @@ function update() {
   setHTML(
     "r-detail",
     `<dl><dt>この額になる方法</dt><dd>${best.map((m) => escapeHTML(m.name)).join("<br>")}${best.length > 1 ? "<br>（同じ額）" : ""}</dd>` +
-      `<dt>内訳</dt><dd>国税 ${yen(best[0].national)} ＋ 地方消費税 ${yen(best[0].local)}</dd></dl>${warn}` +
+      `<dt>内訳</dt><dd>国税 ${yen(best[0].national)} ＋ 地方消費税 ${yen(best[0].local)}</dd></dl>${r.min < 0 ? `<p class="note">マイナスは、還付の見込み額です。</p>` : ""}${warn}` +
       `<p class="note">計算上の比較です。条件や届出によって使えない方法もあります。どの方法にするかは、税務署か税理士に確かめて決めてください。</p>`
   );
   setHTML(
