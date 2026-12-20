@@ -38,7 +38,7 @@ export const CATEGORY_LABEL = {
 // 早見表の容量（mAh）
 export const QUICK_MAH = [5000, 10000, 20000, 26800, 27000, 30000, 40000, 50000];
 
-// 2027年1月1日の搭乗分から、JAL・ANA はモバイルバッテリーを 100Wh 以下に制限する（2026年12月の発表）。国のルールの上限は 160Wh のまま
+// 2027年1月1日の搭乗分から、JAL・ANA はモバイルバッテリーを 100Wh 以下に制限する（2026年12月の報道による）。国のルールの上限は 160Wh のまま
 export const AIRLINE_LIMIT_WH = 100;
 export const airlineOk = (wh) => wh >= 0 && wh <= AIRLINE_LIMIT_WH;
 

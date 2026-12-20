@@ -13,6 +13,6 @@ export const CATEGORY_LABEL = {
 
 export const CATEGORY_NOTE = {
   ok100: "Generally allowed in the cabin without airline approval under FAA rules. Spare batteries and power banks go in carry-on only, never checked bags.",
-  ok160: "Needs approval from the airline. FAA rules allow up to two spare batteries in this range per person, in carry-on only.",
+  ok160: "Needs approval from the airline. FAA rules allow up to two spare batteries in this range per person, in carry-on only. From January 1, 2027, some airlines, including some in Japan, limit power banks to 100 Wh or less, so check with your airline.",
   over160: "Not allowed on passenger aircraft under these rules.",
 };

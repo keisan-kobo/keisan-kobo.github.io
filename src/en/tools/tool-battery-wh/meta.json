@@ -8,7 +8,7 @@
   "lead": "Enter volts and amp-hours to get watt-hours, and line up several batteries to compare them on the same scale. Use the nominal voltage, not the bigger number on the box. These are estimates; the battery label has the final say.",
   "category": "power",
   "order": 6,
-  "updated": "2026-12-02",
+  "updated": "2026-12-21",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -63,6 +63,16 @@
       "name": "FAA PackSafe: Lithium Batteries",
       "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
       "note": "spares in carry-on only; 100 Wh limit; 101-160 Wh with airline approval; airlines may be stricter"
+    },
+    {
+      "name": "Japan MLIT: Items restricted in cabin and checked baggage (in Japanese)",
+      "url": "https://www.mlit.go.jp/koku/koku_fr2_000007.html",
+      "note": "some airlines will limit power banks to 100 Wh or less from January 1, 2027; ask your airline. Checked December 21, 2026"
+    },
+    {
+      "name": "Travel Watch: ANA lowers its power bank limit (in Japanese)",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2165458.html",
+      "note": "news report that ANA and JAL move to 100 Wh or less for flights from January 1, 2027"
     },
     {
       "name": "Anker SOLIX: Portable Power Station Calculator",

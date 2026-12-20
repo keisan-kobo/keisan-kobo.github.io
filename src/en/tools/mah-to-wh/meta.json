@@ -4,11 +4,11 @@
   "h1": "mAh to Wh Calculator and Carry-On Check",
   "short": "mAh to Wh",
   "cardText": "Convert mAh to Wh and see where a power bank falls against the 100 Wh and 160 Wh airline limits",
-  "description": "Convert mAh to Wh (and back) for power banks and batteries, and see which airline limit it falls under: 100 Wh, 160 Wh or over. Free, runs in your browser.",
+  "description": "Convert mAh to Wh (and back) for power banks and batteries, and see which airline limit it falls under: 100 Wh, 160 Wh or over. Some airlines limit power banks to 100 Wh from January 1, 2027. Free, runs in your browser.",
   "lead": "Enter the capacity and voltage printed on your battery. You get Wh, plus where it falls against the 100 Wh and 160 Wh limits used for flying. These are estimates; the label and your airline have the final say.",
   "category": "power",
   "order": 2,
-  "updated": "2026-12-02",
+  "updated": "2026-12-21",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "q": "What is the airline limit for power banks?",
-      "a": "The FAA says spare lithium-ion batteries and power banks must be in carry-on bags. Up to 100 Wh is allowed; 101 to 160 Wh needs airline approval, with up to two spares per person; above 160 Wh is not allowed. Many airlines set stricter limits, so check yours."
+      "a": "The FAA says spare lithium-ion batteries and power banks must be in carry-on bags. Up to 100 Wh is allowed; 101 to 160 Wh needs airline approval, with up to two spares per person; above 160 Wh is not allowed. Airlines can be stricter: from January 1, 2027, some, including JAL and ANA according to news reports, limit power banks to 100 Wh or less. Check with your airline."
     }
   ],
   "sources": [
@@ -56,6 +56,16 @@
       "name": "TSA: Power Banks",
       "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks",
       "note": "spare batteries are not allowed in checked baggage"
+    },
+    {
+      "name": "Japan MLIT: Items restricted in cabin and checked baggage (in Japanese)",
+      "url": "https://www.mlit.go.jp/koku/koku_fr2_000007.html",
+      "note": "some airlines will limit power banks to 100 Wh or less from January 1, 2027; ask your airline. Checked December 21, 2026"
+    },
+    {
+      "name": "Travel Watch: ANA lowers its power bank limit (in Japanese)",
+      "url": "https://travel.watch.impress.co.jp/docs/news/2165458.html",
+      "note": "news report that ANA and JAL move to 100 Wh or less for flights from January 1, 2027"
     }
   ]
 }
