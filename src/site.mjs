@@ -132,6 +132,7 @@ export const published = [
   "zeikomi",
   "shokuhin-shouhizei-1pct",
   "shouhizei-2wari",
+  "otc-ruiji-futan",
   "booth-fee",
   "dojin-profit",
   "nenpi",

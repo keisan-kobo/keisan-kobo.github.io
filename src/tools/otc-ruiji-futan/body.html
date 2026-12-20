@@ -1,0 +1,108 @@
+<p class="box-warn"><strong>追加の負担がかかるかどうかは、診察のときに医師が判断します。</strong>必要な受診はこれまでどおりできます。費用が気になるときも、自分の判断で受診をやめたり、薬の量を変えたりせず、医師か薬剤師に相談してください。</p>
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 追加の負担がかからない人・場合</legend>
+<p class="small" style="margin-top:0">当てはまるものがあれば選んでください（なければそのまま）。</p>
+<div class="choices" style="flex-direction:column;align-items:stretch">
+<label><input type="checkbox" name="ex" value="1"> 18歳になった年度の3月末までの人</label>
+<label><input type="checkbox" name="ex" value="2"> がん、指定難病、小児慢性特定疾病の治療に関連して使う</label>
+<label><input type="checkbox" name="ex" value="3"> 国の公費負担医療や、生活保護の医療扶助で受ける</label>
+<label><input type="checkbox" name="ex" value="4"> 入院中、または退院のときに出された薬</label>
+<label><input type="checkbox" name="ex" value="5"> 手術や、体に負担のかかる検査・処置にともなって使う（14日以内の分）</label>
+<label><input type="checkbox" name="ex" value="6"> 1年を通して使う必要があると、医師が認めた</label>
+<label><input type="checkbox" name="ex" value="7"> 市販薬では認められていない症状に使う</label>
+<label><input type="checkbox" name="ex" value="8"> 妊娠中・妊娠の可能性がある・授乳中（薬によって違う）</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 窓口で払う割合</legend>
+<div class="field"><label for="rate">自己負担の割合</label><select id="rate"><option value="30" selected>3割</option><option value="20">2割</option><option value="10">1割</option></select></div>
+</fieldset>
+<fieldset>
+<legend>3. 処方された薬</legend>
+<div class="field"><label for="q1">薬の名前（お薬手帳や薬の袋の名前）</label><input type="text" id="q1" autocomplete="off" value="フェキソフェナジン塩酸塩60mg錠"><span class="hint">一部だけでも探せます。ひらがなでもかまいません</span></div>
+<div class="field"><label for="d1">薬を選ぶ</label><select id="d1"><option value=""></option></select><span class="hint" id="info1"></span></div>
+<div class="field" id="m1" style="display:none"><label for="p1">薬価（1錠・1g などあたり）</label><div class="unit"><input type="number" id="p1" inputmode="decimal" min="0" step="any" value="10"><span>円</span></div></div>
+<div class="field"><label for="w1">量の入れ方</label><select id="w1"><option value="daily" selected>飲み薬：1日の量 × 日数</option><option value="total">外用薬・頓服薬：全部の量</option></select></div>
+<div class="row2" id="daily1">
+<div class="field"><label for="n1">1日の量</label><div class="unit"><input type="number" id="n1" inputmode="decimal" min="0" step="any" value="2"><span id="u1a">錠</span></div></div>
+<div class="field"><label for="t1">日数</label><div class="unit"><input type="number" id="t1" inputmode="numeric" min="1" max="365" step="1" value="30"><span>日分</span></div></div>
+</div>
+<div class="field" id="total1" style="display:none"><label for="a1">全部の量</label><div class="unit"><input type="number" id="a1" inputmode="decimal" min="0" step="any" value="10"><span id="u1b">g</span></div><span class="hint">例：5mLの目薬が2本なら 10、25gのクリームが2本なら 50</span></div>
+</fieldset>
+<details><summary>同じ処方箋の薬を追加する（あと2つまで）</summary>
+<fieldset>
+<legend>2つ目の薬</legend>
+<div class="field"><label for="q2">薬の名前</label><input type="text" id="q2" autocomplete="off" value=""></div>
+<div class="field"><label for="d2">薬を選ぶ</label><select id="d2"><option value=""></option></select><span class="hint" id="info2"></span></div>
+<div class="field" id="m2" style="display:none"><label for="p2">薬価（1錠・1g などあたり）</label><div class="unit"><input type="number" id="p2" inputmode="decimal" min="0" step="any" value="10"><span>円</span></div></div>
+<div class="field"><label for="w2">量の入れ方</label><select id="w2"><option value="daily" selected>飲み薬：1日の量 × 日数</option><option value="total">外用薬・頓服薬：全部の量</option></select></div>
+<div class="row2" id="daily2">
+<div class="field"><label for="n2">1日の量</label><div class="unit"><input type="number" id="n2" inputmode="decimal" min="0" step="any" value="1"><span id="u2a">錠</span></div></div>
+<div class="field"><label for="t2">日数</label><div class="unit"><input type="number" id="t2" inputmode="numeric" min="1" max="365" step="1" value="14"><span>日分</span></div></div>
+</div>
+<div class="field" id="total2" style="display:none"><label for="a2">全部の量</label><div class="unit"><input type="number" id="a2" inputmode="decimal" min="0" step="any" value="10"><span id="u2b">g</span></div></div>
+</fieldset>
+<fieldset>
+<legend>3つ目の薬</legend>
+<div class="field"><label for="q3">薬の名前</label><input type="text" id="q3" autocomplete="off" value=""></div>
+<div class="field"><label for="d3">薬を選ぶ</label><select id="d3"><option value=""></option></select><span class="hint" id="info3"></span></div>
+<div class="field" id="m3" style="display:none"><label for="p3">薬価（1錠・1g などあたり）</label><div class="unit"><input type="number" id="p3" inputmode="decimal" min="0" step="any" value="10"><span>円</span></div></div>
+<div class="field"><label for="w3">量の入れ方</label><select id="w3"><option value="daily" selected>飲み薬：1日の量 × 日数</option><option value="total">外用薬・頓服薬：全部の量</option></select></div>
+<div class="row2" id="daily3">
+<div class="field"><label for="n3">1日の量</label><div class="unit"><input type="number" id="n3" inputmode="decimal" min="0" step="any" value="1"><span id="u3a">錠</span></div></div>
+<div class="field"><label for="t3">日数</label><div class="unit"><input type="number" id="t3" inputmode="numeric" min="1" max="365" step="1" value="14"><span>日分</span></div></div>
+</div>
+<div class="field" id="total3" style="display:none"><label for="a3">全部の量</label><div class="unit"><input type="number" id="a3" inputmode="decimal" min="0" step="any" value="10"><span id="u3b">g</span></div></div>
+</fieldset>
+</details>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">2027年3月からの薬代の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：薬代はいくら変わる？（3割負担）</h2>
+<p>量と日数は計算のための例で、使い方を示すものではありません。診察料や調剤の手数料は含みません。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>薬の例</th><th class="num">2月まで</th><th class="num">3月から</th></tr></thead>
+<tbody>
+<tr data-p="10.8" data-q="2.7" data-n="2" data-t="30"><td>フェキソフェナジン60mg（薬価10.8円）<br><span class="small">1日2錠・30日分</span></td><td class="num">180円</td><td class="num">340円</td></tr>
+<tr data-p="21.9" data-q="5.48" data-n="2" data-t="30"><td>フェキソフェナジン60mg（薬価21.9円）<br><span class="small">1日2錠・30日分</span></td><td class="num">360円</td><td class="num">600円</td></tr>
+<tr data-p="13.9" data-q="3.48" data-n="1" data-t="30"><td>ロラタジン10mg（薬価13.9円）<br><span class="small">1日1錠・30日分</span></td><td class="num">90円</td><td class="num">190円</td></tr>
+<tr data-p="69.6" data-q="17.4" data-a="10"><td>エピナスチン点眼液0.05%（薬価69.6円/mL）<br><span class="small">5mLを2本</span></td><td class="num">210円</td><td class="num">330円</td></tr>
+<tr data-p="10.5" data-q="2.63" data-n="3" data-t="5"><td>ロキソプロフェン60mg（薬価10.5円）<br><span class="small">1日3錠・5日分</span></td><td class="num">50円</td><td class="num">70円</td></tr>
+<tr data-p="18.2" data-q="4.55" data-a="28"><td>ロキソプロフェンテープ100mg（薬価18.2円）<br><span class="small">28枚</span></td><td class="num">150円</td><td class="num">240円</td></tr>
+<tr data-p="6.1" data-q="1.53" data-n="3" data-t="30"><td>酸化マグネシウム330mg（薬価6.1円）<br><span class="small">1日3錠・30日分</span></td><td class="num">180円</td><td class="num">230円</td></tr>
+<tr data-p="6.3" data-q="1.58" data-a="50"><td>ヘパリン類似物質クリーム0.3%（薬価6.3円/g）<br><span class="small">25gを2本</span></td><td class="num">90円</td><td class="num">150円</td></tr>
+</tbody>
+</table></div>
+<p class="small">同じ成分でも、製品によって薬価が違うため、負担も変わります。点数の端数の決まりで、増える額は薬の値段の4分の1ちょうどにはなりません。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>追加の負担</strong>：対象の薬の値段の4分の1です。保険がきかない分として、全額を自分で払います。</li>
+<li><strong>保険の分</strong>：残りの4分の3に、これまでどおり1〜3割の自己負担がかかります。</li>
+<li>処方箋には「一部保険外療養」の欄ができ、追加の負担がかかる薬に「○」、かからない薬に「―」が書かれます。</li>
+<li>2027年2月までに出された処方箋を、3月に入ってから薬局に出した場合は、追加の負担はかかりません。リフィル処方箋の2回目以降も同じです。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">追加の負担 ＝ 薬価の4分の1 × 全部の量（10円未満は10円、ほかは1の位を四捨五入。同じ処方箋の分は足してから）<br>保険の点数 ＝（薬価 − 4分の1）× 1日の量 を点数にして × 日数（外用薬・頓服薬は全部の量を1回で点数にする）<br>　点数：15円以下は1点、15円を超えると10円ごと（端数も）に1点を足す<br>3月からの薬代 ＝ 追加の負担 ＋ 点数 × 10円 × 自己負担の割合（10円未満は四捨五入）</div>
+<p>例：薬価16.50円の錠剤を1日2錠、30日分（3割負担）の場合。追加の負担は 4.13円 × 60錠 ＝ 247.8円 → 250円。保険の分は 12.37円 × 2錠 ＝ 24.74円 → 2点、30日分で60点（600円）の3割で180円。合わせて<strong>430円</strong>です。厚生労働省の計算例と同じ結果になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>薬の値段の分だけの目安</strong>です。実際の窓口では、診察料や調剤の手数料などを合わせた全体で端数を計算するため、数十円ほど違うことがあります。</li>
+<li><strong>消費税の扱いは決まっていません。</strong>厚生労働省は2026年9月の文書で、年末をめどに示すとしています。追加の負担に消費税がかかることになれば、額が増えます。</li>
+<li>薬のリストは、厚生労働省が2026年9月30日に示したもの（2027年3月1日の時点）です。対象の薬は毎年4月1日に見直され、薬価も変わることがあります。</li>
+<li>追加の負担がかからない条件には、細かい決まりがあります。たとえば1年を通した使用は、半年間の使用の記録などをもとに医師が判断し、塗り薬や貼り薬は使い方の条件もあります。</li>
+<li>自治体の医療費助成を受けていることだけでは、追加の負担の対象外になりません（国の公費負担医療とは別の扱いです）。助成の内容は、お住まいの自治体に確かめてください。</li>
+<li>特許が切れた先発薬を希望して、すでに特別の料金を払っている場合、その分は「2月まで」の額に入っていません。3月からの追加の負担がかかる薬には、先発薬の特別の料金は重ねてかかりません。</li>
+<li>同じ時間に飲む薬が2種類以上あるときは、点数をまとめて計算するため、結果が少し変わります。</li>
+<li>このページは費用の計算だけをするもので、薬の効き目や使い方、どの薬がよいかは説明していません。</li>
+</ul>
+</div>
