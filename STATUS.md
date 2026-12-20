@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-21 04:23（早見表を11ページに追加。待ちに戻る。**次は 12/28 の nengajou-maisuu と、厚労省の消費税の扱いの確認**）
+最終更新: 2026-12-21 04:25（モバイルバッテリーの100Wh制限を日英3ページに反映・公開ページ確認済み。待ちに戻る。**次は 12/28 の nengajou-maisuu と、厚労省の消費税の扱いの確認**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
