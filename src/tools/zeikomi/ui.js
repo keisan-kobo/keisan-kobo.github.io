@@ -6,7 +6,7 @@ const linesForm = $("#lines-form");
 const ROWS = 5;
 $("#lines").innerHTML = Array.from({ length: ROWS }, (_, i) =>
   `<div class="row2"><div class="field"><label for="l${i}">${i + 1}行目の金額</label><div class="unit"><input type="number" id="l${i}" inputmode="decimal" min="0" step="any"><span>円</span></div></div>` +
-  `<div class="field"><label for="r${i}">税率</label><select id="r${i}"><option value="10">10%</option><option value="8">8%（軽減）</option></select></div></div>`
+  `<div class="field"><label for="r${i}">税率</label><select id="r${i}"><option value="10">10%</option><option value="8">8%（軽減）</option><option value="1">1%（2027年4月からの飲食料品）</option></select></div></div>`
 ).join("");
 
 const radio = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
@@ -31,7 +31,7 @@ function update() {
     setHTML(
       "r-detail",
       `<dl><dt>税抜</dt><dd>${fmt(r.excl, 2)} 円</dd><dt>消費税額（${r.rate}%）</dt><dd>${fmt(r.tax, 2)} 円</dd><dt>税込</dt><dd>${fmt(r.incl, 2)} 円</dd></dl>` +
-        `<p class="note">端数処理：${MODES[mode]}。税額は円未満を処理して整数にしています。</p>`
+        `<p class="note">端数処理：${MODES[mode]}。税額は円未満を処理して整数にしています。${r.rate === 1 ? "1%は、2027年4月1日から2029年3月31日までの飲食料品（酒・外食を除く）の税率です。" : ""}</p>`
     );
   }
 

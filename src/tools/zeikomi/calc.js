@@ -1,5 +1,6 @@
-// 消費税の税込⇔税抜の計算（純粋関数）。税率は標準 10%・軽減 8%（国税・地方税の合計）。
-export const RATES = [10, 8];
+// 消費税の税込⇔税抜の計算（純粋関数）。税率は標準 10%・軽減 8%（国税・地方税の合計）と、
+// 2027年4月1日〜2029年3月31日の飲食料品の 1%（令和8年法律第102号、2026年12月14日成立。国税庁 消費税率引下げ特設サイト）。
+export const RATES = [10, 8, 1];
 export const MODES = { floor: "切り捨て", round: "四捨五入", ceil: "切り上げ" };
 
 const NG = (reason) => ({ valid: false, reason });
@@ -40,7 +41,7 @@ export function fromIncl(incl, rate, mode = "floor") {
 export function calcSingle(p = {}) {
   const a = amountOf(p.amount);
   if (a.err) return NG(a.err);
-  if (!okRate(p.rate)) return NG("税率は 10% か 8% を選んでください。");
+  if (!okRate(p.rate)) return NG("税率は 10%・8%・1% のどれかを選んでください。");
   const mode = p.mode ?? "floor";
   if (!okMode(mode)) return NG("端数処理の指定が正しくありません。");
   const rate = Number(p.rate);
@@ -62,7 +63,7 @@ export function calcLines(p = {}) {
     if (empty(ln.amount)) continue;
     const a = amountOf(ln.amount);
     if (a.err) return NG(`${i + 1}行目：${a.err}`);
-    if (!okRate(ln.rate)) return NG(`${i + 1}行目：税率は 10% か 8% を選んでください。`);
+    if (!okRate(ln.rate)) return NG(`${i + 1}行目：税率は 10%・8%・1% のどれかを選んでください。`);
     rows.push({ amount: a.n, rate: Number(ln.rate) });
   }
   if (!rows.length) return NG("金額を1行以上入れてください。");
