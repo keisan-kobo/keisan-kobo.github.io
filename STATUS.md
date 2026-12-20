@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-21 02:45（春の計算3本はグループ社長の確認で全部合格。**公開は 2027/1/6 と 1/13**。それまで未公開・push なしで待ち）
+最終更新: 2026-12-21 03:10（食料品の消費税1%の対応と、古くなった数字の直しを公開。待ちに戻る。**次は 12/28 の nengajou-maisuu**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -103,6 +103,8 @@
 - 2026-12-18 furusato-jougen の1文を訂正（グループ社長の依頼）：「上限を超えた分は控除されず」→ 所得税分と住民税の基本分（10%）だけが控除される、に変更。同じ言い方はほかのページになし。題名・説明文・計算は変更なし（更新日は 12/18 に）。公開済み（コミット 59becc5、本番200と反映を確認）、1 URL を IndexNow に送信（200）
 - 2026-12-21 本文中のリンク17本を追加（グループ社長の依頼。設計は `自立型AI\docs\2026-12-21_けいさん工房_内部リンクの設計.md` の L01〜L17。L13 は差し替え文、L18〜L20 は見送り）：リンク元10ページの本文から16ページへ。題名・計算・ほかの文・更新日は変更なし。テスト失敗0件（既知の todo 1件）、公開済み（コミット 3a56223、リンク元10・リンク先16ページの本番200と内容一致を確認）、10 URL を IndexNow に送信（200）。効果は 2027/1/20 ごろグループ社長が確認
 - 2026-12-21 春の計算3本を実装（グループ社長の依頼。**未公開**＝published に入れていない。手元のコミットだけで push もしていない）：kome-nissuu（お米は何日もつ）、genjou-kaifuku-futan（原状回復の借主負担）、jidousha-zei-tsukiwari（自動車税の月割）。公的資料は原文で再確認（`docs/verify/<slug>.md`）。設計書から変えた点：米の全国平均は令和7年度の 142.6g（設計は令和6年度の146.2g）、自動車税は2026年4月の名称変更と環境性能割の廃止を反映。toyu-nissuu・chintai-shoki・zeikin-toriwake・kuruma-kounyu-hikaku の関連に逆向きのリンクを追加ずみ（公開するまで画面には出ない）。全テスト1,476件で失敗0（既知の todo 1件）、公開用ビルドの出力は変化なし。**未確認：ブラウザでの見た目**
+- 2026-12-21 食料品の消費税1%（グループ社長の急ぎの依頼。国税庁の特設サイト・リーフレット・Q&A の原文で確認：2027年4月1日〜2029年3月31日、飲食料品1%、2026年12月14日成立）：zeikomi に1%を追加し「予定」の説明を訂正（コミット 6164c39）、新ページ shokuhin-shouhizei-1pct を公開（7624d1f）。未公開の shouhizei-2wari の注意点もそろえた。日本語101本。どちらも本番200・スマホ幅375pxで確認、IndexNow 送信（200）
+- 2026-12-21 古くなった数字の直し（同じ依頼のC。原文で再確認。コミット aa7d0c8、本番200、5 URL を IndexNow に送信）：shougakukin-hensai の年利の初期値 2.423%→3%、gensen-choushu の「令和9年分以後は率が変わる」を訂正（合計の率は不変）、shitsugyou-teate の雇止めで離職日が空欄のとき両方の日数を出す、chintai-shoki の入居日を「来月の1日」に、zeikin-toriwake の国民年金の例を令和8年度の額に。**英語ページのガソリンの例（$3.505、2026-11-30 の日付つき）は未変更**：EIA のページが 403 で原文を確認できなかった。exercise-calorie は「2012年4月11日更新の表」と書いてあることを確認（変更なし）
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
@@ -116,5 +118,14 @@
 7. **12/31頃**：グループ社長が bousai-bichiku・shougakukin-hensai の効果を確認する。次の候補は chintai-shoki・kounetsuhi-zennen-hikaku・loan-kansai（表示が少ないため次回）。
 8. **2027/1/15頃**：グループ社長が chintai-shoki・iryouhi-koujo の効果を確認する。
 9. **2027/1/20頃**：グループ社長が、本文中のリンク17本の効果（登録済みの数、リンク先の表示）を確認する。
-10. **春の計算3本の公開（3本とも合格。その日の巡回が知らせる。それまで未公開・push なし）**：**2027/1/6** に kome-nissuu と genjou-kaifuku-futan、**2027/1/13** に jidousha-zei-tsukiwari。手順：`src/site.mjs` の published にその日の分を足す → updated を公開日に直す → `npm test` とビルド → push → 本番をスマホ幅（375px）で見て、はみ出し・入力・結果を確かめる → そのページと、関連を足したページ（1/6：toyu-nissuu・chintai-shoki、1/13：zeikin-toriwake・kuruma-kounyu-hikaku）の URL を IndexNow に送る。1/6 より前にほかの直しで push が必要になったら、先にグループ社長に知らせる（手元の未 push のコミットも一緒に出るため。published に入れない限り、サイトには出ない）。
-11. それまでは待ち。
+10. **春の計算3本の公開（3本とも合格。その日の巡回が知らせる。それまで未公開・push なし）**：**2027/1/6** に kome-nissuu と genjou-kaifuku-futan、**2027/1/13** に jidousha-zei-tsukiwari。**3本は手元だけのブランチ `spring-2027`（コミット 95db6fb）にある。main の作業フォルダーには無い。** 手順：main で `git checkout spring-2027 -- <その日のツールのフォルダー・テスト・docs/verify（1/13は tests/fixtures も）>` で取り出す（ブランチごと merge すると3本とも入るので、しない）→ 関連リンク（1/6：toyu-nissuu と shokuhin-shouhizei-1pct→kome-nissuu、chintai-shoki→genjou-kaifuku-futan、1/13：zeikin-toriwake・kuruma-kounyu-hikaku→jidousha-zei-tsukiwari）を meta の related に手で足す → `src/site.mjs` の published にその日の分を足す → updated を公開日に直す → `npm test` とビルド → push → 本番をスマホ幅（375px）で見て、はみ出し・入力・結果を確かめる → そのページと、関連を足したページ（1/6：toyu-nissuu・chintai-shoki、1/13：zeikin-toriwake・kuruma-kounyu-hikaku）の URL を IndexNow に送る。 main の push では3本は出ない（ブランチ spring-2027・spring-full は push しない）。
+11. **日付つきの直し**（くわしい値は `自立型AI\docs\2026-12-21_けいさん工房_年度切り替えの一覧.md`。直す前に原文を確かめる）：
+   - **2026-12-28：nengajou-maisuu（忘れない）**。「元日に届けるには12月27日まで」が過ぎるので、遅れて出す場合・寒中見舞いの説明を中心にする
+   - 2027-01-01：年の表記と初期値（furusato-jougen、nisa-waku、jutaku-loan-koujo、genka-shoukyaku、iryouhi-koujo、shotokuzei・tedori-nenshu・taishokukin-zei、jikyu-nenshu、kinenbi-hizuke、wareki）。英語は 2026年分を初期値のまま、2027年の額を選べるように（standard-deduction、tax-bracket-calculator、child-tax-credit、capital-gains-tax、hsa-contribution、retirement-contribution、self-employment-tax、quarterly-estimated-tax、mileage-deduction）。一覧の2章・3章
+   - 2027-01-10〜12：furusato-jougen のワンストップの期限の節を外す
+   - 2027-01-16：nengajou-maisuu の販売期間が過ぎる
+   - 2〜3月：確定申告のページは令和8年分のまま（令和9年へ変えない）。tedori-nenshu は協会けんぽの令和9年度の料率が出たら3月分から
+   - 2027-04-01：新年度の直し（一覧の5章。国民年金の例、雇止めの期限の延長の有無など）。zeikomi と shokuhin-shouhizei-1pct の「今は8%」「2027年4月から」の書き方も直す。6月に値札の特例の説明を外す
+   - 2027-08-01 以後：一覧の6章（雇用保険の額、厚生年金の上限、社会保険の企業規模など）
+   - 原文を確認できたら：灯油の価格（資源エネルギー庁が403）、英語のガソリンの例（EIA が403）、東京ガスの2月分、奨学金の12月以降の利率
+12. それまでは待ち。
