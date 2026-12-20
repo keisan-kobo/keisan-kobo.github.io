@@ -10,6 +10,9 @@ import { estimateTedori } from "../src/tools/tedori-nenshu/calc.js";
 import { convert } from "../src/tools/jikyu-nenshu/calc.js";
 import { retirementTax } from "../src/tools/taishokukin-zei/calc.js";
 import { simulate } from "../src/tools/loan-hensai/calc.js";
+import * as aircon from "../src/tools/aircon-tatami/calc.js";
+import * as kashitsu from "../src/tools/kashitsuki-tatami/calc.js";
+import * as ofuro from "../src/tools/ofuro-kosuto/calc.js";
 
 const read = (t, f) => fs.readFileSync(new URL(`../src/tools/${t}/${f}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const body = (t) => read(t, "body.html");
@@ -112,4 +115,31 @@ test("loan-hensai：借入額×年数の毎月の返済額（金利は例）", (
   assert.ok(html.includes("金利は計算のための例"));
   const lead = meta("loan-hensai").lead;
   assert.ok(lead.includes(`毎月の返済は${jp(L(300, 3, 5).first)}円、利息の合計は約${man(L(300, 3, 5).totalInterest)}`) && lead.includes(`年利1.5%・35年なら毎月${jp(L(3000, 1.5, 35).first)}円`));
+});
+
+test("aircon-tatami：能力の表（冷房の目安）と冒頭の答え", () => {
+  const html = body("aircon-tatami");
+  assert.deepEqual(trs(tbody(html, "table-rows")), aircon.CAPACITY_TABLE.map((r) => [`${r.tatami}畳`, r.kw.toFixed(1)]));
+  assert.ok(html.includes("<strong>冷房のとき</strong>の目安"));
+  for (const n of [6, 8, 10, 14]) assert.ok(meta("aircon-tatami").lead.includes(`${n}畳で${aircon.recommend({ value: n, unit: "tatami", structure: "wood" }).min.kw.toFixed(1)}kW`));
+});
+
+test("kashitsuki-tatami：加湿能力の表と冒頭の答え", () => {
+  assert.deepEqual(trs(tbody(body("kashitsuki-tatami"), "table-rows")), kashitsu.TABLE.map((r) => [jp(r.ml), r.wood.m2, r.wood.tatami, r.prefab.m2, r.prefab.tatami].map(String)));
+  const { lead } = meta("kashitsuki-tatami");
+  const r = kashitsu.areaFromMl(500).lower;
+  assert.ok(lead.includes(`和室で${r.wood.tatami}畳、プレハブ住宅の洋室で${r.prefab.tatami}畳`));
+  const need = (t) => jp(kashitsu.mlFromRoom(8, "tatami", t).row.ml);
+  assert.ok(lead.includes(`木造の和室で${need("wood")}mL/h、プレハブの洋室で${need("prefab")}mL/h`));
+});
+
+test("ofuro-kosuto：1回と1か月の費用の表と冒頭の答え（初めの単価）", () => {
+  const html = body("ofuro-kosuto");
+  const D = ofuro.DEFAULTS;
+  const O = (s, v) => ofuro.bathCost({ source: s, volumeL: v, waterTemp: 10, hotTemp: 40, eff: D.eff[s], cop: D.cop, gasPrice: D.gasPrice, gasHeat: D.gasHeat, elecPrice: D.elecPrice, waterPrice: D.waterPrice, times: 30 });
+  const y = (n) => `${jp(ofuro.roundTo(n, 0))}円`;
+  for (const [id, k] of [["hayami-1", 1], ["hayami-30", 30]]) assert.deepEqual(trs(tbody(html, id)), [150, 180, 200, 250].map((v) => [`${v}L`, ...["citygas", "denki", "ecocute"].map((s) => y(O(s, v).total * k))]));
+  const c = O("citygas", 200);
+  assert.ok(meta("ofuro-kosuto").lead.includes(`約${y(c.total)}（ガス代 約${y(c.energyBath)}＋水道代 約${y(c.waterBath)}）、1か月30回で約${y(c.total * 30)}`));
+  for (const x of [`${D.gasPrice}円/m³`, `${D.elecPrice}円/kWh`, `${D.waterPrice}円/m³`]) assert.ok(html.includes(x)); // 単価を変えたら表も作り直す
 });
