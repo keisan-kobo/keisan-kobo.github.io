@@ -130,6 +130,7 @@ export const published = [
   "neko-age",
   // 第4弾（2026-12-03〜）
   "zeikomi",
+  "shokuhin-shouhizei-1pct",
   "booth-fee",
   "dojin-profit",
   "nenpi",

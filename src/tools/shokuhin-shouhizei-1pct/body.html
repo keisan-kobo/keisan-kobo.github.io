@@ -1,0 +1,77 @@
+<p class="box-warn">ここで出すのは、<strong>税の計算上の額</strong>です。本体の値段は店が決めるため、値札がこのとおり下がるとは限りません。税率が1%になるのは、2027年4月1日から2029年3月31日までの2年間です。</p>
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1か月の食費（税込）</legend>
+<div class="field"><label for="food">食費の合計</label><div class="unit"><input type="number" id="food" inputmode="numeric" min="0" step="any" value="80000"><span>円</span></div><span class="hint">今の支払額（税込）。酒と外食も含めた合計を入れます</span></div>
+<div class="row2">
+<div class="field"><label for="drink">そのうち酒</label><div class="unit"><input type="number" id="drink" inputmode="numeric" min="0" step="any" value="0"><span>円</span></div><span class="hint">10%のまま変わりません</span></div>
+<div class="field"><label for="eatout">そのうち外食</label><div class="unit"><input type="number" id="eatout" inputmode="numeric" min="0" step="any" value="0"><span>円</span></div><span class="hint">10%のまま変わりません。持ち帰り・出前は含めません</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">1か月で減る消費税（計算上）</p>
+<p class="big">約 <span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：食料品の支払いと、減る消費税の額</h2>
+<p>酒と外食を除いた、1か月の食料品の支払い（今の税込額）ごとの額です。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>1か月の<br>食料品</th><th class="num">1か月</th><th class="num">1年</th><th class="num">2年間</th></tr></thead>
+<tbody>
+<tr data-food="30000"><td>3万円</td><td class="num">1,944円</td><td class="num">23,333円</td><td class="num">46,667円</td></tr>
+<tr data-food="50000"><td>5万円</td><td class="num">3,241円</td><td class="num">38,889円</td><td class="num">77,778円</td></tr>
+<tr data-food="80000"><td>8万円</td><td class="num">5,185円</td><td class="num">62,222円</td><td class="num">124,444円</td></tr>
+<tr data-food="100000"><td>10万円</td><td class="num">6,481円</td><td class="num">77,778円</td><td class="num">155,556円</td></tr>
+</tbody>
+</table></div>
+<p class="small">本体の値段と買う量が変わらない場合です。1年・2年間の額は、1か月の額を丸める前の数字から計算しています。</p>
+
+<h3 id="item">商品1つでは、いくら変わる？</h3>
+<p>本体の値段（税抜）が同じなら、次のようになります。</p>
+<div class="table-wrap"><table id="item-table">
+<thead><tr><th>税抜の値段</th><th class="num">8%の税込</th><th class="num">1%の税込</th><th class="num">差</th></tr></thead>
+<tbody>
+<tr data-item="200"><td>200円</td><td class="num">216円</td><td class="num">202円</td><td class="num">14円</td></tr>
+<tr data-item="500"><td>500円</td><td class="num">540円</td><td class="num">505円</td><td class="num">35円</td></tr>
+<tr data-item="2000"><td>2,000円</td><td class="num">2,160円</td><td class="num">2,020円</td><td class="num">140円</td></tr>
+</tbody>
+</table></div>
+<p>1つずつの税込・税抜は、<a href="/tools/zeikomi/">消費税の計算ツール</a>で8%と1%を切り替えて出せます。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>1か月で減る消費税</strong>：今8%で払っている食料品の消費税が、1%になったときの差です。今の税込額の約6.5%にあたります。</li>
+<li><strong>割合が7%でない理由</strong>：今の支払額には、すでに8%の消費税が入っています。税率の差の7%は税抜の値段にかかるため、税込額で見ると約6.5%になります。</li>
+<li><strong>10%のままの分</strong>：酒と外食は税率が変わらないので、減る額に入りません。</li>
+</ul>
+
+<h2>何が1%になる？</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>買うもの</th><th class="num">今</th><th class="num">2027年4月〜<br>2029年3月</th></tr></thead>
+<tbody>
+<tr><td>食品・飲み物（酒を除く）</td><td class="num">8%</td><td class="num">1%</td></tr>
+<tr><td>持ち帰り・出前・宅配の食事</td><td class="num">8%</td><td class="num">1%</td></tr>
+<tr><td>外食（店内での食事）・ケータリング</td><td class="num">10%</td><td class="num">10%</td></tr>
+<tr><td>酒</td><td class="num">10%</td><td class="num">10%</td></tr>
+<tr><td>新聞の定期購読（週2回以上発行）</td><td class="num">8%</td><td class="num">8%</td></tr>
+<tr><td>日用品・医薬品など</td><td class="num">10%</td><td class="num">10%</td></tr>
+</tbody>
+</table></div>
+
+<h2>計算の考え方</h2>
+<div class="formula">1%になる分 ＝ 食費の合計 − 酒 − 外食<br>1か月で減る消費税 ＝ 1%になる分（税込）÷ 1.08 ×（0.08 − 0.01）<br>1年 ＝ 1か月の額 × 12　／　2年間 ＝ 1か月の額 × 24</div>
+<p>例：食料品に月80,000円（税込）払っている場合、80,000 ÷ 1.08 × 0.07 ＝ 5,185.1… で、約5,185円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>本体の値段は、仕入れの値段などによって店が決めます。税率が下がっても、支払額が計算どおりに減るとは限りません。</li>
+<li>4月1日以後でも、8%のままの取引があります。2026年中に契約して3月までに代金を払った定期便や、2026年中に条件が示され3月までに申し込んだ通信販売などです。店が1%を前提にしている場合は1%になります。</li>
+<li>2027年2月1日から5月31日までは、値札に8%と1%の税込価格がまざることがあります。事情がある店への特例で、店は支払額を間違えないための掲示をすることになっています。</li>
+<li>食費が月によって大きく変わる家庭では、数か月の平均を入れると実際に近くなります。</li>
+<li>店や事業をしている人の、消費税の申告や納税額の計算には使えません。</li>
+</ul>
+</div>
