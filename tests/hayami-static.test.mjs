@@ -88,8 +88,7 @@ test("tedori-nenshu：年収別の手取り（30歳・東京都・扶養なし�
 
 test("jikyu-nenshu：時給別の月収・年収（月20日、1日8時間と5時間）", () => {
   const J = (h, d) => convert({ from: "hourly", amount: h, hoursPerDay: d, daysPerMonth: 20 });
-  const rows = trs(tbody(body("jikyu-nenshu"), "hayami-table"));
-  assert.deepEqual(rows, [1000, 1100, 1200, 1300, 1400, 1500, 1800, 2000].map((h) => [`${jp(h)}円`, man(J(h, 8).monthly), man(J(h, 8).annual), man(J(h, 5).monthly), man(J(h, 5).annual)]));
+  for (const [id, d] of [["hayami-8h", 8], ["hayami-5h", 5]]) assert.deepEqual(trs(tbody(body("jikyu-nenshu"), id)), [1000, 1100, 1200, 1300, 1400, 1500, 1800, 2000].map((h) => [`${jp(h)}円`, man(J(h, d).monthly), man(J(h, d).annual)]));
   assert.equal(J(1200, 8).monthly, 192000); // 1,200×8×20
   assert.ok(meta("jikyu-nenshu").lead.includes(`月収は${man(J(1200, 8).monthly)}、年収は${man(J(1200, 8).annual)}`));
 });
@@ -99,8 +98,9 @@ test("taishokukin-zei：退職金×勤続年数の税金と手取り", () => {
   const K = (a, y) => retirementTax({ payment: a * 10000, years: y });
   const P = [500, 1000, 1500, 2000, 2500, 3000];
   const Y = [10, 20, 30, 38];
-  assert.deepEqual(trs(tbody(html, "hayami-zei")), P.map((a) => [`${jp(a)}万円`, ...Y.map((y) => (K(a, y).totalTax ? man(K(a, y).totalTax) : "0円"))]));
-  assert.deepEqual(trs(tbody(html, "hayami-net")), P.map((a) => [`${jp(a)}万円`, ...Y.map((y) => man(K(a, y).net, 0))]));
+  assert.deepEqual(trs(tbody(html, "hayami-zei")), P.map((a) => [`${jp(a)}万円`, ...Y.map((y) => (K(a, y).totalTax ? man(K(a, y).totalTax).replace("万円", "") : "0"))]));
+  assert.deepEqual(trs(tbody(html, "hayami-net")), P.map((a) => [`${jp(a)}万円`, ...Y.map((y) => man(K(a, y).net, 0).replace("万円", ""))]));
+  assert.ok(html.includes("単位は<strong>万円</strong>") && html.includes("手取り（万円）"));
   assert.equal(K(2000, 30).totalTax, 405702); // 本文の計算例と同じ
   assert.ok(meta("taishokukin-zei").lead.includes(`約${man(405702)}、手取りは約${jp(Math.round(K(2000, 30).net / 10000))}万円`));
   assert.equal(K(2000, 38).totalTax, 0);
