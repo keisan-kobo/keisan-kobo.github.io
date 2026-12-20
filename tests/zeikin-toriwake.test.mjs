@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { calcToriwake, splitAmounts, ceilDiv, schedule, MAX_ROWS } from "../src/tools/zeikin-toriwake/calc.js";
 
 const all12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -134,4 +135,16 @@ test("年額0円の行は月なしでも可、全体0なら最低額0", () => {
   assert.equal(r.valid, true);
   assert.equal(r.minMonthly, 0);
   assert.equal(r.total, 0);
+});
+
+test("画面の初めの例：国民年金は令和8年度の17,920円×12か月、本文の47,920円と合う", () => {
+  const read = (f) => fs.readFileSync(new URL("../src/tools/zeikin-toriwake/" + f, import.meta.url), "utf8");
+  const rows = [...read("ui.js").matchAll(/addRow\("([^"]+)", "split", (\d+), \[([\d, ]+)\], \[\]\);/g)].map((m) => ({ name: m[1], mode: "split", yearly: Number(m[2]), months: m[3].split(",").map(Number) }));
+  assert.equal(rows.length, 4);
+  assert.equal(rows[3].yearly, 17920 * 12);
+  const r = calcToriwake({ startMonth: 1, balance: 0, rows });
+  assert.equal(r.total, 465540); // 120000+100000+30500+215040
+  assert.equal(r.avgCeil, 38795);
+  assert.equal(r.minMonthly, 47920); // 1月：30000+17920
+  assert.ok(read("body.html").includes("47,920円なら、1か月目の取り分けは47,920円以上") && read("body.html").includes("月17,920円"));
 });

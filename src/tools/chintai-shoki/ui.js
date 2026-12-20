@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { chintaiShoki } from "./calc.js";
+import { chintaiShoki, nextMonthFirst } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -7,6 +7,9 @@ const v = (id) => {
   return Number.isNaN(n) ? "" : n;
 };
 const yen = (n) => fmt(n) + " 円";
+
+// 入居日の初めの値は来月の1日（ブラウザの日付。外部には送らない）
+$("#movein").value = nextMonthFirst(new Date());
 
 function update() {
   const r = chintaiShoki({
@@ -29,12 +32,14 @@ function update() {
     return;
   }
   setText("r-main", fmt(r.total));
+  const two = $("#adv").checked && $("#movein").value.endsWith("-01");
   setHTML(
     "r-detail",
     `<dl><dt>家賃の何か月分</dt><dd>約 ${fmt(r.months, 1)} か月分</dd>` +
       `<dt>うち敷金（戻る可能性あり）</dt><dd>${yen(r.refundable)}</dd>` +
       `<dt>戻らない費用（敷金以外）</dt><dd>${yen(r.total - r.refundable)}</dd>` +
       `<dt>仲介手数料の上限の参考</dt><dd>0.5か月分＋税 ${yen(r.brokerLimitHalf)} ／ 1か月分＋税 ${yen(r.brokerLimitFull)}</dd></dl>` +
+      (two ? `<p class="note">1日からの入居なので、入居月の1か月分と翌月分の、合わせて2か月分の家賃が入っています。翌月分を前払いしないときは「前家賃」のチェックを外してください。</p>` : "") +
       `<p class="note">目安です。見積書で各項目を確認してください。</p>`
   );
   setHTML(

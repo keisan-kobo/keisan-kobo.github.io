@@ -97,3 +97,10 @@ export function chintaiShoki(p = {}) {
     brokerLimitFull: floorYen(rent * (1 + taxRate)), // 参考：1か月分＋税（承諾がある場合の上限）
   };
 }
+
+/** 入居日の初めの値：渡した日の、次の月の1日（"YYYY-MM-DD"） */
+export function nextMonthFirst(now) {
+  const y = now.getFullYear() + (now.getMonth() === 11 ? 1 : 0);
+  const m = ((now.getMonth() + 1) % 12) + 1;
+  return `${y}-${String(m).padStart(2, "0")}-01`;
+}

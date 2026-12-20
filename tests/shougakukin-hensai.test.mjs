@@ -90,6 +90,13 @@ test("第一種（無利子）の例：月額は円未満切り捨てで一致�
   }
 });
 
+test("年利の初期値は、JASSO の令和8年7〜11月・利率固定方式の3.000%（上限）", () => {
+  const html = fs.readFileSync(new URL("../src/tools/shougakukin-hensai/body.html", import.meta.url), "utf8");
+  assert.match(html, /id="rate"[^>]* value="3"/);
+  assert.ok(html.includes("2026年7〜11月に貸与が終わった人"));
+  assert.equal(run(4800000, 3).payment, 26914);
+});
+
 test("据置利息ありでも、表の合計・残高・総額がそろう", () => {
   const r = run(3000000, 2.423);
   assert.equal(r.years.reduce((s, y) => s + y.payment, 0), r.total);

@@ -78,6 +78,15 @@ test("所定給付日数：一般・就職困難者・特定理由（更新な�
   assert.equal(benefitDays({ reason: "koushin", age: 40, months: 24, leaveDate: "2027-04-01" }).days, 90);
 });
 
+test("更新なしで離職日が空欄：期限までの前提と、後の離職の日数を両方返す", () => {
+  const f = (o) => shitsugyouTeate({ wage6: 1800000, age: 35, months: 60, reason: "koushin", ...o });
+  const r = f({ leaveDate: "" });
+  assert.deepEqual([r.koushinAssumed, r.days, r.daysIfLater], [true, 180, 90]);
+  assert.deepEqual([f({ leaveDate: "2027-03-31" }).koushinAssumed, f({ leaveDate: "2027-03-31" }).days], [false, 180]);
+  assert.deepEqual([f({ leaveDate: "2027-04-15" }).koushinOver, f({ leaveDate: "2027-04-15" }).days], [true, 90]);
+  assert.equal(f({ reason: "kaisha", leaveDate: "" }).koushinAssumed, false);
+});
+
 test("給付制限（令和7年4月1日以降は原則1か月、2回以上で3か月）と受給資格月数", () => {
   const f = (o) => shitsugyouTeate({ wage6: 1800000, age: 35, months: 24, reason: "jiko", ...o }).limitMonths;
   assert.equal(f({ leaveDate: "2025-03-31" }), 2);

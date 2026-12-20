@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { moveInDays, chintaiShoki } from "../src/tools/chintai-shoki/calc.js";
+import { moveInDays, chintaiShoki, nextMonthFirst } from "../src/tools/chintai-shoki/calc.js";
 
 // 根拠：昭和45年建設省告示第1552号 第四（貸借の媒介）。合計で借賃1月分×1.1以内、居住用は承諾がなければ一方から借賃×0.55以内。
 const item = (r, k) => r.items.find((x) => x.key === k).amount;
@@ -107,4 +107,10 @@ test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
   assert.ok(faq.includes("家賃7万円で" + yen(run(70000, 0, "full").total)));
   // 本文と FAQ の「約4.4〜4.8か月分」「約2.4〜2.8か月分」
   assert.deepEqual([run(100000, 1).months, run(50000, 1).months, run(100000, 0).months, run(50000, 0).months], [4.4, 4.75, 2.4, 2.75]);
+});
+
+test("入居日の初めの値は、開いた日の次の月の1日（年末・月末も）", () => {
+  const f = (y, m, d) => nextMonthFirst(new Date(y, m - 1, d));
+  assert.deepEqual([f(2026, 12, 21), f(2027, 1, 31), f(2027, 2, 15), f(2027, 11, 30), f(2027, 12, 31)], ["2027-01-01", "2027-02-01", "2027-03-01", "2027-12-01", "2028-01-01"]);
+  assert.equal(moveInDays(f(2027, 1, 31)).days, 28);
 });

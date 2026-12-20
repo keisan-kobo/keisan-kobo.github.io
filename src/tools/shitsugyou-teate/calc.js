@@ -90,7 +90,10 @@ export const REASONS = {
   konnan: "就職困難者（障害のある方など）",
 };
 
-/** 所定給付日数。戻り値：{days, table} */
+/** 更新されなかった人の日数が、特定受給資格者と同じになる離職日の期限（ハローワークの案内。2026-12-21 確認） */
+export const KOUSHIN_UNTIL = "2027-03-31";
+
+/** 所定給付日数。戻り値：{days, table}。更新なしで離職日が空欄のときは期限までの離職とみなす（画面で前提を出す） */
 export function benefitDays({ reason, age, months, leaveDate }) {
   const col = insuredColumn(months);
   if (reason === "konnan") {
@@ -98,7 +101,7 @@ export function benefitDays({ reason, age, months, leaveDate }) {
     return { days: age < 45 ? 300 : 360, table: "就職困難者" };
   }
   const specific =
-    reason === "kaisha" || (reason === "koushin" && (!leaveDate || leaveDate <= "2027-03-31"));
+    reason === "kaisha" || (reason === "koushin" && (!leaveDate || leaveDate <= KOUSHIN_UNTIL));
   if (specific) return { days: DAYS_SPECIFIC[specificRow(age)][col], table: "特定受給資格者（または同様の扱い）" };
   return { days: DAYS_GENERAL[col], table: "一般の離職者" };
 }
@@ -159,6 +162,9 @@ export function shitsugyouTeate(p = {}) {
     limitMonths,
     waitDays: 7,
     outOfPeriod,
-    koushinOver: p.reason === "koushin" && leaveDate > "2027-03-31",
+    koushinOver: p.reason === "koushin" && leaveDate > KOUSHIN_UNTIL,
+    // 離職日が空欄で、期限の前後で日数が決まらないとき。後の離職だった場合の日数を返す
+    koushinAssumed: p.reason === "koushin" && leaveDate === "",
+    daysIfLater: p.reason === "koushin" ? benefitDays({ reason: p.reason, age, months, leaveDate: "2027-04-01" }).days : null,
   };
 }

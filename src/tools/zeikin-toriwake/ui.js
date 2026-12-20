@@ -95,7 +95,7 @@ function update() {
 addRow("住民税（例）", "split", 120000, [6, 8, 10, 1], []);
 addRow("固定資産税（例）", "split", 100000, [4, 7, 12, 2], []);
 addRow("自動車税（例）", "split", 30500, [5], []);
-addRow("国民年金（毎月払い・例）", "split", 204000, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], []);
+addRow("国民年金（毎月払い・例）", "split", 215040, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], []);
 
 rowsEl.addEventListener("click", (e) => {
   const del = e.target.closest(".r-del");

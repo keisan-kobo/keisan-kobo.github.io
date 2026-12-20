@@ -45,7 +45,9 @@ function update() {
   let html =
     `<dl><dt>賃金日額</dt><dd>${yen(r.wageDaily)}${r.clamp ? `　→ 計算に使う額 ${yen(r.wageApplied)}${clampTxt}` : ""}</dd>` +
     `<dt>基本手当日額</dt><dd>${yen(r.benefitDaily)}（賃金日額の約 ${fmt(r.rate * 100, 1)}%）</dd>` +
-    `<dt>所定給付日数</dt><dd>${fmt(r.days)} 日（${escapeHTML(r.table)}の表）</dd>` +
+    (r.koushinAssumed
+      ? `<dt>所定給付日数</dt><dd>2027年3月31日までの離職なら ${fmt(r.days)} 日<br>それより後の離職なら ${fmt(r.daysIfLater)} 日</dd>`
+      : `<dt>所定給付日数</dt><dd>${fmt(r.days)} 日（${escapeHTML(r.table)}の表）</dd>`) +
     `<dt>総額の目安（全日数をもらった場合）</dt><dd>約 ${yen(r.total)}</dd>` +
     `<dt>4週間（28日）分の目安</dt><dd>約 ${yen(r.per28)}</dd>` +
     `<dt>給付制限</dt><dd>${limit}</dd></dl>`;
@@ -54,6 +56,9 @@ function update() {
   }
   if (r.outOfPeriod) {
     html += `<p class="note">離職日が、このツールの金額の適用期間（${LIMITS.periodLabel}）の外です。上限額・下限額は離職日の年度の改定額に変わります。</p>`;
+  }
+  if (r.koushinAssumed) {
+    html += `<p class="note"><strong>離職日が空欄なので、総額は2027年3月31日までに離職した場合の日数で計算しています。</strong>それより後の離職では日数が変わるため、離職日を入れてください。</p>`;
   }
   if (r.koushinOver) {
     html += `<p class="note">離職日が2027年3月31日より後のため、一般の離職者の日数で計算しています。</p>`;
