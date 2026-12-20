@@ -82,7 +82,7 @@ test("tedori-nenshu：年収別の手取り（30歳・東京都・扶養なし�
   const T = (a) => estimateTedori({ revenue: a * 10000, age: 30, pref: "東京都" });
   const rows = trs(tbody(html, "hayami-table"));
   assert.deepEqual(rows, [200, 300, 400, 500, 600, 700, 800, 900, 1000].map((a) => [`${jp(a)}万円`, `約${man(T(a).takeHome)}`, `約${man(T(a).monthly)}`, `${(T(a).ratio * 100).toFixed(1)}%`]));
-  assert.ok(html.includes("30歳、東京都（協会けんぽ）、扶養なし、賞与なし") && html.includes("令和8年度（2026年度）の料率"));
+  assert.ok(html.includes("30歳、東京都（協会けんぽ）、扶養なし、賞与なし") && html.includes("2026年度（令和8年度）の料率"));
   assert.ok(meta("tedori-nenshu").lead.includes(`年収500万円の手取りは約${Math.round(T(500).takeHome / 10000)}万円（月あたり約${man(T(500).monthly)}）、年収300万円なら約${Math.round(T(300).takeHome / 10000)}万円`));
 });
 

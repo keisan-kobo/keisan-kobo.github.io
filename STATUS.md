@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-21 04:25（モバイルバッテリーの100Wh制限を日英3ページに反映・公開ページ確認済み。待ちに戻る。**次は 12/28 の nengajou-maisuu と、厚労省の消費税の扱いの確認**）
+最終更新: 2026-12-21 04:25（早見表11ページはグループ社長の確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と、厚労省の消費税の扱いの確認**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -131,7 +131,7 @@
    - 2027-01-01：年の表記と初期値（furusato-jougen、nisa-waku、jutaku-loan-koujo、genka-shoukyaku、iryouhi-koujo、shotokuzei・tedori-nenshu・taishokukin-zei、jikyu-nenshu、kinenbi-hizuke、wareki）。英語は 2026年分を初期値のまま、2027年の額を選べるように（standard-deduction、tax-bracket-calculator、child-tax-credit、capital-gains-tax、hsa-contribution、retirement-contribution、self-employment-tax、quarterly-estimated-tax、mileage-deduction）。一覧の2章・3章。**nenrei-hayami に早見表（生まれ年と年齢・学年、2027年）を足して公開**（E15 の組3）。mah-wh の「2027年から」を過去形に
    - 2027-01-10〜12：furusato-jougen のワンストップの期限の節を外す
    - 2027-01-16：nengajou-maisuu の販売期間が過ぎる
-   - 2〜3月：確定申告のページは令和8年分のまま（令和9年へ変えない）。tedori-nenshu は協会けんぽの令和9年度の料率が出たら3月分から。料率を変えたら tedori-nenshu の早見表と冒頭も作り直す
+   - 2〜3月：確定申告のページは令和8年分のまま（令和9年へ変えない）。tedori-nenshu は協会けんぽの令和9年度の料率が出たら3月分から。料率を変えたら tedori-nenshu の早見表と冒頭も作り直す（表の上の「2026年度の料率」「2027年の春に変わる」の文も直す）
    - 2027-04-01：新年度の直し（一覧の5章。国民年金の例、雇止めの期限の延長の有無など）。zeikomi と shokuhin-shouhizei-1pct の「今は8%」「2027年4月から」の書き方も直す。6月に値札の特例の説明を外す。shouhizei-2wari の初めの年を令和9年分にし、冒頭も直す
    - 2027-08-01 以後：一覧の6章（雇用保険の額、厚生年金の上限、社会保険の企業規模など）
    - 原文を確認できたら：灯油の価格（資源エネルギー庁が403）、英語のガソリンの例（EIA が403）、東京ガスの2月分、奨学金の12月以降の利率
