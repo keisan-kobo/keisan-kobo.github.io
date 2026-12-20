@@ -12,7 +12,7 @@ export const PRESETS = [
   { name: "Wi-Fiルーター", w: 10, hours: 24 },
   { name: "電気ケトル", w: 1400, hours: 0.1 },
   { name: "電子レンジ", w: 1500, hours: 0.1 },
-  { name: "炊飯器（炊飯中）", w: 350, hours: 0.75 },
+  { name: "炊飯器（3.5合炊きの例）", w: 700, hours: 0.17 },
   { name: "ドライヤー", w: 1200, hours: 0.15 },
 ];
 
@@ -53,6 +53,24 @@ export function runtimeHours(capacityWh, w, efficiency = 0.8) {
   if (!(capacityWh > 0) || !(w > 0) || !(efficiency > 0 && efficiency <= 1)) return NaN;
   return (capacityWh * efficiency) / w;
 }
+
+// 早見表（body.html に静的に書いてある）の家電。w が無いものは、年間消費電力量 kwhYear から平均の W を出す
+export const QUICK_CAPS = [500, 1000, 2000];
+export const QUICK = [
+  { name: "冷蔵庫", cond: "年間300kWh。平均 約34W", kwhYear: 300 },
+  { name: "電気毛布（敷き）", cond: "強 約32W", w: 32 },
+  { name: "電気毛布（掛け敷き）", cond: "強 約55W", w: 55 },
+  { name: "ノートパソコン", cond: "60W", w: 60 },
+  { name: "LED照明", cond: "10W", w: 10 },
+  { name: "ドライヤー", cond: "1,200W", w: 1200 },
+  { name: "電子レンジ", cond: "1,500W", w: 1500 },
+];
+export const quickW = (q) => q.w ?? (q.kwhYear * 1000) / 8760;
+/** 早見表の文字：1時間以上は「約23.4時間」、短いものは「約32分」 */
+export function hoursText(h) {
+  return h >= 1 ? `約${(Math.round(h * 10) / 10).toFixed(1)}時間` : `約${Math.round(h * 60)}分`;
+}
+export const RICE_WH = 117; // 炊飯器 SR-KT060（3.5合炊き）の炊飯1回の電力量（パナソニックの仕様）
 
 // 容量の目安クラス（市販品のよくある区切り。表示用）
 export function sizeClass(requiredWh) {

@@ -40,10 +40,19 @@
 
 <div id="season">
 <h2>冬の家電の電気代の目安（比較表）</h2>
-<p class="small">W 数は製品・運転状況で大きく変わる<strong>目安</strong>です（弱〜強の幅）。「弱」「強」のボタンで、上の消費電力に入ります。1時間・1か月の金額は、上の単価・使用時間・日数で計算しています。</p>
+<p class="small">W 数は製品・運転状況で大きく変わる<strong>目安</strong>です（弱〜強の幅）。「弱」「強」のボタンで、上の消費電力に入ります。1時間・1か月の金額は、上の単価・使用時間・日数で計算しています（初めの表は 31円/kWh・1日4時間・30日）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>家電</th><th class="num">目安 W（弱〜強）</th><th class="num">1時間（弱〜強）</th><th class="num">1か月（弱〜強）</th></tr></thead>
-<tbody id="season-rows"></tbody>
+<tbody id="season-rows">
+<tr><td><strong>電気毛布（しき毛布）</strong><br><span class="small">定格 54W（Panasonic DB-U13T）。温度制御で平均はこれより低い</span><br><button type="button" class="sub" data-w="20">弱 20W</button> <button type="button" class="sub" data-w="54">強 54W</button></td><td class="num">20〜54 W</td><td class="num">0.6〜1.7 円</td><td class="num">74〜201 円</td></tr>
+<tr><td><strong>こたつ</strong><br><span class="small">150〜500W 程度の目安（機種で大きく違う）。温度調節で入り切りするため平均は低め</span><br><button type="button" class="sub" data-w="150">弱 150W</button> <button type="button" class="sub" data-w="500">強 500W</button></td><td class="num">150〜500 W（目安）</td><td class="num">4.7〜15.5 円</td><td class="num">558〜1,860 円</td></tr>
+<tr><td><strong>ホットカーペット（2畳）</strong><br><span class="small">2畳で 580W（Panasonic DC-2KM の定格＝最大側）。平均はこれより低い。弱は目安</span><br><button type="button" class="sub" data-w="200">弱 200W</button> <button type="button" class="sub" data-w="580">強 580W</button></td><td class="num">200〜580 W</td><td class="num">6.2〜18 円</td><td class="num">744〜2,158 円</td></tr>
+<tr><td><strong>セラミックファンヒーター</strong><br><span class="small">600W / 1200W の2段階切替（アイリスオーヤマ ACH-LDSW12A-W の定格。3段階の機種もある）</span><br><button type="button" class="sub" data-w="600">弱 600W</button> <button type="button" class="sub" data-w="1200">強 1200W</button></td><td class="num">600〜1200 W</td><td class="num">18.6〜37.2 円</td><td class="num">2,232〜4,464 円</td></tr>
+<tr><td><strong>オイルヒーター</strong><br><span class="small">暖房能力の目安：弱 約500W / 中 約700W / 強 約1200W（デロンギ RHJ65L0712、自動調整）。サーモで入り切りする</span><br><button type="button" class="sub" data-w="500">弱 500W</button> <button type="button" class="sub" data-w="1200">強 1200W</button></td><td class="num">500〜1200 W</td><td class="num">15.5〜37.2 円</td><td class="num">1,860〜4,464 円</td></tr>
+<tr><td><strong>エアコン（暖房・6〜8畳）</strong><br><span class="small">運転状況で大きく変わる。下の「期間消費電力量」で見る方法が確実</span><br><button type="button" class="sub" data-w="200">弱 200W</button> <button type="button" class="sub" data-w="600">強 600W</button></td><td class="num">200〜600 W（目安）</td><td class="num">6.2〜18.6 円</td><td class="num">744〜2,232 円</td></tr>
+<tr><td><strong>扇風機</strong><br><span class="small">AC モーターは 30〜40W、DC モーターは 10〜20W 前後が一般的</span><br><button type="button" class="sub" data-w="20">弱 20W</button> <button type="button" class="sub" data-w="40">強 40W</button></td><td class="num">20〜40 W（目安）</td><td class="num">0.6〜1.2 円</td><td class="num">74〜149 円</td></tr>
+<tr><td><strong>サーキュレーター</strong><br><span class="small">DC モーターは 10〜20W、AC は 30W台が一般的</span><br><button type="button" class="sub" data-w="15">弱 15W</button> <button type="button" class="sub" data-w="40">強 40W</button></td><td class="num">15〜40 W（目安）</td><td class="num">0.5〜1.2 円</td><td class="num">56〜149 円</td></tr>
+</tbody>
 </table></div>
 <p class="small">月の金額は「1日の使用時間」と「1か月に使う日数」で計算した値です。暖房家電は設定温度に達すると入り切りするため、実際の電気代は幅の中に収まることが多く、強運転のまま続けるより低めになるのがふつうです。</p>
 </div>
@@ -58,6 +67,19 @@
 <div class="formula">電力量（kWh）＝ 消費電力（W）÷ 1,000 × 使用時間（h）<br>電気代（円）＝ 電力量（kWh）× 電気料金単価（円/kWh）<br>1か月 ＝ 1日の電気代 × 1か月に使う日数　／　1年 ＝ 1日の電気代 × 1年に使う日数<br>年間の電気代（円）＝ 年間消費電力量（kWh/年）× 単価</div>
 <p>例：500W のヒーターを 1日4時間、30日使うと、電力量は 0.5 × 4 × 30 ＝ 60kWh。31円/kWh なら 1,860円です。自宅で仕事に使う部屋の電気代を経費にしたいときは、<a href="/tools/kaji-anbun/">家事按分の計算</a>で経費にできる額の目安を出せます。</p>
 
+<h3 id="charge">ポータブル電源の満充電の電気代</h3>
+<p>1,000Whクラスのポータブル電源を空から満充電にする電気代は、約32〜40円です（31円/kWhの場合）。</p>
+<div class="table-wrap"><table id="charge-table">
+<thead><tr><th>容量</th><th class="num">充電ロスなし</th><th class="num">充電ロス2割<br>（編集部の想定）</th></tr></thead>
+<tbody>
+<tr data-wh="256"><td>256Wh</td><td class="num">約7.9円</td><td class="num">約9.9円</td></tr>
+<tr data-wh="512"><td>512Wh</td><td class="num">約15.9円</td><td class="num">約19.8円</td></tr>
+<tr data-wh="1024"><td>1,024Wh</td><td class="num">約31.7円</td><td class="num">約39.7円</td></tr>
+<tr data-wh="2048"><td>2,048Wh</td><td class="num">約63.5円</td><td class="num">約79.4円</td></tr>
+</tbody>
+</table></div>
+<p class="small">式：容量（kWh）× 31円 ÷（1 − 充電ロス）。充電のときに失われる割合は、メーカーの公式の値を確認できていないため、2割は編集部の想定です。</p>
+
 <h3>エアコンは「期間消費電力量」で見る</h3>
 <p>エアコンは、部屋の広さ・外の気温・設定温度によって、消費電力が機種や条件で大きく変わり、1,000W を超えることもあります（表の値は暖房・6〜8畳の目安で、幅の中心付近です）。W 数に時間を掛ける方法では誤差が大きくなるため、カタログや製品ページにある「期間消費電力量（kWh）」を使う方法があります。これは決まった条件（試験規格）で1年間使ったときの値です。「期間消費電力量 × 電気料金単価」で、その条件での年間の電気代の目安が出ます。上のモードを「消費電力量（kWh）から」に切り替え、kWh と日数（年間なら 365）を入れてください。実際の電気代は、家の断熱や使い方で変わります。</p>
 
@@ -69,6 +91,7 @@
 <ul>
 <li>比較表の W 数は<strong>目安</strong>です。公式の製品ページで値を確認できたものも、製品の一例にすぎません。お手元の家電のラベルや説明書の値、またはワットチェッカーで測った値に書き換えてください。測り方は、<a href="https://ouchicloudlab.github.io/articles/watt-checker-home-server-power-measurement/">ワットチェッカーの選び方と測定の手順</a>（同じ運営者の おうちクラウド Lab）で、自宅サーバーを例に説明しています。</li>
 <li>電気料金の実際の単価は契約するプランで変わります。燃料費調整額・再エネ賦課金などの扱いも検針票で確認してください。</li>
+<li>電気毛布を一晩使うのに必要なポータブル電源の容量は、でんげんラボ（同じ運営者）の<a href="https://dengen-lab.github.io/articles/denki-moufu-portable-power-nanjikan/">電気毛布はポータブル電源で何時間使える？</a>で計算しています。</li>
 <li>起動時に大きな電力が流れる家電（冷蔵庫・エアコンなど）は、W 数どおりに計算すると実際と合わないことがあります。電源タップに家電をつなぐときは、<a href="/tools/power-strip/">延長コード・電源タップの合計Wチェックツール</a>で、合計Wがタップの上限を超えないか確かめられます。暖房家電は、取扱説明書でタップや延長コードの使用が禁じられていないかも確かめてください。</li>
 <li>これは電気代の目安を出すツールで、暖房の効き方や快適さを比べるものではありません。広さや断熱によって必要な暖房能力は変わります。</li>
 </ul>

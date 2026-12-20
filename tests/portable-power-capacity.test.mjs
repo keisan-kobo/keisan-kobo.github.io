@@ -114,7 +114,7 @@ test("プリセット：NITE の目安（電子レンジ1500W・ケトル1400W�
     assert.equal(w(strip, n), v);
     assert.ok(body.includes(`${n} ${v}W`), n);
   }
-  assert.ok(body.includes(`初期値の ${w(PRESETS, "炊飯器")}W`));
+  assert.ok(body.includes(`炊飯器の初期値の ${w(PRESETS, "炊飯器")}W`));
   // 電子レンジ＋ケトルを各0.1時間：150＋140＝290Wh、÷0.8＝362.5Wh、同時なら2900W
   const r = requiredCapacity(PRESETS.filter((p) => /レンジ|ケトル/.test(p.name)), 0.8, 1);
   close(r.loadWh, 290);

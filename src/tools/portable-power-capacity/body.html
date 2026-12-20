@@ -20,6 +20,23 @@
 <div id="r-detail"></div>
 </div>
 
+<h2 id="hayami">早見表：1,000Whで家電は何時間使える？</h2>
+<p>1台だけを使う場合の時間です。コンセント（AC）で使い、容量の80%を使える量として計算しています（80%は目安）。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>家電</th><th class="num">500Wh</th><th class="num">1,000Wh</th><th class="num">2,000Wh</th></tr></thead>
+<tbody>
+<tr><td>冷蔵庫<br><span class="small">年間300kWh。平均 約34W</span></td><td class="num">約11.7時間</td><td class="num">約23.4時間</td><td class="num">約46.7時間</td></tr>
+<tr><td>電気毛布（敷き）<br><span class="small">強 約32W</span></td><td class="num">約12.5時間</td><td class="num">約25.0時間</td><td class="num">約50.0時間</td></tr>
+<tr><td>電気毛布（掛け敷き）<br><span class="small">強 約55W</span></td><td class="num">約7.3時間</td><td class="num">約14.5時間</td><td class="num">約29.1時間</td></tr>
+<tr><td>ノートパソコン<br><span class="small">60W</span></td><td class="num">約6.7時間</td><td class="num">約13.3時間</td><td class="num">約26.7時間</td></tr>
+<tr><td>LED照明<br><span class="small">10W</span></td><td class="num">約40.0時間</td><td class="num">約80.0時間</td><td class="num">約160.0時間</td></tr>
+<tr><td>ドライヤー<br><span class="small">1,200W</span></td><td class="num">約20分</td><td class="num">約40分</td><td class="num">約1.3時間</td></tr>
+<tr><td>電子レンジ<br><span class="small">1,500W</span></td><td class="num">約16分</td><td class="num">約32分</td><td class="num">約1.1時間</td></tr>
+</tbody>
+</table></div>
+<p class="small">冷蔵庫は、年間消費電力量から出した平均の電力です。季節や扉の開け閉めで変わります。電気毛布は、パナソニック DB-U13T（敷き）・DB-RM4M（掛け敷き）の「1時間の電気代」（室温10℃・31円/kWh）から逆算した平均の電力です（定格は54W・75W）。ノートパソコンとLED照明のWは編集部の想定、ドライヤーと電子レンジは NITE の目安です。ドライヤーや電子レンジは、電源の<strong>定格出力</strong>が足りないと、容量があっても動きません（2026年12月21日確認）。</p>
+<p>炊飯器は、3.5合炊きの例（パナソニック SR-KT060、炊飯1回 117Wh）なら、1,000Whで約6.8回炊ける計算です。</p>
+
 <h2>手持ちの容量で何時間使える？</h2>
 <div class="calc">
 <div class="field"><label for="cap">ポータブル電源の容量</label><div class="unit"><input type="number" id="cap" form="calc-form" inputmode="decimal" min="0" step="any" value="1000"><span>Wh</span></div></div>
@@ -43,8 +60,9 @@
 <div class="box-warn">
 <ul>
 <li>消費電力は製品ごとに大きく違います。プリセットの値は目安なので、手持ちの家電の表示に書き換えてください。正確に知りたいときはワットチェッカーで測るのが確実です。家電のラベルに W ではなく A（アンペア）で書かれているときは、<a href="/tools/watt-ampere/">ワット・アンペア換算ツール</a>で W に直してから入れられます。</li>
-<li>電子レンジ 1500W（30L クラス）、電気ケトル 1400W（1200〜1400W の上の値）、ドライヤー 1200W（600〜1200W の上の値）は、NITE の資料にある目安です（下の出典、2026年12月16日確認）。炊飯器は同じ資料で 350〜1200W と幅があり、初期値の 350W は下の値です。炊飯器も動かすなら、本体の表示の値を入れて<strong>定格出力</strong>を確かめてください。</li>
+<li>電子レンジ 1500W（30L クラス）、電気ケトル 1400W（1200〜1400W の上の値）、ドライヤー 1200W（600〜1200W の上の値）は、NITE の資料にある目安です（下の出典、2026年12月16日確認）。炊飯器の初期値の 700W は、3.5合炊きの一例（パナソニック SR-KT060 の仕様）です。NITE の資料では 350〜1200W と幅があり、大きさや機種で変わります。本体の表示の値を入れて、<strong>定格出力</strong>を確かめてください。定格出力の見かたは、でんげんラボ（同じ運営者）の<a href="https://dengen-lab.github.io/articles/portable-power-teikaku-shunkan-saidai-chigai/">定格出力と瞬間最大出力の違い</a>で説明しています。</li>
 <li>冷蔵庫・電子レンジ・電動工具など<strong>モーターや圧縮機のある家電は、起動の瞬間に大きな電力</strong>が流れることがあります。定格出力・瞬間最大出力に余裕のある機種を選んでください。</li>
+<li>冷蔵庫の大きさ別・電源の容量別に何時間動くかは、でんげんラボの<a href="https://dengen-lab.github.io/articles/teiden-reizouko-nanjikan/">停電時に冷蔵庫は何時間動く？</a>にまとめています。</li>
 <li>寒い場所では電池の性能が下がり、使える量が減ります。使ううちに電池も劣化するので、容量は少し余裕をもって選ぶのがおすすめです。</li>
 <li>医療機器など止まると困るものへの使用は、機器メーカーの案内に従ってください。</li>
 </ul>

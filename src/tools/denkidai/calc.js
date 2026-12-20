@@ -34,6 +34,24 @@ function opt(v, dflt) {
   return Number.isFinite(n) ? n : NaN;
 }
 
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const jp = (n, d = 0) => roundTo(n, d).toLocaleString("ja-JP", { maximumFractionDigits: d });
+
+/** 季節の家電の比較表の行（HTML）。初めの値（31円・1日4時間・30日）の行は body.html に同じものを書いてある */
+export function seasonRowsHTML(tariff, hours, monthDays) {
+  return APPLIANCES.map((a) => {
+    const hourLo = (a.lo / 1000) * tariff;
+    const hourHi = (a.hi / 1000) * tariff;
+    return `<tr><td><strong>${esc(a.name)}</strong><br><span class="small">${esc(a.note)}</span><br><button type="button" class="sub" data-w="${a.lo}">弱 ${a.lo}W</button> <button type="button" class="sub" data-w="${a.hi}">強 ${a.hi}W</button></td>` +
+      `<td class="num">${a.lo}〜${a.hi} W${a.verified ? "" : "（目安）"}</td><td class="num">${jp(hourLo, 1)}〜${jp(hourHi, 1)} 円</td><td class="num">${jp(hourLo * hours * monthDays)}〜${jp(hourHi * hours * monthDays)} 円</td></tr>`;
+  }).join("\n");
+}
+
+/** ポータブル電源を空から満充電にする電気代（円）。loss は充電のときに失われる割合（0〜1未満） */
+export function chargeCost(wh, loss = 0, tariff = DEFAULT_TARIFF) {
+  return ((wh / 1000) * tariff) / (1 - loss);
+}
+
 /**
  * 消費電力（W）と使い方から電気代を出す。
  * @param {object} p

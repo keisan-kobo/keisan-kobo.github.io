@@ -36,7 +36,11 @@ export const CATEGORY_LABEL = {
 };
 
 // 早見表の容量（mAh）
-export const QUICK_MAH = [5000, 10000, 20000, 26800, 27000, 40000, 50000];
+export const QUICK_MAH = [5000, 10000, 20000, 26800, 27000, 30000, 40000, 50000];
+
+// 2027年1月1日の搭乗分から、JAL・ANA はモバイルバッテリーを 100Wh 以下に制限する（2026年12月の発表）。国のルールの上限は 160Wh のまま
+export const AIRLINE_LIMIT_WH = 100;
+export const airlineOk = (wh) => wh >= 0 && wh <= AIRLINE_LIMIT_WH;
 
 // 表示用の Wh の文字列を作る桁数。丸めた値で区分が変わってしまう境界付近（例 100.0036 → 100）では桁数を増やす。
 export function displayDigits(wh, digits = 2) {
@@ -46,4 +50,14 @@ export function displayDigits(wh, digits = 2) {
     if (flightCategory(Number(wh.toFixed(d))) === cat) return d;
   }
   return 6;
+}
+
+/** 早見表の行（HTML）。3.7V の行は body.html に同じものを書いてある */
+export function quickRowsHTML(volt) {
+  return QUICK_MAH.map((m) => {
+    const w = mahToWh(m, volt);
+    const c = flightCategory(w);
+    const wh = Number.isFinite(w) ? w.toLocaleString("ja-JP", { maximumFractionDigits: displayDigits(w, 1) }) : "—";
+    return `<tr><td class="num">${m.toLocaleString("ja-JP")} mAh</td><td class="num">${wh} Wh</td><td>${c ? (airlineOk(w) ? "持ち込める" : "持ち込めない") : "—"}</td></tr>`;
+  }).join("\n");
 }

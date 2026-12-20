@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { APPLIANCES, applianceCost, energyCost, roundTo } from "./calc.js";
+import { seasonRowsHTML, applianceCost, energyCost, roundTo } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -24,15 +24,7 @@ function renderSeason(tariff, hours, mdays) {
     setHTML("season-rows", `<tr><td colspan="4">上の入力（時間 0〜24、日数 0〜31、単価 0 以上）を確かめてください。</td></tr>`);
     return;
   }
-  const rows = APPLIANCES.map((a) => {
-    const hourLo = (a.lo / 1000) * t;
-    const hourHi = (a.hi / 1000) * t;
-    const monLo = hourLo * h * md;
-    const monHi = hourHi * h * md;
-    return `<tr><td><strong>${escapeHTML(a.name)}</strong><br><span class="small">${escapeHTML(a.note)}</span><br><button type="button" class="sub" data-w="${a.lo}">弱 ${a.lo}W</button> <button type="button" class="sub" data-w="${a.hi}">強 ${a.hi}W</button></td>` +
-      `<td class="num">${a.lo}〜${a.hi} W${a.verified ? "" : "（目安）"}</td><td class="num">${yenFmt(hourLo, 1)}〜${yenFmt(hourHi, 1)} 円</td><td class="num">${fmt(roundTo(monLo, 0))}〜${fmt(roundTo(monHi, 0))} 円</td></tr>`;
-  }).join("");
-  setHTML("season-rows", rows);
+  setHTML("season-rows", seasonRowsHTML(t, h, md));
 }
 
 function update() {

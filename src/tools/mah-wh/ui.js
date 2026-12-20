@@ -1,11 +1,11 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { mahToWh, whToMah, flightCategory, CATEGORY_LABEL, QUICK_MAH, displayDigits } from "./calc.js";
+import { mahToWh, whToMah, flightCategory, CATEGORY_LABEL, displayDigits, quickRowsHTML } from "./calc.js";
 
 const form = $("#calc-form");
 
 const NOTE = {
-  ok100: "機内に持ち込めます。モバイルバッテリーは 100Wh 超のものとあわせて1人2個までです。預け入れはできません。",
-  ok160: "機内に持ち込めます。モバイルバッテリーは合計2個まで、100Wh 超〜160Wh 以下はカメラ用などの予備電池とあわせて2個までです。預け入れはできません。",
+  ok100: "機内に持ち込めます。モバイルバッテリーは1人2個までです。預け入れはできません。",
+  ok160: "2027年1月1日の搭乗分から、JAL・ANA にはモバイルバッテリーを持ち込めません（100Wh 以下に変わるため）。ほかの航空会社も、搭乗前に確かめてください。2026年12月31日の搭乗分までは、合計2個まで持ち込めます。預け入れはできません。",
   over160: "持ち込めません。",
 };
 
@@ -39,12 +39,7 @@ function update() {
 
   // 早見表
   setText("q-volt", volt > 0 ? fmt(volt, 2) : "—");
-  const rows = QUICK_MAH.map((m) => {
-    const w = mahToWh(m, volt);
-    const c = flightCategory(w);
-    return `<tr><td class="num">${fmt(m)} mAh</td><td class="num">${Number.isFinite(w) ? fmt(w, displayDigits(w, 1)) : "—"} Wh</td><td>${c ? escapeHTML(CATEGORY_LABEL[c]) : "—"}</td></tr>`;
-  }).join("");
-  setHTML("quick", rows);
+  setHTML("quick", quickRowsHTML(volt));
 }
 
 live(form, update);
