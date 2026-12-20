@@ -32,7 +32,9 @@ function update() {
     return;
   }
   setText("r-main", fmt(r.total));
-  const two = $("#adv").checked && $("#movein").value.endsWith("-01");
+  const first = $("#movein").value.endsWith("-01");
+  const two = $("#adv").checked && first;
+  const mid = !$("#adv").checked && $("#movein").value !== "" && !first;
   setHTML(
     "r-detail",
     `<dl><dt>家賃の何か月分</dt><dd>約 ${fmt(r.months, 1)} か月分</dd>` +
@@ -40,6 +42,7 @@ function update() {
       `<dt>戻らない費用（敷金以外）</dt><dd>${yen(r.total - r.refundable)}</dd>` +
       `<dt>仲介手数料の上限の参考</dt><dd>0.5か月分＋税 ${yen(r.brokerLimitHalf)} ／ 1か月分＋税 ${yen(r.brokerLimitFull)}</dd></dl>` +
       (two ? `<p class="note">1日からの入居なので、入居月の1か月分と翌月分の、合わせて2か月分の家賃が入っています。翌月分を前払いしないときは「前家賃」のチェックを外してください。</p>` : "") +
+      (mid ? `<p class="note">月の途中からの入居です。翌月分の家賃も請求される場合は「前家賃」にチェックを入れてください（${yen(r.monthly)} 増えます）。</p>` : "") +
       `<p class="note">目安です。見積書で各項目を確認してください。</p>`
   );
   setHTML(

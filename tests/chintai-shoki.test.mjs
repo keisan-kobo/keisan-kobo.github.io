@@ -114,3 +114,15 @@ test("入居日の初めの値は、開いた日の次の月の1日（年末・�
   assert.deepEqual([f(2026, 12, 21), f(2027, 1, 31), f(2027, 2, 15), f(2027, 11, 30), f(2027, 12, 31)], ["2027-01-01", "2027-02-01", "2027-03-01", "2027-12-01", "2028-01-01"]);
   assert.equal(moveInDays(f(2027, 1, 31)).days, 28);
 });
+
+test("画面の初めの合計（来月1日に入居・前家賃なし）と、本文の2つの計算例が合う", () => {
+  const html = fs.readFileSync(new URL("../src/tools/chintai-shoki/body.html", import.meta.url), "utf8");
+  assert.match(html, /<input type="checkbox" id="adv"> /); // 初めはチェックなし
+  assert.ok(html.includes("月の途中から入居するときは、翌月分も請求されることが多い"));
+  const v = (id) => Number(html.match(new RegExp(`id="${id}"[^>]* value="([\\d.]+)"`))[1]);
+  const base = { rent: v("rent"), mgmt: v("mgmt"), depositMonths: v("dep"), keyMonths: v("key"), broker: "half", guaranteePct: v("gp"), insurance: v("ins"), keyFee: v("keyfee") };
+  for (const moveIn of ["2027-01-01", "2027-02-01", "2028-02-01"]) assert.equal(chintaiShoki({ ...base, moveIn, advance: false }).total, 366500);
+  assert.equal(Math.round(chintaiShoki({ ...base, moveIn: "2027-02-01", advance: false }).months * 10) / 10, 4.6);
+  assert.equal(chintaiShoki({ ...base, moveIn: "2027-02-15", advance: true }).total, 409000);
+  assert.ok(html.includes("366,500円（家賃の約4.6か月分）") && html.includes("409,000円（家賃の約5.1か月分）"));
+});
