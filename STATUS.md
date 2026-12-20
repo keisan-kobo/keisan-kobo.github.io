@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-21 03:16（見送り中だった shouhizei-2wari を検証合格で公開。待ちに戻る。**次は 12/28 の nengajou-maisuu**）
+最終更新: 2026-12-21 03:22（処方薬の追加負担のページを実装。**未公開**、グループ社長の点検待ち。**次は 12/28 の nengajou-maisuu**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -107,6 +107,7 @@
 - 2026-12-21 古くなった数字の直し（同じ依頼のC。原文で再確認。コミット aa7d0c8、本番200、5 URL を IndexNow に送信）：shougakukin-hensai の年利の初期値 2.423%→3%、gensen-choushu の「令和9年分以後は率が変わる」を訂正（合計の率は不変）、shitsugyou-teate の雇止めで離職日が空欄のとき両方の日数を出す、chintai-shoki の入居日を「来月の1日」に、zeikin-toriwake の国民年金の例を令和8年度の額に。**英語ページのガソリンの例（$3.505、2026-11-30 の日付つき）は未変更**：EIA のページが 403 で原文を確認できなかった。exercise-calorie は「2012年4月11日更新の表」と書いてあることを確認（変更なし）
 - 2026-12-21 chintai-shoki の「前家賃」を初めはチェックなしに変更（グループ社長の判断）。初めの合計は 366,500円（約4.6か月分。来月1日入居・入居月の1か月分）で、早見表の条件とそろう。本文の計算例は「1日入居」と「月の途中から入居（409,000円）」の2つに。公開ずみ、IndexNow に送信
 - 2026-12-21 shouhizei-2wari（2割特例・3割特例・簡易課税・本則の比較）を公開（グループ社長の依頼。12/6 から見送り中だった）。未確認だった端数・地方消費税の順序・届出の要否を、国税庁の令和8年分の手引き・付表6・インボイスQ&A の原文（画像で確認）で解消。計算式は変更なしで手引きの例と一致。kojin-jigyouzei・gensen-choushu の関連に追加。日本語102本、IndexNow に送信
+- 2026-12-21 otc-ruiji-futan（2027年3月からの処方薬の追加負担）を実装（グループ社長の依頼）。**未公開・push なし**。手元だけのブランチ `otc-2027`、作業フォルダーは `out-otc/`（git worktree。**消さない**）。厚労省の計算例2つと一致、テスト失敗0件。記録は `out-otc/docs/verify/otc-ruiji-futan.md`
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
@@ -121,6 +122,7 @@
 8. **2027/1/15頃**：グループ社長が chintai-shoki・iryouhi-koujo の効果を確認する。
 9. **2027/1/20頃**：グループ社長が、本文中のリンク17本の効果（登録済みの数、リンク先の表示）を確認する。
 10. **春の計算3本の公開（3本とも合格。その日の巡回が知らせる。それまで未公開・push なし）**：**2027/1/6** に kome-nissuu と genjou-kaifuku-futan、**2027/1/13** に jidousha-zei-tsukiwari。**3本は手元だけのブランチ `spring-2027`（コミット 95db6fb）にある。main の作業フォルダーには無い。** 手順：main で `git checkout spring-2027 -- <その日のツールのフォルダー・テスト・docs/verify（1/13は tests/fixtures も）>` で取り出す（ブランチごと merge すると3本とも入るので、しない）→ 関連リンク（1/6：toyu-nissuu と shokuhin-shouhizei-1pct→kome-nissuu、chintai-shoki→genjou-kaifuku-futan、1/13：zeikin-toriwake・kuruma-kounyu-hikaku→jidousha-zei-tsukiwari）を meta の related に手で足す → `src/site.mjs` の published にその日の分を足す → updated を公開日に直す → `npm test` とビルド → push → 本番をスマホ幅（375px）で見て、はみ出し・入力・結果を確かめる → そのページと、関連を足したページ（1/6：toyu-nissuu・chintai-shoki、1/13：zeikin-toriwake・kuruma-kounyu-hikaku）の URL を IndexNow に送る。 main の push では3本は出ない（ブランチ spring-2027・spring-full は push しない）。
+   - **otc-ruiji-futan の公開**：グループ社長の点検のあと、2027/1/15 ごろ。**12/28 と 1/6 に厚労省のページで消費税の扱いを確認**し、決まっていたら計算と説明を直す。公開の手順は春の3本と同じ（`git checkout otc-2027 -- <ツール・テスト・docs/verify>` で main に取り出す）。4月1日に対象薬リストと薬価が変わったら drugs.js を作り直す
 11. **日付つきの直し**（くわしい値は `自立型AI\docs\2026-12-21_けいさん工房_年度切り替えの一覧.md`。直す前に原文を確かめる）：
    - **2026-12-28：nengajou-maisuu（忘れない）**。「元日に届けるには12月27日まで」が過ぎるので、遅れて出す場合・寒中見舞いの説明を中心にする
    - 2027-01-01：年の表記と初期値（furusato-jougen、nisa-waku、jutaku-loan-koujo、genka-shoukyaku、iryouhi-koujo、shotokuzei・tedori-nenshu・taishokukin-zei、jikyu-nenshu、kinenbi-hizuke、wareki）。英語は 2026年分を初期値のまま、2027年の額を選べるように（standard-deduction、tax-bracket-calculator、child-tax-credit、capital-gains-tax、hsa-contribution、retirement-contribution、self-employment-tax、quarterly-estimated-tax、mileage-deduction）。一覧の2章・3章
