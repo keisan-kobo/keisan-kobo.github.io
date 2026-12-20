@@ -24,21 +24,22 @@ function update() {
     setHTML("tbl2", "");
     return;
   }
-  const best = r.methods.find((m) => m.key === r.cheapest);
-  setText("r-main", fmt(best.total));
+  const best = r.methods.filter((m) => r.cheapest.includes(m.key));
+  const is = (m) => r.cheapest.includes(m.key);
+  setText("r-main", fmt(r.min));
   const warn = r.warnings.map((w) => `<p class="note">${escapeHTML(w)}</p>`).join("");
   setHTML(
     "r-detail",
-    `<dl><dt>いちばん少ない方法</dt><dd>${escapeHTML(best.name)}</dd>` +
-      `<dt>内訳</dt><dd>国税 ${yen(best.national)} ＋ 地方消費税 ${yen(best.local)}</dd></dl>${warn}` +
-      `<p class="note">使える条件を満たす方法の中から選んでください。目安です。</p>`
+    `<dl><dt>この額になる方法</dt><dd>${best.map((m) => escapeHTML(m.name)).join("<br>")}${best.length > 1 ? "<br>（同じ額）" : ""}</dd>` +
+      `<dt>内訳</dt><dd>国税 ${yen(best[0].national)} ＋ 地方消費税 ${yen(best[0].local)}</dd></dl>${warn}` +
+      `<p class="note">計算上の比較です。条件や届出によって使えない方法もあります。どの方法にするかは、税務署か税理士に確かめて決めてください。</p>`
   );
   setHTML(
     "tbl",
     r.methods
       .map(
         (m) =>
-          `<tr${m.key === r.cheapest ? ' style="font-weight:bold"' : ""}><td>${escapeHTML(m.name)}${m.key === r.cheapest ? "（最少）" : ""}</td><td class="num">${fmt(m.national)}</td><td class="num">${fmt(m.local)}</td><td class="num">${fmt(m.total)}</td></tr>`
+          `<tr${is(m) ? ' style="font-weight:bold"' : ""}><td>${escapeHTML(m.name)}${is(m) ? "（最少）" : ""}</td><td class="num">${fmt(m.national)}</td><td class="num">${fmt(m.local)}</td><td class="num">${fmt(m.total)}</td></tr>`
       )
       .join("")
   );

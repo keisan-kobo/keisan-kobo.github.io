@@ -1,7 +1,8 @@
 // 消費税の納税額の比較：2割特例（3割特例）・簡易課税・本則課税（純粋関数。ブラウザと Node の両方で使う）
-// 根拠：国税庁 No.6351（納付税額の計算）、No.6355（標準税率10%＝国税7.8%＋地方消費税2.2%）、No.6505（簡易課税のみなし仕入率）、
-//       No.6371（課税標準額は千円未満切り捨て、納付税額は百円未満切り捨て）、国税庁「令和8年度税制改正特集」（2割特例・3割特例）。
-//       いずれも令和8年4月1日現在法令等。
+// 根拠：国税庁「令和8年分 消費税及び地方消費税の確定申告の手引き」（一般用・簡易課税用）と「同（2割特例用）」、付表6（3割特例用の新しい様式を含む）。
+//       付表の注意「金額の計算においては、1円未満の端数を切り捨てる」、差引税額は百円未満切り捨て、
+//       地方消費税は（百円未満切り捨て後の差引税額）×22/78 を百円未満切り捨て。還付のときは百円未満を切り捨てない。
+//       インボイスQ&A 問114〜117-3（2割・3割特例）、No.6505（みなし仕入率）。2026-12-21 に原文で確認。
 // 扱う範囲：標準税率10%の課税売上・課税仕入れだけ。軽減税率8%、2種類以上の事業区分、売上の返還等、仕入税額の特例（インボイス経過措置）は扱わない。
 // 金額は円。
 
@@ -35,7 +36,7 @@ const floor1000 = (x) => Math.floor(x / 1000) * 1000;
 function nationalPay(diff) {
   return diff >= 0 ? floor100(diff) : diff;
 }
-/** 地方消費税（譲渡割額）：国税の納付額×22/78、百円未満切り捨て。マイナスはそのまま円未満切り捨て。 */
+/** 地方消費税（譲渡割額）：国税の納付額×22/78、百円未満切り捨て。還付（マイナス）は円未満だけ切り捨て。 */
 function localOf(national) {
   return national >= 0 ? floor100((national * LOCAL_NUM) / LOCAL_DEN) : -Math.floor((-national * LOCAL_NUM) / LOCAL_DEN);
 }
@@ -81,10 +82,11 @@ export function compare(p = {}) {
     { key: "kani", name: `簡易課税（みなし仕入率 ${deemedRate}%）`, ...kani },
     { key: "honsoku", name: "本則課税（実際の仕入税額を控除）", ...honsoku },
   ];
-  const cheapest = methods.reduce((a, b) => (b.total < a.total ? b : a));
+  const min = Math.min(...methods.map((m) => m.total));
+  const cheapest = methods.filter((m) => m.total === min).map((m) => m.key); // 同額なら複数
   const warnings = [];
   if (salesExcl > 50000000) warnings.push("課税売上が5,000万円を超えています。簡易課税は、基準期間（2年前）の課税売上高が5,000万円以下のときだけ使えます。");
-  if (salesExcl > 10000000) warnings.push("課税売上が1,000万円を超えています。2割・3割特例は、基準期間（2年前）の課税売上高が1,000万円以下のときだけ使えます。");
+  if (salesExcl > 10000000) warnings.push("課税売上が1,000万円を超えています。2割・3割特例は、基準期間（2年前）の課税売上高が1,000万円を超えると使えません。");
   return {
     valid: true,
     year,
@@ -97,7 +99,8 @@ export function compare(p = {}) {
     salesTax,
     purchTax,
     methods,
-    cheapest: cheapest.key,
+    cheapest,
+    min,
     warnings,
   };
 }
