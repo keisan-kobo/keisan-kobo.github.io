@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-22 02:20（確定申告期のBOOTH案内を11ページで直した・本番確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と、厚労省の消費税の扱いの確認。1/11 に furusato-jougen の枠の入れ替え**）
+最終更新: 2026-12-22 02:22（還付シートの案内文にも無料版の範囲を明記・本番確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と、厚労省の消費税の扱いの確認。1/11 に furusato-jougen の枠の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
