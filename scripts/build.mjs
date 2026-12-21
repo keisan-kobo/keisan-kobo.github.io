@@ -341,13 +341,13 @@ function buildLang(L, tools) {
       if (!/^https:\/\/(youtu\.be|(www\.)?youtube\.com)\//.test(m.video.url || "")) errors.push(`${tool.slug}: video.url は YouTube の URL にしてください`);
       else extra.push(`<aside class="promo"><p class="promo-label">${isEn ? "Video" : "解説動画（YouTube）"}</p><p><strong>${esc(m.video.title)}</strong></p><p><a class="btn" href="${esc(m.video.url)}" rel="noopener" target="_blank">${isEn ? "Watch on YouTube" : "YouTube で見る"}</a></p></aside>`);
     }
-    // BOOTH（日本語のみ）。booth2 / booth2Text で2つ目の案内も置ける
-    for (const [bk, bt, bl] of [[m.booth, m.boothText, m.boothLabel], [m.booth2, m.booth2Text]]) {
+    // BOOTH（日本語のみ）。booth2 / booth2Text で2つ目の案内も置ける。無料版で試せない内容のときは booth2PaidOnly で製品版だけを出す
+    for (const [bk, bt, bl, paidOnly] of [[m.booth, m.boothText, m.boothLabel, false], [m.booth2, m.booth2Text, undefined, m.booth2PaidOnly]]) {
       if (!bk || isEn) continue;
       const b = booth[bk];
       if (!b) errors.push(`${tool.slug}: 不明な booth "${bk}"`);
       else
-        extra.push(`<aside class="promo"><p class="promo-label">${esc(bl || "Excel 版もあります（自作のシートです）")}</p><p><strong>${esc(b.name)}</strong></p><p>${esc(bt || "このツールの計算をもとに、比較や記録まで Excel でできるシートを BOOTH で配布しています。まず無料お試し版で使い勝手を確かめられます。")}</p><p><a class="btn" href="${b.free}" rel="noopener" target="_blank">無料お試し版を見る（BOOTH）</a> <a href="${b.paid}" rel="noopener" target="_blank">製品版（${esc(b.price)}）</a></p></aside>`);
+        extra.push(`<aside class="promo"><p class="promo-label">${esc(bl || "Excel 版もあります（自作のシートです）")}</p><p><strong>${esc(b.name)}</strong></p><p>${esc(bt || "このツールの計算をもとに、比較や記録まで Excel でできるシートを BOOTH で配布しています。まず無料お試し版で使い勝手を確かめられます。")}</p><p>${paidOnly ? `<a class="btn" href="${b.paid}" rel="noopener" target="_blank">製品版を見る（BOOTH・${esc(b.price)}）</a>` : `<a class="btn" href="${b.free}" rel="noopener" target="_blank">無料お試し版を見る（BOOTH）</a> <a href="${b.paid}" rel="noopener" target="_blank">製品版（${esc(b.price)}）</a>`}</p></aside>`);
     }
     // Gumroad（英語のみ。BOOTH 枠と同じ位置・見た目）
     if (m.gumroad && isEn) {
@@ -379,6 +379,14 @@ function buildLang(L, tools) {
       ? `<p class="near-shop"><span class="ad">広告</span>${esc(m.amazonNear.text)}${m.amazonNear.links
           .map((a) => `<a href="${esc(amazonUrl(L, a.q))}" rel="sponsored noopener" target="_blank">${esc(t.amazonItem(a.label))}</a>`)
           .join("、")}</p>`
+      : "";
+    // 計算結果のすぐ下の自作シートの案内（1行）。meta.boothNear = { booth, text, label } と、body.html の <!-- BOOTH_NEAR --> の両方が必要
+    const BOOTH_NEAR = "<!-- BOOTH_NEAR -->";
+    const boothNearCount = tool.body.split(BOOTH_NEAR).length - 1;
+    if (boothNearCount !== (m.boothNear ? 1 : 0)) errors.push(`${tag}${tool.slug}: meta.boothNear と body.html の ${BOOTH_NEAR} は1つずつ対で置いてください`);
+    if (m.boothNear && (isEn || ![m.booth, m.booth2].includes(m.boothNear.booth))) errors.push(`${tag}${tool.slug}: boothNear は、同じ商品の booth 枠がある日本語ツールだけで使えます`);
+    const boothNearHtml = m.boothNear
+      ? `<p class="near-shop"><span class="ad">自作シート</span>${esc(m.boothNear.text)} → <a href="${esc(booth[m.boothNear.booth]?.free)}" rel="noopener" target="_blank">${esc(m.boothNear.label)}</a></p>`
       : "";
     // 関連ツール（まだ無いものは黙って飛ばす）
     const related = (m.related || []).filter((x) => toolBySlug[x]);
@@ -446,7 +454,7 @@ function buildLang(L, tools) {
 <h1>${esc(m.h1)}</h1>
 <p class="lead">${esc(m.lead || m.description)}</p>
 <p class="meta small">${t.updated}${esc(m.updated)}${m.hasAmazon !== false && hasAmazon ? t.adsNote : ""}</p>
-${tool.body.replace(NEAR, () => nearHtml)}
+${tool.body.replace(NEAR, () => nearHtml).replace(BOOTH_NEAR, () => boothNearHtml)}
 ${faqHtml}
 ${extra.join("\n")}
 </article>`;
