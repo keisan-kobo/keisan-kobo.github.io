@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-22 23:39（計算結果のすぐ下の案内を7ページに追加・本番確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-23 06:48（kaden-kaikae・hoshou-kigen の説明文に答えの数字を入れて公開・本番確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -111,6 +111,7 @@
 - 2026-12-21 gensen-hyou-2027（2027年1月からの給料の天引き。2026年と2027年の源泉徴収税額表・月額表・甲欄を比べる）を公開（グループ社長の依頼）。2年分の全行を PDF と Excel の両方から取り出して一致を確認。74万円以上の計算式も入れた。tedori-nenshu・shotokuzei の関連に追加。日本語104本、IndexNow に送信。2027年2月に題名の「1月の給料」を見直す
 - 2026-12-21 早見表を最初から HTML に書く実験（E15。グループ社長の依頼）：組1 portable-power-capacity・denkidai・solar-charge-time・mah-wh、組2 tedori-nenshu・jikyu-nenshu・taishokukin-zei・loan-hensai、組3 aircon-tatami・kashitsuki-tatami・ofuro-kosuto の11ページに、静的な早見表と「先に答え」の1文を追加。数字は calc.js から作り、`tests/hayami-static.test.mjs` で見張る。**比べるため、ほかのページには足さない**。効果は 1/20 と 2/6 にグループ社長が見る。残りは nenrei-hayami（2027年1月に公開）。portable-power-capacity の炊飯器の初期値は 700W（3.5合炊きの例）に変更
 - 2026-12-22 計算結果のすぐ下に案内を1行追加（グループ社長の依頼。コミット b8e1010）：furusato-jougen・nengajou-maisuu・kaden-kaikae・portable-power-capacity・denkidai・kounetsuhi-zennen-hikaku・hoshou-kigen。**E15 組1の denkidai・portable-power-capacity も含む（出した日 2026-12-22）**。toyu-nissuu・danbou-hikaku は変えない。
+- 2026-12-23 検索の説明文に答えの数字を入れた（グループ社長の依頼。コミット c877787）：kaden-kaikae（早見表の下に部品の保有期間の説明も追加）・hoshou-kigen。効果は 2027-01-20 に 12/20 の基準値（表示46回・6.6位・クリック0／39回・6.5位・1クリック）と比べる。
 - 2026-12-21 **モバイルバッテリーの機内持ち込み：2027年1月1日の搭乗分から、JAL・ANA は100Wh 以下**（国土交通省のページと報道2本で確認。両社の公式ページは開けず原文は未確認）。mah-wh（判定・表・題名・FAQ）と英語 mah-to-wh に反映。1月に「変わります」を過去形に直す
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
