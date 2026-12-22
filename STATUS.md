@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-22 02:22（還付シートの案内文にも無料版の範囲を明記・本番確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と、厚労省の消費税の扱いの確認。1/11 に furusato-jougen の枠の入れ替え**）
+最終更新: 2026-12-22 23:39（計算結果のすぐ下の案内を7ページに追加・本番確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -110,6 +110,7 @@
 - 2026-12-21 otc-ruiji-futan（2027年3月からの処方薬の追加負担）を公開（グループ社長の点検で合格。直し2つを反映。コミット 1f4d11b）。厚労省の計算例2つと一致、本番200・スマホ幅375pxで確認、IndexNow に送信（200）。日本語103本。iryouhi-koujo の注意点に案内を1行追加（更新日は変更なし）。記録は `docs/verify/otc-ruiji-futan.md`
 - 2026-12-21 gensen-hyou-2027（2027年1月からの給料の天引き。2026年と2027年の源泉徴収税額表・月額表・甲欄を比べる）を公開（グループ社長の依頼）。2年分の全行を PDF と Excel の両方から取り出して一致を確認。74万円以上の計算式も入れた。tedori-nenshu・shotokuzei の関連に追加。日本語104本、IndexNow に送信。2027年2月に題名の「1月の給料」を見直す
 - 2026-12-21 早見表を最初から HTML に書く実験（E15。グループ社長の依頼）：組1 portable-power-capacity・denkidai・solar-charge-time・mah-wh、組2 tedori-nenshu・jikyu-nenshu・taishokukin-zei・loan-hensai、組3 aircon-tatami・kashitsuki-tatami・ofuro-kosuto の11ページに、静的な早見表と「先に答え」の1文を追加。数字は calc.js から作り、`tests/hayami-static.test.mjs` で見張る。**比べるため、ほかのページには足さない**。効果は 1/20 と 2/6 にグループ社長が見る。残りは nenrei-hayami（2027年1月に公開）。portable-power-capacity の炊飯器の初期値は 700W（3.5合炊きの例）に変更
+- 2026-12-22 計算結果のすぐ下に案内を1行追加（グループ社長の依頼。コミット b8e1010）：furusato-jougen・nengajou-maisuu・kaden-kaikae・portable-power-capacity・denkidai・kounetsuhi-zennen-hikaku・hoshou-kigen。**E15 組1の denkidai・portable-power-capacity も含む（出した日 2026-12-22）**。toyu-nissuu・danbou-hikaku は変えない。
 - 2026-12-21 **モバイルバッテリーの機内持ち込み：2027年1月1日の搭乗分から、JAL・ANA は100Wh 以下**（国土交通省のページと報道2本で確認。両社の公式ページは開けず原文は未確認）。mah-wh（判定・表・題名・FAQ）と英語 mah-to-wh に反映。1月に「変わります」を過去形に直す
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
@@ -119,7 +120,7 @@
 2. **12/22頃**：グループ社長が Search Console で、手入れしたページ（toyu-nissuu・danbou-hikaku・nengajou-maisuu・furusato-jougen）の効果を確認する。12/16 の判断は前倒し済み（グループ社長 12/15）：新ツールは作らず、表示の出ているページの手入れを続ける。
 3. **英語版**：Amazon.com タグ設定済み。英語は10本で一区切り（グループ社長：10本そろったら 12/16 まで待ちで可）。追加は英語ページの表示回数を見て判断。
 4. 医療費控除（iryouhi-koujo）：2026-12-17 に国税庁 No.1120・1129・2260 と再照合済み（令和8年4月1日現在法令等）。2027年1月中に、申告の受付開始日などの案内が出ていないか確認する。
-   - **2027/1/11 以降**：furusato-jougen の BOOTH 枠を入れ替え、還付シート（kanpu）を上、寄附管理（furusato）を下にする（handoff 2026-12-22 グループ社長の5番）。
+   - **2027/1/11 以降**：furusato-jougen の BOOTH 枠を入れ替え、還付シート（kanpu）を上、寄附管理（furusato）を下にする（handoff 2026-12-22 グループ社長の5番）。同じ日に、結果の下の1行（meta.json の boothNear）も還付シートの文に差し替える（下の docs の4）。
 5. **2027/1/13 以降**：furusato-jougen のワンストップ特例の期限（2026年分）の書き方を見直す。
 6. **2027年1月**：nisa-waku の「2026年の枠を使える最終日」を見直す（2026年12月30日を過ぎたら古くなる。2027年分の案内は例年10〜12月に各社から出る）。
 7. **12/31頃**：グループ社長が bousai-bichiku・shougakukin-hensai の効果を確認する。次の候補は chintai-shoki・kounetsuhi-zennen-hikaku・loan-kansai（表示が少ないため次回）。
@@ -129,6 +130,7 @@
 11. **日付つきの直し**（くわしい値は `自立型AI\docs\2026-12-21_けいさん工房_年度切り替えの一覧.md`。直す前に原文を確かめる）：
    - **otc-ruiji-futan：12/28 と 1/6 に、厚労省のページ（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/otc.html ）で消費税の扱いを確認**し、決まっていたらすぐ計算・本文・FAQ を直す。2027年3月1日に「2月まで」「3月から」の書き方、4月1日に対象薬リストと薬価（drugs.js を作り直す）
    - **2026-12-28：nengajou-maisuu（忘れない）**。「元日に届けるには12月27日まで」が過ぎるので、遅れて出す場合・寒中見舞いの説明を中心にする
+   - **2027-01-01：結果の下の1行**（文は `自立型AI\docs\2026-12-23_けいさん工房_上位10ページの案内.md` の2と3）。①nengajou-maisuu の boothNear を1月用の文に差し替え ②shougakukin-hensai に手取りの計算と JASSO の窓口の1行を足す（12/31 の効果確認の後。公開前にリンク先の200と、JASSO のページの内容を確かめる）
    - 2027-01-01：年の表記と初期値（furusato-jougen、nisa-waku、jutaku-loan-koujo、genka-shoukyaku、iryouhi-koujo、shotokuzei・tedori-nenshu・taishokukin-zei、jikyu-nenshu、kinenbi-hizuke、wareki）。英語は 2026年分を初期値のまま、2027年の額を選べるように（standard-deduction、tax-bracket-calculator、child-tax-credit、capital-gains-tax、hsa-contribution、retirement-contribution、self-employment-tax、quarterly-estimated-tax、mileage-deduction）。一覧の2章・3章。**nenrei-hayami に早見表（生まれ年と年齢・学年、2027年）を足して公開**（E15 の組3）。mah-wh の「2027年から」を過去形に
    - 2027-01-10〜12：furusato-jougen のワンストップの期限の節を外す
    - 2027-01-16：nengajou-maisuu の販売期間が過ぎる
