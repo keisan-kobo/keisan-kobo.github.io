@@ -1,43 +1,42 @@
 // 奨学金の繰上げ返還（一部繰上げ）で、返還回数が何回短くなるか（純粋関数）。毎月返還・元利均等・年利固定。金額は円。
-// 仕組み：JASSO の「繰上返還」ページで確認できた「一部繰上返還をした場合、繰り上げた分の返還期間が短縮される」「翌月からの返還は通常どおり」に合わせ、
-//   期間短縮型（毎月の額はそのまま、回数が減る）として計算する。「最後の回から順に充てる」といった充当の細則は確認できていないため使わない。
-// 端数：利息は毎月「円未満切り捨て」、元利均等の毎月の額は「円未満四捨五入」、最終回で精算する。
-// 繰上げのタイミング：k 回目の返還のあとに、繰上げ額を元金に充てる。k+1 回目の利息から、減った残高で計算する。
-// 最終回：残高が毎月の額の元金分以下になった月に「残高＋その月の利息」だけを払って完済する（ほとんどの場合は毎月の額以下。無利子で繰上げ額が極端に小さいときは数円上回ることがある）。
+// 仕組み（JASSO の繰上返還の案内・申込書・返還のてびき、2026-12-23 確認）：
+//   ・上限金額を指定すると、その金額以内で最大の繰上回数になる（端数の金額は引き落とされない）
+//   ・繰り上げた回数分の利息はかからない。据置期間（貸与終了から返還開始まで）の利息は、繰り上げた回数分もかかる
+//   ・翌月からの返還は通常どおりで、割賦金額は変わらない
+// つまり、k 回払った後の次の m 回分について「元金＋据置期間の利息の分割額」をまとめて払い、残りの予定がそのまま前に詰まる。
+// JASSO の返還例（120万円・年1.9333333%・144回・34回目と9回分）と1円単位で一致（tests）。毎月の額・端数は shougakukin-hensai と同じ。
+
+import { pmt, ymAt, GRACE_DAYS } from "../shougakukin-hensai/calc.js";
 
 const empty = (v) => v === undefined || v === null || v === "";
 
-export function pmt(balance, i, n) {
-  const x = i === 0 ? balance / n : (balance * i) / (1 - Math.pow(1 + i, -n));
-  return Math.round(x);
-}
-
-export function ymAt(startYear, startMonth, m) {
-  const idx = startYear * 12 + (startMonth - 1) + (m - 1);
-  return { year: Math.floor(idx / 12), month: (idx % 12) + 1 };
-}
-
-/** 毎月 payment を払い続け、残高が払い切れる月（または maxMonths）で精算する */
-function runOut(balance, i, payment, maxMonths) {
-  let interestSum = 0;
-  for (let m = 1; m <= maxMonths; m++) {
+/** 返還の予定表。各回の { prin 元金, interest 利息, grace 据置期間の利息の分割額, balance 残元金 } */
+export function schedule(principal, rate, count, grace) {
+  const i = rate / 100 / 12;
+  const base = pmt(principal, i, count);
+  const graceTotal = grace ? Math.floor((principal * rate * GRACE_DAYS) / 36500 + 1e-9) : 0;
+  const graceEach = Math.floor(graceTotal / count);
+  const rows = [];
+  let balance = principal;
+  for (let m = 1; m <= count; m++) {
     const interest = Math.floor(balance * i + 1e-9);
-    interestSum += interest;
-    if (m === maxMonths || payment - interest >= balance) return { months: m, interest: interestSum, last: balance + interest };
-    balance -= payment - interest;
+    const prin = m === count ? balance : Math.min(balance, base - interest);
+    balance -= prin;
+    rows.push({ prin, interest, grace: m === count ? graceTotal - graceEach * (count - 1) : graceEach, balance });
   }
-  return { months: maxMonths, interest: interestSum, last: 0 };
+  return { rows, payment: base + graceEach, graceTotal };
 }
 
 /**
  * @param {object} p
- * @param {number} p.principal   借入総額（円）
+ * @param {number} p.principal   借入総額（円）。残りの額ではなく、貸与が終わった時点の総額
  * @param {number} p.rate        年利（%）。0 も可
  * @param {number} p.count       返還回数（月数）
+ * @param {boolean} [p.grace]    据置期間の利息を含めるか（既定は含めない。無利子なら影響なし）
  * @param {number} p.startYear   返還開始の年（西暦）
  * @param {number} p.startMonth  返還開始の月（1〜12）
  * @param {number} p.afterCount  繰上げの時期＝何回払った後か（1以上、返還回数未満）
- * @param {number} p.prepay      繰上げの金額（円）
+ * @param {number} p.prepay      繰上げに使う金額の上限（円。その月の通常の返還分は別）
  */
 export function compare(p = {}) {
   const NG = (reason) => ({ valid: false, reason });
@@ -58,43 +57,40 @@ export function compare(p = {}) {
   if (!Number.isInteger(k) || k < 1 || k >= count) return NG("繰上げの時期は、1 以上で返還回数より小さい整数（何回払った後か）で入れてください。");
   if (!Number.isInteger(prepay) || prepay <= 0) return NG("繰上げの金額は 1円以上の整数で入れてください。");
 
-  const i = rate / 100 / 12;
-  const payment = pmt(principal, i, count);
+  const { rows, payment, graceTotal } = schedule(principal, rate, count, p.grace);
+  const rest = rows.slice(k);
+  const sum = (list, f) => list.reduce((a, r) => a + f(r), 0);
+  const cost = (r) => r.prin + r.grace;
+  const full = sum(rest, cost);
+  if (prepay >= full) return NG(`繰上げの金額が、残りをすべて返す額（約${full.toLocaleString("ja-JP")}円）以上です。それより小さい額で入れてください（全額繰上げは対象外）。`);
+  let m = 0;
+  let used = 0;
+  while (m < rest.length - 1 && used + cost(rest[m]) <= prepay) used += cost(rest[m++]);
+  if (m === 0) return NG(`繰上げの金額が、1回分（約${cost(rest[0]).toLocaleString("ja-JP")}円）に足りません。`);
 
-  // 繰上げをしない場合と、k 回目までの共通部分
-  let bal = principal;
-  let baseInterest = 0;
-  let interestToK = 0;
-  let balAtK = 0;
-  for (let m = 1; m <= count; m++) {
-    const interest = Math.floor(bal * i + 1e-9);
-    const prin = m === count ? bal : Math.min(bal, payment - interest);
-    bal -= prin;
-    baseInterest += interest;
-    if (m <= k) interestToK += interest;
-    if (m === k) balAtK = bal;
-  }
-  if (prepay >= balAtK) return NG(`繰上げの金額が、その時点の残高（約${balAtK.toLocaleString("ja-JP")}円）以上です。残高より小さい額で入れてください（全額繰上げは対象外）。`);
-  const balAfter = balAtK - prepay;
-  const run = runOut(balAfter, i, payment, count - k);
-  const newCount = k + run.months;
-  const newInterest = interestToK + run.interest;
+  const moved = rest.slice(0, m);
+  const baseInterest = sum(rows, (r) => r.interest) + graceTotal;
+  const interestSaved = sum(moved, (r) => r.interest);
+  const lastRow = rows[count - 1];
   return {
     valid: true,
     count,
     payment,
+    graceTotal,
     afterCount: k,
     prepay,
-    balanceAtPrepay: balAtK,
-    balanceAfter: balAfter,
-    newCount,
-    shortenedCount: count - newCount,
-    last: run.last,
+    used,
+    unused: prepay - used,
+    balanceAtPrepay: rows[k - 1].balance,
+    balanceAfter: moved[m - 1].balance,
+    newCount: count - m,
+    shortenedCount: m,
+    last: lastRow.prin + lastRow.interest + lastRow.grace,
     baseEnd: ymAt(sy, sm, count),
-    newEnd: ymAt(sy, sm, newCount),
+    newEnd: ymAt(sy, sm, count - m),
     prepayAt: ymAt(sy, sm, k),
     baseInterest,
-    newInterest,
-    interestSaved: baseInterest - newInterest,
+    newInterest: baseInterest - interestSaved,
+    interestSaved,
   };
 }
