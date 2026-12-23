@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-24 02:20（表のCSSと、新ページ makita-juuden-jikan・kyujiki-nannichi を公開・本番確認ずみ。日本語ツールは110本。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-24 06:38（新ページ 3d-print-size を公開・本番確認ずみ。日本語ツールは111本。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -128,6 +128,7 @@
 - 2026-12-24 **スマホの表のCSS**（グループ社長の依頼。5514ad4）：600px以下で文字と余白を詰める4行を styles.css の末尾に追加。375pxで切れる表は日本語34→6・英語11→1、悪くなった表0。
 - 2026-12-24 新ページ **makita-juuden-jikan**（マキタ18Vの充電時間。ae39e66）：電池4種×充電器3種はすべて公式の一覧表の値。フル充電で計算し、実用充電（約80%）は別の表。BL1850B×DC18RF は一覧表40分・説明書35分の食い違いを明記。BL1830G・BL1860G の充電器は公式で未確認。tool-battery-wh と相互リンク。
 - 2026-12-24 新ページ **kyujiki-nannichi**（自動給餌器のフードは何日分。c8f6b53）：1Lの重さは公式3機種から330〜500g（エレコムは403で未確認のため不使用）。留守の長さと1日の量の良し悪しは書かない。cat-calorie と相互リンク。テスト1,562件合格、本番463ファイル一致、IndexNow は2ページとも200。
+- 2026-12-24 新ページ **3d-print-size**（3Dプリンターに入るサイズ。グループ社長の依頼。4ae2915）：180〜420角のどこから入るか、斜め置き、縮小率。端の余白5mmは当サイトの目安。主役の答えは入れた高さの向きのまま。6つの大きさの機種名は公式で確認ずみ。3d-print-cost・filament-length-weight と相互リンク。テスト1,571件合格、本番466ファイル一致、IndexNow 200。
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
