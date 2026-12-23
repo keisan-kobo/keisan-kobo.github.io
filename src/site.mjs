@@ -242,6 +242,8 @@ export const published = [
   "rokuga-nissuu",
   // 写真の枚数・動画の時間（2026-12-23）
   "shashin-nanmai",
+  // 丸ノコの切込み深さ（2026-12-24）
+  "marunoko-kirikomi",
 ];
 
 // ---------- 英語版（/en/） ----------

@@ -1,0 +1,73 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>切りたい材と角度</legend>
+<div class="field"><label for="thick">材の厚さ</label><div class="unit"><input type="number" id="thick" inputmode="decimal" min="0" step="any" value="38"><span>mm</span></div><span class="hint">刃が通る向きの厚さです。2×4を平らに置いて切るなら38。実物を測った数字がいちばん確かです</span></div>
+<p><button type="button" class="sub" style="min-height:44px;padding:.5em 1em" data-thick="19">1×4（19）</button> <button type="button" class="sub" style="min-height:44px;padding:.5em 1em" data-thick="38">2×4 平置き（38）</button> <button type="button" class="sub" style="min-height:44px;padding:.5em 1em" data-thick="89">4×4（89）</button></p>
+<div class="field"><label for="angle">刃の傾き</label><select id="angle"><option value="90">傾けない（直角・90°）</option><option value="45" selected>刃を45°傾ける（傾斜切り）</option></select><span class="hint">板の面に引いた斜めの線を、刃を傾けずに切るなら「傾けない」です</span></div>
+<div class="field"><label for="own" id="own-label">自分の機種の、45°の最大切込み深さ（なくてもよい）</label><div class="unit"><input type="number" id="own" inputmode="decimal" min="0" step="any" value=""><span>mm</span></div><span class="hint">取扱説明書の「最大切り込み深さ」の数字です。傾きを変えると空欄に戻るので、その角度の数字を入れ直してください</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：刃を傾けずに切るとき（直角・90°）</h2>
+<p>165mmと190mmの機種の例を、最大切込み深さで3つに分けました。「57／38」は、直角で57mm、45°で38mmという意味です。</p>
+<div class="table-wrap"><table id="hayami-90">
+<thead><tr><th>材の厚さ</th><th>深さ57mm<br><span class="small">57／38</span></th><th>深さ66mm<br><span class="small">66／46</span></th><th>深さ68mm<br><span class="small">68／46</span></th></tr></thead>
+<tbody>
+<tr><td>19mm<br><span class="small">1×4の厚さの目安</span></td><td>○<br>余り38mm</td><td>○<br>余り47mm</td><td>○<br>余り49mm</td></tr>
+<tr><td>38mm<br><span class="small">2×4の厚さ</span></td><td>○<br>余り19mm</td><td>○<br>余り28mm</td><td>○<br>余り30mm</td></tr>
+<tr><td>45mm</td><td>○<br>余り12mm</td><td>○<br>余り21mm</td><td>○<br>余り23mm</td></tr>
+<tr><td>57mm</td><td>△<br>余り0mm</td><td>○<br>余り9mm</td><td>○<br>余り11mm</td></tr>
+<tr><td>66mm</td><td>×<br>9mm不足</td><td>△<br>余り0mm</td><td>○<br>余り2mm</td></tr>
+<tr><td>89mm<br><span class="small">4×4の厚さの目安</span></td><td>×<br>32mm不足</td><td>×<br>23mm不足</td><td>×<br>21mm不足</td></tr>
+</tbody>
+</table></div>
+
+<h2>早見表：刃を45°傾けて切るとき</h2>
+<div class="table-wrap"><table id="hayami-45">
+<thead><tr><th>材の厚さ</th><th>深さ38mm<br><span class="small">57／38</span></th><th>深さ46mm<br><span class="small">66／46</span></th><th>深さ46mm<br><span class="small">68／46</span></th></tr></thead>
+<tbody>
+<tr><td>19mm<br><span class="small">1×4の厚さの目安</span></td><td>○<br>余り19mm</td><td>○<br>余り27mm</td><td>○<br>余り27mm</td></tr>
+<tr><td>38mm<br><span class="small">2×4の厚さ</span></td><td>△<br>余り0mm</td><td>○<br>余り8mm</td><td>○<br>余り8mm</td></tr>
+<tr><td>45mm</td><td>×<br>7mm不足</td><td>○<br>余り1mm</td><td>○<br>余り1mm</td></tr>
+<tr><td>57mm</td><td>×<br>19mm不足</td><td>×<br>11mm不足</td><td>×<br>11mm不足</td></tr>
+<tr><td>66mm</td><td>×<br>28mm不足</td><td>×<br>20mm不足</td><td>×<br>20mm不足</td></tr>
+<tr><td>89mm<br><span class="small">4×4の厚さの目安</span></td><td>×<br>51mm不足</td><td>×<br>43mm不足</td><td>×<br>43mm不足</td></tr>
+</tbody>
+</table></div>
+<p class="small">○＝計算上は1回で届く。△＝計算上は届くが余りなし。切り残しやすい。×＝この深さの機種では1回で切れない。</p>
+<p><strong>「余り」は、刃をそれだけ下に出すという意味ではありません。</strong>切る前に、取扱説明書に従って、切込み深さを材の厚さに合わせて浅くしてください。</p>
+
+<h2>3つのクラスにあたる機種の例</h2>
+<ul>
+<li><strong>57／38</strong>（刃165mm）：HiKOKI FC6MA3、マキタ M565</li>
+<li><strong>66／46</strong>（刃165mm・深切り）：HiKOKI C6MBYA3、マキタ HS631D</li>
+<li><strong>68／46</strong>（刃190mm）：HiKOKI FC7MA3、マキタ M585</li>
+</ul>
+<p>深さは、刃の大きさが同じでも機種で違います。たとえばマキタの165mmには「56／37」の機種もあり、45°では38mmの2×4に1mm足りません。125mmや147mmの機種は、このページでは調べていません。買う前に、その機種の仕様で確かめてください。</p>
+<p>機種を選ぶときは、こうぐラボ（同じ運営者・広告を含みます）の<a href="https://kougu-lab.github.io/articles/marunoko-osusume/">DIY向け丸ノコの比較</a>で、重さや電池も合わせて見られます。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">余り（mm）＝ その角度の最大切込み深さ − 材の厚さ</div>
+<ul>
+<li>38mmを45°で、57／38の機種：38 − 38 ＝ 0mm。届く計算でも、余りがありません。66／46の機種なら 46 − 38 ＝ 8mm 余ります。</li>
+<li>89mmを直角で、66／46の機種：66 − 89 ＝ −23mm。1回では切れません。</li>
+</ul>
+<p>45°で浅くなるのは、刃を傾けると、材に向かって下へ届く長さが短くなるためです。</p>
+<p>刃は、説明書にある範囲で小さい物も使えることがあります（マキタ M565 は外径155〜165mm）。外径が10mm小さい刃なら、直角の深さは約5mm浅くなる計算です。研いで小さくなった刃でも同じです。説明書の範囲より大きい刃は付けないでください。</p>
+
+<h2>注意点（切る前に）</h2>
+<div class="box-warn">
+<ul>
+<li><strong>お使いの機種の取扱説明書に従ってください。</strong>このページは仕様の数字を比べるだけで、安全に切れることを確かめるものではありません。</li>
+<li>1回で切れないと出た材は、その機種で無理に切らないでください。このページでは、何回かに分けて切る方法は案内していません。</li>
+<li>刃を必要以上に出さないでください。マキタの説明書にも、材料が薄いときは切込み深さを浅くして使うと書かれています。</li>
+<li>深さの調整や刃の交換は、プラグを抜くか電池を外してから行います。</li>
+</ul>
+</div>
+<p>固定のしかたや保護具は、こうぐラボの<a href="https://kougu-lab.github.io/articles/marunoko-anzen-tsukaikata/">丸ノコの安全な使い方</a>にまとめています。</p>
