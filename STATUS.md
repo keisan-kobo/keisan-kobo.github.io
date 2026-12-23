@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-24 06:46（新ページ cassette-stove-jikan・cassette-bombe-nanbon を公開・本番確認ずみ。日本語ツールは113本。**次は新生活の依頼書：カーテン・洗濯機・tatami-m2 の表（1月中旬まで）**。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-24 07:02（答えに合わせて変わる1行 near.js を20ページに追加、新ページ curtain-size・sentakuki-youryou を公開・本番確認ずみ。日本語ツールは115本。グループ社長の依頼は残りなし。ボンベの2ページも公開ずみ。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -130,6 +130,8 @@
 - 2026-12-24 新ページ **kyujiki-nannichi**（自動給餌器のフードは何日分。c8f6b53）：1Lの重さは公式3機種から330〜500g（エレコムは403で未確認のため不使用）。留守の長さと1日の量の良し悪しは書かない。cat-calorie と相互リンク。テスト1,562件合格、本番463ファイル一致、IndexNow は2ページとも200。
 - 2026-12-24 新ページ **3d-print-size**（3Dプリンターに入るサイズ。グループ社長の依頼。4ae2915）：180〜420角のどこから入るか、斜め置き、縮小率。端の余白5mmは当サイトの目安。主役の答えは入れた高さの向きのまま。6つの大きさの機種名は公式で確認ずみ。3d-print-cost・filament-length-weight と相互リンク。テスト1,571件合格、本番466ファイル一致、IndexNow 200。
 - 2026-12-24 新ページ **cassette-stove-jikan**・**cassette-bombe-nanbon**（グループ社長の依頼。b299b0e）：ストーブはイワタニ3機種の公式ショップの値、ボンベは「1人1週間6本」と工業会の2人分の実験を分けて出し、買い足しは多いほうに合わせる。換気・就寝の文は工業会と NITE の原文（名指しではない）。イワタニの取扱説明書は未確認。テスト1,579件合格、本番472ファイル一致。
+- 2026-12-24 新ページ **curtain-size**・**sentakuki-youryou** と、tatami-m2 に照明の明るさの表（グループ社長の依頼。b6987b2）：カーテンはニトリの基本サイズ、床に付く丈はすすめない。洗濯機は「週に何回まわすか」の式。社員の点検の指摘10件を反映。
+- 2026-12-24 **答えに合わせて変わる1行**（グループ社長の優先依頼。0997e4b・977edee）：`public/assets/near.js` の `near()` を ui.js から呼ぶ。null で1行ごと消える。言葉と出さない条件の表は依頼書の末尾。1/20 まで測定中のページにも入れた（題名・説明文・冒頭は変えていない）。新しいページで買う物が決まるときは、これを使う。
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
