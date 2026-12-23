@@ -246,6 +246,8 @@ export const published = [
   "marunoko-kirikomi",
   // マキタ18Vの充電時間（2026-12-24）
   "makita-juuden-jikan",
+  // 自動給餌器のフードは何日分（2026-12-24）
+  "kyujiki-nannichi",
 ];
 
 // ---------- 英語版（/en/） ----------

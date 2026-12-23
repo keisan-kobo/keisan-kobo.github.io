@@ -1,0 +1,80 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 猫が食べる量</legend>
+<div class="row2">
+<div class="field"><label for="per-cat">1匹の1日の量</label><div class="unit"><input type="number" id="per-cat" inputmode="decimal" min="0" step="any" value="60"><span>g</span></div><span class="hint">60gは計算の例です。フードの袋の表示か、獣医師に言われた量を入れてください</span></div>
+<div class="field"><label for="cats">この給餌器で食べる猫の数</label><div class="unit"><input type="number" id="cats" inputmode="numeric" min="1" step="1" value="1"><span>匹</span></div><span class="hint">1匹に1台なら1。猫ごとに量が違うときは、ここを1にして、1日の量の欄に全部の合計を入れます</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. タンクに入る量</legend>
+<div class="field"><label for="mode">分かっている数字</label><select id="mode"><option value="l" selected>タンクの容量（L）</option><option value="kg">入るフードの重さ（kg）</option></select><span class="hint">フードを量れないときは、仕様の「約○kg」でも計算できます。メーカーが想定したフードの値なので、幅があれば小さいほうを入れてください</span></div>
+<div id="box-l">
+<p class="small"><strong>まず、自分のフードを量ってください。</strong>フードの重さは、粒の形や大きさで変わります。計量カップにすり切り1杯入れ、キッチンスケールで重さを量ります。</p>
+<div class="row2">
+<div class="field"><label for="cup-ml">カップの容量</label><div class="unit"><input type="number" id="cup-ml" inputmode="decimal" min="0" step="any" value="200"><span>mL</span></div></div>
+<div class="field"><label for="cup-g">カップ1杯のフードの重さ</label><div class="unit"><input type="number" id="cup-g" inputmode="decimal" min="0" step="any" value=""><span>g</span></div><span class="hint">カップの重さは引きます</span></div>
+</div>
+<div id="box-example" class="field"><label for="g-per-l">量れないとき：フード1Lの重さ</label><div class="unit"><input type="number" id="g-per-l" inputmode="decimal" min="0" step="any" value="330"><span>g</span></div><span class="hint">給餌器3機種の公式の数字は約330〜500g。日数が短く出るほうを入れてあります</span></div>
+<div class="field"><label for="tank-l">タンクの容量</label><div class="unit"><input type="number" id="tank-l" inputmode="decimal" min="0" step="any" value="4"><span>L</span></div></div>
+</div>
+<div id="box-kg" class="field" hidden><label for="tank-kg">タンクに入るフードの重さ</label><div class="unit"><input type="number" id="tank-kg" inputmode="decimal" min="0" step="any" value="1.8"><span>kg</span></div></div>
+</fieldset>
+<fieldset>
+<legend>3. 1回の量</legend>
+<div class="row2">
+<div class="field"><label for="meals">1日の回数</label><div class="unit"><input type="number" id="meals" inputmode="numeric" min="1" step="1" value="4"><span>回</span></div></div>
+<div class="field"><label for="step">1回に出る量の刻み</label><div class="unit"><input type="number" id="step" inputmode="decimal" min="0" step="any" value="5"><span>g</span></div><span class="hint">説明書の「1ポーション」「1杯」の重さ。5・10・15gなど</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">タンク満杯のフードの量（留守にできる日数ではありません）</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：タンクの容量と1日の量で何日分？</h2>
+<p>フード1Lを330〜500gとして計算した目安です。1日の量は、その給餌器で食べる猫全部の合計です。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>タンク</th><th class="num">1日40g</th><th class="num">1日60g</th><th class="num">1日80g</th><th class="num">1日120g</th></tr></thead>
+<tbody>
+<tr><td>2L<br><span class="small">約0.7〜1.0kg</span></td><td class="num">16〜25日</td><td class="num">11〜16日</td><td class="num">8〜12日</td><td class="num">5〜8日</td></tr>
+<tr><td>3L<br><span class="small">約1.0〜1.5kg</span></td><td class="num">24〜37日</td><td class="num">16〜25日</td><td class="num">12〜18日</td><td class="num">8〜12日</td></tr>
+<tr><td>4L<br><span class="small">約1.3〜2.0kg</span></td><td class="num">33〜50日</td><td class="num">22〜33日</td><td class="num">16〜25日</td><td class="num">11〜16日</td></tr>
+<tr><td>5L<br><span class="small">約1.7〜2.5kg</span></td><td class="num">41〜62日</td><td class="num">27〜41日</td><td class="num">20〜31日</td><td class="num">13〜20日</td></tr>
+<tr><td>7L<br><span class="small">約2.3〜3.5kg</span></td><td class="num">57〜87日</td><td class="num">38〜58日</td><td class="num">28〜43日</td><td class="num">19〜29日</td></tr>
+</tbody>
+</table></div>
+<p class="small">1Lの重さは、LとkgのどちらもメーカーのWebページで確かめられた3機種（うちのこエレクトリック カリカリマシーンV2C Plus 約4.5L・約1.5〜2.2kg、PETKIT Fresh Element Solo 3L・約1.33kg、Xiaomi 3.6L・約1.8kg）から出しました。フードによっては、これより軽いことも重いこともあります。</p>
+
+<h2>「何日分」と「何日留守にできるか」は別です</h2>
+<div class="box-warn">
+<ul>
+<li>このページは、フードの量だけを計算しています。<strong>留守にしてよい日数は出していません。</strong></li>
+<li>フードは、タンクの中で湿気たり、出口で詰まったりすることがあります。停電や電池切れで止まることもあります。</li>
+<li>水とトイレ、室温、体調の急な変化は、フードが足りていても別に備えが要ります。</li>
+</ul>
+</div>
+<p>留守番の準備は、ねこ家電ラボ（同じ運営者・広告を含みます）の<a href="https://neko-kaden-lab.github.io/articles/neko-rusuban-checklist/">猫の留守番に必要なもの</a>にまとめています。</p>
+
+<h2>1回の量と刻みの見方</h2>
+<ul>
+<li>多くの給餌器は、決まった量の何杯分かで出します。1回15gにしたくても、10g刻みの機種では10gか20gになります。</li>
+<li>ちょうどにならないときは、1日の回数を変えると合うことがあります。60gを10g刻みで出すなら、4回（15g）は合わず、3回（20g）や6回（10g）は合います。</li>
+<li>「1杯5g」などの重さは目安です。Xiaomi も、フードの密度や粒の大きさ、形で1杯の重さに差が出ると説明しています。使い始めに10杯分を出して量り、10で割ると、自分のフードの1杯が分かります。</li>
+</ul>
+<p>機種ごとの刻みや電池の備えは、ねこ家電ラボの<a href="https://neko-kaden-lab.github.io/articles/neko-jidou-kyujiki-hikaku/">自動給餌器の比較</a>、2匹以上なら<a href="https://neko-kaden-lab.github.io/articles/neko-jidou-kyujiki-tatougai/">多頭飼いの給餌器の選び方</a>で見られます。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">フード1Lの重さ（g）＝ カップ1杯の重さ ÷ カップの容量（mL）× 1,000<br>タンクに入る重さ（g）＝ タンクの容量（L）× フード1Lの重さ<br>何日分 ＝ タンクに入る重さ ÷（1匹の1日の量 × 猫の数）</div>
+<p>例：200mLのカップ1杯が90gなら、1Lは 90 ÷ 200 × 1,000 ＝ 450g。4Lのタンクには 1,800g 入り、1日60gなら30日分です。日数は切り捨てています。</p>
+
+<h2>注意点</h2>
+<ul>
+<li>結果は<strong>目安</strong>です。タンクの上のほうまで入れられない機種や、底に少し残る機種では短くなります。</li>
+<li>1日の量が合っているかは、このページでは判断しません。フードの袋の表示を見て、気になることは獣医師に相談してください。必要なカロリーの目安は<a href="/tools/cat-calorie/">猫の1日の必要カロリー・フード量</a>で計算できます。</li>
+<li>ドライフードだけの計算です。</li>
+<li>満杯にすれば補充は減りますが、開けたフードは古くなります。袋に書かれた、開けたあとの使い切りの目安も見てください。</li>
+</ul>
