@@ -1,0 +1,91 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 備える人数と日数</legend>
+<div class="row2">
+<div class="field"><label for="people">人数</label><div class="unit"><input type="number" id="people" inputmode="numeric" min="1" max="50" step="1" value="2"><span>人</span></div></div>
+<div class="field"><label for="days">備える日数</label><div class="unit"><input type="number" id="days" inputmode="numeric" min="1" max="90" step="1" value="7"><span>日</span></div></div>
+</div>
+<div class="field"><label for="stock">家にあるボンベ</label><div class="unit"><input type="number" id="stock" inputmode="numeric" min="0" max="999" step="1" value="3"><span>本</span></div><span class="hint">底の8けたの数字（製造年月日）から約7年を過ぎた物は、数えずに入れ替えます</span></div>
+</fieldset>
+<fieldset>
+<legend>2. こんろの使い方（2人分での1日の回数）</legend>
+<div class="field"><label for="temp">気温</label><select id="temp"><option value="10" selected>10℃くらい（寒い日）</option><option value="25">25℃くらい</option></select></div>
+<div class="row2">
+<div class="field"><label for="meal">レトルト惣菜とパックご飯 各2個</label><div class="unit"><input type="number" id="meal" inputmode="numeric" min="0" max="20" step="1" value="3"><span>回</span></div></div>
+<div class="field"><label for="noodle">カップ麺（大）2個</label><div class="unit"><input type="number" id="noodle" inputmode="numeric" min="0" max="20" step="1" value="0"><span>回</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="drink">温かい飲み物 2杯</label><div class="unit"><input type="number" id="drink" inputmode="numeric" min="0" max="20" step="1" value="3"><span>回</span></div></div>
+<div class="field"><label for="water">お湯を沸かす（洗う・拭くなど）</label><div class="unit"><input type="number" id="water" inputmode="numeric" min="0" max="20" step="1" value="3"><span>回</span></div></div>
+</div>
+<div class="field"><label for="sets">2人分を何組作る？</label><div class="unit"><input type="number" id="sets" inputmode="numeric" min="1" max="25" step="1" value="1"><span>組</span></div><span class="hint">元の実験が2人分なので、2人分を1組として数えます。人数を変えると入れ直します</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<!-- AMAZON_NEAR -->
+
+<h2 id="hayami">早見表：備蓄の目安は何本？</h2>
+<p>1人1週間で約6本という目安から計算しました（端数は切り上げ）。右の列は、3本パック1つで何日分になるかです。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>人数</th><th class="num">3日分</th><th class="num">1週間分</th><th class="num">2週間分</th><th class="num">3本で</th></tr></thead>
+<tbody>
+<tr><td>1人</td><td class="num">3本</td><td class="num">6本</td><td class="num">12本</td><td class="num">3.5日</td></tr>
+<tr><td>2人</td><td class="num">6本</td><td class="num">12本</td><td class="num">24本</td><td class="num">1.7日</td></tr>
+<tr><td>3人</td><td class="num">8本</td><td class="num">18本</td><td class="num">36本</td><td class="num">1.1日</td></tr>
+<tr><td>4人</td><td class="num">11本</td><td class="num">24本</td><td class="num">48本</td><td class="num">0.8日</td></tr>
+<tr><td>5人</td><td class="num">13本</td><td class="num">30本</td><td class="num">60本</td><td class="num">0.7日</td></tr>
+</tbody>
+</table></div>
+<p class="small">「6本」が、何を何回温める計算なのかは、農林水産省と業界団体の資料では確かめられませんでした。余裕を含む目安と考えてください。</p>
+
+<h2>1回に使うガスと、ボンベ1本でできる回数</h2>
+<p>日本ガス石油機器工業会のガイドにある、2人分の実験の数字です。同じことをしても、10℃の日は25℃の日より多く使います。</p>
+<div class="table-wrap"><table id="gas-table">
+<thead><tr><th>2人分</th><th class="num">25℃</th><th class="num">10℃</th></tr></thead>
+<tbody>
+<tr><td>レトルト惣菜とパックご飯 各2個<br><span class="small">湯1L</span></td><td class="num">47.2g<br><span class="small">5回</span></td><td class="num">59.7g<br><span class="small">4回</span></td></tr>
+<tr><td>カップ麺（大）2個<br><span class="small">湯1.2L</span></td><td class="num">19.7g<br><span class="small">12回</span></td><td class="num">31.5g<br><span class="small">7回</span></td></tr>
+<tr><td>温かい飲み物 2杯<br><span class="small">湯0.5L</span></td><td class="num">9.8g<br><span class="small">25回</span></td><td class="num">15.7g<br><span class="small">15回</span></td></tr>
+<tr><td>お湯を沸かす（洗う・拭くなど）<br><span class="small">1.2L</span></td><td class="num">19.7g<br><span class="small">12回</span></td><td class="num">31.5g<br><span class="small">7回</span></td></tr>
+</tbody>
+</table></div>
+<p class="small">回数は、250gのボンベ1本を割った数（切り捨て）です。実験は2,800kcal/hのこんろ、鍋のフタなし、無風の条件です（元の数字は岩谷産業）。別の数字として、東京ガスの調理実験では、4人家族が1日3食を1週間作るのに約4.6本（1,139.6g）でした。献立や条件で大きく変わります。</p>
+
+<h2>こんろを強火で使い続けると何分？</h2>
+<p>工業会のガイドでは、一般的なこんろを最大火力で使うと、ボンベ1本で約1時間です。イワタニの2機種の実測では、達人スリムV が約68分、カセットフー スリムが約70分です（気温20〜25℃）。部屋を暖めるカセットガスストーブは使う量が違うので、<a href="/tools/cassette-stove-jikan/">カセットガスストーブは1本で何時間</a>で計算してください。</p>
+
+<h2>しまう場所と使用期限</h2>
+<ul>
+<li>室内の、40℃以下で湿気が少ない、取り出しやすい所に、キャップをして置きます。</li>
+<li>屋外の物置は、高温やさびのおそれがあるので、保管しないよう案内されています。押入れも、湿気がこもりやすく、忘れやすいので、好ましくないとされています。</li>
+<li>ボンベは製造から約7年以内に使い切り、こんろは製造から10年を過ぎたら買い替えを考えます。どちらもゴムの部品が古くなるためです。</li>
+<li>普段の鍋料理などで古い物から使い、使った分を買い足すと、入れ替えが続けられます。食品も同じ方法で備えるなら<a href="/tools/rolling-stock/">ローリングストック</a>、水と食料の量は<a href="/tools/bousai-bichiku/">防災の備蓄</a>で計算できます。</li>
+</ul>
+
+<h2>使うときの注意</h2>
+<div class="box-warn">
+<ul>
+<li><strong>テントや車の中で使わないでください。</strong>一酸化炭素中毒や酸欠になる場合があります。狭く締め切った部屋も同じ危険があります。使うときは必ず換気のよい所で使ってください。</li>
+<li><strong>こんろを2台以上並べて使わないでください。</strong>熱がこもり、ボンベが爆発することがあります。</li>
+<li>こんろをおおう大きな鍋や鉄板は使わないでください。ボンベが熱くなり、爆発するおそれがあります。</li>
+<li>ボンベは、お使いのこんろ専用に指定された物を使ってください。</li>
+<li>こんろを、調理以外の用途（木炭や練炭の火おこしなど）に使わないでください。</li>
+<li>ボンベをストーブやこんろのそばなど、熱い所に置かないでください。</li>
+<li>気温が約5℃以下では、ボンベのガス（ブタン）はほぼ使えません。寒い時期は、保管する部屋の温度にも気をつけてください。</li>
+</ul>
+</div>
+
+<h2>計算の考え方</h2>
+<div class="formula">備蓄の目安（本）＝ 6 × 人数 × 日数 ÷ 7（切り上げ）<br>使い方から（本）＝ 1日に使うガス（g）× 日数 ÷ 250（切り上げ）<br>買い足す本数 ＝ 2つのうち多いほう − 家にある本数</div>
+<p>例：2人・7日の目安は 6 × 2 × 7 ÷ 7 ＝ 12本です。使い方のほうは、10℃でレトルト3回・飲み物3回・お湯3回なら1日320.7gで、7日では 320.7 × 7 ÷ 250 ＝ 8.98 → 9本です。家に3本あれば、多いほうの12本に合わせて9本買い足します。</p>
+
+<h2>この計算の注意点</h2>
+<ul>
+<li>結果は<strong>目安</strong>です。鍋の形、風、フタの有無、こんろの火力で変わります。</li>
+<li>2組以上の本数は、2人分の実験を組の数だけくり返したとした計算です。まとめて作ったときの実験の値ではありません。</li>
+</ul>

@@ -250,6 +250,9 @@ export const published = [
   "kyujiki-nannichi",
   // 3Dプリンターに入るサイズ（2026-12-24）
   "3d-print-size",
+  // カセットボンベ2本（2026-12-24）
+  "cassette-stove-jikan",
+  "cassette-bombe-nanbon",
 ];
 
 // ---------- 英語版（/en/） ----------

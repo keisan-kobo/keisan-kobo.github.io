@@ -1,0 +1,77 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. ストーブ</legend>
+<div class="field"><label for="model">機種と運転のしかた</label><select id="model"><option value="std" selected>マイ暖・標準（3時間20分）</option><option value="eco">マイ暖・エコ（3時間50分）</option><option value="mini">マイ暖mini・最大（3時間40分）</option><option value="maru">マル暖プラス・最大（1時間40分）</option><option value="own">ほかの機種を自分で入れる</option></select><span class="hint">かっこの中は、ボンベ1本の時間（約）。イワタニの3機種です。条件（火力）が違うので、時間だけで機種の良し悪しは決まりません</span></div>
+<div id="box-own" hidden>
+<div class="field"><label for="minutes">ボンベ1本の連続燃焼時間</label><div class="unit"><input type="number" id="minutes" inputmode="decimal" min="0" max="1440" step="any" value="200"><span>分</span></div><span class="hint">説明書や製品ページの「連続燃焼時間」。3時間20分なら 200</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 使い方</legend>
+<div class="row2">
+<div class="field"><label for="hours">1日に使う時間の合計</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="any" value="3"><span>時間</span></div><span class="hint">3時間は例です。つけたり消したりした時間の合計</span></div>
+<div class="field"><label for="days">1か月に使う日数</label><div class="unit"><input type="number" id="days" inputmode="numeric" min="1" max="31" step="1" value="30"><span>日</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="stock">家にあるボンベ</label><div class="unit"><input type="number" id="stock" inputmode="numeric" min="0" max="999" step="1" value="6"><span>本</span></div></div>
+<div class="field"><label for="price">ボンベ1本の値段（なくてもよい）</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" max="10000" step="any" value=""><span>円</span></div><span class="hint">3本パックなら、値段を3で割ります</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<!-- AMAZON_NEAR -->
+
+<h2 id="hayami">早見表：1日の時間と、使う本数</h2>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>1日の合計</th><th class="num">1日の本数</th><th class="num">3本で</th><th class="num">30日で</th></tr></thead>
+<tbody>
+<tr><th colspan="4" scope="rowgroup">マル暖プラス（最大火力）：1本で約1時間40分</th></tr>
+<tr data-min="100" data-hours="2"><td>2時間</td><td class="num">1.2本</td><td class="num">2.5日</td><td class="num">36本</td></tr>
+<tr data-min="100" data-hours="4"><td>4時間</td><td class="num">2.4本</td><td class="num">1.2日</td><td class="num">72本</td></tr>
+<tr data-min="100" data-hours="6"><td>6時間</td><td class="num">3.6本</td><td class="num">0.8日</td><td class="num">108本</td></tr>
+<tr><th colspan="4" scope="rowgroup">マイ暖（標準運転）：1本で約3時間20分</th></tr>
+<tr data-min="200" data-hours="2"><td>2時間</td><td class="num">0.6本</td><td class="num">5.0日</td><td class="num">18本</td></tr>
+<tr data-min="200" data-hours="4"><td>4時間</td><td class="num">1.2本</td><td class="num">2.5日</td><td class="num">36本</td></tr>
+<tr data-min="200" data-hours="6"><td>6時間</td><td class="num">1.8本</td><td class="num">1.6日</td><td class="num">54本</td></tr>
+<tr><th colspan="4" scope="rowgroup">マイ暖mini（最大火力）：1本で約3時間40分</th></tr>
+<tr data-min="220" data-hours="2"><td>2時間</td><td class="num">0.5本</td><td class="num">5.5日</td><td class="num">17本</td></tr>
+<tr data-min="220" data-hours="4"><td>4時間</td><td class="num">1.1本</td><td class="num">2.7日</td><td class="num">33本</td></tr>
+<tr data-min="220" data-hours="6"><td>6時間</td><td class="num">1.6本</td><td class="num">1.8日</td><td class="num">50本</td></tr>
+<tr><th colspan="4" scope="rowgroup">マイ暖（エコモード）：1本で約3時間50分</th></tr>
+<tr data-min="230" data-hours="2"><td>2時間</td><td class="num">0.5本</td><td class="num">5.7日</td><td class="num">16本</td></tr>
+<tr data-min="230" data-hours="4"><td>4時間</td><td class="num">1.0本</td><td class="num">2.8日</td><td class="num">32本</td></tr>
+<tr data-min="230" data-hours="6"><td>6時間</td><td class="num">1.6本</td><td class="num">1.9日</td><td class="num">47本</td></tr>
+</tbody>
+</table></div>
+<p class="small">時間は、イワタニの公式オンラインショップにある、気温20〜25℃でボンベ1本を使い切るまでの実測値です。マル暖プラスは火力が約2.1kWで、マイ暖（約1.0kW）の約2倍あります。そのぶん、ボンベも早くなくなります。</p>
+
+<h2>毎日の暖房に使うと、本数はどうなる？</h2>
+<p>1日4時間を30日続けると、マイ暖の標準運転で36本、マル暖プラスで72本です。3本パックなら12〜24個を買って、空き缶を捨てることになります。電気も灯油も要らないので、停電のときや、寒い時間だけ短く使う場面に向いています。</p>
+<p>毎日使う暖房を考えているなら、<a href="/tools/toyu-nissuu/">灯油は何日もつ</a>と<a href="/tools/danbou-hikaku/">暖房費の比較</a>で、1か月の量と金額を出して比べてください。停電に備える本数は、<a href="/tools/cassette-bombe-nanbon/">カセットボンベは何本いる</a>（こんろの分）に、このページの本数を足します。</p>
+
+<h2>使う前に確かめる安全の注意</h2>
+<div class="box-warn">
+<ul>
+<li><strong>使う間は換気してください。</strong>日本ガス石油機器工業会は、室内の空気を使うガスファンヒーターやガス赤外線ストーブについて、1時間に1〜2回（1〜2分）程度の換気を案内しています。換気が不十分だと、一酸化炭素中毒で死亡事故になるおそれがあります。お使いのストーブの換気のしかたは、取扱説明書に従ってください。</li>
+<li><strong>つけたまま寝ないでください。</strong>NITE（製品評価技術基盤機構）は、暖房器具の注意として「就寝時は使用しないでください」と呼びかけています。</li>
+<li><strong>テントや車の中、狭く締め切った部屋では使わないでください。</strong>工業会は、締め切った車内でガス機器を使うと酸欠・一酸化炭素中毒で命の危険があり、狭い締め切った室内でも同じ危険があるとしています。</li>
+<li>マイ暖は、製品ページに「屋内専用」と書かれています。マル暖プラスは、屋内外兼用です。屋外で使えるという意味で、テントや車の中で使えるという意味ではありません。マイ暖mini は、見たページに屋内・屋外の別がなかったので、説明書で確かめてください。</li>
+<li>予備のボンベを、ストーブのそばや温風の当たる所に置かないでください。熱くなると爆発するおそれがあります。</li>
+</ul>
+</div>
+
+<h2>計算の考え方</h2>
+<div class="formula">1日の本数 ＝ 1日の使用時間（分）÷ ボンベ1本の時間（分）<br>もつ日数 ＝ 家にある本数 × 1本の時間 ÷ 1日の使用時間<br>1か月の本数 ＝ 1日の本数 × 使う日数（切り上げ）</div>
+<p>例：マイ暖の標準運転（200分）を1日3時間（180分）使うなら、1日0.9本です。6本では 6 × 200 ÷ 180 ＝ 6.66… で約6.6日、30日では27本です。日数は切り捨て、本数は切り上げています。</p>
+
+<h2>この計算の注意点</h2>
+<ul>
+<li>結果は<strong>目安</strong>です。工業会のガイドは、ボンベのガス（ブタン）は約5℃以下ではほぼ使えないとしています。停電で部屋が冷え切ると使えないことがあるので、これだけを寒さの備えにしないでください（後半は当サイトからの注意です）。マイ暖の製品ページには、5℃以下では点火しにくくなる場合があると書かれています。</li>
+<li>使えるボンベは機種で決まっています。買う前に、取扱説明書で確かめてください。</li>
+<li>ボンベは、製造から約7年以内に使い切るのが目安です。底に、製造年月日が8けたの数字で書かれています。</li>
+</ul>
