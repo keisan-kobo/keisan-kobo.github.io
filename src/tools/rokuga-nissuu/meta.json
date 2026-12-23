@@ -12,6 +12,15 @@
   "group": [
     "neko"
   ],
+  "amazonNear": {
+    "text": "残したい日数に足りる容量：",
+    "links": [
+      {
+        "label": "microSD 高耐久 256GB",
+        "q": "microSD 高耐久 256GB"
+      }
+    ]
+  },
   "amazon": [
     {
       "label": "microSD 高耐久 128GB を探す",

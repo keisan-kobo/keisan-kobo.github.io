@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { MATERIALS, weightFromLength, lengthFromWeight, remaining, gramsPerMeter, roundTo } from "./calc.js";
 
 const form = $("#calc-form");
@@ -42,6 +43,7 @@ const v = (id) => {
 };
 
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const d = diameter();
   const rho = num("density");
 
@@ -50,6 +52,10 @@ function update() {
     "gpm-line",
     Number.isFinite(gpm) ? `この条件では 1m あたり約 ${fmt(roundTo(gpm, 3), 3)} g（1kg で約 ${fmt(roundTo(1000 / gpm, 1), 1)} m）です。` : ""
   );
+
+  const m = MATERIALS.find((x) => x.key === mat.value);
+  const name = m && m.name.replace(/（.*）/, "");
+  if (m && [1.75, 2.85].includes(d)) near({ links: [{ label: `${name}フィラメント ${d}mm`, q: `${name}フィラメント ${d}mm 1kg` }] });
 
   const w = weightFromLength(v("len"), d, rho);
   setHTML("r-weight", w.valid ? `約 <strong>${fmt(roundTo(w.grams, 1), 1)}</strong> g` : escapeHTML(w.reason));

@@ -12,6 +12,19 @@
   "group": [
     "cloud"
   ],
+  "amazonNear": {
+    "text": "写真を移すなら：",
+    "links": [
+      {
+        "label": "外付け SSD 1TB",
+        "q": "外付け SSD 1TB"
+      },
+      {
+        "label": "外付けHDD 2TB",
+        "q": "外付けHDD 2TB"
+      }
+    ]
+  },
   "amazon": [
     {
       "label": "外付けHDD 2TB を探す",

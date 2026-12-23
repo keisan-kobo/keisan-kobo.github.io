@@ -13,6 +13,15 @@
   "group": [
     "fab"
   ],
+  "amazonNear": {
+    "text": "同じ種類を買い足すなら：",
+    "links": [
+      {
+        "label": "PLAフィラメント 1.75mm",
+        "q": "PLAフィラメント 1.75mm 1kg"
+      }
+    ]
+  },
   "amazon": [
     {
       "label": "PLAフィラメント 1.75mm 1kg を探す",

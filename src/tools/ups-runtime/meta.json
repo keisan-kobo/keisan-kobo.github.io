@@ -13,6 +13,19 @@
     "cloud",
     "dengen"
   ],
+  "amazonNear": {
+    "text": "この大きさで探すなら：",
+    "links": [
+      {
+        "label": "UPS 無停電電源装置",
+        "q": "UPS 無停電電源装置"
+      }
+    ],
+    "page": {
+      "label": "自宅サーバーのUPSの選び方",
+      "url": "https://ouchicloudlab.github.io/articles/homelab-ups-osusume-2026/"
+    }
+  },
   "amazon": [
     {
       "label": "UPS 無停電電源装置 750VA を探す",

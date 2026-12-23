@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { rokuga, spanText, PRESETS, CARDS, USABLE, USABLE_DRIVE } from "./calc.js";
 
 const form = $("#calc-form");
@@ -18,6 +19,7 @@ $("#preset").addEventListener("change", (e) => {
 $("#mbps").addEventListener("input", () => ($("#preset").value = "own"));
 
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const key = $("#preset").value;
   // 欄の数字が例と同じなら、丸める前の値で計算する（メーカーの表と同じ時間になる。打ち直しても変わらない）
   const typed = num("mbps");
@@ -35,6 +37,8 @@ function update() {
     return;
   }
   setText("r-main", spanText(r.totalHours, hours));
+  // いまの容量で残したい日数に足りるときは出さない
+  if (r.need !== null && r.card && r.card > gb) near({ links: [{ label: `microSD 高耐久 ${r.card}GB`, q: `microSD 高耐久 ${r.card}GB` }] });
   let html = `<p>1日${fmt(hours, 1)}時間録画する場合です。${hours === 1 && PRESETS[key]?.drive ? "1時間は例なので、自分が運転する時間に直してください。" : ""}</p><dl><dt>録画できる時間</dt><dd>合計 約${fmt(Math.floor(r.totalHours * 10 + 1e-6) / 10, 1)}時間</dd>
 <dt>1日のデータ量</dt><dd>約${f1(r.perDay)}GB（1時間 約${f1(r.perHour)}GB）</dd>`;
   if (r.need !== null)

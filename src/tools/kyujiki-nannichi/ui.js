@@ -1,10 +1,14 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { kyujiki, daysText, perLiter } from "./calc.js";
 
 const form = $("#calc-form");
 const g = (n) => fmt(Math.round(n * 10) / 10, 1);
 
+const NEKO = "https://neko-kaden-lab.github.io/articles/";
+
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const mode = $("#mode").value;
   $("#box-l").hidden = mode !== "l";
   $("#box-kg").hidden = mode !== "kg";
@@ -20,6 +24,10 @@ function update() {
     return;
   }
   setText("r-main", daysText(r.days));
+  near({
+    links: [{ label: "猫 自動給餌器", q: "猫 自動給餌器" }],
+    page: num("cats") > 1 ? { label: "2匹以上の自動給餌器の選び方", url: `${NEKO}neko-jidou-kyujiki-tatougai/` } : { label: "猫の自動給餌器の比較", url: `${NEKO}neko-jidou-kyujiki-hikaku/` },
+  });
   let html = `<dl><dt>タンクに入るフード</dt><dd>約${fmt(Math.round(r.totalG))}g${mode === "l" ? `（1L 約${fmt(Math.round(gPerL))}g${cupBlank ? "の例で計算。フードを量ると変わります" : "で計算"}）` : ""}</dd>
 <dt>1日に減る量</dt><dd>${g(r.dayG)}g</dd>
 <dt>給餌器が1回に出す量${num("cats") > 1 ? `（${num("cats")}匹の合計）` : ""}</dt><dd>${g(r.mealG)}g × ${num("meals")}回</dd></dl>`;

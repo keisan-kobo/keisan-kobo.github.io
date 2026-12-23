@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { mahToWh, whToMah, flightCategory, CATEGORY_LABEL, displayDigits, quickRowsHTML } from "./calc.js";
 
 const form = $("#calc-form");
@@ -10,6 +11,7 @@ const NOTE = {
 };
 
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const mode = form.querySelector('input[name="mode"]:checked').value;
   const v = num("val");
   const volt = num("volt");
@@ -33,6 +35,12 @@ function update() {
       : `${fmt(v, 2)} Wh × 1000 ÷ ${fmt(volt, 2)} V`;
     setHTML("r-detail", `<dl><dt>計算</dt><dd>${escapeHTML(calc)}</dd></dl>`);
     const cat = flightCategory(wh);
+    // モバイルバッテリーの電圧（3.6〜3.85V）で、よくある容量のとき。飛行機の上限を超える容量には、収まる 20000mAh を出す
+    const mah = toWh ? v : result;
+    const mobile = volt >= 3.6 && volt <= 3.85;
+    const pick = (n, text) => near({ text, links: [{ label: `モバイルバッテリー ${n}mAh`, q: `モバイルバッテリー ${n}mAh` }] });
+    if (mobile && wh > 100 && wh <= 300) pick(20000, "100Wh以下（3.7Vで約74Wh）なら：");
+    else if (mobile && [5000, 10000, 20000].includes(Math.round(mah))) pick(Math.round(mah), "この容量で探すなら：");
     setText("f-label", CATEGORY_LABEL[cat]);
     setHTML("f-detail", `<p>${fmt(wh, displayDigits(wh))} Wh：${escapeHTML(NOTE[cat])}</p>`);
   }

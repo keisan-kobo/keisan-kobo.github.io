@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { WEATHER, ORIENTATION, combinedCoef, chargeAmountWh, solarPower, chargeHours, dailyEnergyWh, chargeDays } from "./calc.js";
 
 // 日射の強い時間帯の換算時間（h/日）の参考値
@@ -25,6 +26,7 @@ pshPick.addEventListener("change", () => {
 const form = $("#calc-form");
 
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const loss = num("loss") / 100;
   const weather = WEATHER[Number(weatherSel.value)].factor;
   const orient = ORIENTATION[Number(orientSel.value)].factor;
@@ -46,6 +48,9 @@ function update() {
   const daily = spDaily.ok ? dailyEnergyWh(spDaily.usedW, pshRaw) : NaN;
   const days = chargeDays(wh, daily);
   setText("r-hours", wh === 0 ? "0" : fmt(hours, 1));
+  const w = num("rated");
+  const size = [60, 100, 120, 160, 200, 220, 400].includes(w) ? ` ${w}W` : "";
+  if (wh > 0) near({ links: [{ label: `ソーラーパネル${size || "（ポータブル電源用）"}`, q: `ソーラーパネル${size} ポータブル電源` }] });
   let h = `<dl><dt>充電したい量</dt><dd>${fmt(wh, 1)} Wh</dd><dt>パネルの出力（係数あり）</dt><dd>約 ${fmt(sp.panelW, 1)} W</dd><dt>電源に入る電力</dt><dd>約 ${fmt(sp.usedW, 1)} W</dd>`;
   if (Number.isFinite(daily)) {
     h += `<dt>1日の発電量の目安</dt><dd>約 ${fmt(daily)} Wh/日</dd>`;

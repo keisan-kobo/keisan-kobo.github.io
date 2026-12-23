@@ -12,6 +12,15 @@
   "group": [
     "kougu"
   ],
+  "amazonNear": {
+    "text": "この量で探すなら：",
+    "links": [
+      {
+        "label": "水性塗料 1.6L",
+        "q": "水性塗料 1.6L 屋内 壁"
+      }
+    ]
+  },
   "amazon": [
     {
       "label": "水性塗料 1.6L を探す",

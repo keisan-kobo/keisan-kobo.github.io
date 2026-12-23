@@ -11,6 +11,19 @@
   "group": [
     "desk"
   ],
+  "amazonNear": {
+    "text": "高さを変えられる机なら：",
+    "links": [
+      {
+        "label": "昇降デスク（電動）",
+        "q": "昇降デスク 電動"
+      }
+    ],
+    "page": {
+      "label": "身長別の高さと昇降デスクの選び方",
+      "url": "https://ouchi-desk-lab.github.io/articles/standing-desk-height-guide/"
+    }
+  },
   "amazon": [
     {
       "label": "昇降デスク（電動）を探す",

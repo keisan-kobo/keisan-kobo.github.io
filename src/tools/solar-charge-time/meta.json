@@ -11,6 +11,19 @@
   "group": [
     "dengen"
   ],
+  "amazonNear": {
+    "text": "このパネルで探すなら：",
+    "links": [
+      {
+        "label": "ソーラーパネル（ポータブル電源用）",
+        "q": "ポータブル電源 ソーラーパネル"
+      }
+    ],
+    "page": {
+      "label": "ソーラーパネルの比較",
+      "url": "https://dengen-lab.github.io/articles/solar-panel-osusume-hatsudenryou/"
+    }
+  },
   "amazon": [
     {
       "label": "ソーラーパネル 100W（ポータブル電源用）を探す",

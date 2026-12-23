@@ -12,6 +12,15 @@
   "group": [
     "dengen"
   ],
+  "amazonNear": {
+    "text": "同じ明るさで探すなら：",
+    "links": [
+      {
+        "label": "LED電球 60形相当",
+        "q": "LED電球 60形相当"
+      }
+    ]
+  },
   "amazon": [
     {
       "label": "LED電球（E26・一般電球形）を探す",

@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { LUMEN_E26, ledSaving, roundTo } from "./calc.js";
 
 const form = $("#calc-form");
@@ -11,6 +12,7 @@ const yenS = (n) => (n < 0 ? "−" : "") + fmt(roundTo(Math.abs(n), 0)) + " 円"
 setHTML("lumen-rows", LUMEN_E26.map((x) => `<tr><td>${x.form}形相当</td><td class="num">${fmt(x.lm)} lm</td></tr>`).join(""));
 
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const r = ledSaving({
     oldW: v("old-w"),
     ledW: v("led-w"),
@@ -29,6 +31,10 @@ function update() {
   }
   setText("r-main", (r.annualSaving < 0 ? "−" : "") + fmt(roundTo(Math.abs(r.annualSaving), 0)));
   setText("r-main-unit", "円 / 年");
+  // 白熱電球の W から「○形」が決まるときだけ（60形＝54〜60W など）。元が取れない条件では出さない
+  const w = num("old-w");
+  const kata = w >= 36 && w <= 40 ? 40 : w >= 54 && w <= 60 ? 60 : w >= 90 && w <= 100 ? 100 : null;
+  if (r.saves && kata) near({ links: [{ label: `LED電球 ${kata}形相当`, q: `LED電球 ${kata}形相当` }] });
   let h =
     `<dl><dt>今の電球の電気代（年）</dt><dd>${yenS(r.oldCost)}（${fmt(roundTo(r.oldKwh, 1), 1)} kWh）</dd>` +
     `<dt>LED の電気代（年）</dt><dd>${yenS(r.ledCost)}（${fmt(roundTo(r.ledKwh, 1), 1)} kWh）</dd>` +

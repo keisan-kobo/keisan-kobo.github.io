@@ -1,17 +1,28 @@
 import { num, fmt, yen, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { RAID_LEVELS, raidUsable, tbToTiB, nasPower } from "./calc.js";
 
 const form = $("#calc-form");
 const levelSel = $("#level");
 levelSel.innerHTML = RAID_LEVELS.map((l) => `<option value="${l.key}"${l.key === "raid5" ? " selected" : ""}>${escapeHTML(l.label)}</option>`).join("");
 
+// 売られているベイ数（台数以上でいちばん小さいもの）と、HDD の容量
+const BAYS = [2, 4, 5, 6, 8];
+const HDD = [1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24];
+
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const r = raidUsable(levelSel.value, num("n"), num("tb"));
   if (!r.ok) {
     setText("r-main", "—");
     setHTML("r-detail", escapeHTML(r.reason));
   } else {
     setText("r-main", fmt(r.usableTB, 2));
+    const bay = BAYS.find((x) => x >= num("n"));
+    const links = [];
+    if (bay) links.push({ label: `NAS ${bay}ベイ`, q: `NAS ${bay}ベイ` });
+    if (HDD.includes(num("tb"))) links.push({ label: `NAS用HDD ${num("tb")}TB`, q: `NAS 向け HDD ${num("tb")}TB` });
+    if (links.length) near({ links });
     const tib = tbToTiB(r.usableTB);
     setHTML(
       "r-detail",

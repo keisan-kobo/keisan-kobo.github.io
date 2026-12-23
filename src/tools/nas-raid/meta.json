@@ -12,6 +12,19 @@
   "group": [
     "cloud"
   ],
+  "amazonNear": {
+    "text": "この構成で探すなら：",
+    "links": [
+      {
+        "label": "NAS 4ベイ",
+        "q": "NAS 4ベイ"
+      },
+      {
+        "label": "NAS用HDD 8TB",
+        "q": "NAS 向け HDD 8TB"
+      }
+    ]
+  },
   "amazon": [
     {
       "label": "NAS 4ベイ を探す",

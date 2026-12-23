@@ -12,6 +12,19 @@
   "group": [
     "neko"
   ],
+  "amazonNear": {
+    "text": "給餌器を探すなら：",
+    "links": [
+      {
+        "label": "猫 自動給餌器",
+        "q": "猫 自動給餌器"
+      }
+    ],
+    "page": {
+      "label": "猫の自動給餌器の比較",
+      "url": "https://neko-kaden-lab.github.io/articles/neko-jidou-kyujiki-hikaku/"
+    }
+  },
   "amazon": [
     {
       "label": "猫用 自動給餌器 を探す",

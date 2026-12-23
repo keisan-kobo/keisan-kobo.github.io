@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { TABLE, ML_MIN, ML_MAX, areaFromMl, mlFromRoom } from "./calc.js";
 
 const form = $("#calc-form");
@@ -25,7 +26,10 @@ function none(msg) {
   renderTable(0);
 }
 
+const shop = (ml) => near({ links: [{ label: `加湿器 ${ml}mL/h`, q: `加湿器 ${ml}mL` }] });
+
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const mode = form.querySelector('input[name="mode"]:checked').value;
   $("#mode-ml").style.display = mode === "ml" ? "" : "none";
   $("#mode-room").style.display = mode === "room" ? "" : "none";
@@ -40,6 +44,7 @@ function update() {
     setText("r-main", `${lo.tatami}`);
     setText("r-main-unit", `畳まで（${lo.m2}m²）`);
     renderTable(r.exact ? r.lower.ml : 0);
+    if (r.exact) shop(r.lower.ml);
     let html =
       `<dl><dt>${T.wood}</dt><dd>${r.lower.wood.tatami} 畳（${r.lower.wood.m2}m²）</dd>` +
       `<dt>${T.prefab}</dt><dd>${r.lower.prefab.tatami} 畳（${r.lower.prefab.m2}m²）</dd>`;
@@ -57,6 +62,7 @@ function update() {
     setText("r-main", fmt(r.row.ml));
     setText("r-main-unit", "mL/h 以上が目安");
     renderTable(r.row.ml);
+    shop(r.row.ml);
     setHTML(
       "r-detail",
       `<dl><dt>この行の適用床面積（${T[type]}）</dt><dd>${r.row[type].tatami} 畳（${r.row[type].m2}m²）</dd></dl>` +

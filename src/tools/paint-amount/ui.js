@@ -1,10 +1,12 @@
 import { num, fmt, live, setText, setHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { CAN_SIZES, wallArea, paintAmount, cansTable, coverageFromLabel } from "./calc.js";
 
 const form = $("#calc-form");
 $("#can-list").innerHTML = CAN_SIZES.map((s) => `<option value="${s}"></option>`).join("");
 
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const direct = $("#areamode").value === "direct";
   $("#wall-fields").hidden = direct;
   $("#direct-fields").hidden = !direct;
@@ -22,6 +24,9 @@ function update() {
     return;
   }
   setText("r-main", fmt(r.totalL, 2));
+  // 1缶で足りる、いちばん小さい缶。足りないときは、いちばん大きい缶
+  const can = CAN_SIZES.find((x) => x >= r.totalL - 1e-9) ?? CAN_SIZES.at(-1);
+  near({ links: [{ label: `水性塗料 ${can}L`, q: `水性塗料 ${can}L ${direct ? "" : "屋内 壁"}`.trim() }] });
   let html = `<dl><dt>塗る面積</dt><dd>${fmt(area, 2)} ㎡</dd><dt>ロスなしの量</dt><dd>${fmt(r.netL, 2)} L</dd><dt>1L あたり（1回塗り）</dt><dd>${fmt(coverage, 2)} ㎡/L</dd>`;
   if (r.cans) html += `<dt>${fmt(num("can"), 2)}L の缶</dt><dd>${fmt(r.cans)} 缶（${fmt(r.buyL, 2)} L、余り約 ${fmt(r.leftL, 2)} L）</dd>`;
   html += `</dl><p class="small">缶の表示や下地で変わる目安です。</p>`;

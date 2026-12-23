@@ -12,6 +12,19 @@
   "group": [
     "kougu"
   ],
+  "amazonNear": {
+    "text": "短くするなら：",
+    "links": [
+      {
+        "label": "マキタ 急速充電器 DC18RF",
+        "q": "マキタ 急速充電器 DC18RF"
+      }
+    ],
+    "page": {
+      "label": "マキタ18V電池の違いと充電時間",
+      "url": "https://kougu-lab.github.io/articles/makita-18v-battery-bl1860b-bl1830b/"
+    }
+  },
   "amazon": [
     {
       "label": "マキタ 急速充電器 DC18RF を探す",

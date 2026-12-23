@@ -1,4 +1,5 @@
 import { num, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { marunoko, cellText, mm } from "./calc.js";
 
 const form = $("#calc-form");
@@ -17,7 +18,10 @@ const WORD = {
   no: "この深さの機種では1回で切れない",
 };
 
+const SHOP = { 57: "丸ノコ 165mm", 66: "丸ノコ 165mm 深切り", 68: "丸ノコ 190mm" };
+
 function update() {
+  near(null); // 答えが出たときだけ、下で出す
   const angle = Number($("#angle").value);
   const thick = num("thick");
   const o = $("#own");
@@ -30,6 +34,10 @@ function update() {
     setHTML("r-detail", `<p>${escapeHTML(r.reason)}</p>`);
     return;
   }
+  // 余りのあるクラスだけ。57mm で足りるなら、それだけを出す。自分の機種で届くときと、どれも届かないときは出さない
+  const ok = r.classes.filter((c) => c.state === "ok").map((c) => c.id);
+  const ids = ok.includes("57") ? ["57"] : ok;
+  if (ids.length && r.own?.state !== "ok") near({ links: ids.map((id) => ({ label: SHOP[id], q: SHOP[id] })) });
   const what = `厚さ${mm(thick)}mm・${angle === 90 ? "直角（90°）" : "刃の傾き45°"}`;
   if (r.own) {
     setText("r-title", `${what}：自分の機種（深さ${mm(r.own.depth)}mm）では`);

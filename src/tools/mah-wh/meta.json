@@ -11,6 +11,15 @@
   "group": [
     "dengen"
   ],
+  "amazonNear": {
+    "text": "この容量で探すなら：",
+    "links": [
+      {
+        "label": "モバイルバッテリー 10000mAh",
+        "q": "モバイルバッテリー 10000mAh"
+      }
+    ]
+  },
   "amazon": [
     {
       "label": "モバイルバッテリー 10000mAh を探す",
