@@ -1,4 +1,4 @@
-import { fmt, live, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { fmt, live, setHTML, escapeHTML, exampleButton, $ } from "/assets/common.js";
 import { calcAll } from "./calc.js";
 
 const tbody = $("#items");
@@ -14,8 +14,7 @@ function addRow(p = { name: "", price: "", years: "", used: "", saved: "" }) {
 <td><button type="button" class="sub del" aria-label="この行を削除">×</button></td>`;
   tbody.appendChild(tr);
 }
-addRow({ name: "例：洗濯機", price: "120000", years: "10", used: "7", saved: "" });
-addRow();
+addRow({ name: "洗濯機（例）", price: "120000", years: "10", used: "7", saved: "" });
 
 $("#add-blank").addEventListener("click", () => { addRow(); update(); });
 tbody.addEventListener("click", (e) => {
@@ -53,4 +52,5 @@ function update() {
     .join("");
   setHTML("r-table", `<h3>行ごと</h3><div class="table-wrap"><table><thead><tr><th>品名</th><th>残りの月数</th><th>毎月の積立額</th><th>備考</th></tr></thead><tbody>${rows}</tbody></table></div>`);
 }
+exampleButton(tbody, () => addRow(), update);
 live(form, update);

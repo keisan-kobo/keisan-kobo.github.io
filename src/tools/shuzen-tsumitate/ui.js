@@ -1,4 +1,4 @@
-import { fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { fmt, live, setText, setHTML, escapeHTML, exampleButton, $ } from "/assets/common.js";
 import { calcShuzen, MAX_ROWS } from "./calc.js";
 
 const form = $("#calc-form");
@@ -86,4 +86,5 @@ rowsEl.addEventListener("click", (e) => {
   if (del) { del.closest(".trow").remove(); update(); }
 });
 $("#add-row").addEventListener("click", () => { addRow("", "", "", ""); update(); });
+exampleButton(rowsEl, () => addRow("", "", "", ""), update);
 live(form, update);

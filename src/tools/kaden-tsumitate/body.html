@@ -1,8 +1,9 @@
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>買い替えを予定している家電</legend>
-<p class="hint">「使う年数の目安」は、あと何年使うかではなく、<strong>買ってから何年使うつもりか</strong>の合計です。自分で決めて入れてください。今の使用年数と積立済みの額は空欄でもかまいません（空欄は0）。表の初期値は入力例なので、書き換えてください。</p>
-<div class="table-wrap"><table class="items-table">
+<p class="hint">「使う年数の目安」は、あと何年使うかではなく、<strong>買ってから何年使うつもりか</strong>の合計です。自分で決めて入れてください。今の使用年数と積立済みの額は空欄でもかまいません（空欄は0）。表の初期値は入力例なので、書き換えるか、消してください。</p>
+<p><button type="button" id="clear-example" class="sub">例の行を消して、自分の数字を入れる</button></p>
+<div class="table-wrap"><table class="items-table items-2col">
 <thead><tr><th>品名</th><th>予定価格（円）</th><th>使う年数の目安（年）</th><th>今の使用年数（年）</th><th>積立済み（円）</th><th></th></tr></thead>
 <tbody id="items"></tbody>
 </table></div>

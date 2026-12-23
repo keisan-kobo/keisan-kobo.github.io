@@ -1,6 +1,7 @@
 :root{--bg:#f7f8f7;--card:#fff;--ink:#1c2826;--muted:#5b6b68;--line:#dde5e3;--accent:#0f766e;--accent-2:#ccfbf1;--warn:#fff7ed;--warn-line:#fdba74;--result:#ecfdf5;--radius:12px}
 @media (prefers-color-scheme:dark){:root{--bg:#111716;--card:#1a2321;--ink:#e6eeec;--muted:#9fb0ac;--line:#2c3a37;--accent:#2dd4bf;--accent-2:#134e48;--warn:#2a2013;--warn-line:#9a5b1a;--result:#12302b}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;line-height:1.75;font-size:16px}
 a{color:var(--accent)}
@@ -79,6 +80,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
 .items-table td:first-child{grid-column:1/-1}
 .items-table td[data-label]::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted)}
 .items-table td[data-label="購入日"]{grid-column:1/-1}
+.items-2col tr{grid-template-columns:1fr 1fr}
 #hikaku-table th,#hikaku-table td{padding:6px 4px}
 #season table,#season thead,#season tbody{display:block}
 #season table{border:0;background:transparent}

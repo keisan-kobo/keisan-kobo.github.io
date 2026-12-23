@@ -1,8 +1,9 @@
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>備蓄している品目</legend>
-<p class="hint">期限は「あと何か月」か「日付」のどちらかを入れます（両方あれば日付を優先）。1回に使う数は空欄なら1個です。</p>
-<div class="table-wrap"><table class="items-table">
+<p class="hint">期限は「あと何か月」か「日付」のどちらかを入れます（両方あれば日付を優先）。1回に使う数は空欄なら1個です。初めの行は入力例です。</p>
+<p><button type="button" id="clear-example" class="sub">例の行を消して、自分の数字を入れる</button></p>
+<div class="table-wrap"><table class="items-table items-2col">
 <thead><tr><th>品名</th><th>在庫</th><th>期限まで（月）</th><th>期限の日付</th><th>1回に使う数</th><th></th></tr></thead>
 <tbody id="items"></tbody>
 </table></div>

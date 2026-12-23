@@ -1,7 +1,7 @@
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>1. 入れる値</legend>
-<div class="field"><label for="mode">どれを入れますか</label><select id="mode"><option value="kmh" selected>速度（km/h）：ルームランナーの表示</option><option value="mph">速度（mph）：マイル表示の機器</option><option value="pace">ペース（分/km）：走るペース</option></select></div>
+<div class="field"><label for="mode">どれを入れますか</label><select id="mode"><option value="kmh" selected>速度 km/h（ルームランナー）</option><option value="mph">速度 mph（マイル表示の機器）</option><option value="pace">ペース 分/km（走るペース）</option></select></div>
 <div class="field" id="f-kmh"><label for="kmh">速度</label><div class="unit"><input type="number" id="kmh" inputmode="decimal" min="0.5" max="40" step="any" value="10"><span>km/h</span></div></div>
 <div class="field" id="f-mph" style="display:none"><label for="mph">速度</label><div class="unit"><input type="number" id="mph" inputmode="decimal" min="0.32" step="any" value="6"><span>mph</span></div></div>
 <div class="field" id="f-pace" style="display:none"><label for="pmin">ペース（1km あたり）</label><div class="row2"><div class="unit"><input type="number" id="pmin" inputmode="numeric" min="0" step="1" value="6"><span>分</span></div><div class="unit"><input type="number" id="psec" inputmode="numeric" min="0" max="59" step="1" value="0"><span>秒</span></div></div></div>

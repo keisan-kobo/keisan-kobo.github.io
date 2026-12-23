@@ -2,7 +2,7 @@
 <fieldset>
 <legend>1. 何を計算するか</legend>
 <div class="field"><label for="mode">計算の向き</label><select id="mode">
-<option value="fwd" selected>報酬額から、源泉徴収税額と手取りを出す</option>
+<option value="fwd" selected>報酬額から、税額と手取りを出す</option>
 <option value="rev">手取りから、請求する報酬額を逆算する</option>
 </select></div>
 </fieldset>
@@ -15,7 +15,7 @@
 <div class="field" id="box-basis"><label for="basis">入れた金額は</label><select id="basis"><option value="excl" selected>税抜（消費税を含まない）</option><option value="incl">税込（消費税を含む）</option></select></div>
 <div class="field"><label for="rate">消費税</label><select id="rate"><option value="10" selected>10%（標準税率）</option><option value="0">なし（免税事業者・非課税など）</option></select></div>
 </div>
-<div class="field"><label for="separate">請求書での消費税の書き方</label><select id="separate"><option value="1" selected>報酬と消費税を明確に区分して書く</option><option value="0">区分せず、税込の合計だけ書く</option></select><span class="hint">区分して書くと、報酬の額（税抜）だけが源泉徴収の対象になります（国税庁 No.2795）。消費税なしのときは関係ありません</span></div>
+<div class="field"><label for="separate">請求書での消費税の書き方</label><select id="separate"><option value="1" selected>報酬と消費税を区分して書く</option><option value="0">税込の合計だけ書く</option></select><span class="hint">区分して書くと、報酬の額（税抜）だけが源泉徴収の対象になります（国税庁 No.2795）。消費税なしのときは関係ありません</span></div>
 </fieldset>
 </form>
 

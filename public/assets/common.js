@@ -43,6 +43,18 @@ export function live(form, fn) {
   run();
 }
 
+// 「例の行を消す」ボタン（#clear-example）。押すと行を全部消し、addBlank で空の行を置いて、ボタンを隠す
+export function exampleButton(rowsEl, addBlank, fn) {
+  const btn = $("#clear-example");
+  const list = Array.isArray(rowsEl) ? rowsEl : [rowsEl];
+  btn.addEventListener("click", () => {
+    list.forEach((el) => el.replaceChildren());
+    addBlank();
+    btn.hidden = true;
+    fn();
+  });
+}
+
 export function setText(id, text) {
   const el = document.getElementById(id);
   if (el) el.textContent = text;

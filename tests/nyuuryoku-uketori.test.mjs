@@ -56,3 +56,14 @@ test("iryouhi-koujo：税率を選ぶと、控除の欄に値があってもそ�
 test("kounetsuhi-zennen-hikaku：初期の行は1行だけ（例の月が合計に混ざらない）", () => {
   assert.equal([...read("src/tools/kounetsuhi-zennen-hikaku/ui.js").matchAll(/^addRow\(/gm)].length, 1);
 });
+
+test("styles.css：hidden を付けた欄は必ず消える（.field・.row2 の display に負けない）", () => {
+  assert.match(read("public/styles.css"), /^\[hidden\]\{display:none!important\}/m);
+});
+
+test("例の行が複数あるツールには「例の行を消す」ボタンがある", () => {
+  for (const s of ["kaden-tsumitate", "rolling-stock", "point-kanzan", "shuzen-tsumitate", "seikatsuhi-buntan"]) {
+    assert.match(read(`src/tools/${s}/body.html`), /id="clear-example"/, s);
+    assert.match(read(`src/tools/${s}/ui.js`), /exampleButton\(/, s);
+  }
+});

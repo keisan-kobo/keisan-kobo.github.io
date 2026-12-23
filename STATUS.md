@@ -1,12 +1,13 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-23 17:35（上位12ページの点検の直しを公開・本番確認ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-23 18:08（隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
 - **公開中の20ツール（全て検証合格）**：portable-power-capacity / mah-wh / 3d-print-cost / filament-length-weight / denkidai / teiden-sonae / solar-charge-time / cat-calorie / tool-battery-wh / desk-height ＋第3弾 iryouhi-koujo / torque-convert / nas-raid / ups-runtime / transfer-time / power-strip / exercise-calorie / pace-speed / monitor-size / neko-age
 - 検証記録：`docs/verify/<slug>.md`、自動テスト `tests/<slug>.test.mjs`（計283件、`npm test`）
 - 公開の仕組み：`src/site.mjs` の `published` に載せたツールだけがビルドに出る（検証合格したら足す）
+- **新しいページを出す前の画面の検査（2026-12-23 から）**：プレビューで `自立型AI\group\tools\calc_input_check.js` を流し、`__chk.run(['/tools/<slug>/'])` → `__chk.problems()` で、効かない欄・隠れない欄（ghost）・文字切れ・エラーがないかを見る（使い方はファイルの先頭）
 - Amazon アソシエイト：トラッキングID keisankobo-22（検索リンク方式）
 - BOOTH の案内枠：電源シート（portable-power-capacity・teiden-sonae）、3Dプリントシート（3d-print-cost・filament-length-weight）、電動工具・バッテリー台帳（tool-battery-wh）、還付チェック（iryouhi-koujo）、猫の体重・ごはん・健康管理シート（cat-calorie）、電気代 年間計算シート（denkidai）（いずれも 2026-12-02 追加）。`src/site.mjs` の booth
 - 社員：`.claude/agents/` に researcher / developer / verifier（model: sonnet）。※このセッションでは定義を後から作ったため general-purpose（sonnet）に役割ファイルを読ませて動かした。次のセッションからは agent 名で呼べるはず。
@@ -116,6 +117,7 @@
 - 2026-12-23 shougakukin-kuriage の計算を JASSO の方法に直し、説明文も新しい数字に変更（コミット 1e54618）。据置期間の利息を足し、「入れた金額以内で最大の回数」にした。JASSO の返還例と1円単位で一致。初期値の結果は 31回・56,688円 → 30回・55,053円。効果は 2027-01-20 に見る。
 - 2026-12-21 **モバイルバッテリーの機内持ち込み：2027年1月1日の搭乗分から、JAL・ANA は100Wh 以下**（国土交通省のページと報道2本で確認。両社の公式ページは開けず原文は未確認）。mah-wh（判定・表・題名・FAQ）と英語 mah-to-wh に反映。1月に「変わります」を過去形に直す
 - 2026-12-23 上位12ページの点検の直し（グループ社長の依頼。コミット 01e79c7）：手持ちの容量の欄が効かない（portable・teiden・英語 power-station-runtime）、iryouhi-koujo の税率の選択、kounetsuhi の例の行、shougakukin-hensai を年3%中心に（**説明文と冒頭も変更**）、furusato の16歳未満の案内と年内の締め切り、スマホの表。式は変更なし。denkidai は E15 の測定中なので HTML の並びは変えず CSS だけ。記録は `docs/verify/_2026-12-23_jouui12.md`
+- 2026-12-23 残り131ページの点検の直し（グループ社長の依頼）：`styles.css` に `[hidden]{display:none!important}`（14ページで隠すはずの欄が出ていた）、例の行を消すボタン（kaden-tsumitate・rolling-stock・point-kanzan・shuzen-tsumitate・seikatsuhi-buntan。部品は `common.js` の `exampleButton`、ボタンの id は `clear-example`）、初めの家電・電池の行に「（例）」、選択肢の文を短く。式は変更なし。記録は `docs/verify/_2026-12-23_nokori131.md`
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 

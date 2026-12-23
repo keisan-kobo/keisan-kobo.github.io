@@ -30,9 +30,9 @@ tbody.addEventListener("click", (e) => {
 });
 
 // 初期表示の例（パナソニックの電池パック一覧にある 18V 5.0Ah・18V 3.0Ah・14.4V 3.0Ah と、その表の質量）
-addRow({ name: "18V 5.0Ah", volt: "18", ah: "5", count: "1", kg: "0.72", minutes: "" });
-addRow({ name: "18V 3.0Ah", volt: "18", ah: "3", count: "1", kg: "0.49", minutes: "" });
-addRow({ name: "14.4V 3.0Ah", volt: "14.4", ah: "3", count: "1", kg: "0.57", minutes: "" });
+addRow({ name: "18V 5.0Ah（例）", volt: "18", ah: "5", count: "1", kg: "0.72", minutes: "" });
+addRow({ name: "18V 3.0Ah（例）", volt: "18", ah: "3", count: "1", kg: "0.49", minutes: "" });
+addRow({ name: "14.4V 3.0Ah（例）", volt: "14.4", ah: "3", count: "1", kg: "0.57", minutes: "" });
 
 const raw = (tr, cls) => tr.querySelector(cls).value;
 

@@ -1,4 +1,4 @@
-import { fmt, live, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { fmt, live, setHTML, escapeHTML, exampleButton, $ } from "/assets/common.js";
 import { calcAll, todayJST } from "./calc.js";
 
 const tbody = $("#items");
@@ -76,4 +76,5 @@ function update() {
 <h3>期限が近い順</h3><div class="table-wrap"><table><thead><tr><th>名前</th><th>円換算</th><th>期限</th><th>期限まで</th></tr></thead><tbody>${rows}</tbody></table></div>`
   );
 }
+exampleButton(tbody, () => addRow(), update);
 live(form, update);

@@ -35,7 +35,7 @@ tbody.addEventListener("click", (e) => {
 });
 
 // 初期表示の例（冷蔵庫・電気毛布。本文の例と同じ）
-[2, 3].forEach((i) => addRow(PRESETS[i]));
+[2, 3].forEach((i) => addRow({ ...PRESETS[i], name: PRESETS[i].name + "（例）" }));
 
 const val = (tr, cls) => {
   const v = tr.querySelector(cls).value;

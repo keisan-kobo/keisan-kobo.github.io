@@ -5,7 +5,7 @@ const tbody = $("#items");
 const form = $("#calc-form");
 const presetSel = $("#preset");
 presetSel.innerHTML =
-  `<option value="">家電を選んで追加（目安の W が入ります）</option>` +
+  `<option value="">家電を選んで追加…</option>` +
   PRESETS.map((p, i) => `<option value="${i}">${escapeHTML(p.name)}（${p.w}W）</option>`).join("");
 presetSel.addEventListener("change", () => {
   if (presetSel.value !== "") addRow(PRESETS[Number(presetSel.value)]);
@@ -13,7 +13,7 @@ presetSel.addEventListener("change", () => {
   update();
 });
 
-$("#amps").innerHTML = AMPS.map((a) => `<option value="${a}">${a}A（${a * VOLTS}W）${a === 15 ? " ← 「15A 125V」表示のタップはこれ" : ""}</option>`).join("");
+$("#amps").innerHTML = AMPS.map((a) => `<option value="${a}">${a}A（${a * VOLTS}W）</option>`).join("");
 
 function addRow(p = { name: "", w: "", count: 1 }) {
   const tr = document.createElement("tr");
@@ -36,8 +36,8 @@ tbody.addEventListener("click", (e) => {
 });
 
 // 初期表示の例
-addRow(PRESETS[1]);
-addRow(PRESETS[4]);
+addRow({ ...PRESETS[1], name: PRESETS[1].name + "（例）" });
+addRow({ ...PRESETS[4], name: PRESETS[4].name + "（例）" });
 
 function update() {
   const items = [...tbody.querySelectorAll("tr")].map((tr) => ({

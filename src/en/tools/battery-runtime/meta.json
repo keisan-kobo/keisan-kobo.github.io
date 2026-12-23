@@ -7,7 +7,7 @@
   "lead": "Enter the battery's voltage and Ah, then your load in watts or amps. You get the estimated hours, and the Ah you would need for a runtime you choose. These are estimates.",
   "category": "power",
   "order": 8,
-  "updated": "2026-12-02",
+  "updated": "2026-12-23",
   "checked": "2026-12-02",
   "amazon": [
     {

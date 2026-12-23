@@ -8,7 +8,7 @@
   "lead": "Enter the battery capacity and the total watts you plug in, and you get an estimated runtime. It also checks that your load is within the UPS watt rating. These are estimates; the manufacturer's runtime chart is more accurate.",
   "category": "digital",
   "order": 2,
-  "updated": "2026-12-02",
+  "updated": "2026-12-23",
   "checked": "2026-12-02",
   "amazon": [
     {

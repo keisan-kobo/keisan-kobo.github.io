@@ -1,4 +1,4 @@
-import { fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { fmt, live, setText, setHTML, escapeHTML, exampleButton, $ } from "/assets/common.js";
 import { calcBuntan, MAX_ROWS, DEFAULT_NAMES } from "./calc.js";
 
 const form = $("#calc-form");
@@ -123,11 +123,11 @@ function update() {
   setHTML("r-detail", `<p class="small" style="margin:0">分担方式：${basis}。円未満は切り捨て、不足分は端数の大きい人から1円ずつ加算。</p><dl>${rows}</dl>${settle}`);
 }
 
-addExpense("家賃", 90000);
-addExpense("光熱費", 15000);
-addExpense("食費", 50000);
-addPaid(0, 90000, "家賃");
-addPaid(1, 65000, "光熱費・食費");
+addExpense("家賃（例）", 90000);
+addExpense("光熱費（例）", 15000);
+addExpense("食費（例）", 50000);
+addPaid(0, 90000, "家賃（例）");
+addPaid(1, 65000, "光熱費・食費（例）");
 for (const el of [expEl, paidEl]) {
   el.addEventListener("click", (e) => {
     const b = e.target.closest(".r-del");
@@ -138,4 +138,5 @@ for (const el of [expEl, paidEl]) {
 }
 $("#add-expense").addEventListener("click", () => { addExpense("", ""); update(); });
 $("#add-paid").addEventListener("click", () => { addPaid(0, "", ""); update(); });
+exampleButton([expEl, paidEl], () => { addExpense("", ""); addPaid(0, "", ""); }, update);
 live(form, update);

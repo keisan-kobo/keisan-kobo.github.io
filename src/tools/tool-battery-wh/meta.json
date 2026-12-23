@@ -7,7 +7,7 @@
   "lead": "電圧（V）と容量（Ah）を入れると Wh が出ます。複数のバッテリーを並べて、容量・重さあたりの容量を比べられます。",
   "category": "power",
   "order": 6,
-  "updated": "2026-12-02",
+  "updated": "2026-12-23",
   "group": [
     "kougu",
     "dengen"

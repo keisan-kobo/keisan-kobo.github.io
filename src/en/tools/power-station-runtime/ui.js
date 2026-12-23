@@ -36,9 +36,9 @@ tbody.addEventListener("click", (e) => {
 });
 
 // starting example
-addRow(PRESETS[0]);
-addRow(PRESETS[4]);
-addRow(PRESETS[2]);
+addRow({ ...PRESETS[0], name: "Example: " + PRESETS[0].name });
+addRow({ ...PRESETS[4], name: "Example: " + PRESETS[4].name });
+addRow({ ...PRESETS[2], name: "Example: " + PRESETS[2].name });
 
 const val = (tr, cls) => {
   const v = tr.querySelector(cls).value;
