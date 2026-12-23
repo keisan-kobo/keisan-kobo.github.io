@@ -67,6 +67,8 @@ test("計算例（初期値）と本文・説明文の数字", () => {
   assert.match(body, /id="grace" checked/);
   const d = JSON.parse(read("meta.json")).description;
   for (const s of ["300万円（年1％・180回返還の例）", "36回払ったあと50万円まで", `${r.shortenedCount}回（2年6か月）`, `約${(r.interestSaved / 10000).toFixed(1)}万円減る`]) assert.ok(d.includes(s), s);
+  const { lead } = JSON.parse(read("meta.json"));
+  for (const s of ["300万円・年1%・180回で、36回払った後に50万円まで", `${r.shortenedCount}回短くなり`, `約${(r.interestSaved / 10000).toFixed(1)}万円減ります`]) assert.ok(lead.includes(s), s);
 });
 
 test("入力チェックと、1回分に足りない額・残り全部以上の額", () => {

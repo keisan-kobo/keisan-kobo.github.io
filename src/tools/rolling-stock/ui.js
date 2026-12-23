@@ -40,9 +40,10 @@ function update() {
     setHTML("r-table", "");
     return;
   }
+  const short = r.rows.some((x) => x.status === "ok" && x.months < 1);
   setHTML(
     "r-main",
-    `<p class="big">月に <span>${fmt(r.totalPerMonth)}</span> <small>個</small>（週に ${fmt(r.totalPerWeek)} 個）</p><p class="small">計算できた ${fmt(r.okCount)} 品目を、それぞれ期限までに使い切る個数の合計です（品目ごとに切り上げた値の合計）。${r.attention ? `<br>確認が必要な行が ${fmt(r.attention)} 件あります。` : ""}</p>`
+    `<p class="big">月に <span>${fmt(r.totalPerMonth)}</span> <small>個</small>（週に ${fmt(r.totalPerWeek)} 個）</p><p class="small">計算できた ${fmt(r.okCount)} 品目を、それぞれ期限までに使い切る個数の合計です（品目ごとに切り上げた値の合計）。${r.attention ? `<br>確認が必要な行が ${fmt(r.attention)} 件あります。` : ""}</p>${short ? `<p class="small"><strong>期限まで1か月を切った品があります。</strong>「月に使う」は1か月あたりに直したペースなので、在庫より多く出ます。その品は期限までに在庫の数だけ使い切ってください。</p>` : ""}`
   );
   const rows = r.rows
     .filter((x) => x.status !== "skip")

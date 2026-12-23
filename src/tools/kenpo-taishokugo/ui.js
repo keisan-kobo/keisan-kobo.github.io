@@ -13,8 +13,8 @@ function update() {
   $("#ninni-label").textContent = nmode === "zaishoku" ? "在職中の本人負担の健康保険料（月額）" : "任意継続の保険料（月額）";
   $("#ninni-hint").textContent =
     nmode === "zaishoku"
-      ? "給与明細の本人負担の健康保険料（介護保険料が引かれている人は、その分を含めた額）。×2 して使います"
-      : "協会けんぽ・健康保険組合から届く通知や、窓口で聞いた額を入れます";
+      ? "初めの金額は例です。給与明細の本人負担の健康保険料に書き換えてください（子ども・子育て支援金や介護保険料が別の行で引かれている人は、その分も足した額）。×2 して使います"
+      : "初めの金額は例です。自分の額に書き換えてください。協会けんぽ・健康保険組合から届く通知や、窓口で聞いた額を入れます";
   $("#kokuho-label").textContent = kmode === "yearly" ? "国民健康保険の保険料（年額）" : "国民健康保険の保険料（月額）";
   $("#kokuho-unit").textContent = kmode === "yearly" ? "円／年" : "円／月";
 
@@ -44,9 +44,11 @@ function update() {
   const diffs = r.diffs.length
     ? `<dl>${r.diffs.map((x) => `<dt>差（${NAMES[x.left]} − ${NAMES[x.right]}）</dt><dd>${signed(x.value)}</dd>`).join("")}</dl>`
     : `<p class="small">2つ以上の行があると、差が出ます。</p>`;
+  // 13か月以上は、同じ国保の額が2年目も続く前提の計算になる
+  const secondYear = r.months > 12 && r.items.some((i) => i.key === "kokuho") ? `<p><strong>国保の保険料は毎年変わるので、2年目は目安です。</strong></p>` : "";
   setHTML(
     "r-detail",
-    `<dl>${list}</dl>${diffs}<p class="small">保険料の目安です。どちらが良いかの判定ではありません。制度は変わることがあり、個別の扱いは協会けんぽ・健康保険組合・市区町村の窓口で確認してください。</p>`
+    `<dl>${list}</dl>${diffs}${secondYear}<p class="small">保険料の目安です。どちらが良いかの判定ではありません。制度は変わることがあり、個別の扱いは協会けんぽ・健康保険組合・市区町村の窓口で確認してください。</p>`
   );
 }
 

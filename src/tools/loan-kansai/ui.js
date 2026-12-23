@@ -46,6 +46,9 @@ function update() {
     if (r.savedMonths !== undefined)
       html += `<p><strong>短くなる月数：${monthsText(r.savedMonths) || "0か月"}（${r.savedMonths}か月）／ 減る利息：約 ${yen(r.savedInterest)}</strong></p>`;
   }
+  // 返済額が利息以下で減らない人にだけ、公的な相談先を出す
+  if (r.base.reason === "tooSmall")
+    html += `<p>返済が苦しいときは、公的な窓口に相談できます：<a href="https://www.fsa.go.jp/soudan/index.html" rel="noopener" target="_blank">金融庁の相談窓口の案内</a>（多重債務の相談先の一覧）</p>`;
   html += `<p class="small">端数処理は金融機関で異なるため、実際の額とは数円〜数十円ずれることがあります。</p>`;
   setHTML("r-detail", html);
 }
