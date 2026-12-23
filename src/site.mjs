@@ -248,6 +248,8 @@ export const published = [
   "makita-juuden-jikan",
   // 自動給餌器のフードは何日分（2026-12-24）
   "kyujiki-nannichi",
+  // 3Dプリンターに入るサイズ（2026-12-24）
+  "3d-print-size",
 ];
 
 // ---------- 英語版（/en/） ----------

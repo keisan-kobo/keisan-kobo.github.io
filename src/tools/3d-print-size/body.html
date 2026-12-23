@@ -1,0 +1,65 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 作りたい物の大きさ</legend>
+<div class="row2">
+<div class="field"><label for="size-a">幅</label><div class="unit"><input type="number" id="size-a" inputmode="decimal" min="0" step="any" value="200"><span>mm</span></div></div>
+<div class="field"><label for="size-b">奥行き</label><div class="unit"><input type="number" id="size-b" inputmode="decimal" min="0" step="any" value="150"><span>mm</span></div></div>
+</div>
+<div class="field"><label for="size-c">高さ（造形するときに上になる向き）</label><div class="unit"><input type="number" id="size-c" inputmode="decimal" min="0" step="any" value="100"><span>mm</span></div><span class="hint">単位は mm。20cm なら 200。いちばん出っぱった所で測ります</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 造形面の端に残す余白</legend>
+<div class="field"><label for="margin">片側の余白</label><div class="unit"><input type="number" id="margin" inputmode="decimal" min="0" step="any" value="5"><span>mm</span></div><span class="hint">5mmは当サイトの目安で、メーカーの値ではありません。0〜20mmで変えられます。土台のふち（ブリム）を付けるなら、その幅も足します</span></div>
+</fieldset>
+<details>
+<summary>気になる機種の造形サイズで見る（なくてもよい）</summary>
+<div class="row2">
+<div class="field"><label for="own-w">造形サイズの幅</label><div class="unit"><input type="number" id="own-w" inputmode="decimal" min="0" step="any" value=""><span>mm</span></div></div>
+<div class="field"><label for="own-d">造形サイズの奥行き</label><div class="unit"><input type="number" id="own-d" inputmode="decimal" min="0" step="any" value=""><span>mm</span></div></div>
+</div>
+<div class="field"><label for="own-h">造形サイズの高さ</label><div class="unit"><input type="number" id="own-h" inputmode="decimal" min="0" step="any" value=""><span>mm</span></div><span class="hint">仕様の「造形サイズ」「最大造形体積」。本体の外形寸法ではありません</span></div>
+</details>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：斜めも使って、何mmの長さまで入る？</h2>
+<p>片側5mmの余白を取ったときの、入る長さの上限です。物の幅が細いほど、斜めに置いて長い物が入ります。<strong>高さは別に確かめてください。</strong></p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>造形サイズ</th><th class="num">幅20mm</th><th class="num">幅50mm</th><th class="num">幅100mm</th><th class="num">幅150mm</th></tr></thead>
+<tbody>
+<tr><td>180角</td><td class="num">220mm</td><td class="num">190mm</td><td class="num">170mm</td><td class="num">170mm</td></tr>
+<tr><td>220角</td><td class="num">276mm</td><td class="num">246mm</td><td class="num">210mm</td><td class="num">210mm</td></tr>
+<tr><td>256角</td><td class="num">327mm</td><td class="num">297mm</td><td class="num">247mm</td><td class="num">246mm</td></tr>
+<tr><td>300角</td><td class="num">390mm</td><td class="num">360mm</td><td class="num">310mm</td><td class="num">290mm</td></tr>
+<tr><td>350角</td><td class="num">460mm</td><td class="num">430mm</td><td class="num">380mm</td><td class="num">340mm</td></tr>
+<tr><td>420角</td><td class="num">559mm</td><td class="num">529mm</td><td class="num">479mm</td><td class="num">429mm</td></tr>
+</tbody>
+</table></div>
+<p class="small">「180角」は、幅・奥行き・高さが180mmの機種のことです。メーカーの公式ページで確かめた例：Bambu Lab A1 mini が180角、FLASHFORGE Adventurer5M が220角、Bambu Lab A1 が256角、Creality K1 Max が300角、K2 Plus が350角。ANYCUBIC Kobra 3 Max V2 は420×420×500mmで、高さは420mmより余裕があります。結果の一覧は、高さも角と同じとして計算しています。</p>
+<p>実際の機種は、幅・奥行き・高さが同じとは限りません。買う前に、3つの数字を「気になる機種の造形サイズで見る」に入れて確かめてください。</p>
+
+<h2>どの大きさを選ぶか</h2>
+<ul>
+<li>まっすぐ置いて入るなら、その大きさの機種で足ります。斜めでぎりぎりのときは、1つ上の大きさのほうが余裕があります。</li>
+<li>長い辺を高さにすれば入る物もありますが、細長い物や薄い板は、立てると倒れやすくなります。このページは、入れた高さの向きのままの答えを先に出します。</li>
+<li>たまにしか作らない大きな物なら、分割して作る方法もあります。</li>
+</ul>
+<p>材料費は<a href="/tools/3d-print-cost/">3Dプリントの原価計算</a>、フィラメントが足りるかは<a href="/tools/filament-length-weight/">フィラメントの長さ⇔重さ</a>で計算できます。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">使える造形面 ＝ 造形サイズの幅 − 余白 × 2<br>まっすぐ：長い辺 ≦ 使える造形面<br>斜め45°：（幅 ＋ 奥行き）÷ √2 ≦ 使える造形面<br>高さ：物の高さ ≦ 造形サイズの高さ<br>縮小率 ＝ 使える長さ ÷ 必要な長さ（切り捨て）</div>
+<p>例：280×20×20mmの棒を、余白5mmで置くとします。必要な長さは（280＋20）÷ √2 ＝ 約212.1mmです。220角は使える面が210mmなので入らず、256角は246mmなので斜めに入ります。</p>
+
+<h2>注意点</h2>
+<ul>
+<li>結果は、寸法だけの<strong>目安</strong>です。サポート材、ブリム、試し出しの線などで場所を取ると、入らないことがあります。</li>
+<li>寸法が入っても、大きく平らな物は、反って台からはがれることがあります。多色で作るときは、色替えのための造形にも場所を使うことがあります。</li>
+<li>機種によっては、仕様の造形サイズの全部は使えないことがあります。買う前に、メーカーの説明を確かめてください。</li>
+<li>外形は四角い箱として計算しています。丸い物や角の欠けた物は、箱では入らなくても入ることがあります。</li>
+<li>高さの方向には余白を入れていません。</li>
+</ul>
