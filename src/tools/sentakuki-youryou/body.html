@@ -1,0 +1,60 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 人数と回数</legend>
+<div class="row2">
+<div class="field"><label for="people">家族の人数</label><div class="unit"><input type="number" id="people" inputmode="numeric" min="1" max="10" step="1" value="2"><span>人</span></div></div>
+<div class="field"><label for="times">洗濯機をまわす回数</label><div class="unit"><input type="number" id="times" inputmode="numeric" min="1" max="21" step="1" value="3"><span>回／週</span></div><span class="hint">毎日1回なら 7。週末に2回なら 2</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 大きな物</legend>
+<div class="field"><label for="extra">シーツなどの余裕</label><div class="unit"><input type="number" id="extra" inputmode="decimal" min="0" max="5" step="any" value="1"><span>kg</span></div><span class="hint">1回の洗濯に足す分。入れないなら 0</span></div>
+<div class="field"><div class="choices"><label><input type="checkbox" id="blanket"> 毛布や敷パッドも家で洗う</label></div><span class="hint">チェックを入れると、8kg以上にします</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<!-- AMAZON_NEAR -->
+
+<h2 id="hayami">早見表：人数と、週にまわす回数</h2>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>人数</th><th class="num">週2回</th><th class="num">週3回</th><th class="num">週4回</th><th class="num">毎日</th></tr></thead>
+<tbody>
+<tr data-people="1"><td>1人</td><td class="num">7kg</td><td class="num">5kg</td><td class="num">5kg</td><td class="num">5kg</td></tr>
+<tr data-people="2"><td>2人</td><td class="num">12kg</td><td class="num">8kg</td><td class="num">7kg</td><td class="num">5kg</td></tr>
+<tr data-people="3"><td>3人</td><td class="num">週3回に</td><td class="num">12kg</td><td class="num">10kg</td><td class="num">6kg</td></tr>
+<tr data-people="4"><td>4人</td><td class="num">週4回に</td><td class="num">週4回に</td><td class="num">12kg</td><td class="num">7kg</td></tr>
+<tr data-people="5"><td>5人</td><td class="num">週5回に</td><td class="num">週5回に</td><td class="num">週5回に</td><td class="num">10kg</td></tr>
+<tr data-people="6"><td>6人</td><td class="num">週6回に</td><td class="num">週6回に</td><td class="num">週6回に</td><td class="num">10kg</td></tr>
+</tbody>
+</table></div>
+<p class="small">余裕1kgを足した、計算上の容量です。毛布や敷パッドを家で洗うなら、表が8kgより小さくても8kg以上にします。「週3回に」などは、1回の量が12kgを超えるので、その回数まで増やせば12kgに収まるという意味です。</p>
+
+<h2>計算と、メーカーのおすすめを比べる</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>使い方</th><th class="num">計算</th><th>メーカーのおすすめ</th></tr></thead>
+<tbody>
+<tr><td>1〜2人・毎日</td><td class="num">5kg</td><td>5〜6kg、余裕をみて7kg（パナソニック）</td></tr>
+<tr><td>4人・毎日</td><td class="num">7kg</td><td>8kg（パナソニック）、7kg以上（東芝。回数は書かれていない）</td></tr>
+<tr><td>2人・週末のまとめ洗い</td><td class="num">週2回なら12kg</td><td>8kg以上、できれば10kg（パナソニック）</td></tr>
+</tbody>
+</table></div>
+<p>毎日洗う家では、メーカーのほうが大きめです。着替えが増える日や、雨でためる日を考えた数字なので、区切りぎりぎりなら1つ上の容量も見てください。週末のまとめ洗いは逆に、計算のほうが大きくなります。1週間分を全部ためて2回で洗う計算だからです。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">1週間の洗濯物 ＝ 1.5kg × 人数 × 7日<br>1回に洗う量 ＝ 1週間の洗濯物 ÷ 週にまわす回数 ＋ 余裕<br>毛布や敷パッドを洗うなら、8kgと大きいほう</div>
+<p>例：2人で週3回なら、1.5 × 2 × 7 ＝ 21kg。21 ÷ 3 ＝ 7kg に余裕1kgを足して8kgです。容量は、5・6・7・8・10・11・12kgのうち、足りるいちばん小さいものを出しています。この区切りは当サイトが決めたものです。13kgの機種を出しているメーカーもあります。</p>
+
+<h2>買う前の注意</h2>
+<div class="box-warn">
+<ul>
+<li><strong>乾燥まで続けて使うなら、乾燥の容量を見てください。</strong>洗濯の容量より小さい機種があります。パナソニックのドラム式LXシリーズは、洗濯12kg・乾燥6kgです。</li>
+<li><strong>毛布は、容量だけでなく機種の条件も確かめてください。</strong>パナソニックのドラム式では、ダブルサイズや3kgを超える毛布を洗うのに、別売の洗濯キャップが必要です。</li>
+<li>置く場所、防水パン、蛇口の高さ、運び入れる通り道は計算していません。買う前に測ってください。</li>
+<li>1人1日約1.5kgは、メーカーの調べによる目安です。仕事着や部活の服が多い家では増えます。</li>
+</ul>
+</div>

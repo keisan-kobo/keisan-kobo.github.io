@@ -253,6 +253,8 @@ export const published = [
   // カセットボンベ2本（2026-12-24）
   "cassette-stove-jikan",
   "cassette-bombe-nanbon",
+  "curtain-size",
+  "sentakuki-youryou",
 ];
 
 // ---------- 英語版（/en/） ----------

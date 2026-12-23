@@ -1,0 +1,96 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 窓の種類</legend>
+<div class="field"><label for="type">カーテンを下げる所</label><select id="type"><option value="floor" selected>床まで（掃き出し窓など）</option><option value="koshi">腰窓（窓の下に壁がある）</option></select></div>
+</fieldset>
+<fieldset>
+<legend>2. 測った長さ</legend>
+<svg viewBox="0 0 320 190" role="img" aria-label="測る場所の図。幅は、カーテンレールの両端にある固定ランナーの中心から中心まで。丈は、ランナーの下から、掃き出し窓は床まで、腰窓は窓枠の下まで" style="display:block;width:100%;max-width:420px;height:auto;margin:12px auto" fill="none" stroke="currentColor" stroke-width="1.5" font-size="11">
+<g><path d="M14 40H146M174 40H306" stroke-width="4"/><circle cx="20" cy="47" r="3"/><circle cx="140" cy="47" r="3"/><circle cx="180" cy="47" r="3"/><circle cx="300" cy="47" r="3"/>
+<path d="M32 56H128V170H32ZM80 56V170M192 56H288V120H192ZM240 56V120" opacity=".5"/><path d="M8 170H152M168 170H312"/></g>
+<g stroke="#0f766e"><path d="M20 26H140M20 22v8M140 22v8M180 26H300M180 22v8M300 22v8M140 51V169M136 51h8M136 169h8M300 51V120M296 51h8M296 120h8"/></g>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="80" y="17">幅</text><text x="240" y="17">幅</text><text x="80" y="186">掃き出し窓（床まで）</text><text x="240" y="186">腰窓（窓枠の下まで）</text><text x="150" y="114">丈</text><text x="311" y="90">丈</text></g>
+</svg>
+<div class="row2">
+<div class="field"><label for="rail">レールの幅</label><div class="unit"><input type="number" id="rail" inputmode="decimal" min="30" max="600" step="any" value="180"><span>cm</span></div><span class="hint">両端の固定ランナー（動かない輪）の、中心から中心まで。装飾レールは、両端のキャップの付け根から付け根まで</span></div>
+<div class="field"><label for="height"><span id="h-label">ランナーの下から床までの長さ</span></label><div class="unit"><input type="number" id="height" inputmode="decimal" min="30" max="400" step="any" value="201"><span>cm</span></div><span class="hint">レールの上ではなく、ランナーの輪の下から測ります</span></div>
+</div>
+<div class="field"><label for="ease">幅のゆとり</label><select id="ease"><option value="1.05" selected>5%（1.05倍）</option><option value="1.03">3%（1.03倍）</option></select><span class="hint">閉めたときに、つっぱらないための余り</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<!-- AMAZON_NEAR -->
+
+<h2 id="hayami">早見表：レールの幅から、カーテンの幅と枚数</h2>
+<div class="table-wrap"><table id="t-width">
+<thead><tr><th>レールの幅</th><th class="num">必要な合計</th><th>買う幅と枚数</th></tr></thead>
+<tbody>
+<tr data-rail="90"><td>90cm</td><td class="num">94.5cm</td><td>幅100を1枚</td></tr>
+<tr data-rail="130"><td>130cm</td><td class="num">136.5cm</td><td>幅100を2枚</td></tr>
+<tr data-rail="150"><td>150cm</td><td class="num">157.5cm</td><td>幅100を2枚</td></tr>
+<tr data-rail="170"><td>170cm</td><td class="num">178.5cm</td><td>幅100を2枚</td></tr>
+<tr data-rail="180"><td>180cm</td><td class="num">189.0cm</td><td>幅100を2枚</td></tr>
+<tr data-rail="190"><td>190cm</td><td class="num">199.5cm</td><td>幅100を2枚</td></tr>
+<tr data-rail="200"><td>200cm</td><td class="num">210.0cm</td><td>幅150を2枚</td></tr>
+<tr data-rail="250"><td>250cm</td><td class="num">262.5cm</td><td>幅150を2枚</td></tr>
+<tr data-rail="285"><td>285cm</td><td class="num">299.2cm</td><td>幅150を2枚</td></tr>
+<tr data-rail="300"><td>300cm</td><td class="num">315.0cm</td><td>オーダー</td></tr>
+</tbody>
+</table></div>
+<p class="small">ニトリの基本サイズの場合です。5%のゆとりで計算し、合計200cmまでは幅100cm、300cmまでは幅150cmという区切りは当サイトが決めました。買う幅は1枚の幅です。ニトリのページにも、レールの幅170〜190cmなら幅100cmの2枚入り、という例があります。</p>
+
+<h2>早見表：床までの長さから、丈（掃き出し窓）</h2>
+<div class="table-wrap"><table id="t-floor">
+<thead><tr><th>床まで</th><th class="num">丈の目標</th><th>既製の丈（幅100cm）</th></tr></thead>
+<tbody>
+<tr data-floor="179"><td>179cm</td><td class="num">178cm</td><td>178cm</td></tr>
+<tr data-floor="181"><td>181cm</td><td class="num">180cm</td><td>なし（178は床から3cm上、190は床に9cm引きずる）</td></tr>
+<tr data-floor="191"><td>191cm</td><td class="num">190cm</td><td>190cm</td></tr>
+<tr data-floor="201"><td>201cm</td><td class="num">200cm</td><td>200cm</td></tr>
+<tr data-floor="211"><td>211cm</td><td class="num">210cm</td><td>210cm</td></tr>
+<tr data-floor="221"><td>221cm</td><td class="num">220cm</td><td>220cm</td></tr>
+<tr data-floor="231"><td>231cm</td><td class="num">230cm</td><td>230cm</td></tr>
+</tbody>
+</table></div>
+<p class="small">ニトリの基本サイズの場合です。幅150cmの既製の丈は、178cmと200cmの2つだけです。</p>
+
+<h2>早見表：窓枠の下までの長さから、丈（腰窓）</h2>
+<div class="table-wrap"><table id="t-koshi">
+<thead><tr><th>窓枠の下まで</th><th class="num">丈の目標</th><th>既製の丈（幅100cm）</th></tr></thead>
+<tbody>
+<tr data-koshi="90"><td>90cm</td><td class="num">105〜110cm</td><td>110cm</td></tr>
+<tr data-koshi="100"><td>100cm</td><td class="num">115〜120cm</td><td>なし（110は窓枠より10cm長い、135は窓枠より35cm長い）</td></tr>
+<tr data-koshi="120"><td>120cm</td><td class="num">135〜140cm</td><td>135cm</td></tr>
+<tr data-koshi="145"><td>145cm</td><td class="num">160〜165cm</td><td>なし（135は窓枠より10cm短い、178は窓枠より33cm長い）</td></tr>
+<tr data-koshi="160"><td>160cm</td><td class="num">175〜180cm</td><td>178cm</td></tr>
+</tbody>
+</table></div>
+<p class="small">ニトリの基本サイズの場合です。</p>
+
+<h2>測り方</h2>
+<ul>
+<li><strong>窓やいまのカーテンではなく、レールを測ります。</strong>ニトリも、使っているカーテンや、レールの付いていない窓を直接測らないよう案内しています。</li>
+<li>飾りの付いた装飾レールは、両端のキャップの付け根から付け根までが幅です。</li>
+<li>床まで下げる窓は、左右で長さが違うことがあります。両端を測って、短いほうの長さを入れると床に付きにくくなります。</li>
+<li>レースのカーテンも、幅と枚数は同じです。厚地のカーテンより丈を1cm短くするのがおすすめ、とする店があります（マツソー）。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">必要な合計の幅 ＝ レールの幅 × 1.05（または 1.03）<br>丈の目標（床まで） ＝ 床までの長さ − 1cm<br>丈の目標（腰窓） ＝ 窓枠の下までの長さ ＋ 15〜20cm</div>
+<p>例：レールの幅180cm、床まで201cmなら、180 × 1.05 ＝ 189cm。幅100cmを2枚で合計200cmあるので足ります。丈は 201 − 1 ＝ 200cm で、幅100×丈200cmを2枚です。</p>
+<p>幅のゆとり1.03〜1.05倍は、マツソー（愛知の内装の会社）がオーダー用に公開している資料の数字です。ニトリのページに倍率は書かれていません。「合計200cmまでは幅100cmを2枚、300cmまでは幅150cmを2枚」という区切りは、この倍率と既製の大きさから当サイトが決めました。丈は、床とのすき間が0.5〜2cmに収まれば、合うとしています。</p>
+
+<h2>買う前の注意</h2>
+<div class="box-warn">
+<ul>
+<li><strong>既製の大きさは、店や商品で違います。</strong>このページは、ニトリの既製カーテンの基本サイズ（幅100cmは丈110・135・178・190・200・210・220・230cm、幅150cmは丈178・200cm）で選んでいます。ニトリも、商品によって大きさが違う場合があるとしています。</li>
+<li><strong>「幅」が1枚の幅か、2枚の合計かを確かめてください。</strong>間違えると、半分の幅しか届きません。</li>
+<li>出窓は、床まで下げるか、窓台の手前で止めるかで長さが変わります。床まで下げるなら「床まで」で計算できます。</li>
+<li>輪やひもをレールに通す、ハトメ・タブのカーテンは測る場所が違います。装飾レールの上から測ります。</li>
+</ul>
+</div>
