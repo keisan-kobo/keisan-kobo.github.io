@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { site, siteEn, categories, categoriesEn, groupSites, booth, gumroad, published, publishedEn } from "../src/site.mjs";
+import { stampVersions } from "./version.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // OUT=フォルダー名 で出力先を変えられる（社員が並行して確認ビルドするとき用）
@@ -592,6 +593,9 @@ for (const [from, href] of internalLinks) {
   const target = clean.endsWith("/") ? path.join(dist, clean, "index.html") : path.join(dist, clean);
   if (!fs.existsSync(target)) errors.push(`${from}: 存在しない内部リンク ${href}`);
 }
+
+// ---------- js・css の版の番号 ----------
+errors.push(...stampVersions(dist).errors);
 
 if (errors.length) {
   console.error("❌ ビルドの品質チェックに失敗しました:\n" + errors.map((e) => "  - " + e).join("\n"));
