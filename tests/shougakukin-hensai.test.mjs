@@ -107,7 +107,7 @@ test("据置利息ありでも、表の合計・残高・総額がそろう", ()
 
 test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
   const read = (f) => fs.readFileSync(new URL("../src/tools/shougakukin-hensai/" + f, import.meta.url), "utf8");
-  const rows = [...read("body.html").matchAll(/<tr data-principal="(\d+)"><td>(\d+)万円<\/td><td class="num">(\d+)年（(\d+)回）<\/td>(.*?)<\/tr>/g)];
+  const rows = [...read("body.html").matchAll(/<tr data-principal="(\d+)"><td[^>]*>(\d+)万円<br><span class="small">(\d+)年（(\d+)回）<\/span><\/td>(.*?)<\/tr>/g)];
   assert.equal(rows.length, 8);
   for (const [, p, man, y, n, cells] of rows) {
     assert.equal(Number(man) * 10000, Number(p));
@@ -115,12 +115,12 @@ test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
     assert.equal(Number(y) * 12, Number(n));
     const got = [...cells.matchAll(/<strong>([\d,]+)円<\/strong><br><span class="small">総額 約([\d.]+)万円/g)];
     assert.equal(got.length, 4);
-    got.forEach((g, rate) => {
-      const r = run(Number(p), rate);
+    got.forEach((g, i) => {
+      const r = run(Number(p), 3 - i); // 列は年3%・2%・1%・無利子の順
       assert.equal(g[1], r.payment.toLocaleString("en-US"));
       assert.equal(g[2], (r.total / 10000).toFixed(1));
     });
   }
   const { lead } = JSON.parse(read("meta.json"));
-  for (const [p, rate] of [[2400000, 0], [2400000, 2], [4800000, 0], [4800000, 2]]) assert.ok(lead.includes(run(p, rate).payment.toLocaleString("en-US") + "円"));
+  for (const [p, rate] of [[2400000, 0], [2400000, 3], [4800000, 0], [4800000, 3]]) assert.ok(lead.includes(run(p, rate).payment.toLocaleString("en-US") + "円"));
 });

@@ -78,4 +78,11 @@ td.num,th.num{text-align:right;white-space:nowrap}
 .items-table td{border:0;padding:0}
 .items-table td:first-child{grid-column:1/-1}
 .items-table td[data-label]::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted)}
+.items-table td[data-label="購入日"]{grid-column:1/-1}
+#hikaku-table th,#hikaku-table td{padding:6px 4px}
+#season table,#season thead,#season tbody{display:block}
+#season table{border:0;background:transparent}
+#season tr{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 8px;background:var(--card)}
+#season tr>:first-child,#season td[colspan]{grid-column:1/-1}
+#season td.num,#season th.num{white-space:normal;padding:6px 5px}
 }

@@ -41,10 +41,10 @@ test("ceilQty は浮動小数点の誤差を吸収", () => {
 
 test("早見表（静的HTML）と冒頭の答えが計算と一致", () => {
   const read = (f) => fs.readFileSync(new URL("../src/tools/bousai-bichiku/" + f, import.meta.url), "utf8");
-  const rows = [...read("body.html").matchAll(/<tr data-people="(\d+)"><td>\d+人<\/td>(.*?)<\/tr>/g)];
+  const rows = [...read("body.html").matchAll(/<tr data-people="(\d+)"><td[^>]*>\d+人<\/td>(.*?)<\/tr>/g)];
   assert.deepEqual(rows.map((r) => Number(r[1])), [1, 2, 3, 4, 5]);
   for (const [, p, cells] of rows) {
-    const got = [...cells.matchAll(/<strong>(\d+)L<\/strong>（(\d+)本）/g)].map((g) => [Number(g[1]), Number(g[2])]);
+    const got = [...cells.matchAll(/<strong>(\d+)L<\/strong><br>（(\d+)本）/g)].map((g) => [Number(g[1]), Number(g[2])]);
     assert.deepEqual(got, [3, 7, 14].map((d) => { const r = calcStock(Number(p), d); return [r.waterL, r.bottles]; }));
   }
   const { lead, description } = JSON.parse(read("meta.json"));

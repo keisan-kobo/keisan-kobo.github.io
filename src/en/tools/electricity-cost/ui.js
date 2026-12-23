@@ -82,5 +82,4 @@ function update() {
   );
 }
 
-$("#kwh").addEventListener("input", update);
 live(form, update);

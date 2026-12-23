@@ -85,8 +85,6 @@ function update() {
 }
 
 addRow("1月（例）", 320, 9800, 300, 8400);
-addRow("2月（例）", 350, 10900, 330, 9300);
-addRow("3月（例）", 280, 8200, 290, 7900);
 
 rowsEl.addEventListener("click", (e) => {
   const del = e.target.closest(".r-del");

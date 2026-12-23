@@ -30,6 +30,12 @@ export function live(form, fn) {
   };
   form.addEventListener("input", run);
   form.addEventListener("change", run);
+  // フォームの外に置いて form="…" でつないだ欄は、イベントがフォームまで届かないので別に受ける
+  const outside = (e) => {
+    if (e.target.form === form && !form.contains(e.target)) run();
+  };
+  document.addEventListener("input", outside);
+  document.addEventListener("change", outside);
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     run();

@@ -23,11 +23,12 @@ function update() {
     paid: v("paid"),
     reimbursed: v("reimb"),
     income: v("income"),
-    deductions: v("ded"),
+    deductions: $("#pct").value === "auto" ? v("ded") : "", // 税率を選んだら、控除の欄は使わず、その率で計算する
     pct: $("#pct").value,
     otc: v("otc"),
   });
   if (!r.valid) {
+    setText("r-title", "所得税の還付の目安");
     setText("r-main", "—");
     setHTML("r-detail", escapeHTML(r.reason));
     setHTML("cmp", `<tr><td colspan="4">入力を確かめてください。</td></tr>`);

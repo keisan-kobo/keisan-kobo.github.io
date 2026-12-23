@@ -38,8 +38,9 @@ function update() {
     r.rows
       .map((x) => {
         if (x.status !== "ok") return `<tr><td><strong>${escapeHTML(x.name)}</strong></td><td colspan="3" class="small">${escapeHTML(x.note)}</td></tr>`;
-        const hour = x.perHour === null ? "（暖房能力を入れてください）" : `約 ${fmt(roundTo(x.perHour, 1), 1)} 円`;
-        return `<tr><td><strong>${escapeHTML(x.name)}</strong></td><td class="num">約 ${fmt(roundTo(x.perKwh, 1), 1)} 円<br><span class="small">（1MJ あたり ${fmt(roundTo(x.perMJ, 2), 2)} 円）</span></td><td class="num">${hour}</td><td class="num">${x.key === r.cheapestKey ? "最安" : Number.isFinite(x.ratio) ? "約 " + fmt(roundTo(x.ratio, 2), 2) + " 倍" : "—"}</td></tr>`;
+        const hour = x.perHour === null ? "—" : `約 ${fmt(roundTo(x.perHour, 1), 1)} 円`;
+        const [nm, sub] = x.name.replace("）", "").split("（");
+        return `<tr><td><strong>${escapeHTML(nm)}</strong>${sub ? `<br><span class="small">${escapeHTML(sub)}</span>` : ""}</td><td class="num">約 ${fmt(roundTo(x.perKwh, 1), 1)} 円<br><span class="small">1MJ ${fmt(roundTo(x.perMJ, 2), 2)} 円</span></td><td class="num">${hour}</td><td class="num">${x.key === r.cheapestKey ? "最安" : Number.isFinite(x.ratio) ? "約 " + fmt(roundTo(x.ratio, 2), 2) + " 倍" : "—"}</td></tr>`;
       })
       .join("")
   );

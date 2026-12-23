@@ -50,7 +50,12 @@ function update() {
   const eff = num("eff") / 100;
   const days = num("days");
   const r = requiredCapacity(items, eff, days);
-  if (!r.valid || !(r.requiredWh > 0)) {
+  const badHours = items.some((it) => it.hours < 0 || it.hours > 24);
+  const negative = items.some((it) => it.w < 0 || Number(it.count) < 0);
+  if (badHours || negative) {
+    setText("r-required", "—");
+    setHTML("r-detail", badHours ? "1日の使用時間は 0〜24 で入れてください。" : "消費電力と台数は 0 以上で入れてください。");
+  } else if (!r.valid || !(r.requiredWh > 0)) {
     setText("r-required", "—");
     setHTML("r-detail", "家電の消費電力と使用時間、日数、使える割合（1〜100%）を入れてください。");
   } else {

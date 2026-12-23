@@ -28,19 +28,22 @@ function update() {
     setText("r-main", "—");
     setHTML("r-detail", `<p class="note">${escapeHTML(r.reason)}</p>`);
     setHTML("tbl", `<tr><td colspan="4">入力を確かめてください。</td></tr>`);
+    setText("tbl-note", "");
     return;
   }
   setText("r-main", fmt(r.canTotal));
   const warn = r.warnings.map((w) => `<p class="note">${escapeHTML(w)}</p>`).join("");
   setHTML(
     "r-detail",
-    `<dl><dt>毎月いくらなら今年の枠を使い切るか</dt><dd>合計 ${yen(r.monthlyTotal)}（つみたて ${yen(r.monthlyT)}、成長 ${yen(r.monthlyG)}。今月を含む残り ${r.monthsLeft} か月）</dd>` +
+    `<dl><dt>毎月いくらなら今年の枠を使い切るか</dt><dd>合計 ${yen(r.monthlyTotal)}（つみたて ${yen(r.monthlyT)}、成長 ${yen(r.monthlyG)}${r.canT + r.canG > r.canTotal ? "。どちらで使っても合計はこの額まで" : ""}。今月を含む残り ${r.monthsLeft} か月）</dd>` +
       `<dt>生涯の残り（全体）</dt><dd>${yen(r.lifeRem)}（簿価残高 ${yen(r.balTotal)}）</dd>` +
       `<dt>生涯の残り（成長投資枠）</dt><dd>${yen(r.lifeRemG)}</dd>` +
       `<dt>売却分の復活</dt><dd>${r.restoreNext > 0 ? `今年売却した簿価 ${yen(r.restoreNext)} が、翌年以降に復活（翌年の生涯の残りは ${yen(r.nextLifeRem)}、うち成長 ${yen(r.nextLifeRemG)} の目安）` : "今年の売却分はありません（売却すると、翌年以降に簿価の分だけ復活します）"}</dd></dl>` +
       warn +
       `<p class="note">目安です。投資助言ではありません。実際の残りは金融機関の画面で確認してください。</p>`
   );
+  // 生涯の残りで頭打ちのとき、つみたてと成長を足しても合計と合わない
+  setText("tbl-note", r.canT + r.canG > r.canTotal ? `生涯の残りで頭打ちです。つみたてと成長のどちらで使っても、合計は ${yen(r.canTotal)} までです。` : "");
   const row = (a, t, g, s, strong) => {
     const b = (x) => (strong ? `<strong>${x}</strong>` : x);
     return `<tr><td>${b(a)}</td><td class="num">${b(t)}</td><td class="num">${b(g)}</td><td class="num">${b(s)}</td></tr>`;
