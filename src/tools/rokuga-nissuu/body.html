@@ -1,0 +1,87 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. カードと画質</legend>
+<div class="field"><label for="gb">カードの容量</label><select id="gb"><option value="32">32GB</option><option value="64">64GB</option><option value="128" selected>128GB</option><option value="256">256GB</option><option value="512">512GB</option></select></div>
+<div class="field"><label for="preset">カメラと画質</label><select id="preset">
+<optgroup label="見守りカメラ（TP-Link の表の例）"><option value="2mp" selected>フルHD（2MP）</option><option value="3mp">3MP</option><option value="4mp">4MP（2K）</option><option value="5mp">5MP</option><option value="8mp">4K（8MP）</option></optgroup>
+<optgroup label="ドライブレコーダー（1機種の例）"><option value="drfhd">フルHD・10Mbps</option><option value="drhd">HD・5.2Mbps</option></optgroup>
+<option value="own">自分で入れる</option>
+</select><span class="hint">選ぶと、下のビットレートに例の値が入ります</span></div>
+<div class="field"><label for="mbps">ビットレート</label><div class="unit"><input type="number" id="mbps" inputmode="decimal" min="0" step="any" value="0.667"><span>Mbps</span></div><span class="hint">説明書やアプリに数字があれば、そちらを入れてください。kbps なら1,000で割ります</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 録画のしかた</legend>
+<div class="row2">
+<div class="field"><label for="hours">1日に録画する時間</label><div class="unit"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="any" value="24"><span>時間</span></div><span class="hint">ずっと録るなら24。動いたときだけ・運転中だけなら、その合計の時間</span></div>
+<div class="field"><label for="cams">同じカードに録るカメラの数</label><div class="unit"><input type="number" id="cams" inputmode="numeric" min="1" step="1" value="1"><span>台</span></div><span class="hint">前後2カメラのドラレコは2。ビットレートが前後の合計で書かれているときと、カメラごとにカードを入れるときは1</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="want">残したい日数（なくてもよい）</label><div class="unit"><input type="number" id="want" inputmode="decimal" min="0" step="any" value="7"><span>日分</span></div></div>
+<div class="field"><label for="usable">表示の容量のうち使える割合</label><div class="unit"><input type="number" id="usable" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div><span class="hint">分からなければ90のままで</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">このカードに残せるのは</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：見守りカメラで24時間録画すると何日分？</h2>
+<p>TP-Link（Tapo・Kasa）が公開している録画時間の表を、日数に直したものです。単位は日です（1秒15コマ、1台、24時間録画）。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>画質</th><th class="num">32GB</th><th class="num">64GB</th><th class="num">128GB</th><th class="num">256GB</th><th class="num">512GB</th></tr></thead>
+<tbody>
+<tr><td>2MP<br><span class="small">1920×1080、フルHD</span></td><td class="num">4</td><td class="num">8</td><td class="num">16</td><td class="num">32</td><td class="num">64</td></tr>
+<tr><td>3MP<br><span class="small">2304×1296</span></td><td class="num">2.6</td><td class="num">5.3</td><td class="num">10.6</td><td class="num">21.3</td><td class="num">42.6</td></tr>
+<tr><td>4MP<br><span class="small">2560×1440</span></td><td class="num">2</td><td class="num">4</td><td class="num">8</td><td class="num">16</td><td class="num">32</td></tr>
+<tr><td>5MP<br><span class="small">2560×1960</span></td><td class="num">1.5</td><td class="num">3</td><td class="num">6</td><td class="num">12</td><td class="num">24</td></tr>
+<tr><td>8MP<br><span class="small">3840×2160、4K</span></td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">8</td><td class="num">16</td></tr>
+</tbody>
+</table></div>
+<p class="small">メーカーが測った平均から出した目安で、映像の動きの多さ、コマ数、機種で変わります。動いたときだけ録るなら、もっと長く残ります。</p>
+
+<h2>早見表：ドライブレコーダーは何時間分？</h2>
+<p>数字は録画できる時間です。例のビットレートは、Honda純正ドライブレコーダーの1機種の値です（フルHDが10Mbps、HDが5.2Mbps）。</p>
+<div class="table-wrap"><table id="dr-table">
+<thead><tr><th>画質</th><th class="num">32GB</th><th class="num">64GB</th><th class="num">128GB</th><th class="num">256GB</th><th class="num">512GB</th></tr></thead>
+<tbody>
+<tr><td>フルHD 前だけ</td><td class="num">6</td><td class="num">12</td><td class="num">24</td><td class="num">48</td><td class="num">96</td></tr>
+<tr><td>フルHD 前後</td><td class="num">3</td><td class="num">6</td><td class="num">12</td><td class="num">24</td><td class="num">48</td></tr>
+<tr><td>HD 前だけ</td><td class="num">11.5</td><td class="num">23</td><td class="num">46.1</td><td class="num">92.3</td><td class="num">184.6</td></tr>
+<tr><td>HD 前後</td><td class="num">5.7</td><td class="num">11.5</td><td class="num">23</td><td class="num">46.1</td><td class="num">92.3</td></tr>
+</tbody>
+</table></div>
+<p class="small">この機種の公式の時間（32GB・フルHDで前だけが最大6時間、前後が最大3時間）に合わせて、使える割合を84.4%で計算しています。事故のときの映像などを別に残していると、これより短くなります。</p>
+
+<h2>ビットレートの調べ方</h2>
+<ol>
+<li>説明書や製品ページの仕様の表で「ビットレート」「記録レート」「Mbps」「kbps」を探します。</li>
+<li>見つからなければ「録画時間の目安」の表を見ます。その表に自分のカードの容量があれば、計算はいりません。</li>
+<li>どちらもなければ、録画した映像のファイルで計算できます。<strong>ファイルの大きさ（MB）× 8 ÷ 長さ（秒）＝ Mbps</strong> です。60秒で75MBなら10Mbpsです。</li>
+</ol>
+<p>動いたときだけ録るカメラは、アプリの録画一覧で1日分の長さを足すと「1日に録画する時間」が分かります。</p>
+
+<h2>カードを買う前に確かめること</h2>
+<ul>
+<li><strong>使える最大の容量</strong>：機種で違います。大きいカードを買っても、対応していなければ使えないことがあります。製品ページの「対応 microSD」を見てください。</li>
+<li><strong>録画用の「高耐久」か</strong>：ずっと書き続ける使い方は、カードに負担がかかります。TP-Link は続けて録画するなら高耐久（High Endurance など）のカードを強くすすめています。キオクシアも、ドライブレコーダーや監視カメラ向けに高耐久の製品を分けて出しています。</li>
+<li><strong>上書き録画の設定</strong>：オフのままだと、一杯になったところで録画が止まる機種があります。</li>
+</ul>
+<p>カメラをこれから選ぶ人は、ねこ家電ラボ（同じ運営者・広告を含みます）の<a href="https://neko-kaden-lab.github.io/articles/pet-camera-getsugaku-nashi/">月額料金なしで使えるペットカメラの比較</a>で、対応するカードの容量を見られます。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">1時間のデータ量（GB）＝ ビットレート（Mbps）× 3,600秒 ÷ 8 ÷ 1,000 × カメラの数<br>録画できる時間 ＝ カードの容量（GB）× 使える割合 ÷ 1時間のデータ量<br>何日分 ＝ 録画できる時間 ÷ 1日に録画する時間<br>必要な容量 ＝ 残したい日数 × 1日のデータ量 ÷ 使える割合</div>
+<p>8で割るのは、8ビットが1バイトだからです。1GBは10億バイトで計算しています。</p>
+<p>「使える割合」を90%にしているのは、カードの一部が管理用に使われるためです。メーカーの録画時間の表を逆算すると、128GBのカードで、キオクシアは表示の容量の約91〜92%、監視カメラの i-PRO は約82〜93%（ビットレートが高いほど小さい）でした。その間を取った目安です。ドライブレコーダーの例を選んだときは、Honda の公式の時間に合う84.4%にします。</p>
+<p>例：128GB・10Mbps・前だけのドライブレコーダーなら、1時間は 10 × 3,600 ÷ 8 ÷ 1,000 ＝ 4.5GB。128 × 0.844 ÷ 4.5 ＝ 約24時間です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。多くのカメラは、動きが多いとデータが増え、少ないと減ります。</li>
+<li>見守りカメラの例のビットレート（0.667Mbpsなど）は、メーカーの録画時間の表から逆算した平均です。同じ「フルHD」でも、ドライブレコーダーの例は10Mbpsで約15倍です。見守りカメラも、メーカーや設定で変わります。</li>
+<li>大事な映像は、消える前にスマホやパソコンへ移してください。大きいカードにしても、上書きされるまでの時間が延びるだけです。</li>
+</ul>
+</div>

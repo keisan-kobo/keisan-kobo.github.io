@@ -238,6 +238,8 @@ export const published = [
   "shuzen-tsumitate",
   // 電源の寿命コスト（2026-12-23）
   "portable-power-jumyou-cost",
+  // 録画の日数（2026-12-23）
+  "rokuga-nissuu",
 ];
 
 // ---------- 英語版（/en/） ----------
