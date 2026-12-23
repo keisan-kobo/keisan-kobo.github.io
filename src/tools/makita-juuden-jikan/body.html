@@ -1,0 +1,78 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 充電器</legend>
+<div class="field"><label for="charger">使う充電器</label><select id="charger"><option value="DC18RF" selected>DC18RF（急速・冷却ファンつき）</option><option value="DC18RC">DC18RC（急速・冷却ファンつき）</option><option value="DC18SD">DC18SD（標準）</option></select><span class="hint">型番は充電器の銘板に書いてあります</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 充電する電池の本数</legend>
+<div class="row2">
+<div class="field"><label for="bl1860b">BL1860B（6.0Ah）</label><div class="unit"><input type="number" id="bl1860b" inputmode="numeric" min="0" max="99" step="1" value="2"><span>本</span></div></div>
+<div class="field"><label for="bl1850b">BL1850B（5.0Ah）</label><div class="unit"><input type="number" id="bl1850b" inputmode="numeric" min="0" max="99" step="1" value="0"><span>本</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="bl1830b">BL1830B（3.0Ah）</label><div class="unit"><input type="number" id="bl1830b" inputmode="numeric" min="0" max="99" step="1" value="0"><span>本</span></div></div>
+<div class="field"><label for="bl1820b">BL1820B（2.0Ah）</label><div class="unit"><input type="number" id="bl1820b" inputmode="numeric" min="0" max="99" step="1" value="0"><span>本</span></div></div>
+</div>
+<p class="small">BL1820<strong>G</strong> は、BL1820B と名前が似ていますが別のシリーズ（ライトバッテリ）で、この3つの充電器では充電できません。ほかの型番でも末尾が「G」なら、買う前と充電する前に、使える充電器を確かめてください。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：1本をフル充電する時間</h2>
+<p>マキタが公開している「充電時間一覧表」の値です。どれも、充電が完了するまでの時間でそろえています。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>電池</th><th class="num">DC18RF</th><th class="num">DC18RC</th><th class="num">DC18SD</th></tr></thead>
+<tbody>
+<tr><td>BL1820B<br><span class="small">2.0Ah</span></td><td class="num">約24分</td><td class="num">約24分</td><td class="num">約45分</td></tr>
+<tr><td>BL1830B<br><span class="small">3.0Ah</span></td><td class="num">約22分</td><td class="num">約22分</td><td class="num">約60分</td></tr>
+<tr><td>BL1850B<br><span class="small">5.0Ah</span></td><td class="num">約40分</td><td class="num">約45分</td><td class="num">約110分</td></tr>
+<tr><td>BL1860B<br><span class="small">6.0Ah</span></td><td class="num">約40分</td><td class="num">約55分</td><td class="num">約130分</td></tr>
+</tbody>
+</table></div>
+<p class="small">BL1850B を DC18RF で充電する時間は、公式の一覧表では約40分、DC18RF の説明書では約35分と、食い違っています。このページは一覧表の40分で計算しています。</p>
+
+<h2>早く使いたいとき、長くかかるとき</h2>
+<p>DC18RF には、フル充電の前に「実用充電」（約80%）で知らせる表示があります。80%までの時間なので、上の表のフル充電の時間とは比べられません。</p>
+<div class="table-wrap"><table id="rf-table">
+<thead><tr><th>DC18RF の場合</th><th class="num">実用充電（約80%）</th><th class="num">フル充電</th><th class="num">説明書の最長</th></tr></thead>
+<tbody>
+<tr><td>BL1820B</td><td class="num">約15分</td><td class="num">約24分</td><td class="num">約40分</td></tr>
+<tr><td>BL1830B</td><td class="num">約17分</td><td class="num">約22分</td><td class="num">約60分</td></tr>
+<tr><td>BL1850B</td><td class="num">記載なし</td><td class="num">約40分</td><td class="num">約90分</td></tr>
+<tr><td>BL1860B</td><td class="num">約27分</td><td class="num">約40分</td><td class="num">約110分</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>最長の時間は、DC18RC の説明書でも同じ数字です。フル充電の目安の2倍前後かそれ以上になることがあります。</li>
+<li>使った直後の熱い電池は、DC18RF・DC18RC では冷やしてから充電が始まり、DC18SD では温度が下がるまで始まりません。</li>
+<li>DC18RC の説明書には、続けて充電すると時間が長くなることがあると書かれています。</li>
+<li>気温（10〜40℃の範囲）、新品、長くしまっていた電池、寿命に近い電池でも変わります。</li>
+</ul>
+
+<h2>本数が多い人へ</h2>
+<ul>
+<li>BL1860B を2本なら、DC18SD で約4時間20分、DC18RF で約1時間20分です。DC18RF にかえると約3時間、DC18RC なら約2時間30分短くなる計算です。</li>
+<li>この3つは1本ずつ充電する機種です。2口の DC18RD は2本を同時に充電でき、公式の一覧表では BL1860B で約55分、BL1850B で約45分です。1本だけなら、BL1860B は DC18RF（約40分）のほうが短くなります。</li>
+<li>1本を使う間にもう1本を充電するなら、使い切るまでの時間が「電池が冷えるまでの待ち時間＋充電時間」より長ければ、交代で使える計算です。冷える時間は表に入っていません。使える時間は工具と作業で変わるので、自分の作業で計ってください。</li>
+</ul>
+<p>電池を選ぶときは、こうぐラボ（同じ運営者・広告を含みます）の<a href="https://kougu-lab.github.io/articles/makita-18v-battery-bl1860b-bl1830b/">マキタ18Vバッテリーの比較</a>を、これから電池のシリーズを決めるなら<a href="https://kougu-lab.github.io/articles/battery-series-erabikata/">バッテリーシリーズの選び方</a>を見てください。電池の容量を Wh で比べるには<a href="/tools/tool-battery-wh/">電動工具バッテリーの Ah⇔Wh 換算</a>が使えます。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">合計の時間 ＝（電池の1本の時間 × 本数）を、電池の種類ごとに足す</div>
+<p>例：BL1860B を2本と BL1830B を1本、DC18RC で充電するなら、55 × 2 ＋ 22 × 1 ＝ 132分（2時間12分）です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。1本ずつ順に充電した場合で、差しかえる時間は入れていません。</li>
+<li>この計算が当てはまるのは、表にある4種類の純正の電池と3つの充電器だけです。互換品や、BL1861・DC18RH などほかの型番は扱っていません。充電できるかどうかは、説明書で確かめてください。</li>
+<li>工具によって、使える電池は違います。電池を買う前に、工具の製品ページか説明書で、対応するバッテリの型番を確かめてください。</li>
+<li>充電のしかたは、お使いの充電器の取扱説明書に従ってください。</li>
+<li>このページはマキタとは関係のない個人の計算ページです。型番や時間は変わることがあるので、買う前に公式のページで確かめてください。</li>
+</ul>
+</div>

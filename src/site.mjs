@@ -244,6 +244,8 @@ export const published = [
   "shashin-nanmai",
   // 丸ノコの切込み深さ（2026-12-24）
   "marunoko-kirikomi",
+  // マキタ18Vの充電時間（2026-12-24）
+  "makita-juuden-jikan",
 ];
 
 // ---------- 英語版（/en/） ----------
