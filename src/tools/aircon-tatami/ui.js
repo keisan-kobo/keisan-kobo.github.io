@@ -1,9 +1,12 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { CAPACITY_TABLE, CONDITIONS, recommend, kwToTatami, catalogReading } from "./calc.js";
 
 const form = $("#calc-form");
 const d1 = (x) => fmt(Math.round(x * 10) / 10, 1);
 const cls = (r) => `${r.tatami}畳用（${r.kw}kW）`;
+// 答えの畳数と、余裕を見た1つ上（または条件を入れた畳数）
+const shop = (...rows) => near({ links: [...new Set(rows.map((r) => r.tatami))].map((t) => ({ label: `エアコン ${t}畳用`, q: `エアコン ${t}畳用` })) });
 const val = (id) => {
   const n = num(id);
   return Number.isNaN(n) ? "" : n;
@@ -30,6 +33,7 @@ function none(unit, msg) {
 }
 
 function update() {
+  near(null);
   const mode = form.querySelector('input[name="mode"]:checked').value;
   $("#mode-room").style.display = mode === "room" ? "" : "none";
   $("#mode-kw").style.display = mode === "kw" ? "" : "none";
@@ -50,6 +54,9 @@ function update() {
     setText("r-main", `${r.min.kw.toFixed(1)}`);
     setText("r-main-unit", `kW（${r.min.tatami}畳用）が最小の目安（簡易的な当てはめ）`);
     renderTable(r.min.tatami);
+    if (r.cond) shop(r.cond.lo, r.cond.hi);
+    else if (r.atTop) shop(r.min);
+    else shop(r.min, r.margin.lo);
     const wood = r.structure === "wood";
     let html =
       `<dl><dt>部屋の広さ</dt><dd>約 ${d1(r.tatami)} 畳</dd>` +
@@ -69,6 +76,7 @@ function update() {
     setText("r-main", `${r.row.tatami}`);
     setText("r-main-unit", "畳用の目安");
     renderTable(r.row.tatami);
+    if (!r.above) shop(r.row);
     setHTML(
       "r-detail",
       `<dl><dt>表の行</dt><dd>${cls(r.row)}</dd></dl>` +

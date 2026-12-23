@@ -9,7 +9,10 @@ $("#people").addEventListener("input", () => {
   if (Number.isInteger(p) && p >= 1 && p <= 50) $("#sets").value = Math.ceil(p / 2);
 });
 const zero = (id) => (blank(id) ? 0 : num(id));
-const pack = (n) => `3本パックで${fmt(Math.ceil(n / 3))}つ`;
+const pack = (n) => {
+  const p = Math.ceil(n / 3);
+  return `3本パックで${fmt(p)}${p >= 10 ? "個" : "つ"}`;
+};
 const day = (d) => (floor1(d) > 0 ? `約${fmt(floor1(d), 1)}日` : "0.1日未満");
 
 function update() {

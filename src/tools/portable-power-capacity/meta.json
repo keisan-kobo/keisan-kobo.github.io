@@ -11,6 +11,19 @@
   "booth": "power",
   "boothText": "家電リストの保存や、気になる機種の容量・価格・Wh単価の比較までまとめてできる Excel シートです。",
   "group": ["dengen"],
+  "amazonNear": {
+    "text": "この容量で探すなら：",
+    "links": [
+      {
+        "label": "ポータブル電源 1000Wh",
+        "q": "ポータブル電源 1000Wh"
+      }
+    ],
+    "page": {
+      "label": "1000Whクラスの比較",
+      "url": "https://dengen-lab.github.io/articles/portable-power-1000wh-hikaku/"
+    }
+  },
   "amazon": [
     { "label": "ポータブル電源 1000Wh クラスを探す", "q": "ポータブル電源 1000Wh" },
     { "label": "ポータブル電源 500Wh クラスを探す", "q": "ポータブル電源 500Wh" },

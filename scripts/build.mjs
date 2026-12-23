@@ -371,15 +371,16 @@ function buildLang(L, tools) {
         .map((a) => `<li><a href="${esc(amazonUrl(L, a.q))}" rel="${rel}" target="_blank">${esc(t.amazonItem(a.label))}</a></li>`)
         .join("")}</ul>${lines}</aside>`);
     }
-    // 計算結果のすぐ下の商品リンク（1行）。meta.amazonNear = { text, links: [{label, q}] } と、body.html の <!-- AMAZON_NEAR --> の両方が必要
+    // 計算結果のすぐ下の商品リンク（1行）。言葉を答えに合わせて変えるページは、ui.js から assets/near.js の near() を呼ぶ。
+    // meta.amazonNear = { text, links: [{label, q}], page?: {label, url}（グループの記事を先に置くとき） } と、body.html の <!-- AMAZON_NEAR --> の両方が必要
     const NEAR = "<!-- AMAZON_NEAR -->";
     const nearCount = tool.body.split(NEAR).length - 1;
     if (nearCount !== (m.amazonNear ? 1 : 0)) errors.push(`${tag}${tool.slug}: meta.amazonNear と body.html の ${NEAR} は1つずつ対で置いてください`);
     if (m.amazonNear && (isEn || !hasAmazon)) errors.push(`${tag}${tool.slug}: amazonNear は、amazon（広告の明記つきの枠）がある日本語ツールだけで使えます`);
     const nearHtml = m.amazonNear
-      ? `<p class="near-shop"><span class="ad">広告</span>${esc(m.amazonNear.text)}${m.amazonNear.links
+      ? `<p class="near-shop" id="near">${m.amazonNear.page ? `<span class="near-page"><a href="${esc(m.amazonNear.page.url)}">${esc(m.amazonNear.page.label)}</a>（同じ運営者の記事・広告を含みます）</span>` : ""}<span class="ad">広告</span><span class="near-text">${esc(m.amazonNear.text)}</span><span class="near-links">${m.amazonNear.links
           .map((a) => `<a href="${esc(amazonUrl(L, a.q))}" rel="sponsored noopener" target="_blank">${esc(t.amazonItem(a.label))}</a>`)
-          .join("、")}</p>`
+          .join("、")}</span></p>`
       : "";
     // 計算結果のすぐ下の自作シートの案内（1行）。meta.boothNear = { booth, text, label } と、body.html の <!-- BOOTH_NEAR --> の両方が必要
     const BOOTH_NEAR = "<!-- BOOTH_NEAR -->";

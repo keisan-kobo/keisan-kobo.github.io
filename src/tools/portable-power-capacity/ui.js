@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near, powerNear } from "/assets/near.js";
 import { PRESETS, requiredCapacity, runtimeHours, sizeClass, ceilWh } from "./calc.js";
 
 const tbody = $("#items");
@@ -65,6 +66,7 @@ function update() {
       `<dl><dt>家電が使う電力量</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 ${fmt(r.peakW)} W 以上</dd></dl><p class="note">冷蔵庫・炊飯器・電子レンジなどは起動時や加熱時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
     );
   }
+  near(!badHours && !negative && r.valid ? powerNear(r.requiredWh) : null);
   // 使用時間の早見
   const cap = num("cap");
   const rows = trs

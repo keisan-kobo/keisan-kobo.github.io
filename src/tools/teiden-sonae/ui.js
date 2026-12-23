@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near, powerNear } from "/assets/near.js";
 import { PRESETS, needEnergy, daysLasting, solarNeededPerDay, sizeClass, ceilWh } from "./calc.js";
 
 const tbody = $("#items");
@@ -59,6 +60,8 @@ function update() {
     );
   }
 
+  near(r.valid ? powerNear(r.requiredWh) : null);
+
   // 手持ちの容量で何日もつか
   const cap = num("cap");
   const solarRaw = num("solar");
@@ -75,6 +78,8 @@ function update() {
   }
   const base = daysLasting(cap, r.dailyWh, eff, 0);
   const need = solarNeededPerDay(cap, r.dailyWh, eff, days);
+  // 自分で入れた手持ちの容量で足りるなら、買う物は出さない（初めの 1000 は例なので数えない）
+  if (!(need > 0) && $("#cap").value !== $("#cap").defaultValue) near(null);
   let html = "";
   if (solar > 0) {
     html += d.sustainable

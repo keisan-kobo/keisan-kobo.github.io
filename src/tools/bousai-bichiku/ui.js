@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { calcStock } from "./calc.js";
 
 const form = $("#calc-form");
@@ -7,6 +8,7 @@ function update() {
   const people = num("people");
   const days = num("days");
   const r = calcStock(people, days);
+  near(r.valid ? { links: [{ label: "保存水 2L", q: "保存水 2L 5年" }, { label: "非常食", q: "非常食 セット" }] } : null);
   if (!r.valid) {
     setText("r-water", "—");
     setHTML("r-detail", "人数と日数は、1以上の整数で入れてください。");

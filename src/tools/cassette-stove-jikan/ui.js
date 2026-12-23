@@ -22,7 +22,7 @@ function update() {
   setText("r-title", `ボンベ1本で約${hm(minutes)}。1日${fmt(hours, 2)}時間使うと`);
   setText("r-main", stock ? `${stock}本で${d1 > 0 ? `約${fmt(d1, 1)}日` : "0.1日未満"}` : `${days}日で約${fmt(r.month)}本`);
   let html = `<dl><dt>1日に使う本数</dt><dd>約${fmt(Math.round(r.perDay * 100) / 100, 2)}本</dd>
-<dt>${days}日で使う本数</dt><dd>約${fmt(r.month)}本（3本パックで${fmt(r.packs)}つ）</dd>`;
+<dt>${days}日で使う本数</dt><dd>約${fmt(r.month)}本（3本パックで${fmt(r.packs)}${r.packs >= 10 ? "個" : "つ"}）</dd>`;
   if (stock) html += `<dt>${days}日使うのに足りない本数</dt><dd>${r.short ? `約${fmt(r.short)}本` : "足ります"}</dd>`;
   html += `<dt>${days}日のボンベ代</dt><dd>${r.cost === null ? "1本の値段を入れると表示します" : `約${fmt(Math.round(r.cost))}円`}</dd></dl>`;
   if (hours > 12) html += "<p><strong>1日12時間を超えています。</strong>ストーブをつけたまま寝ないでください。使う間は換気が必要です。</p>";

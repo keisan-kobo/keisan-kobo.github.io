@@ -13,6 +13,19 @@
   "group": [
     "dengen"
   ],
+  "amazonNear": {
+    "text": "この容量で探すなら：",
+    "links": [
+      {
+        "label": "ポータブル電源 1000Wh",
+        "q": "ポータブル電源 1000Wh"
+      }
+    ],
+    "page": {
+      "label": "1000Whクラスの比較",
+      "url": "https://dengen-lab.github.io/articles/portable-power-1000wh-hikaku/"
+    }
+  },
   "amazon": [
     {
       "label": "ポータブル電源 1000Wh クラスを探す",

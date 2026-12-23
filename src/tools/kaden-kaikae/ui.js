@@ -1,4 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { near } from "/assets/near.js";
 import { kadenKaikae, roundTo } from "./calc.js";
 
 const form = $("#calc-form");
@@ -12,6 +13,9 @@ function update() {
   const kind = $("#kind").value;
   setText("r-title", `${kind}の買い替え：元が取れる年数の目安`);
   const r = kadenKaikae({ oldKwh: v("old-kwh"), newKwh: v("new-kwh"), price: v("price"), tariff: v("tariff") });
+  // 10年の差額で得になるときだけ、選んだ家電を出す
+  const shop = { 冷蔵庫: "冷蔵庫 省エネ", エアコン: "エアコン 省エネ" }[kind];
+  near(r.valid && r.saves && r.netOverYears > 0 && shop ? { links: [{ label: kind, q: shop }] } : null);
   if (!r.valid) {
     setText("r-main", "—");
     setText("r-main-unit", "年");
