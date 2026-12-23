@@ -236,6 +236,8 @@ export const published = [
   "kounetsuhi-zennen-hikaku",
   // 住まいの修繕の積立
   "shuzen-tsumitate",
+  // 電源の寿命コスト（2026-12-23）
+  "portable-power-jumyou-cost",
 ];
 
 // ---------- 英語版（/en/） ----------

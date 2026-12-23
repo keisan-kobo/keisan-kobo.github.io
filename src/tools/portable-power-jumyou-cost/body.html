@@ -1,0 +1,99 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<p><button type="button" id="clear-example" class="sub">例の数字を消して、自分の数字を入れる</button></p>
+<fieldset>
+<legend>1台目</legend>
+<div class="field"><label for="name1">名前（自由）</label><input type="text" id="name1" maxlength="20" value="例1" placeholder="1台目"></div>
+<div class="row2">
+<div class="field"><label for="price1">価格</label><div class="unit"><input type="number" id="price1" inputmode="decimal" min="0" step="any" value="80000"><span>円</span></div><span class="hint">例1・例2の数字は見本です</span></div>
+<div class="field"><label for="wh1">容量</label><div class="unit"><input type="number" id="wh1" inputmode="decimal" min="0" step="any" value="1000"><span>Wh</span></div><span class="hint">mAh しか分からないときは、<a href="/tools/mah-wh/">mAh⇔Wh 換算</a>で直せます</span></div>
+</div>
+<div class="row2">
+<div class="field"><label for="cycles1">公表のサイクル回数</label><div class="unit"><input type="number" id="cycles1" inputmode="decimal" min="0" step="any" value="6000"><span>回</span></div><span class="hint">「4,000回以上」なら 4000</span></div>
+<div class="field"><label for="retain1">その回数のときの残容量</label><select id="retain1"><option value="">選んでください</option><option value="80">80%（「80%以上」も）</option><option value="70" selected>70%</option><option value="60">60%</option><option value="unknown">分からない</option></select><span class="hint">「初期容量の70%まで」などと書かれた数字です。画面に出る今の電池残量ではありません</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2台目</legend>
+<div class="field"><label for="name2">名前（自由）</label><input type="text" id="name2" maxlength="20" value="例2" placeholder="2台目"></div>
+<div class="row2">
+<div class="field"><label for="price2">価格</label><div class="unit"><input type="number" id="price2" inputmode="decimal" min="0" step="any" value="75000"><span>円</span></div></div>
+<div class="field"><label for="wh2">容量</label><div class="unit"><input type="number" id="wh2" inputmode="decimal" min="0" step="any" value="1000"><span>Wh</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="cycles2">公表のサイクル回数</label><div class="unit"><input type="number" id="cycles2" inputmode="decimal" min="0" step="any" value="4000"><span>回</span></div></div>
+<div class="field"><label for="retain2">その回数のときの残容量</label><select id="retain2"><option value="">選んでください</option><option value="80" selected>80%（「80%以上」も）</option><option value="70">70%</option><option value="60">60%</option><option value="unknown">分からない</option></select></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3台目（なければ空欄のまま）</legend>
+<div class="field"><label for="name3">名前（自由）</label><input type="text" id="name3" maxlength="20" value="" placeholder="3台目"></div>
+<div class="row2">
+<div class="field"><label for="price3">価格</label><div class="unit"><input type="number" id="price3" inputmode="decimal" min="0" step="any" value=""><span>円</span></div></div>
+<div class="field"><label for="wh3">容量</label><div class="unit"><input type="number" id="wh3" inputmode="decimal" min="0" step="any" value=""><span>Wh</span></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="cycles3">公表のサイクル回数</label><div class="unit"><input type="number" id="cycles3" inputmode="decimal" min="0" step="any" value=""><span>回</span></div></div>
+<div class="field"><label for="retain3">その回数のときの残容量</label><select id="retain3"><option value="" selected>選んでください</option><option value="80">80%（「80%以上」も）</option><option value="70">70%</option><option value="60">60%</option><option value="unknown">分からない</option></select></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>使う回数</legend>
+<div class="row2">
+<div class="field"><label for="unit">使い方</label><select id="unit"><option value="daily">毎日1回</option><option value="week" selected>週に何回</option><option value="year">年に何回</option></select></div>
+<div class="field" id="count-field"><label for="count">回数</label><div class="unit"><input type="number" id="count" inputmode="decimal" min="0" step="any" value="2"><span id="count-unit">回／週</span></div></div>
+</div>
+<p class="hint">満充電から空まで使った分を1回と数えます。半分だけ使うなら0.5回です（毎日半分なら、週に3.5回）。容量が違う機種を比べるときは、いちばん小さい機種での回数を入れます。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">1kWhあたりが安いのは</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<p class="small">機種を選ぶ前の人は、でんげんラボ（同じ運営者・広告を含みます）の<a href="https://dengen-lab.github.io/articles/portable-power-1000wh-hikaku/">1000Whクラスの比較</a>と、<a href="https://dengen-lab.github.io/articles/lifepo4-sankeikei-chigai/">リン酸鉄と三元系の違い</a>も見られます。</p>
+
+<h2 id="hayami">早見表：公表の回数を残容量80%にそろえると</h2>
+<p>サイクル回数は「残容量が何%になるまでの回数か」がメーカーで違います。たとえば「70%で6,000回」は、残容量が同じ速さで減ると仮定すると、80%までは約4,000回で、「80%で4,000回」と同じくらいです。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th class="num">公表の回数</th><th class="num">80%の場合</th><th class="num">70%の場合</th><th class="num">60%の場合</th></tr></thead>
+<tbody>
+<tr><td class="num">500回</td><td class="num">500回</td><td class="num">333回</td><td class="num">250回</td></tr>
+<tr><td class="num">1,000回</td><td class="num">1,000回</td><td class="num">667回</td><td class="num">500回</td></tr>
+<tr><td class="num">2,000回</td><td class="num">2,000回</td><td class="num">1,333回</td><td class="num">1,000回</td></tr>
+<tr><td class="num">3,000回</td><td class="num">3,000回</td><td class="num">2,000回</td><td class="num">1,500回</td></tr>
+<tr><td class="num">4,000回</td><td class="num">4,000回</td><td class="num">2,667回</td><td class="num">2,000回</td></tr>
+<tr><td class="num">6,000回</td><td class="num">6,000回</td><td class="num">4,000回</td><td class="num">3,000回</td></tr>
+</tbody>
+</table></div>
+
+<h2>サイクル回数と残容量の調べ方</h2>
+<ol>
+<li>製品ページの仕様の表で「サイクル」「充放電サイクル」「電池寿命」の行を探します。</li>
+<li>回数の近くや、ページの下の小さい注記で「70%」「80%」「残容量」「容量維持率」「初期容量の」を探します。スマホなら、ブラウザの「ページ内検索」に「サイクル」と入れると早く見つかります。</li>
+<li>「80%以上」とあれば80%を選びます。回数だけで%が見つからなければ、メーカーに「何%になるまでの回数ですか」と聞くか、「分からない」を選んでください。80・70・60%以外の数字だったときも「分からない」にします。</li>
+</ol>
+<p>すでに持っている電源でも、入れるのは製品の公表値です。今の電池がどれだけ弱ったかは、このツールでは分かりません。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>80%にそろえた回数</strong>：どの機種も「容量が新品の80%に減るまで」に直した回数です。80%になっても、使えなくなるわけではありません。</li>
+<li><strong>1kWhあたり</strong>：価格を、使える電気の量で割った金額です。電気代とは別にかかる、本体の代金の分です。順位はこの金額で付けます。80%になる前に10年をこえる使い方なら、10年で使う分だけで割ります。</li>
+<li><strong>もし80%まで使い切れたら</strong>：公表の回数を全部使えたときの金額です。10年をこえる使い方では、そこまで安くなりません。</li>
+<li><strong>年に数回の防災用なら</strong>、寿命コストより、価格・重さ・保証の長さで選ぶほうが合います。必要な容量は<a href="/tools/portable-power-capacity/">ポータブル電源の必要容量</a>で出せます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">80%にそろえた回数 ＝ 公表の回数 × 20 ÷（100 − 残容量）<br>1回あたり ＝ 価格 ÷ そろえた回数<br>1kWhあたり ＝ 価格 ÷（容量kWh × そろえた回数 × 0.9）<br>80%になるまでの年数 ＝ そろえた回数 ÷ 1年の回数<br>10年をこえるときの1kWhあたり ＝ 価格 ÷（容量kWh × 10年の回数 × 10年間の残容量の平均）</div>
+<p>0.9 は、容量が100%から80%まで減る間の平均です。1年は、毎日なら365回、週に1回なら52回で計算します。容量が違う機種は「回数 × いちばん小さい容量 ÷ その機種の容量」に直します。</p>
+<p>80%まで使い切れた場合の例（初めの数字）：80,000円・1,000Wh・70%で6,000回なら、6,000 × 20 ÷ 30 ＝ 4,000回。80,000 ÷（1 × 4,000 × 0.9）＝ 約22.2円です。75,000円・1,000Wh・80%で4,000回なら約20.8円で、公表の回数が少ないほうが安くなります。週に2回なら10年で1,040回なので、10年で使う分で割ると約79円と約74円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>測った結果ではなく、<strong>残容量が同じ速さで減ると仮定した換算</strong>です。実際は初めのほうが早く減ることがあり、その場合は70%や60%の公表値から直した回数が、本当より多めに出ます。</li>
+<li>電池は、使わなくても時間とともに弱ります。暑い場所に置くと早まります。そのため、10年をこえる年数は出していません。</li>
+<li>交流への変換などで減る分と、充電にかかる電気代は入れていません。家電に使える電気の量で見ると、1kWhあたりはこれより高くなります。</li>
+<li>故障や保証切れは計算に入れていません。保証の期限は<a href="/tools/hoshou-kigen/">保証期限の計算</a>で出せます。</li>
+</ul>
+</div>
