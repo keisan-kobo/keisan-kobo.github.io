@@ -88,3 +88,10 @@ td.num,th.num{text-align:right;white-space:nowrap}
 #season tr>:first-child,#season td[colspan]{grid-column:1/-1}
 #season td.num,#season th.num{white-space:normal;padding:6px 5px}
 }
+/* スマホ：表を詰める（入力用の items-table は除く。数字は折り返さない） */
+@media (max-width:600px){
+table:not(.items-table){font-size:.82rem}
+table:not(.items-table) th,table:not(.items-table) td{padding:5px 3px}
+table:not(.items-table) th.num{white-space:normal}
+.table-wrap:not(:has(.items-table)){margin-left:-8px;margin-right:-8px}
+}
