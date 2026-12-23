@@ -240,6 +240,8 @@ export const published = [
   "portable-power-jumyou-cost",
   // 録画の日数（2026-12-23）
   "rokuga-nissuu",
+  // 写真の枚数・動画の時間（2026-12-23）
+  "shashin-nanmai",
 ];
 
 // ---------- 英語版（/en/） ----------

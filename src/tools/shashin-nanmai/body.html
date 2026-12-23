@@ -1,0 +1,93 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 入れる場所の容量</legend>
+<div class="field"><label for="place">入れる場所</label><select id="place"><option value="card" selected>SDカード・外付けHDDなど</option><option value="phone">スマホ本体</option></select></div>
+<div class="row2">
+<div class="field"><label for="cap">容量</label><input type="number" id="cap" inputmode="decimal" min="0" step="any" value="128"></div>
+<div class="field"><label for="cap-unit">単位</label><select id="cap-unit"><option value="GB" selected>GB</option><option value="TB">TB</option></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="used">もう使っている量</label><div class="unit"><input type="number" id="used" inputmode="decimal" min="0" step="any" value="0"><span>GB</span></div><span class="hint">スマホ本体なら、設定の「ストレージ」に出る使用量（OSやアプリも入った数字）。新しいカードやHDDなら0</span></div>
+<div class="field"><label for="usable">表示の容量のうち使える割合</label><div class="unit"><input type="number" id="usable" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div><span class="hint">カード・HDDは90、スマホ本体は使用量にOSなどが入っているので100が目安</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 1枚・1分の大きさ</legend>
+<div class="field"><label for="photo-kind">写真の種類（例）</label><select id="photo-kind"><option value="heif">iPhone・1,200万画素（推定）</option><option value="jpeg10" selected>1,000万画素の写真</option><option value="raw12">ProRAW 1,200万画素</option><option value="raw48">ProRAW 4,800万画素</option><option value="own">自分で入れる</option></select></div>
+<div class="field"><label for="photo-mb">写真1枚の大きさ</label><div class="unit"><input type="number" id="photo-mb" inputmode="decimal" min="0" step="any" value="3"><span>MB</span></div><span class="hint">自分の写真で確かめた数字がいちばん合います。新しいiPhoneは2,400万画素で撮ることがあり、推定の2.5MBより大きくなります。<a href="#shirabekata">調べ方</a></span></div>
+<div class="field"><label for="video-kind">動画の画質（SDカードの表の例）</label><select id="video-kind"><option value="hd">HD・12Mbps</option><option value="fhd" selected>フルHD・21Mbps</option><option value="4k">4K・100Mbps</option><option value="own">自分で入れる</option></select></div>
+<div class="field"><label for="video-mb">動画1分の大きさ</label><div class="unit"><input type="number" id="video-mb" inputmode="decimal" min="0" step="any" value="157.5"><span>MB</span></div><span class="hint">スマホの動画は、自分のファイルで確かめた大きさを入れてください。Mbps が分かるなら、7.5をかけた数字です</span></div>
+</fieldset>
+<fieldset>
+<legend>3. 1か月に撮る量（なくてもよい）</legend>
+<div class="row2">
+<div class="field"><label for="photos">写真</label><div class="unit"><input type="number" id="photos" inputmode="numeric" min="0" step="any" value="200"><span>枚</span></div></div>
+<div class="field"><label for="minutes">動画</label><div class="unit"><input type="number" id="minutes" inputmode="decimal" min="0" step="any" value="10"><span>分</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">写真だけなら、あと</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+
+<h2 id="hayami">早見表：写真は何枚入る？</h2>
+<p>写真だけを入れた場合の枚数です。表示の容量の90%を使えるとして計算しています。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>1枚</th><th class="num">64GB</th><th class="num">128GB</th><th class="num">256GB</th><th class="num">512GB</th><th class="num">1TB</th></tr></thead>
+<tbody>
+<tr><td>2.5MB</td><td class="num">23,000</td><td class="num">46,000</td><td class="num">92,100</td><td class="num">184,300</td><td class="num">360,000</td></tr>
+<tr><td>3MB</td><td class="num">19,200</td><td class="num">38,400</td><td class="num">76,800</td><td class="num">153,600</td><td class="num">300,000</td></tr>
+<tr><td>5MB</td><td class="num">11,500</td><td class="num">23,000</td><td class="num">46,000</td><td class="num">92,100</td><td class="num">180,000</td></tr>
+<tr><td>10MB</td><td class="num">5,760</td><td class="num">11,500</td><td class="num">23,000</td><td class="num">46,000</td><td class="num">90,000</td></tr>
+<tr><td>25MB</td><td class="num">2,300</td><td class="num">4,600</td><td class="num">9,210</td><td class="num">18,400</td><td class="num">36,000</td></tr>
+<tr><td>75MB</td><td class="num">760</td><td class="num">1,530</td><td class="num">3,070</td><td class="num">6,140</td><td class="num">12,000</td></tr>
+</tbody>
+</table></div>
+<p class="small">2.5MBはiPhoneの1,200万画素の写真（推定）、3MBは1,000万画素の写真（キオクシアの表から逆算）、25MBと75MBはiPhoneのProRAW（1,200万画素・4,800万画素）の例です。5MBと10MBは、間を見るための数字です。</p>
+
+<h2>早見表：動画は何時間入る？</h2>
+<p>動画だけを入れた場合の時間です。単位は時間です。</p>
+<div class="table-wrap"><table id="video-table">
+<thead><tr><th>画質</th><th class="num">64GB</th><th class="num">128GB</th><th class="num">256GB</th><th class="num">512GB</th><th class="num">1TB</th></tr></thead>
+<tbody>
+<tr><td>HD<br><span class="small">12Mbps</span></td><td class="num">10.6</td><td class="num">21.3</td><td class="num">42.6</td><td class="num">85.3</td><td class="num">166.6</td></tr>
+<tr><td>フルHD<br><span class="small">21Mbps</span></td><td class="num">6</td><td class="num">12.1</td><td class="num">24.3</td><td class="num">48.7</td><td class="num">95.2</td></tr>
+<tr><td>4K<br><span class="small">100Mbps</span></td><td class="num">1.2</td><td class="num">2.5</td><td class="num">5.1</td><td class="num">10.2</td><td class="num">20</td></tr>
+</tbody>
+</table></div>
+<p class="small">画質とデータ量の組み合わせは、キオクシアのSDカードの表の例です。スマホの動画は、同じ4Kでも圧縮のしかたでこれよりずっと小さいことがあります。</p>
+
+<h2 id="shirabekata">自分の写真1枚・動画1分の大きさの調べ方</h2>
+<ul>
+<li><strong>iPhone</strong>：「写真」アプリで写真を開き、情報ボタン（ⓘ）を押すか上にスワイプすると、ファイルサイズが出ます。</li>
+<li><strong>Android</strong>：写真アプリの「詳細」や「情報」を見ます。場所や名前は機種とアプリで違います。</li>
+<li><strong>パソコン</strong>：ファイルを右クリックして「プロパティ」（Mac は「情報を見る」）で見ます。</li>
+<li><strong>まとめて平均を出す</strong>：写真だけのフォルダーの大きさ（MB）を、枚数で割ります。10枚くらいの平均でも、1枚だけより当てになります。</li>
+<li><strong>動画</strong>：1本のファイルサイズ（MB）を、長さ（分）で割ります。30秒で50MBなら、1分100MBです。</li>
+</ul>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>写真の枚数と動画の時間</strong>は、どちらか片方だけを入れた場合です。両方撮る人は「一杯になるまで」を見てください。</li>
+<li><strong>一杯になるまで</strong>は、毎月同じ量を撮り続けた場合です。旅行や行事の多い月があるなら、1か月の量を多めに入れてください。</li>
+<li>Windowsで1TBのHDDが「931GB」と出るのは、1GBの数え方が違うためで、こわれているわけではありません。</li>
+</ul>
+<p>写真や動画を移すのにかかる時間は<a href="/tools/transfer-time/">ファイル転送時間の計算</a>、何台かのHDDを組み合わせたときに使える容量は<a href="/tools/nas-raid/">NASのRAID容量の計算</a>で出せます。</p>
+<p>スマホの外にまとめて置きたい人は、おうちクラウド Lab（同じ運営者・広告を含みます）の<a href="https://ouchicloudlab.github.io/articles/immich-selfhosted-google-photos-alternative-guide/">自宅で写真を管理する方法（Immich）</a>と<a href="https://ouchicloudlab.github.io/articles/usb-hdd-enclosure-multi-bay-nas-alternative/">外付けHDDケースの選び方</a>も見られます。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">使える量（MB）＝（容量GB × 使える割合 − もう使っている量GB）× 1,000<br>写真の枚数 ＝ 使える量 ÷ 写真1枚の大きさ<br>動画の時間（分）＝ 使える量 ÷ 動画1分の大きさ<br>1か月に増える量 ＝ 写真の枚数 × 1枚の大きさ ＋ 動画の分数 × 1分の大きさ<br>一杯になるまで（月）＝ 使える量 ÷ 1か月に増える量</div>
+<p>例（初めの数字）：128GBの90%は115.2GB。115,200 ÷ 3 ＝ 38,400枚です。1枚3MBは、キオクシアの表（128GBに1,000万画素で38,050枚、圧縮率1/4を想定）から逆算した値です。1か月に写真200枚と動画10分なら 200 × 3 ＋ 10 × 157.5 ＝ 2,175MB 増えるので、約4年4か月で一杯になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。写真の大きさは、細かい物が多く写るほど大きくなります。夜の写真、連写、動く写真（Live Photos など）でも変わります。</li>
+<li>iPhoneの写真の2.5MBは、Appleの「ProRAWは10〜12倍大きい」という説明と、ProRAW（1,200万画素）の約25MBから出した数字です。Appleが決めた数字ではありません。2,400万画素で撮る設定なら、これより大きくなります。</li>
+<li>一杯まで使わず、少し空けておくほうが安心です。</li>
+<li>写真を1か所だけに置くと、こわれたときに全部なくなります。大事な写真は、別の場所にもう1つ置いてください。その場合、必要な容量は2か所分です。</li>
+</ul>
+</div>
