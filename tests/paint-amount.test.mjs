@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CAN_SIZES, DEFAULT_COVERAGE, DEFAULT_LOSS_PCT, ceilSafe, wallArea, paintAmount, cansTable, coverageFromLabel } from "../src/tools/paint-amount/calc.js";
+import { CAN_SIZES, nearCan, DEFAULT_COVERAGE, DEFAULT_LOSS_PCT, ceilSafe, wallArea, paintAmount, cansTable, coverageFromLabel } from "../src/tools/paint-amount/calc.js";
 
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -85,4 +85,11 @@ test("極端値：100万㎡・1㎡/L＝100万L。0.01㎡・7㎡/L＝0.01/7 L。�
   assert.equal(paintAmount({ areaM2: 1e6, coats: 1, coverage: 1, lossPct: 0 }).totalL, 1e6);
   close(paintAmount({ areaM2: 0.01, coats: 1, coverage: 7, lossPct: 0 }).totalL, 0.01 / 7, 1e-9);
   assert.equal(paintAmount({ areaM2: 10, coats: 3, coverage: 5, lossPct: 100 }).totalL, 12);
+});
+
+test("探す缶：10L以下は1缶で足りる大きさ、10Lを超えると「足りない」", () => {
+  assert.deepEqual(nearCan(3.14), { can: 5, enough: true });
+  assert.deepEqual(nearCan(10), { can: 10, enough: true });
+  assert.deepEqual(nearCan(10.06), { can: 10, enough: false });
+  assert.deepEqual(nearCan(18.86), { can: 10, enough: false });
 });

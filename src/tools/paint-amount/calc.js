@@ -66,3 +66,9 @@ export function coverageFromLabel({ areaM2, canL }) {
   if (!pos(a) || !pos(c)) return NaN;
   return round9(a / c);
 }
+
+/** 探す缶：1缶で足りる、いちばん小さい缶。足りないときは、いちばん大きい缶（enough: false） */
+export function nearCan(totalL) {
+  const can = CAN_SIZES.find((x) => x >= totalL - 1e-9);
+  return { can: can ?? CAN_SIZES.at(-1), enough: can !== undefined };
+}
