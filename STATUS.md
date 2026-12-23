@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-23 21:33（js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-23 22:09（11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -120,6 +120,7 @@
 - 2026-12-23 上位12ページの点検の直し（グループ社長の依頼。コミット 01e79c7）：手持ちの容量の欄が効かない（portable・teiden・英語 power-station-runtime）、iryouhi-koujo の税率の選択、kounetsuhi の例の行、shougakukin-hensai を年3%中心に（**説明文と冒頭も変更**）、furusato の16歳未満の案内と年内の締め切り、スマホの表。式は変更なし。denkidai は E15 の測定中なので HTML の並びは変えず CSS だけ。記録は `docs/verify/_2026-12-23_jouui12.md`
 - 2026-12-23 残り131ページの点検の直し（グループ社長の依頼。コミット d8448d4、本番確認ずみ）：`styles.css` に `[hidden]{display:none!important}`（14ページで隠すはずの欄が出ていた）、例の行を消すボタン（kaden-tsumitate・rolling-stock・point-kanzan・shuzen-tsumitate・seikatsuhi-buntan。部品は `common.js` の `exampleButton`、ボタンの id は `clear-example`）、初めの家電・電池の行に「（例）」、選択肢の文を短く。式は変更なし。記録は `docs/verify/_2026-12-23_nokori131.md`
 - 2026-12-23 js・css の読み込みに版の番号（グループ社長の依頼。コミット cb96e9c）：公開の直後に、古い共通ファイルと新しい ui.js が混ざって計算が動かなくなるのを防ぐ。文・計算式・サイトマップは変更なし。本番445ファイルがビルドと一致、全144ページの動作検査でエラー0
+- 2026-12-23 11位からの5ページの直し（グループ社長の依頼。コミット 9b0df0f）：kenpo-taishokugo（資格を失う場合・支援金・例の印・13か月以上で「2年目は目安」）、rolling-stock（期限1か月未満の注意）、point-kanzan（期限切れがあれば「期限内の合計」）、loan-kansai（利息以下のときだけ金融庁の相談窓口、奨学金の枠を外す）、shougakukin-kuriage（JASSO の申込み案内、無料版の範囲、冒頭の例）。calc.js と説明文は変更なし。テスト1,521件合格、本番445ファイル一致、本番で出し分けを確認
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
