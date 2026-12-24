@@ -9,7 +9,7 @@
 </fieldset>
 <fieldset>
 <legend>2. Electricity price and charging loss</legend>
-<div class="field"><label for="rate">Price per kWh</label><div class="unit"><span>$</span><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="0.1817"><span>per kWh</span></div><span class="hint">Example: U.S. average residential price, 18.17 cents/kWh for September 2026 (EIA, preliminary). Use the rate on your bill, or your off-peak rate if you charge overnight.</span></div>
+<div class="field"><label for="rate">Price per kWh</label><div class="unit"><span>$</span><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="0.1864"><span>per kWh</span></div><span class="hint">Example: U.S. average residential price, 18.64 cents/kWh for October 2026 (EIA, preliminary). Use the rate on your bill, or your off-peak rate if you charge overnight.</span></div>
 <div class="row2">
 <div class="field"><label for="level">Charger</label><select id="level"></select></div>
 <div class="field"><label for="eff">Charging efficiency</label><div class="unit"><input type="number" id="eff" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div><span class="hint">Share of wall energy that reaches the battery. fueleconomy.gov says often 84% to 93%. Always used for the full-charge cost.</span></div>
@@ -24,7 +24,7 @@
 <legend>4. Compare with a gas car (optional)</legend>
 <div class="row2">
 <div class="field"><label for="mpg">Gas car fuel economy</label><div class="unit"><input type="number" id="mpg" inputmode="decimal" min="0" step="any" value="28"><span>MPG</span></div><span class="hint">28 is an example.</span></div>
-<div class="field"><label for="gas">Gas price</label><div class="unit"><span>$</span><input type="number" id="gas" inputmode="decimal" min="0" step="any" value="3.50"><span>per gal</span></div><span class="hint">Example: EIA U.S. average for regular, $3.505 on Nov 30, 2026. Clear either box to hide the comparison.</span></div>
+<div class="field"><label for="gas">Gas price</label><div class="unit"><span>$</span><input type="number" id="gas" inputmode="decimal" min="0" step="any" value="3.32"><span>per gal</span></div><span class="hint">Example: EIA U.S. average for regular, $3.324 on Dec 21, 2026. Clear either box to hide the comparison.</span></div>
 </div>
 </fieldset>
 </form>
@@ -58,7 +58,7 @@
 
 <h2>How it works</h2>
 <div class="formula">kWh per mile = kWh per 100 miles / 100 (or 1 / miles per kWh)<br>Wall kWh per mile = kWh per mile / charging efficiency<br>Cost per mile = wall kWh per mile x price per kWh<br>Full charge cost = battery kWh / efficiency x price per kWh<br>Gas cost per mile = price per gallon / MPG</div>
-<p>Example: an EPA label of 30 kWh per 100 miles (charging loss included) is 0.30 kWh per mile from the wall. At $0.1817 per kWh that is about $0.055 per mile, or about $55 for 1,000 miles. A full charge of a 60 kWh battery at 90% efficiency takes 66.7 kWh from the wall, about $12.11. If 30 kWh per 100 miles is a dashboard figure instead, add the loss: at 90% efficiency the wall supplies 0.333 kWh per mile, about $0.061 per mile. A 28 MPG car at $3.50 per gallon costs $0.125 per mile, or $125 for 1,000 miles.</p>
+<p>Example: an EPA label of 30 kWh per 100 miles (charging loss included) is 0.30 kWh per mile from the wall. At $0.1864 per kWh that is about $0.056 per mile, or about $56 for 1,000 miles. A full charge of a 60 kWh battery at 90% efficiency takes 66.7 kWh from the wall, about $12.43. If 30 kWh per 100 miles is a dashboard figure instead, add the loss: at 90% efficiency the wall supplies 0.333 kWh per mile, about $0.062 per mile. A 28 MPG car at $3.32 per gallon costs about $0.119 per mile, or about $119 for 1,000 miles.</p>
 <p>The U.S. Department of Energy (fueleconomy.gov) gives a charging efficiency of often 84% to 93%. This tool uses 85% for Level 1 and 90% for Level 2 as planning picks inside that range. Your own charger and car may land outside that range, so adjust the percentage if you have a measured figure.</p>
 
 <h2>Notes</h2>

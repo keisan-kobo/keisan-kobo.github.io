@@ -10,7 +10,7 @@
 </fieldset>
 <fieldset>
 <legend>For the IRA deduction and Roth rules (optional)</legend>
-<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select></div>
+<div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly or qualifying surviving spouse</option><option value="mfs">Married filing separately</option></select><span class="hint">Married filing separately but did not live with your spouse at any time during the year? Choose Single here (IRS Publication 590-A)</span></div>
 <div class="field"><label for="magi">Modified adjusted gross income (MAGI)</label><div class="unit"><span>$</span><input type="number" id="magi" inputmode="decimal" min="0" step="any" placeholder="leave blank if unsure"></div><span class="hint">Roughly your adjusted gross income. The exact IRA definition has a few add-backs. Also used to reduce the Roth IRA limit</span></div>
 <div class="field"><label><input type="checkbox" id="covered" checked> I am covered by a workplace retirement plan</label></div>
 <div class="field"><label><input type="checkbox" id="spouse"> My spouse is covered by a workplace plan</label></div>
@@ -40,7 +40,7 @@
 <div class="box-warn">
 <ul>
 <li>This is an estimate, not tax or investment advice. It uses Tax year 2026 figures published by the IRS (checked 2026-12-06). Check your plan documents and IRS Publication 590-A or a tax professional.</li>
-<li>Partial deductions are a straight-line estimate. The IRS worksheet rounds the result, so the exact figure can differ.</li>
+<li>Partial deductions follow Worksheet 1-2 in Publication 590-A. The tool does not check your taxable compensation, which can lower the amount.</li>
 <li>The Roth catch-up rule applies when prior-year wages with the plan sponsor are above $150,000. Final rules apply from 2027 and plans may use a good faith reading for 2026, so your plan may not enforce it yet.</li>
 <li>The IRA deduction uses MAGI as you enter it. Publication 590-A explains how to figure MAGI for this purpose.</li>
 <li>Employer match, SIMPLE and SEP plans, the Saver's Credit, state tax and investment returns are not included.</li>

@@ -26,7 +26,7 @@
     },
     {
       "q": "Is there an income limit?",
-      "a": "Yes. The deduction is limited to the gross income from the business use of the home, minus other business expenses. Under the regular method, the disallowed part can carry over to the next year you use the regular method."
+      "a": "Yes. The deduction is limited to the gross income from the business use of the home, minus other business expenses. Under the regular method, the disallowed part can carry over to the next year you use the regular method. If you own the home and itemize, the business share of mortgage interest and real estate taxes is not held to this limit."
     },
     {
       "q": "Can I switch methods from year to year?",
@@ -43,6 +43,11 @@
       "name": "IRS: Instructions for Schedule C (Form 1040) (2026)",
       "url": "https://www.irs.gov/instructions/i1040sc",
       "note": "checked 2026-12-06: simplified method $5 per square foot, 300 square feet maximum for 2026"
+    },
+    {
+      "name": "IRS: Form 8829 (2026), Expenses for Business Use of Your Home",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8829.pdf",
+      "note": "checked 2026-12-25: lines 10-17 (mortgage interest and real estate taxes), 27, 33 and 34 (income limit), 43 and 44 (carryover)"
     },
     {
       "name": "IRS: Instructions for Form 8829 (2026)",

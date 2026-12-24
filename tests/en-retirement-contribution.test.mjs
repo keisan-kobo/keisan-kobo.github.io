@@ -83,3 +83,11 @@ test("Roth IRA の上限（Pub 590-A Worksheet 2-2）：45歳 Single 167,000→5
   // 同じ紙の例（2025年：上限7,000、150,000 から 15,000 の幅で 1,000 超）と同じ手順：7,000 x (1 - 0.067) = 6,531 → 6,540
   assert.equal(rothLimit(7000, "single", 154000), 6540);
 });
+
+test("夫婦別で1年を通して別居の人は Single を選ぶ（Pub. 590-A）：Roth 7,500、節税 1,650。夫婦別のままなら 0", () => {
+  const p = { age: 45, cIra: 7500, rate: 22, covered: true, magi: 60000 };
+  assert.equal(retirement({ ...p, status: "single", typeIra: "roth" }).iraLimit, 7500);
+  close(retirement({ ...p, status: "single", typeIra: "traditional" }).saveIra, 1650);
+  assert.equal(retirement({ ...p, status: "mfs", typeIra: "roth" }).iraLimit, 0);
+  close(retirement({ ...p, status: "mfs", typeIra: "traditional" }).saveIra, 0);
+});

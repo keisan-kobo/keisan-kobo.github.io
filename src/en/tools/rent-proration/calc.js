@@ -34,6 +34,7 @@ export function prorate(p = {}) {
   const raw = daily * days;
   const fullMonth = days === dim; // moved in on the 1st, or out on the last day
   const capped = raw > rent;
-  const amount = fullMonth ? Math.round(rent * 100) / 100 : Math.round(Math.min(raw, rent) * 100) / 100;
+  const cents = (x) => Math.round(x * 100 + 1e-6) / 100; // 474.10499999... (floating point) is an exact half cent
+  const amount = fullMonth ? cents(rent) : cents(Math.min(raw, rent));
   return { valid: true, days, daysInMonth: dim, daily, raw, capped, fullMonth, amount, remainder: Math.round((rent - amount) * 100) / 100, leapYear: isLeap(dt.y), method, mode };
 }

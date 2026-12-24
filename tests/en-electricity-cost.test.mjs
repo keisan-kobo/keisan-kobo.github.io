@@ -53,8 +53,8 @@ test("yearly kWh: 400 kWh at $0.18 = $72/yr, $6/month, average 45.66 W", () => {
   close(y.avgW, (400 / 365 / 24) * 1000, 1e-6);
   assert.ok(Number.isNaN(yearlyKwhCost("", 0.18).year));
 });
-test("default rate is 18.17 cents; money formatting", () => {
-  close(DEFAULT_RATE, 0.1817);
+test("default rate is 18.64 cents; money formatting", () => {
+  close(DEFAULT_RATE, 0.1864);
   assert.equal(money(1.08), "$1.08");
   assert.equal(money(1234.5), "$1,234.50");
   assert.equal(money(NaN), "—");
@@ -99,4 +99,9 @@ test("[verify] extreme: 1 MW for 24 h at $1/kWh = $24,000/day; money rounds half
 });
 test("[verify] blank rate (NaN) gives not ok", () => {
   assert.equal(costTable([{ w: 100, hours: 2 }], NaN).ok, false);
+});
+test("page and FAQ examples at the default 18.64 cents: heater $1.12/day, $33.55/30 days; 100 W x 8 h = $0.15/day", () => {
+  const h = costTable([{ w: 1500, hours: 4 }], DEFAULT_RATE).rows[0];
+  assert.deepEqual([money(h.day), money(h.month)], ["$1.12", "$33.55"]);
+  assert.equal(money(costTable([{ w: 100, hours: 8 }], DEFAULT_RATE).rows[0].day), "$0.15");
 });

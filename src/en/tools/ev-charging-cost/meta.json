@@ -19,7 +19,7 @@
   "faq": [
     {
       "q": "How much does it cost to charge an EV at home?",
-      "a": "It depends on your car and your rate. As an example, a car with an EPA label of 30 kWh per 100 miles (charging loss included) at $0.1817 per kWh costs about $0.055 per mile, or about $55 for 1,000 miles. The U.S. Department of Energy gives an example of about $6 for a full charge of a 54 kWh battery. Use your own rate from your bill."
+      "a": "It depends on your car and your rate. As an example, a car with an EPA label of 30 kWh per 100 miles (charging loss included) at $0.1864 per kWh costs about $0.056 per mile, or about $56 for 1,000 miles. The U.S. Department of Energy gives an example of about $6 for a full charge of a 54 kWh battery. Use your own rate from your bill."
     },
     {
       "q": "What is charging loss, and should I include it?",
@@ -43,12 +43,12 @@
     {
       "name": "U.S. EIA: Electric Power Monthly, average price by sector",
       "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-      "note": "U.S. average residential price, 18.17 cents/kWh for September 2026 (preliminary), used as an example"
+      "note": "U.S. average residential price, 18.64 cents/kWh for October 2026 (preliminary), used as an example"
     },
     {
       "name": "U.S. EIA: Gasoline and Diesel Fuel Update",
       "url": "https://www.eia.gov/petroleum/gasdiesel/",
-      "note": "U.S. average regular gasoline, $3.505 per gallon on Nov 30, 2026, used as an example"
+      "note": "U.S. average regular gasoline, $3.324 per gallon on Dec 21, 2026, used as an example"
     },
     {
       "name": "DOE AFDC: Charging at home",

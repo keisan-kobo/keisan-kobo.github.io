@@ -7,7 +7,7 @@
 </div>
 <div class="row2">
 <div class="field"><label for="mpg">Fuel economy (no trailer)</label><div class="unit"><input type="number" id="mpg" inputmode="decimal" min="0" step="any" value="14"><span>MPG</span></div><span class="hint">14 is an example for a tow vehicle or motorhome. Use your own average.</span></div>
-<div class="field"><label for="gas">Fuel price</label><div class="unit"><span>$</span><input type="number" id="gas" inputmode="decimal" min="0" step="any" value="3.50"><span>per gal</span></div><span class="hint">Example: EIA U.S. average for regular gasoline, $3.505 on Nov 30, 2026. Diesel and local prices differ.</span></div>
+<div class="field"><label for="gas">Fuel price</label><div class="unit"><span>$</span><input type="number" id="gas" inputmode="decimal" min="0" step="any" value="3.32"><span>per gal</span></div><span class="hint">Example: EIA U.S. average for regular gasoline, $3.324 on Dec 21, 2026. Diesel and local prices differ.</span></div>
 </div>
 <div class="field"><label for="tow">MPG drop when towing (optional)</label><div class="unit"><input type="number" id="tow" inputmode="decimal" min="0" max="95" step="any" value="0"><span>%</span></div><span class="hint">Leave at 0 if the MPG above is already your towing figure. Otherwise enter how much lower it gets with the trailer on. No standard figure applies, so use your own trip records.</span></div>
 </fieldset>
@@ -41,7 +41,7 @@
 
 <h2>How it works</h2>
 <div class="formula">Miles driven = distance (x 2 for a round trip)<br>Effective MPG = MPG x (1 - towing loss %)<br>Fuel (gal) = miles driven / effective MPG<br>Fuel cost = gallons x price per gallon<br>Total = fuel cost + nights x cost per night</div>
-<p>Example: 450 miles one way at 14 MPG and $3.50 per gallon is 32.1 gallons, or $112.50. Three nights at $45 add $135, so the total is $247.50. Make it a round trip and the fuel doubles to $225.</p>
+<p>Example: 450 miles one way at 14 MPG and $3.32 per gallon is 32.1 gallons, or $106.71. Three nights at $45 add $135, so the total is $241.71. Make it a round trip and the fuel doubles to $213.43.</p>
 <p>fueleconomy.gov notes that extra weight and rooftop cargo reduce fuel economy: about 1% per extra 100 pounds in a vehicle, and a large blunt rooftop box can cut it by 10% to 25% at 65 to 75 mph. It gives no single towing figure, which is why the towing box is yours to fill in from your own fill-ups.</p>
 
 <h2>Notes</h2>

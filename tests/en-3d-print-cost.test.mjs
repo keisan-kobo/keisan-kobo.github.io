@@ -5,23 +5,23 @@ import { printCostUS, DEFAULT_TARIFF } from "../src/en/tools/3d-print-cost/calc.
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 const base = { spoolPrice: 20, spoolWeight: 1000, usedG: 45, lossPct: 5, hours: 3, minutes: 30, watts: 120, tariff: DEFAULT_TARIFF };
 
-test("worked example: $0.90 filament + 0.42 kWh x $0.18, 5% loss", () => {
+test("worked example: $0.90 filament + 0.42 kWh x $0.19, 5% loss", () => {
   const r = printCostUS(base);
   assert.ok(r.valid);
   close(r.material, 0.9);
   close(r.kwh, 0.42);
-  close(r.electricity, 0.42 * 0.18);
-  close(r.perPiece, (0.9 + 0.0756) / 0.95);
+  close(r.electricity, 0.42 * 0.19);
+  close(r.perPiece, (0.9 + 0.0798) / 0.95);
 });
 test("depreciation and wear parts: $400 / 2000 h x 3.5 h = $0.70; $0.10/h x 3.5 h = $0.35", () => {
   const r = printCostUS({ ...base, lossPct: 0, machinePrice: 400, machineLifeH: 2000, consumablePerH: 0.1 });
   close(r.depreciation, 0.7);
   close(r.consumable, 0.35);
-  close(r.perPiece, 0.9 + 0.0756 + 0.7 + 0.35);
+  close(r.perPiece, 0.9 + 0.0798 + 0.7 + 0.35);
 });
 test("selling price rounds up to the cent: cost / (1 - fee - margin)", () => {
   const r = printCostUS({ ...base, lossPct: 0, marginPct: 30, feePct: 10 });
-  const raw = (0.9 + 0.0756) / 0.6;
+  const raw = (0.9 + 0.0798) / 0.6;
   assert.ok(r.price.ok);
   close(r.price.sell, Math.ceil(raw * 100 - 1e-9) / 100, 1e-9);
   close(r.price.feeUsd, r.price.sell * 0.1);
@@ -84,10 +84,10 @@ test("V6: extreme values stay finite; time 0 gives no electricity", () => {
   close(z.electricity, 0);
   close(z.perPiece, 0.9 / 0.95);
 });
-test("V7: default tariff equals EIA 18.17 c/kWh rounded to $0.18; kWh and electricity by hand", () => {
-  assert.equal(DEFAULT_TARIFF, 0.18);
-  // 1h20m at 150 W = 0.2 kWh x $0.18 = $0.036
-  const r = printCostUS({ spoolPrice: 20, spoolWeight: 1000, usedG: 10, hours: 1, minutes: 20, watts: 150, tariff: 0.18 });
+test("V7: default tariff equals EIA 18.64 c/kWh rounded to $0.19; kWh and electricity by hand", () => {
+  assert.equal(DEFAULT_TARIFF, 0.19);
+  // 1h20m at 150 W = 0.2 kWh x $0.19 = $0.038
+  const r = printCostUS({ spoolPrice: 20, spoolWeight: 1000, usedG: 10, hours: 1, minutes: 20, watts: 150, tariff: 0.19 });
   close(r.kwh, 0.2);
-  close(r.electricity, 0.036);
+  close(r.electricity, 0.038);
 });

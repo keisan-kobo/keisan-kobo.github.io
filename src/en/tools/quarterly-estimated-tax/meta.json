@@ -30,7 +30,7 @@
     },
     {
       "q": "Can I skip the January payment?",
-      "a": "Yes, if you file your 2026 return by January 31, 2027 and pay the whole balance with it. Otherwise the fourth payment is due January 15, 2027."
+      "a": "Yes, if you file your 2026 return by February 1, 2027 and pay the whole balance with it. Otherwise the fourth payment is due January 15, 2027."
     }
   ],
   "sources": [
@@ -46,8 +46,8 @@
     },
     {
       "name": "IRS: Form 1040-ES, Estimated Tax for Individuals",
-      "url": "https://www.irs.gov/forms-pubs/about-form-1040-es",
-      "note": "the form and worksheet; its text could not be read by our checker, so the dates above come from Publication 505"
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf",
+      "note": "checked 2026-12-25: 2026 due dates, and no January payment if you file by February 1, 2027 and pay the balance"
     }
   ],
   "gumroad": "seTax",

@@ -32,8 +32,8 @@ test("前年AGIの境界：150,000 ちょうどは100%、150,001 は110%", () =>
 });
 
 test("MFS の境界：75,000 は100%、75,001 は110%。MFSでなければ75,001でも100%", () => {
-  assert.equal(quarterlyPlan({ incomeTax: 50000, priorTax: 10000, priorAgi: 75000, mfs: true }).priorSafe, 10000);
-  close(quarterlyPlan({ incomeTax: 50000, priorTax: 10000, priorAgi: 75001, mfs: true }).priorSafe, 11000);
+  assert.equal(quarterlyPlan({ incomeTax: 50000, priorTax: 10000, priorAgi: 75000, status: "mfs" }).priorSafe, 10000);
+  close(quarterlyPlan({ incomeTax: 50000, priorTax: 10000, priorAgi: 75001, status: "mfs" }).priorSafe, 11000);
   assert.equal(quarterlyPlan({ incomeTax: 50000, priorTax: 10000, priorAgi: 75001 }).priorSafe, 10000);
 });
 
@@ -70,7 +70,7 @@ test("前年税が小さい（0）：必要額0 → 不要", () => {
 });
 
 test("MFS で SE 税を計算：利益150,000 の追加メディケアは閾値125,000", () => {
-  const r = quarterlyPlan({ seProfit: 150000, mfs: true });
+  const r = quarterlyPlan({ seProfit: 150000, status: "mfs" });
   close(r.seDetail.addlMedicare, (150000 * 0.9235 - 125000) * 0.009);
   close(r.seAmount, r.seDetail.total);
 });
@@ -114,4 +114,13 @@ test("期日が過ぎた分は割らない：今日の日付ごとの残りの�
   assert.deepEqual(f("2027-04-15", 10500), [0, 0, 3500]);
   const r = quarterlyPlan({ incomeTax: 12000, seProfit: 80000, priorTax: 14000, priorAgi: 95000, paid: 10500, today: "2026-12-25" });
   assert.deepEqual(r.schedule.map((s) => [s.past, Math.round(s.amount)]), [[true, 0], [true, 0], [true, 0], [false, 3500]]);
+});
+
+test("0.9% の境目は申告の状況で変わる：所得税30,000＋利益250,000 → 夫婦合算 59,573、単身・世帯主 59,851", () => {
+  const f = (status) => Math.round(quarterlyPlan({ incomeTax: 30000, seProfit: 250000, status }).currentTax);
+  assert.equal(f("mfj"), 59573);
+  assert.equal(f("single"), 59851);
+  assert.equal(f("hoh"), 59851);
+  assert.equal(f("mfs"), 60526); // (230,875 - 125,000) x 0.9% = 952.88
+  assert.equal(quarterlyPlan({ incomeTax: 50000, priorTax: 10000, priorAgi: 100000, status: "mfj" }).priorSafe, 10000); // 110% は15万ドル超
 });

@@ -14,7 +14,7 @@
 <div class="field"><label for="hh">Print time</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="3" aria-label="Hours"><span>h</span><input type="number" id="mm" inputmode="numeric" min="0" step="any" value="30" aria-label="Minutes"><span>min</span></div></div>
 <div class="field"><label for="watts">Average printer power</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="120"><span>W</span></div><span class="hint">A watt meter gives the real figure</span></div>
 </div>
-<div class="field"><label for="tariff">Electricity price</label><div class="unit"><span>$</span><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="0.18"><span>per kWh</span></div><span class="hint">Default: U.S. average residential price, rounded (EIA). Use your bill's rate</span></div>
+<div class="field"><label for="tariff">Electricity price</label><div class="unit"><span>$</span><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="0.19"><span>per kWh</span></div><span class="hint">Default: U.S. average residential price, rounded (EIA). Use your bill's rate</span></div>
 <div class="row2">
 <div class="field"><label for="mprice">Printer price</label><div class="unit"><span>$</span><input type="number" id="mprice" inputmode="decimal" min="0" step="any" placeholder="e.g. 400"></div></div>
 <div class="field"><label for="mlife">Expected printer life</label><div class="unit"><input type="number" id="mlife" inputmode="decimal" min="0" step="any" placeholder="e.g. 3000"><span>hours</span></div><span class="hint">Enter this along with the price</span></div>
@@ -61,7 +61,7 @@
 
 <h2>How it works</h2>
 <div class="formula">Cost = (filament + electricity + printer wear) / (1 - failure rate) + packaging + labor<br>Labor = post-processing minutes / 60 x hourly rate<br>By margin: Price = (cost + fixed fee) / (1 - fee rate - margin)<br>By markup: Price = cost x markup<br>Profit = price - price x fee rate - fixed fee - cost<br>Margin = profit / price, Markup = price / cost</div>
-<p>Example with the sample numbers: filament, electricity, wear and failures come to about $1.03 per part, packaging is $0.50 and 10 minutes at $15 an hour is $2.50. Cost is about $4.03. A 40% margin with no fees gives $4.03 / 0.6, about $6.72. A markup of 2.5 instead gives about $10.07, a margin of 60%. Margin and markup are not the same thing: a 50% margin is a 2x markup.</p>
+<p>Example with the sample numbers: filament, electricity, wear and failures come to about $1.03 per part, packaging is $0.50 and 10 minutes at $15 an hour is $2.50. Cost is about $4.03. A 40% margin with no fees gives $4.03 / 0.6, about $6.72. A markup of 2.5 instead gives about $10.08, a margin of 60%. Margin and markup are not the same thing: a 50% margin is a 2x markup.</p>
 <p>The cost part reuses the same math as our <a href="/en/tools/3d-print-cost/">3D print cost calculator</a>.</p>
 
 <h2>Notes</h2>

@@ -36,7 +36,7 @@
   "faq": [
     {
       "q": "How do I work out the fuel cost of a road trip?",
-      "a": "Divide the miles by your MPG to get gallons, then multiply by the price per gallon. For 450 miles at 14 MPG and $3.50 per gallon that is about 32 gallons and $112.50. Use the round trip option to double the distance."
+      "a": "Divide the miles by your MPG to get gallons, then multiply by the price per gallon. For 450 miles at 14 MPG and $3.32 per gallon that is about 32 gallons and $106.71. Use the round trip option to double the distance."
     },
     {
       "q": "How much does towing lower MPG?",
@@ -44,7 +44,7 @@
     },
     {
       "q": "What gas price should I use?",
-      "a": "Use an average of the prices along your route. The EIA publishes a weekly U.S. average for regular gasoline ($3.505 per gallon on Nov 30, 2026), but your state and route can be higher or lower. Diesel is priced differently."
+      "a": "Use an average of the prices along your route. The EIA publishes a weekly U.S. average for regular gasoline ($3.324 per gallon on Dec 21, 2026), but your state and route can be higher or lower. Diesel is priced differently."
     },
     {
       "q": "Is campground cost included?",
@@ -55,7 +55,7 @@
     {
       "name": "U.S. EIA: Gasoline and Diesel Fuel Update",
       "url": "https://www.eia.gov/petroleum/gasdiesel/",
-      "note": "U.S. average regular gasoline, $3.505 per gallon on Nov 30, 2026, used as an example"
+      "note": "U.S. average regular gasoline, $3.324 per gallon on Dec 21, 2026, used as an example"
     },
     {
       "name": "fueleconomy.gov: Driving More Efficiently",

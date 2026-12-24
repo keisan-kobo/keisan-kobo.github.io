@@ -77,3 +77,9 @@ test("1日入居・末日退去は、どの計算方法でも1か月分", () => 
     }
   assert.equal(prorate({ rent: 1500, date: "2027-02-02", mode: "in", method: "30" }).amount, 1350);
 });
+
+test("ちょうど半セント：1,580.35・5/9 退去・30日割り = 474.105 → 474.11", () => {
+  const r = prorate({ rent: 1580.35, date: "2024-05-09", mode: "out", method: "30" });
+  assert.equal(r.amount, 474.11);
+  assert.equal(r.remainder, 1106.24);
+});

@@ -23,7 +23,7 @@ const bad = (v) => !blank(v) && !(Number.isFinite(Number(v)) && Number(v) >= 0);
 /**
  * p: { incomeTax (expected 2026 income tax after credits), seProfit (optional net self-employment profit, adds SE tax),
  *      otherTax (optional), withholding (withholding and refundable credits), paid (estimated payments already made),
- *      priorTax (2025 total tax, optional), priorAgi (2025 AGI, optional), mfs (bool), w2Wages (optional, for SE tax),
+ *      priorTax (2025 total tax, optional), priorAgi (2025 AGI, optional), status: "single"|"hoh"|"mfj"|"mfs" (2026), w2Wages (optional, for SE tax),
  *      today ("YYYY-MM-DD"; due dates before it are past. Blank = none is past) }
  */
 export function quarterlyPlan(p = {}) {
@@ -31,14 +31,15 @@ export function quarterlyPlan(p = {}) {
     if (bad(p[k])) return { valid: false, reason: "Enter zero or positive numbers." };
   if (p.incomeTax === "" || (blank(p.incomeTax) && blank(p.seProfit))) return { valid: false, reason: "Enter your expected income tax. If you expect none, enter 0." };
 
-  const se = blank(p.seProfit) ? null : seTax({ profit: Number(p.seProfit), w2Wages: p.w2Wages, status: p.mfs ? "mfs" : "single" });
+  const mfs = p.status === "mfs";
+  const se = blank(p.seProfit) ? null : seTax({ profit: Number(p.seProfit), w2Wages: p.w2Wages, status: p.status });
   const seAmount = se && se.valid ? se.total : 0;
   const currentTax = n0(p.incomeTax) + seAmount + n0(p.otherTax);
   const credits = n0(p.withholding) + n0(p.paid);
 
   const currentSafe = currentTax * CURRENT_YEAR_RATE;
   const hasPrior = !blank(p.priorTax);
-  const limit = p.mfs ? AGI_LIMIT_MFS : AGI_LIMIT;
+  const limit = mfs ? AGI_LIMIT_MFS : AGI_LIMIT;
   const high = hasPrior && !blank(p.priorAgi) && Number(p.priorAgi) > limit;
   const priorRate = high ? PRIOR_RATE_HIGH : PRIOR_RATE;
   const priorSafe = hasPrior ? Number(p.priorTax) * priorRate : null;

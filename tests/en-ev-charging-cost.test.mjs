@@ -81,3 +81,13 @@ test("EPA の数字（ロス込み）でも満充電は効率で割る：60 kWh 
   const b = evCost({ mode: "kwh100", value: 30, rate: 0.1817, efficiency: "", includesLoss: true, batteryKwh: 60 });
   assert.equal(b.ok, true); assert.equal(b.fullCost, undefined);
 });
+test("page example at $0.1864/kWh and $3.32/gal: $0.056/mi, $56, full charge $12.43, dashboard $0.062/mi, gas $0.119/mi", () => {
+  const p = { mode: "kwh100", value: 30, rate: 0.1864, batteryKwh: 60, milesPerMonth: 1000 };
+  const label = evCost({ ...p, efficiency: 0.9, includesLoss: true });
+  close(label.costPerMile, 0.05592);
+  close(label.monthCost, 55.92);
+  const dash = evCost({ ...p, efficiency: 0.9 });
+  close(dash.fullCost, 12.426667, 1e-6);
+  close(dash.costPerMile, 0.062133, 1e-6);
+  close(gasCostPerMile(28, 3.32), 0.118571, 1e-6);
+});

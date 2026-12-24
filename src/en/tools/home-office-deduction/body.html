@@ -6,12 +6,13 @@
 <div class="field"><label for="office">Office area</label><div class="unit"><input type="number" id="office" inputmode="decimal" min="0" step="any" value="150"><span>sq ft</span></div><span class="hint">Space used regularly and exclusively for business. Used the space only part of the year? The simplified method is prorated by month</span></div>
 <div class="field"><label for="home">Total home area</label><div class="unit"><input type="number" id="home" inputmode="decimal" min="0" step="any" value="1800"><span>sq ft</span></div></div>
 </div>
-<div class="field"><label for="income">Income limit (optional)</label><div class="unit"><span>$</span><input type="number" id="income" inputmode="decimal" min="0" step="any" placeholder="no limit"></div><span class="hint">Gross income from the business, minus its other expenses. The deduction cannot exceed this. Leave blank to ignore</span></div>
+<div class="field"><label for="income">Income limit (optional)</label><div class="unit"><span>$</span><input type="number" id="income" inputmode="decimal" min="0" step="any" placeholder="no limit"></div><span class="hint">Gross income from the business, minus its other expenses. The deduction cannot exceed this, except for mortgage interest and real estate taxes if you itemize. Leave blank to ignore</span></div>
 </fieldset>
 
 <fieldset>
 <legend>2. Home expenses for the whole year (regular method)</legend>
-<div class="field"><label for="own">Do you rent or own?</label><select id="own"><option value="rent" selected>Rent</option><option value="own">Own (mortgage interest and real estate taxes)</option></select><span class="hint">Mortgage interest and real estate taxes are not part of the carryover</span></div>
+<div class="field"><label for="own">Do you rent or own?</label><select id="own"><option value="rent" selected>Rent</option><option value="own">Own (mortgage interest and real estate taxes)</option></select></div>
+<div class="field" id="w-item" hidden><label for="item">Do you itemize deductions on Schedule A?</label><select id="item"><option value="no" selected>No, standard deduction</option><option value="yes">Yes, I itemize</option></select><span class="hint">Only changes the result if you enter an income limit. If you itemize, the business share of mortgage interest and real estate taxes is not limited by income. With the standard deduction it is, and the unused part carries over</span></div>
 <div class="field"><label for="housing">Rent, or mortgage interest plus real estate taxes</label><div class="unit"><span>$</span><input type="number" id="housing" inputmode="decimal" min="0" step="any" value="18000"></div><span class="hint">Whole-home amount. $18,000 is a placeholder</span></div>
 <div class="row2">
 <div class="field"><label for="util">Utilities</label><div class="unit"><span>$</span><input type="number" id="util" inputmode="decimal" min="0" step="any" value="3000"></div></div>
@@ -38,12 +39,13 @@
 <ul>
 <li><strong>Simplified method</strong>: $5 for each square foot of your office, up to 300 square feet, so at most $1,500. You keep no records of actual home expenses, and depreciation for the home is treated as zero.</li>
 <li><strong>Regular method</strong>: your office's share of the home (office area divided by home area) times shared home expenses, plus any costs only for the office. It can be larger, but needs records.</li>
-<li><strong>Income limit</strong>: either method is capped at gross income from the business use of the home, minus other business expenses. With the regular method, the excess may carry over.</li>
+<li><strong>Income limit</strong>: either method is capped at gross income from the business use of the home, minus other business expenses. With the regular method, the excess may carry over. If you own the home and itemize, the business share of mortgage interest and real estate taxes is allowed in full, and the limit applies to the rest.</li>
 </ul>
 
 <h2>How it works</h2>
-<div class="formula">Simplified = $5 x office sq ft (max 300)<br>Business % = office sq ft / home sq ft<br>Regular = business % x (housing + utilities + insurance + repairs + other) + depreciation + office-only costs<br>Both are limited to the income limit, if you enter one</div>
+<div class="formula">Simplified = $5 x office sq ft (max 300)<br>Business % = office sq ft / home sq ft<br>Regular = business % x (housing + utilities + insurance + repairs + other) + depreciation + office-only costs<br>Both are limited to the income limit, if you enter one<br>Owner who itemizes: Regular = H + the smaller of (other expenses) and (income limit - H, not below 0)<br>H = business % x (mortgage interest + real estate taxes)</div>
 <p>Example: a 150 sq ft office in an 1,800 sq ft home. Simplified is $750. Business use is 8.3%. Shared expenses of $22,700 give about $1,892 under the regular method. In this example the regular method is higher by about $1,142, before depreciation and before any income limit.</p>
+<p>Example with an income limit: a 300 sq ft office in a 1,500 sq ft home you own, $20,000 of mortgage interest and real estate taxes, $5,000 of other expenses, and a $3,000 limit. If you itemize, the regular method gives $4,000 and $1,000 carries over. With the standard deduction it gives $3,000 and $2,000 carries over.</p>
 
 <h2>Notes</h2>
 <div class="box-warn">
@@ -51,6 +53,7 @@
 <li>This is an estimate, not tax advice. Rates come from IRS Publication 587 and the 2026 Schedule C instructions. Check the current forms or a tax professional before you file.</li>
 <li>To qualify, the space must generally be used regularly and exclusively for business, for example as your principal place of business. A desk in a spare bedroom you also use for guests does not qualify.</li>
 <li>Simplified method: mortgage interest and real estate taxes are treated as personal items (Schedule A if you itemize), so they are not lost. Under the regular method the business share goes on the business form instead. This tool does not model that effect on your Schedule A.</li>
+<li>If you itemize, mortgage interest and state and local taxes have their own limits (loan size and the tax cap). This tool does not apply them. See the Form 8829 instructions.</li>
 <li>Depreciation is not calculated. If you own the home, it also affects the tax when you sell, so ask a professional before choosing the regular method.</li>
 <li>Used the space only part of the year? The simplified method is prorated by month, and the regular method counts only the expenses for the months you used it. This tool assumes the full year.</li>
 <li>Rent and expense values are placeholders, not averages.</li>

@@ -13,7 +13,7 @@ function addRow(p = { name: "", volt: "", ah: "", count: "1", lb: "" }) {
 <td data-label="Volts (nominal)"><input type="number" class="i-v" list="volt-list" inputmode="decimal" min="0" step="any" value="${p.volt}" aria-label="Nominal voltage (V)"></td>
 <td data-label="Amp-hours"><input type="number" class="i-ah" inputmode="decimal" min="0" step="any" value="${p.ah}" aria-label="Capacity (Ah)"></td>
 <td data-label="Packs"><input type="number" class="i-c" inputmode="numeric" min="1" step="1" value="${p.count}" aria-label="Number of packs"></td>
-<td data-label="Weight lb (optional)"><input type="number" class="i-lb" inputmode="decimal" min="0" step="any" value="${p.lb}" aria-label="Weight in pounds (optional)"></td>
+<td data-label="lb (one pack, optional)"><input type="number" class="i-lb" inputmode="decimal" min="0" step="any" value="${p.lb}" aria-label="Weight of one pack in pounds (optional)"></td>
 <td><button type="button" class="sub del" aria-label="Delete this row">×</button></td>`;
   tbody.appendChild(tr);
 }

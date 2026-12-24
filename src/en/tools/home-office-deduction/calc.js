@@ -10,7 +10,10 @@ const bad = (v) => !blank(v) && !(Number.isFinite(Number(v)) && Number(v) >= 0);
 /**
  * p: { officeSqft, homeSqft, income (business gross income minus other business expenses, the deduction limit; blank = no limit),
  *      housing (rent, or mortgage interest + real estate taxes, for the year), utilities, insurance, repairs, other (home-wide, for the year),
- *      depreciation (business part of home depreciation, optional), direct (expenses only for the office space, optional) }
+ *      depreciation (business part of home depreciation, optional), direct (expenses only for the office space, optional),
+ *      own (bool), itemize (bool: itemizes on Schedule A; only matters for owners) }
+ * Form 8829 (2026): an owner who itemizes takes the business share of mortgage interest and real estate taxes in full (lines 10-14),
+ * and only the rest is held to the income left (lines 15, 27, 33). With the standard deduction they go on lines 16-17: limited and carried over.
  */
 export function homeOffice(p = {}) {
   for (const k of ["officeSqft", "homeSqft", "income", "housing", "utilities", "insurance", "repairs", "other", "depreciation", "direct"])
@@ -31,12 +34,13 @@ export function homeOffice(p = {}) {
   const pct = office / home;
   const shared = n0(p.housing) + n0(p.utilities) + n0(p.insurance) + n0(p.repairs) + n0(p.other);
   const regRaw = shared * pct + n0(p.depreciation) + n0(p.direct);
-  const regular = Math.min(regRaw, limit);
+  const unlimited = p.own && p.itemize ? n0(p.housing) * pct : 0;
+  const regular = unlimited + Math.min(regRaw - unlimited, Math.max(0, limit - unlimited));
 
   const better = Math.abs(regular - simplified) < 0.005 ? "tie" : regular > simplified ? "regular" : "simplified";
   return {
     valid: true, pct, simpSqft, simpRaw, simplified, simpLimited: simpRaw > limit,
-    sharedTotal: shared, regRaw, regular, regLimited: regRaw > limit, carryover: Math.max(0, regRaw - Math.max(regular, p.own ? n0(p.housing) * pct : 0)), // mortgage interest and real estate taxes are not carried over (Pub 587)
+    sharedTotal: shared, regRaw, regular, regLimited: regRaw - regular > 1e-9, carryover: regRaw - regular, unlimited,
     better, difference: Math.abs(regular - simplified), hasLimit, cappedSqft: office > MAX_SQFT,
   };
 }

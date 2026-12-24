@@ -53,3 +53,9 @@ test("money", () => {
   assert.equal(money(1234567.891), "$1,234,567.89");
   assert.equal(money(NaN), "—");
 });
+test("page example at $3.32: $106.71 one way, $241.71 with 3 nights, $213.43 round trip", () => {
+  const p = { miles: 450, mpg: 14, pricePerGal: 3.32 };
+  close(tripCost({ ...p, nights: 3, campPerNight: 45 }).total, 241.714286, 1e-6);
+  close(tripCost(p).fuelCost, 106.714286, 1e-6);
+  close(tripCost({ ...p, roundTrip: true }).fuelCost, 213.428571, 1e-6);
+});

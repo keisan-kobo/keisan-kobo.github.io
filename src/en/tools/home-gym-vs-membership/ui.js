@@ -25,7 +25,12 @@ function update() {
     return;
   }
   const be = r.breakEvenMonths;
-  if (be === 0) {
+  const until = r.homeCheaperUntil;
+  setText("r-title", until === null ? "Home gym pays for itself after about" : "Home gym is cheaper only for about the first");
+  if (until !== null) {
+    setText("r-main", fmt(until, 1));
+    setText("r-unit", "months");
+  } else if (be === 0) {
     setText("r-main", "0");
     setText("r-unit", "months (home gym costs no more from day one)");
   } else if (be === Infinity) {
@@ -36,7 +41,8 @@ function update() {
     setText("r-unit", `months (${fmt(be / 12, 1)} years)`);
   }
   let html = `<dl><dt>Gym, per month (fee + travel)</dt><dd>${usd(r.memberMonthly, 2)} (travel ${usd(r.travelMonthly, 2)} for ${fmt(r.visitsPerMonth, 1)} visits)</dd><dt>Home gym, upkeep per month</dt><dd>${usd(r.homeMonthly, 2)}</dd></dl>`;
-  if (be === Infinity) html += `<p class="small">The membership costs no more per month than your home gym upkeep, so the equipment never pays for itself on cost alone.</p>`;
+  if (until !== null) html += `<p class="small">The home gym is cheaper at first, but the gym becomes cheaper after about ${fmt(until, 1)} months.</p>`;
+  else if (be === Infinity) html += `<p class="small">The membership costs no more per month than your home gym upkeep, so the equipment never pays for itself on cost alone.</p>`;
   setHTML("r-detail", html);
   const rows = r.table
     .map((x) => `<tr><td>${x.years} year${x.years > 1 ? "s" : ""}</td><td>${usd(x.member)}</td><td>${usd(x.home)}</td><td>${x.saving >= 0 ? usd(x.saving) : "-" + usd(-x.saving)}</td></tr>`)

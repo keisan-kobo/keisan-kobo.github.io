@@ -8,7 +8,7 @@
   "lead": "Enter the spool price, the grams your slicer reports and the print time. You get filament and electricity cost per part, plus optional printer depreciation, a failure allowance and a selling price. These are estimates.",
   "category": "fab",
   "order": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-25",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -46,7 +46,7 @@
     },
     {
       "q": "Where does the default electricity price come from?",
-      "a": "The default is $0.18 per kWh, rounded from the U.S. average residential price of 18.17 cents per kWh for September 2026 in the EIA Electric Power Monthly (preliminary figure). Your rate depends on your state and plan, so replace it with the rate on your bill."
+      "a": "The default is $0.19 per kWh, rounded from the U.S. average residential price of 18.64 cents per kWh for October 2026 in the EIA Electric Power Monthly (preliminary figure). Your rate depends on your state and plan, so replace it with the rate on your bill."
     },
     {
       "q": "What failure rate should I use?",
@@ -57,7 +57,7 @@
     {
       "name": "U.S. EIA, Electric Power Monthly, Table 5.6.A (average price of electricity to ultimate customers)",
       "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-      "note": "residential average, 18.17 cents/kWh for September 2026 (preliminary)"
+      "note": "residential average, 18.64 cents/kWh for October 2026 (preliminary)"
     },
     {
       "name": "U.S. EIA FAQ: How much electricity does an American home use?",

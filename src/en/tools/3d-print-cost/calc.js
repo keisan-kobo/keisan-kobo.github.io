@@ -7,8 +7,8 @@ import { printCost, MAX_LOSS } from "../../../tools/3d-print-cost/calc.js";
 export { MAX_LOSS };
 
 // US average residential electricity price, EIA Electric Power Monthly, Table 5.6.A:
-// 18.17 cents/kWh for September 2026 (preliminary; report released 2026-11-24).
-export const DEFAULT_TARIFF = 0.18; // USD per kWh (rounded)
+// 18.64 cents/kWh for October 2026 (preliminary; report released 2026-12-22).
+export const DEFAULT_TARIFF = 0.19; // USD per kWh (rounded)
 export const DEFAULT_SPOOL_PRICE = 20; // USD per 1 kg spool, a rough planning figure only
 
 const blank = (v) => v === undefined || v === null || v === "";

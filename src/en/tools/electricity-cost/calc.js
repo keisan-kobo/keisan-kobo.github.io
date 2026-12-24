@@ -6,8 +6,8 @@ import { applianceCost, energyCost } from "../../../tools/denkidai/calc.js";
 
 export { applianceCost, energyCost };
 
-// U.S. average residential price, September 2026 (EIA Electric Power Monthly, Table 5.6.A, preliminary): 18.17 cents/kWh.
-export const DEFAULT_RATE = 0.1817; // $ per kWh
+// U.S. average residential price, October 2026 (EIA Electric Power Monthly, Table 5.6.A, preliminary): 18.64 cents/kWh.
+export const DEFAULT_RATE = 0.1864; // $ per kWh
 export const DAYS_PER_MONTH = 30;
 export const DAYS_PER_YEAR = 365;
 

@@ -66,3 +66,11 @@ test("fixed: no false break-even 0 when upkeep makes the home gym dearer later (
   assert.equal(r.breakEvenMonths, Infinity);
   assert.ok(r.table[0].saving < 0); // home gym is NOT cheaper after 1 year
 });
+test("equipment below the sign-up fee but dearer upkeep: home gym is cheaper for the first 5 months only", () => {
+  const r = gymVsHome({ monthlyFee: 20, joinFee: 100, travelPerVisit: 0, gearCost: 50, gearYearly: 360 });
+  close(r.homeCheaperUntil, 5); // (100 - 50) / (30 - 20)
+  assert.equal(r.breakEvenMonths, Infinity);
+  assert.equal(gymVsHome(sample).homeCheaperUntil, null);
+  assert.equal(gymVsHome({ monthlyFee: 20, joinFee: 50, gearCost: 50, gearYearly: 360 }).homeCheaperUntil, null); // equal at the start: never cheaper
+  assert.equal(gymVsHome({ monthlyFee: 40, joinFee: 50, gearCost: 0 }).homeCheaperUntil, null);
+});

@@ -74,10 +74,15 @@ test("極端値：自宅10万 sq ft、家賃1億", () => {
   close(r.regular, 5e7, 1);
 });
 
-test("fixed: owners do not carry over mortgage interest and real estate taxes", () => {
-  const p = { officeSqft: 200, homeSqft: 1000, income: 1000, housing: 10000, utilities: 5000 };
-  const rent = homeOffice({ ...p, own: false });
-  const own = homeOffice({ ...p, own: true });
-  assert.equal(rent.carryover, 2000); // (15,000 x 20%) - 1,000
-  assert.equal(own.carryover, 1000);  // housing share 2,000 is not carried over
+test("持ち家＋所得の上限（Form 8829）：項目別 4,000／繰越1,000、標準控除 3,000／2,000、借家は標準控除と同じ", () => {
+  const p = { officeSqft: 300, homeSqft: 1500, housing: 20000, utilities: 3000, insurance: 1200, repairs: 800, income: 3000 };
+  const f = (x) => { const r = homeOffice({ ...p, ...x }); return [r.regular, r.carryover, r.regLimited]; };
+  assert.deepEqual(f({ own: true, itemize: true }), [4000, 1000, true]);
+  assert.deepEqual(f({ own: true, itemize: false }), [3000, 2000, true]);
+  assert.deepEqual(f({ own: false }), [3000, 2000, true]);
+  assert.deepEqual(f({ own: false, itemize: true }), [3000, 2000, true]); // 借家では項目別の欄は使わない
+  // 上限が利子・税より大きいとき：4,000＋min(1,000, 500)＝4,500。上限なし・上限が十分なら全額
+  assert.deepEqual(f({ own: true, itemize: true, income: 4500 }), [4500, 500, true]);
+  assert.deepEqual(f({ own: true, itemize: true, income: "" }), [5000, 0, false]);
+  assert.deepEqual(f({ own: true, itemize: true, income: 5000 }), [5000, 0, false]);
 });

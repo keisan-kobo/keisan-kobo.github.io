@@ -17,7 +17,7 @@ function update() {
   const r = quarterlyPlan({
     incomeTax: v("itax"), seProfit: v("profit"), w2Wages: v("w2"), otherTax: v("other"),
     withholding: v("wh"), paid: v("paid"), priorTax: v("ptax"), priorAgi: v("pagi"),
-    mfs: document.getElementById("mfs").checked,
+    status: document.getElementById("status").value,
     today: today(),
   });
   if (!r.valid) {

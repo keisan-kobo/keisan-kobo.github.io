@@ -1,10 +1,11 @@
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>1. Your expected 2026 tax</legend>
+<div class="field"><label for="status">2026 filing status</label><select id="status"><option value="single" selected>Single or qualifying surviving spouse</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select><span class="hint">Used for the 0.9% Additional Medicare Tax threshold and the 2025 AGI limit</span></div>
 <div class="field"><label for="itax">Expected 2026 income tax, after credits</label><div class="unit"><span>$</span><input type="number" id="itax" inputmode="decimal" min="0" step="any" value="12000"></div><span class="hint">Take it from a draft 2026 return or last year's return as a guide. $12,000 is a placeholder</span></div>
 <div class="row2">
 <div class="field"><label for="profit">Net self-employment profit (optional)</label><div class="unit"><span>$</span><input type="number" id="profit" inputmode="decimal" step="any" value="80000"></div><span class="hint">Adds self-employment tax to the total. Leave blank to skip</span></div>
-<div class="field"><label for="w2">W-2 wages (optional)</label><div class="unit"><span>$</span><input type="number" id="w2" inputmode="decimal" min="0" step="any" placeholder="0 if none"></div><span class="hint">Medicare wages, Box 5. Only used for SE tax</span></div>
+<div class="field"><label for="w2">W-2 wages (optional)</label><div class="unit"><span>$</span><input type="number" id="w2" inputmode="decimal" min="0" step="any" placeholder="0 if none"></div><span class="hint">Your own Medicare wages, Box 5. Only used for SE tax</span></div>
 </div>
 <div class="field"><label for="other">Other taxes (optional)</label><div class="unit"><span>$</span><input type="number" id="other" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Any other tax that belongs on the same return</span></div>
 </fieldset>
@@ -23,7 +24,6 @@
 <div class="field"><label for="ptax">2025 total tax</label><div class="unit"><span>$</span><input type="number" id="ptax" inputmode="decimal" min="0" step="any" value="14000"></div><span class="hint">Total tax on your 2025 Form 1040. Blank to use only 90% of 2026</span></div>
 <div class="field"><label for="pagi">2025 AGI</label><div class="unit"><span>$</span><input type="number" id="pagi" inputmode="decimal" min="0" step="any" value="95000"></div><span class="hint">Adjusted gross income on your 2025 Form 1040</span></div>
 </div>
-<div class="field"><label><input type="checkbox" id="mfs"> My 2026 filing status is married filing separately</label></div>
 </fieldset>
 </form>
 
@@ -52,9 +52,10 @@
 <ul>
 <li>This is an estimate, not tax advice. It follows the IRS rules for tax year 2026 as written in Publication 505. Check Form 1040-ES and its worksheet, or ask a tax professional, before you pay.</li>
 <li>Income tax is an input, not a calculation. The tool does not figure brackets, deductions or the effect of the half-of-SE-tax deduction.</li>
+<li>The 0.9% Additional Medicare Tax starts at $200,000 for single and head of household, $250,000 for married filing jointly and $125,000 for married filing separately. On a joint return your spouse's wages and self-employment income also count, which this tool does not add.</li>
 <li>The prior-year safe harbor needs a 2025 return that covers all 12 months. Special rules apply to farmers and fishers, and to some other cases; they are not handled here.</li>
 <li>Equal payments are the simple case. If your income is uneven, you can use the annualized method, which this tool does not do. Withholding is treated as paid on time.</li>
 <li>Many states have their own estimated tax rules and dates. They are not included.</li>
-<li>The January 15, 2027 payment is not needed if you file your 2026 return by January 31, 2027 and pay the full balance.</li>
+<li>The January 15, 2027 payment is not needed if you file your 2026 return by February 1, 2027 (Form 1040-ES) and pay the full balance.</li>
 </ul>
 </div>

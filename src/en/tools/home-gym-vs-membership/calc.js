@@ -36,11 +36,14 @@ export function gymVsHome(p = {}) {
   else if (memberMonthly <= homeMonthly) breakEvenMonths = Infinity; // membership never costs more per month
   else breakEvenMonths = (gearCost - joinFee) / (memberMonthly - homeMonthly);
 
+  // Low equipment cost but dearer upkeep: the home gym leads at first, then the membership becomes cheaper.
+  const homeCheaperUntil = gearCost < joinFee && memberMonthly < homeMonthly ? (joinFee - gearCost) / (homeMonthly - memberMonthly) : null;
+
   const table = YEARS.map((y) => {
     const member = memberAt(y * 12);
     const home = homeAt(y * 12);
     return { years: y, member, home, saving: member - home }; // saving > 0 means home gym is cheaper
   });
 
-  return { ok: true, visitsPerMonth, travelMonthly, memberMonthly, homeMonthly, breakEvenMonths, table };
+  return { ok: true, visitsPerMonth, travelMonthly, memberMonthly, homeMonthly, breakEvenMonths, homeCheaperUntil, table };
 }

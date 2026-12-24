@@ -33,11 +33,11 @@
   "faq": [
     {
       "q": "How do I calculate what an appliance costs to run?",
-      "a": "Multiply watts by hours of use and divide by 1,000 to get kWh. Then multiply by your price per kWh. For example, a 100 W device used 8 hours a day uses 0.8 kWh a day, which is about $0.14 at 18 cents per kWh."
+      "a": "Multiply watts by hours of use and divide by 1,000 to get kWh. Then multiply by your price per kWh. For example, a 100 W device used 8 hours a day uses 0.8 kWh a day, which is about $0.15 at 18.64 cents per kWh."
     },
     {
       "q": "What rate should I enter?",
-      "a": "Use the rate on your own bill: total charges divided by kWh used, or the per-kWh price your plan lists. The default is the U.S. average residential price from the EIA (18.17 cents per kWh for September 2026, preliminary), which is only a starting point. Rates differ by state and utility."
+      "a": "Use the rate on your own bill: total charges divided by kWh used, or the per-kWh price your plan lists. The default is the U.S. average residential price from the EIA (18.64 cents per kWh for October 2026, preliminary), which is only a starting point. Rates differ by state and utility."
     },
     {
       "q": "How do I find the wattage of an appliance?",
@@ -48,7 +48,7 @@
     {
       "name": "U.S. EIA, Electric Power Monthly, Table 5.6.A (average price of electricity to ultimate customers)",
       "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-      "note": "residential average, 18.17 cents/kWh for September 2026 (preliminary)"
+      "note": "residential average, 18.64 cents/kWh for October 2026 (preliminary)"
     }
   ],
   "gumroad": "electricity",

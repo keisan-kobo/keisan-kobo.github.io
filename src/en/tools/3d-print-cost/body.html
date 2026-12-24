@@ -17,7 +17,7 @@
 <div class="field"><label for="hh">Print time per part</label><div class="unit"><input type="number" id="hh" inputmode="numeric" min="0" step="1" value="3" aria-label="Hours"><span>h</span><input type="number" id="mm" inputmode="numeric" min="0" step="any" value="30" aria-label="Minutes"><span>min</span></div><span class="hint">The slicer's estimate</span></div>
 <div class="field"><label for="watts">Average printer power</label><div class="unit"><input type="number" id="watts" inputmode="decimal" min="0" step="any" value="120"><span>W</span></div><span class="hint">Spec sheets list peak power; the average is lower. A watt meter gives the real figure</span></div>
 </div>
-<div class="field"><label for="tariff">Electricity price</label><div class="unit"><span>$</span><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="0.18"><span>per kWh</span></div><span class="hint">Default: U.S. average residential price, 18.17 cents/kWh for September 2026 (EIA), rounded. Use the rate on your bill</span></div>
+<div class="field"><label for="tariff">Electricity price</label><div class="unit"><span>$</span><input type="number" id="tariff" inputmode="decimal" min="0" step="any" value="0.19"><span>per kWh</span></div><span class="hint">Default: U.S. average residential price, 18.64 cents/kWh for October 2026 (EIA), rounded. Use the rate on your bill</span></div>
 </fieldset>
 
 <fieldset>
@@ -61,7 +61,7 @@
 
 <h2>How it works</h2>
 <div class="formula">Price per gram = spool price / spool weight (g)<br>Filament = grams used x price per gram<br>Electricity = watts x hours / 1,000 x price per kWh<br>Depreciation = printer price / expected life (h) x print hours<br>Wear parts = $ per hour x print hours<br>Cost per part = (filament + electricity + depreciation + wear parts) / (1 - failure rate) + packaging<br>Selling price = cost per part / (1 - fee rate - margin)</div>
-<p>Example: a $20, 1,000 g spool is $0.02 per gram, so 45 g of filament is $0.90. At 120 W for 3.5 hours the printer uses 0.42 kWh, which is about $0.08 at $0.18 per kWh. With a 5% failure allowance, ($0.90 + $0.08) / 0.95 is about $1.03. On a small part, filament costs far more than electricity.</p>
+<p>Example: a $20, 1,000 g spool is $0.02 per gram, so 45 g of filament is $0.90. At 120 W for 3.5 hours the printer uses 0.42 kWh, which is about $0.08 at $0.19 per kWh. With a 5% failure allowance, ($0.90 + $0.08) / 0.95 is about $1.03. On a small part, filament costs far more than electricity.</p>
 
 <h2>Notes</h2>
 <div class="box-warn">
