@@ -5,8 +5,8 @@ import { kerosene, HEATERS, DEFAULT_TANK_L, CAN_L, roundTo } from "../src/tools/
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
-test("手計算（ページ初期値・本文の例）：18L、0.36L/h、1台、8h/日、30日、144.3円/L", () => {
-  const r = kerosene({ tankL: 18, fuelLph: 0.36, hoursPerDay: 8, units: 1, monthDays: 30, pricePerL: 144.3 });
+test("手計算（ページ初期値・本文の例）：18L、0.36L/h、1台、8h/日、30日、148.4円/L", () => {
+  const r = kerosene({ tankL: 18, fuelLph: 0.36, hoursPerDay: 8, units: 1, monthDays: 30, pricePerL: 148.4 });
   assert.equal(r.valid, true);
   close(r.hours, 50); // 18 / 0.36
   close(r.days, 6.25);
@@ -14,9 +14,9 @@ test("手計算（ページ初期値・本文の例）：18L、0.36L/h、1台、
   close(r.monthL, 86.4);
   close(r.monthCansExact, 4.8);
   assert.equal(r.monthCans, 5);
-  close(r.dayCost, 2.88 * 144.3);
-  close(r.monthCost, 86.4 * 144.3); // 12,467.52
-  close(r.tankCost, 18 * 144.3); // 2,597.4
+  close(r.dayCost, 2.88 * 148.4);
+  close(r.monthCost, 86.4 * 148.4); // 12,821.76
+  close(r.tankCost, 18 * 148.4); // 2,671.2
 });
 
 test("台数：2台なら同じ灯油は半分の時間でなくなる", () => {

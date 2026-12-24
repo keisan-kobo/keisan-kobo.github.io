@@ -1,12 +1,12 @@
 // 子どもの教育費の目安（進路パターン別）。純粋関数（DOM・外部通信なし）。
 //
-// 幼稚園〜高校：文部科学省「令和5年度子供の学習費調査」結果の概要 表1（令和8年1月16日差替の訂正後の数値）。
+// 幼稚園〜高校：文部科学省「令和7年度子供の学習費調査」調査結果のポイント 表1（令和8年12月23日公表）。
 //   各学校種の「学習費総額」の年額（調査の平均）。
 // 国立大学：国立大学等の授業料その他の費用に関する省令 第2条の表（大学の学部）の標準額。
 // 私立大学：文部科学省「私立大学等の令和7年度入学者に係る学生納付金等調査結果」資料1・別表（初年度学生納付金等の平均額、総計）。
 // 数値はいずれも平均や標準額で、家庭・大学によって大きく異なる目安。
 
-export const SURVEY_NAME = "令和5年度子供の学習費調査（令和8年1月16日訂正後）";
+export const SURVEY_NAME = "令和7年度子供の学習費調査（令和8年12月23日公表）";
 
 // 年額（円）。school=学校教育費、lunch=学校給食費（高校は調査項目なし=0）、outside=学校外活動費
 export const STAGES = {
@@ -14,29 +14,29 @@ export const STAGES = {
     label: "幼稚園",
     startAge: 3,
     years: 3,
-    public: { total: 184646, school: 69362, lunch: 15235, outside: 100049 },
-    private: { total: 347338, school: 154062, lunch: 35741, outside: 157535 },
+    public: { total: 189323, school: 74600, lunch: 17273, outside: 97450 },
+    private: { total: 398051, school: 176070, lunch: 37617, outside: 184364 },
   },
   elementary: {
     label: "小学校",
     startAge: 6,
     years: 6,
-    public: { total: 366599, school: 74336, lunch: 35774, outside: 256489 },
-    private: { total: 1741516, school: 978271, lunch: 53578, outside: 709667 },
+    public: { total: 385555, school: 76393, lunch: 29353, outside: 279809 },
+    private: { total: 2039850, school: 1114815, lunch: 64530, outside: 860505 },
   },
   junior: {
     label: "中学校",
     startAge: 12,
     years: 3,
-    public: { total: 542450, school: 150761, lunch: 35671, outside: 356018 },
-    private: { total: 1560359, school: 1128061, lunch: 9317, outside: 422981 },
+    public: { total: 564208, school: 165323, lunch: 29123, outside: 369762 },
+    private: { total: 1814210, school: 1248568, lunch: 8703, outside: 556939 },
   },
   high: {
     label: "高校（全日制）",
     startAge: 15,
     years: 3,
-    public: { total: 596954, school: 351523, lunch: 0, outside: 245431 },
-    private: { total: 1179261, school: 832650, lunch: 0, outside: 346611 },
+    public: { total: 596459, school: 345463, lunch: 0, outside: 250996 },
+    private: { total: 1209430, school: 839572, lunch: 0, outside: 369858 },
   },
 };
 export const STAGE_ORDER = ["kindergarten", "elementary", "junior", "high"];

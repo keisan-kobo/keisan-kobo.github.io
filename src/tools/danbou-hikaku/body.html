@@ -1,17 +1,17 @@
 <h2 id="hayami">早見表：暖房費はどれが安い？（安い順）</h2>
-<p>2kW の熱を出し続けた場合の目安です（1日は8時間、30日は毎日8時間使うとき）。電気 31円/kWh、灯油 144.3円/L（2026年11月30日調査の全国平均）、都市ガス 184.03円/m³（東京ガス 2027年1月検針分、基本料金は別）で、ヒーター類の効率は 100% と仮定しています。</p>
+<p>2kW の熱を出し続けた場合の目安です（1日は8時間、30日は毎日8時間使うとき）。電気 31円/kWh、灯油 148.4円/L（2026年12月21日調査の全国平均）、都市ガス 184.03円/m³（東京ガス 2027年1月検針分、基本料金は別）で、ヒーター類の効率は 100% と仮定しています。</p>
 <div class="table-wrap"><table id="hayami-table">
 <thead><tr><th>熱源</th><th class="num">熱1kWh<br>あたり</th><th class="num">1時間</th><th class="num">1日<br>8時間</th><th class="num">同じく<br>30日</th></tr></thead>
 <tbody>
 <tr data-key="aircon" data-cop="4"><td style="white-space:nowrap">エアコン<br>COP 4</td><td class="num">7.8円</td><td class="num">15.5円</td><td class="num">124円</td><td class="num">3,720円</td></tr>
 <tr data-key="aircon" data-cop="3"><td style="white-space:nowrap">エアコン<br>COP 3</td><td class="num">10.3円</td><td class="num">20.7円</td><td class="num">165円</td><td class="num">4,960円</td></tr>
-<tr data-key="kerosene" data-cop=""><td>灯油</td><td class="num">14.2円</td><td class="num">28.4円</td><td class="num">227円</td><td class="num">6,813円</td></tr>
+<tr data-key="kerosene" data-cop=""><td>灯油</td><td class="num">14.6円</td><td class="num">29.2円</td><td class="num">234円</td><td class="num">7,006円</td></tr>
 <tr data-key="citygas" data-cop=""><td style="white-space:nowrap">都市ガス</td><td class="num">14.7円</td><td class="num">29.4円</td><td class="num">236円</td><td class="num">7,067円</td></tr>
 <tr data-key="aircon" data-cop="2"><td style="white-space:nowrap">エアコン<br>COP 2</td><td class="num">15.5円</td><td class="num">31.0円</td><td class="num">248円</td><td class="num">7,440円</td></tr>
 <tr data-key="electric" data-cop=""><td style="white-space:nowrap">電気<br>ヒーター</td><td class="num">31.0円</td><td class="num">62.0円</td><td class="num">496円</td><td class="num">14,880円</td></tr>
 </tbody>
 </table></div>
-<p><strong>エアコンと灯油の境目は COP 約2.2</strong>です（31 ÷ 灯油の1kWh あたりの費用）。COP がこれより高ければエアコン、低ければ灯油のほうが安くなります。都市ガスとの境目は COP 約2.1です。</p>
+<p><strong>エアコンと灯油の境目は COP 約2.1</strong>です（31 ÷ 灯油の1kWh あたりの費用）。COP がこれより高ければエアコン、低ければ灯油のほうが安くなります。都市ガスとの境目も COP 約2.1です。</p>
 <p class="small">COP は「電気の何倍の熱を出せるか」を表す値で、2・3・4 は<strong>仮定</strong>です。外が寒いほど下がります。金額は丸める前の値から計算しています。LPガスは販売店ごとに単価が違うため表に入れていません。検針票の単価を、下の「5. LPガス」に入れると比べられます。</p>
 
 <form id="calc-form" class="calc" autocomplete="off">
@@ -32,7 +32,7 @@
 <fieldset>
 <legend>3. 灯油</legend>
 <div class="row2">
-<div class="field"><label for="kp">灯油の価格</label><div class="unit"><input type="number" id="kp" inputmode="decimal" min="0" step="any" value="144.3"><span>円/L</span></div><span class="hint">資源エネルギー庁「石油製品価格調査」の全国平均（店頭、2026年11月30日調査）。価格は変わるので書き換えてください</span></div>
+<div class="field"><label for="kp">灯油の価格</label><div class="unit"><input type="number" id="kp" inputmode="decimal" min="0" step="any" value="148.4"><span>円/L</span></div><span class="hint">資源エネルギー庁「石油製品価格調査」の全国平均（店頭、2026年12月21日調査）。価格は変わるので書き換えてください</span></div>
 <div class="field"><label for="kh">灯油の発熱量</label><div class="unit"><input type="number" id="kh" inputmode="decimal" min="0" step="any" value="36.6"><span>MJ/L</span></div><span class="hint">資源エネルギー庁の標準発熱量（2023年度改訂）の値</span></div>
 </div>
 <div class="field"><label for="ke">灯油ヒーターの効率</label><div class="unit"><input type="number" id="ke" inputmode="decimal" min="0" max="100" step="any" value="100"><span>%</span></div><span class="hint">開放式（室内で燃やす）は熱が室内に出るとして 100% を初期値にした<strong>目安（仮定）</strong>です。煙突・排気で外に出す機種は下げてください</span></div>
@@ -83,7 +83,7 @@
 
 <h2>計算の考え方</h2>
 <div class="formula">1kWh ＝ 3.6MJ<br>電気ヒーター：費用（円/kWh分の熱）＝ 電気単価 ÷（効率）<br>エアコン：費用 ＝ 電気単価 ÷ COP<br>灯油：費用 ＝ 価格（円/L）÷（発熱量（MJ/L）× 効率 ÷ 3.6）<br>都市ガス：費用 ＝ 単価（円/m³）÷（熱量（MJ/m³）× 効率 ÷ 3.6）<br>LPガス：費用 ＝ 単価（円/m³）÷（kg/m³ × MJ/kg × 効率 ÷ 3.6）<br>1時間の費用 ＝ 1kWh の熱あたりの費用 × 必要な暖房能力（kW）</div>
-<p>例：灯油 144.3円/L、36.6MJ/L、効率100%なら、1L で 36.6 ÷ 3.6 ＝ 10.17kWh の熱が得られ、1kWh あたり 144.3 ÷ 10.17 ＝ 約 14.2円です。電気ヒーター（31円/kWh、効率100%）は 31円、エアコン（COP 3）は 31 ÷ 3 ＝ 約 10.3円になります。灯油18Lが何日もつか、1日に何L使うかは、<a href="/tools/toyu-nissuu/">灯油は何日もつ？</a>の早見表で確認できます。</p>
+<p>例：灯油 148.4円/L、36.6MJ/L、効率100%なら、1L で 36.6 ÷ 3.6 ＝ 10.17kWh の熱が得られ、1kWh あたり 148.4 ÷ 10.17 ＝ 約 14.6円です。電気ヒーター（31円/kWh、効率100%）は 31円、エアコン（COP 3）は 31 ÷ 3 ＝ 約 10.3円になります。灯油18Lが何日もつか、1日に何L使うかは、<a href="/tools/toyu-nissuu/">灯油は何日もつ？</a>の早見表で確認できます。</p>
 
 <h3>発熱量の公式な値（参考）</h3>
 <p>資源エネルギー庁の「エネルギー源別標準発熱量・炭素排出係数（2023年度改訂）」では、灯油 36.60MJ/L、都市ガス 39.75MJ/m³ です（いずれも総発熱量。気体・液体は 25℃・1bar の基準）。都市ガスは、ガス会社が料金の表示に使う熱量（東京ガスは 45MJ/m³）と数値が異なります。基準が異なる可能性があります。このツールは請求書の単価（円/m³）と合わせるため、ガス会社の値を入力にしています。</p>
