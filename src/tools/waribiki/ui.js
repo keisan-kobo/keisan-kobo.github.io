@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $, $$ } from "/assets/common.js";
-import { discounted, original, rateOf, twoStep, pointReal, MODES } from "./calc.js";
+import { discounted, original, rateOf, twoStep, pointReal, MODES, INVERSE } from "./calc.js";
 
 const form = $("#calc-form");
 const radio = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
@@ -29,9 +29,9 @@ function update() {
     if (!r.valid) return fail("割引後の価格", r.reason);
     show("割引後の価格", fmt(r.after), "円", `<dl><dt>値引き額</dt><dd>${yen(r.off)}</dd><dt>実際の割引率</dt><dd>${pct(r.rate)}（約${fmt(Math.round(r.rate) / 10, 1)}割）</dd></dl>` + note);
   } else if (mode === "orig") {
-    const r = original({ after: v("o-after"), value: v("o-value"), unit: $("#o-unit").value, mode: rd });
+    const r = original({ after: v("o-after"), value: v("o-value"), unit: $("#o-unit").value, mode: INVERSE[rd] });
     if (!r.valid) return fail("元の価格（逆算）", r.reason);
-    show("元の価格（逆算）", fmt(r.price), "円", `<dl><dt>割引後の価格</dt><dd>${yen(r.after)}</dd><dt>端数処理前の値</dt><dd>${fmt(r.exact, 4)} 円</dd></dl>` + note);
+    show("元の価格（逆算）", fmt(r.price), "円", `<dl><dt>割引後の価格</dt><dd>${yen(r.after)}</dd><dt>端数処理前の値</dt><dd>${fmt(r.exact, 4)} 円</dd></dl><p class="note">割引後の円未満を${MODES[rd]}で処理する店として、割引後の価格に戻る額を出しています。</p>`);
   } else if (mode === "rate") {
     const r = rateOf({ price: v("r-price"), after: v("r-after") });
     if (!r.valid) return fail("割引率", r.reason);

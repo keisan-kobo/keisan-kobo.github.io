@@ -42,6 +42,7 @@ function update() {
   if (r.targetUnderweight) {
     note += `<div class="box-warn"><p><strong>目標の BMI は 18.5 未満で、「低体重」の区分です。</strong>目標体重の見直しや、医師などへの相談を考えてください。</p></div>`;
   }
+  if (r.direction === "loss") note += `<p>短い期間で大きく体重を落とすのは、体に負担がかかります。無理のない期間にし、心配なときは医師に相談してください。</p>`;
   note += `<p class="note">持病のある方、妊娠中・授乳中の方、服薬中の方などは、始める前に医師に相談してください。</p>`;
   setHTML("r-note", note);
 }

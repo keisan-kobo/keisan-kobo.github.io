@@ -24,6 +24,9 @@ npm test        # tests/*.test.mjs（検証担当が書く計算テスト）
 
 CSS の部品（`public/styles.css`）：`.calc` `.field` `.row2` `.unit` `.hint` `.choices` `.result .big` `.result dl` `.table-wrap` `.formula` `.box-warn` `.cards`。
 
+## 点検の一覧
+新しいページを作るとき・直すときは `docs/new-page-checklist.md` を1つずつ確かめる。
+
 ## 検証
 `docs/verify/<slug>.md`（判定・式・根拠・テスト表）と `tests/<slug>.test.mjs`（`node:test` で calc.js を検算）。
 

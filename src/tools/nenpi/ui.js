@@ -7,6 +7,10 @@ const val = (id) => {
   return Number.isNaN(n) ? "" : n;
 };
 
+// 燃費の欄を手で直すまでは、満タン法の結果を入れておく
+let own = false;
+$("#k2").addEventListener("input", () => (own = true));
+
 function update() {
   const mode = form.querySelector('input[name="mode"]:checked').value;
   $("#mode-eco").style.display = mode === "eco" ? "" : "none";
@@ -21,6 +25,7 @@ function update() {
       return;
     }
     setText("r-main", fmt(r.kmpl, 2));
+    if (!own) $("#k2").value = Math.round(r.kmpl * 100) / 100;
     setHTML(
       "r-detail",
       `<dl><dt>100km あたり</dt><dd>${fmt(r.litersPer100km, 2)} L</dd>` +

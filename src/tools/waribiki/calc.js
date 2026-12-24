@@ -39,6 +39,9 @@ export function discounted({ price, value, unit = "percent", mode = "floor" } = 
   return { valid: true, price: a.n, after, off: a.n - after, rate: a.n > 0 ? ((a.n - after) / a.n) * 100 : 0 };
 }
 
+/** 逆算のときの端数処理。割引後を切り捨てる店なら、元の価格は切り上げないと、割引後の価格に戻らない。 */
+export const INVERSE = { floor: "ceil", round: "round", ceil: "floor" };
+
 /** 割引後の価格と割引から、元の価格を逆算する（割引率のみ。円引きは 割引後＋割引額）。 */
 export function original({ after, value, unit = "percent", mode = "round" } = {}) {
   const a = num(after, "割引後の価格");

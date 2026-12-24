@@ -60,7 +60,7 @@ function update() {
   } else {
     const first = valid[0];
     setText("r-main", fmt(first.wh, 1));
-    setHTML("r-detail", `<dl><dt>先頭の有効な行の計算</dt><dd>${escapeHTML(rowFormula(items[first.index]))}</dd></dl>`);
+    setHTML("r-detail", `<dl><dt>先頭の有効な行の計算</dt><dd>${escapeHTML(rowFormula(items[first.index]))}</dd></dl>` + (valid.some((r) => Number(items[r.index].volt) === 40) ? "<p><strong>40Vmax は、定格の36Vを入れて計算します。</strong>いまは40Vで計算しています。</p>" : ""));
     setHTML(
       "cmp",
       rows
@@ -90,7 +90,7 @@ function update() {
       let html = `<dl><dt>${nm} を ${fmt(t, 1)} 回充電</dt><dd>電源の表示容量から約 ${fmt(ceilWh(draw))} Wh 使う</dd>`;
       const n = chargesFromPortable(cap, target.wh, eff);
       if (Number.isFinite(n)) html += `<dt>電源 ${fmt(cap)} Wh なら</dt><dd>空から満充電まで約 ${fmt(Math.floor(n * 10) / 10, 1)} 回分</dd>`;
-      html += `</dl>`;
+      html += `</dl><p>充電器の銘板の消費電力（W）が、ポータブル電源の定格出力より小さいかも確かめてください。</p>`;
       setHTML("p-detail", html);
     }
   }

@@ -12,6 +12,12 @@ function rangeLabel(c) {
 
 function update() {
   const age = num("age");
+  if (age < 18) {
+    setText("r-main", "—");
+    setHTML("r-detail", `<div class="box-warn"><p><strong>18歳未満には、この区分と標準体重は使えません。</strong>子どもは成長に合わせた別の基準で見ます。学校の健診の結果や、小児科で確かめてください。</p></div>`);
+    setHTML("r-table", "<p>18歳未満には使えない区分なので、表は出していません。</p>");
+    return;
+  }
   const r = calc({ heightCm: num("cm"), weightKg: num("kg"), age: Number.isNaN(age) ? undefined : age });
   if (!r.valid) {
     setText("r-main", "—");

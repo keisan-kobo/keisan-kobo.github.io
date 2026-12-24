@@ -39,7 +39,8 @@ function update() {
   // 空きが無いか、1年以内に一杯になるときだけ、移し先を出す
   if (r.full || (r.months !== null && r.months <= 12)) {
     const links = moveTo(zero("used"), r.monthMb);
-    if (links.length) near({ links });
+    const phone = $("#place").value === "phone";
+    if (links.length) near({ links, text: phone ? "パソコンを通して移すなら（スマホに直接つなぐときは、端子と対応を先に確かめてください）：" : "写真を移すなら：" });
   }
   if (r.full) {
     setText("r-main", "空きがありません");

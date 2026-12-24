@@ -26,7 +26,8 @@ function update() {
   setText("r-main", fmt(Math.round(r.gross)));
   setHTML(
     "r-detail",
-    `<dl><dt>選んだ運動</dt><dd>${escapeHTML(a.label)}</dd><dt>メッツ（コード ${a.code}）</dt><dd>${a.mets} METs${a.est ? "（表では推定値）" : ""}</dd>` +
+    (a.id === "stair" ? "<p>階段昇りの機械の値です。家庭用の足踏みステッパーは、これより少ないことがあります。</p>" : "") +
+      `<dl><dt>選んだ運動</dt><dd>${escapeHTML(a.label)}</dd><dt>メッツ（コード ${a.code}）</dt><dd>${a.mets} METs${a.est ? "（表では推定値）" : ""}</dd>` +
       `<dt>正味の消費（安静時を除く）</dt><dd>約 ${fmt(Math.round(r.net))} kcal</dd><dt>1時間あたり</dt><dd>約 ${fmt(Math.round(r.perHour))} kcal</dd></dl>` +
       `<p class="note">「正味」は、同じ時間じっとしていても使うエネルギー（1 METs 分）を除いた値です。</p>`
   );

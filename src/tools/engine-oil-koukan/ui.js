@@ -39,6 +39,9 @@ function update() {
     setText("r-main", r.by === "date" ? `${ymd(r.next)}まで` : `${ymd(r.next)}ごろ`);
     p.push(r.by === "date" ? `そのころの走行距離は約${km(r.odo)}の見込みです。` : `走行距離が ${km(r.dueKm)} になったら交換の時期です。`);
   }
+  // 間隔が初めの例のままなら、日付より先に知らせる（車によっては半年早い）
+  if (num("int-km") === 15000 && num("int-month") === 12)
+    p.unshift("<strong>間隔は、例の15,000km・12か月で計算しています。説明書の値に書き換えてください。</strong>車によってはもっと短く、ダイハツは軽自動車を10,000km（ターボ車は5,000km）か6か月としています。");
   let html = p.map((x) => `<p>${x}</p>`).join("") + "<dl>";
   if (r.dueKm !== null) html += `<dt>次回の距離</dt><dd>${km(r.dueKm)}${r.leftKm > 0 ? `（あと${km(r.leftKm)}）` : ""}</dd>`;
   if (r.kmDate) html += `<dt>距離に届くころ（見込み）</dt><dd>${ymd(r.kmDate)}ごろ</dd>`;
