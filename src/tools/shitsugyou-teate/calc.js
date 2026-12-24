@@ -84,11 +84,22 @@ function specificRow(age) {
 /** 離職理由の区分 */
 export const REASONS = {
   jiko: "自己都合（正当な理由のない退職）",
+  seito: "自己都合（病気・妊娠出産育児・介護・通えなくなったなど、やむを得ない理由。特定理由離職者）",
   teinen: "定年・契約期間満了（更新の希望なし）など",
   kaisha: "会社都合（倒産・解雇など。特定受給資格者）",
   koushin: "契約期間満了で更新されなかった（更新を希望していた）",
   konnan: "就職困難者（障害のある方など）",
 };
+
+// 就職困難者を選んだときの、辞めた理由。必要な加入の月数と給付制限は、就職困難者でも辞めた理由で決まる
+export const KONNAN_WHY = ["jiko", "teinen", "rokkagetsu"];
+
+/** 受け取るのに要る被保険者期間（月）。6＝離職前1年間に6か月、12＝離職前2年間に12か月（ハローワーク「基本手当について」。2026-12-24 確認） */
+export const needMonths = (reason, konnanWhy) =>
+  ["kaisha", "koushin", "seito"].includes(reason) || (reason === "konnan" && konnanWhy === "rokkagetsu") ? 6 : 12;
+
+/** 6か月の賃金合計が、単位の入れまちがいらしいか（月にして75,000円未満か100万円以上。当サイトの目安） */
+export const wageUnitOdd = (wage6) => wage6 > 0 && (wage6 < 450000 || wage6 >= 6000000);
 
 /** 更新されなかった人の日数が、特定受給資格者と同じになる離職日の期限（ハローワークの案内。2026-12-21 確認） */
 export const KOUSHIN_UNTIL = "2027-03-31";
@@ -113,6 +124,7 @@ export function benefitDays({ reason, age, months, leaveDate }) {
  * @param {number} p.age        離職日の年齢（歳）
  * @param {number} p.months     被保険者であった期間（通算月数）
  * @param {string} p.reason     REASONS のキー
+ * @param {string} [p.konnanWhy] 就職困難者の辞めた理由（KONNAN_WHY のどれか。省略は jiko）
  * @param {number} [p.jikoCount] 過去5年以内に、正当な理由のない自己都合退職で受給資格決定を受けた回数（今回を除く）
  * @param {string} [p.leaveDate] 離職日 "YYYY-MM-DD"（省略可。給付制限の改正や額の適用期間の判定に使う）
  */
@@ -127,7 +139,8 @@ export function shitsugyouTeate(p = {}) {
   if (!REASONS[p.reason]) return NG("離職理由を選んでください。");
 
   const leaveDate = typeof p.leaveDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.leaveDate) ? p.leaveDate : "";
-  const need = p.reason === "kaisha" || p.reason === "koushin" ? 6 : 12;
+  const why = p.reason === "konnan" ? (KONNAN_WHY.includes(p.konnanWhy) ? p.konnanWhy : "jiko") : p.reason;
+  const need = needMonths(p.reason, why);
   const eligible = months >= need;
 
   const band = ageBand(age);
@@ -139,7 +152,7 @@ export function shitsugyouTeate(p = {}) {
   const { days, table } = benefitDays({ reason: p.reason, age, months, leaveDate });
 
   let limitMonths = 0;
-  if (p.reason === "jiko") {
+  if (why === "jiko") {
     if (leaveDate && leaveDate < "2025-04-01") limitMonths = 2;
     else limitMonths = Number(p.jikoCount) >= 2 ? 3 : 1;
   }

@@ -32,7 +32,8 @@ function update() {
   const note =
     `<p class="note">期間は ${r.months} か月。` +
     (z.amount > 0 && z.residual > 0 ? `残価設定型：残価 ${yen(z.residual)} を据え置き、利息の合計は約 ${fmt(z.interest)} 円です。` : "") +
-    `金額はすべて入力値による目安・試算で、順位や推奨は付けていません。</p>`;
+    `金額はすべて入力値による目安・試算で、順位や推奨は付けていません。</p>` +
+    `<p>税金・車検・保険などの維持費は入れていません（リースは月額に含まれることがあり、そのままは比べられません）。返却は走行距離や傷で追加の支払いが出ることがあります。</p>`;
   setHTML(
     "r-detail",
     `<div class="table-wrap"><table><thead><tr><th>方法</th><th class="num">毎月</th><th class="num">支払総額</th><th>期間終了時の車</th><th class="num">実質（想定売却額を引く）</th></tr></thead><tbody>${rows}</tbody></table></div>` + note

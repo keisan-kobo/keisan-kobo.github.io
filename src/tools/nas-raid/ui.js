@@ -22,14 +22,14 @@ function update() {
     const links = [];
     if (bay) links.push({ label: `NAS ${bay}ベイ`, q: `NAS ${bay}ベイ` });
     if (HDD.includes(num("tb"))) links.push({ label: `NAS用HDD ${num("tb")}TB`, q: `NAS 向け HDD ${num("tb")}TB` });
-    if (links.length) near({ links });
+    if (links.length) near({ text: "NASの対応ドライブ一覧で確かめてから：", links });
     const tib = tbToTiB(r.usableTB);
     setHTML(
       "r-detail",
       `<dl><dt>OS の表示（2進）</dt><dd>約 ${fmt(tib, 2)} TiB</dd>` +
         `<dt>ドライブの合計</dt><dd>${fmt(r.rawTB, 2)} TB（うち ${fmt(r.lostTB, 2)} TB は故障への備え）</dd>` +
         `<dt>使える割合</dt><dd>${fmt(r.efficiency * 100, 1)}%</dd>` +
-        `<dt>故障への強さ</dt><dd>${escapeHTML(r.tolerance)}</dd></dl>`
+        `<dt>故障への強さ</dt><dd>${escapeHTML(r.tolerance)}</dd></dl><p>誤って消した・ウイルス・火災には効きません。大事なデータは別の場所にも保存してください。</p>`
     );
   }
   const p = nasPower(num("w"), num("price"));

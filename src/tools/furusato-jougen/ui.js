@@ -33,7 +33,7 @@ function update() {
     m === "income" && r.est
       ? `<dt>年収から求めた値</dt><dd>課税所得（所得税）${fmt(r.est.taxable)} 円、住民税の所得割額 約 ${fmt(r.est.shotokuwari)} 円${r.est.socialIsEstimate ? "（社会保険料は目安）" : ""}</dd>`
       : "";
-  const ask = m === "income" && num("social") >= 1000 && socialLooksMonthly(num("revenue"), num("social")) ? `<p><strong>社会保険料は1年分の額ですか。</strong>月の額なら12倍してください。このままだと、上限が大きく出ます。</p>` : "";
+  const ask = m === "income" && r.limit > 0 && num("social") >= 1000 && socialLooksMonthly(num("revenue"), num("social")) ? `<p><strong>社会保険料は1年分の額ですか。</strong>年収の割に少なめです。源泉徴収票の1年分の額なら、このままで大丈夫です。月の額なら、1年分に直してください（直さないと上限が大きく出ます）。国民健康保険・国民年金を自分で払った人は、その分も足してください。</p>` : "";
   setHTML(
     "r-detail",
     `<dl>${src}<dt>使った値</dt><dd>住民税の所得割額 ${yen(r.shotokuwari)}、所得税率 ${r.pct}%</dd>` +

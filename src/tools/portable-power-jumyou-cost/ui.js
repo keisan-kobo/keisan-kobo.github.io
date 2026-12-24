@@ -53,7 +53,7 @@ function update() {
   html += [...r.ranked, ...others].map((x) => row(x, r.mixed)).join("");
   const small = [1, 2, 3].filter((i) => v("wh" + i) !== "" && v("wh" + i) > 0 && v("wh" + i) < 50);
   if (small.length) html += `<p>容量が50Wh未満の機種があります。kWh の数字なら1,000倍して Wh で入れてください（1.024kWh＝1,024Wh）。</p>`;
-  if (n) html += `<p class="note">残容量が同じ速さで減ると仮定した目安です。差が小さいときは、ほぼ同じと見てください。変換で減る分と、充電の電気代は入れていません。</p>`;
+  if (n) html += `<p class="note">残容量が同じ速さで減ると仮定した目安です。差が小さいときは、ほぼ同じと見てください。変換で減る分と、充電の電気代は入れていません。</p><p>安全性と回収は比べていません。買う前に、メーカーが回収するかと、リコール情報を確かめてください。</p>`;
   setHTML("r-detail", html);
 }
 

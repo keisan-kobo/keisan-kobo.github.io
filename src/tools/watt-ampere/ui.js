@@ -26,6 +26,7 @@ function update() {
   const f = (x) => fmt(x, displayDigits(x));
   const pfShown = pf === 1 ? "1（既定）" : fmt(pf, 3);
   let html = `<dl><dt>消費電力（有効電力）</dt><dd>${f(r.watts)} W（${f(r.kw)} kW）</dd><dt>電流</dt><dd>${f(r.amps)} A</dd><dt>皮相電力</dt><dd>${f(r.va)} VA（${f(r.kva)} kVA）</dd><dt>計算に使った値</dt><dd>電圧 ${fmt(volts, 2)} V、力率 ${pfShown}</dd></dl>`;
+  if (volts === 100 && r.amps > 15) html += `<p><strong>一般のコンセント・タップは15A（1500W）までです。</strong>これを超える機器は、1つのコンセントでは使えません。</p>`;
   html += `<p class="small">機種や運転状態で変わる目安です。本体ラベルの値を優先してください。</p>`;
   setHTML("r-detail", html);
 }

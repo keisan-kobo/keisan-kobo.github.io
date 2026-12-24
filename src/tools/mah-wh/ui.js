@@ -36,7 +36,7 @@ function update() {
     setHTML("r-detail", `<dl><dt>計算</dt><dd>${escapeHTML(calc)}</dd></dl>`);
     // 500mAh未満は、WhやAhの数字の入れまちがいとみて、持ち込みの判定を出さない（当サイトの目安）
     if (toWh && v < 500) {
-      setHTML("r-detail", "<p><strong>mAhの数字としては小さすぎます。単位を確かめてください。</strong></p>");
+      setHTML("r-detail", "<p><strong>500mAh未満なので、持ち込みの判定は出していません。単位（mAh）を確かめてください。</strong>イヤホンなど小さな機器の電池の値で合っていれば、上の換算はそのまま使えます。</p>");
       setText("f-label", "—");
       setHTML("f-detail", "");
       setText("q-volt", fmt(volt, 2));
@@ -51,7 +51,7 @@ function update() {
     if (mobile && wh > 100 && wh <= 300) pick(20000, "100Wh以下（3.7Vで約74Wh）なら：");
     else if (mobile && [5000, 10000, 20000].includes(Math.round(mah))) pick(Math.round(mah), "この容量で探すなら：");
     setText("f-label", CATEGORY_LABEL[cat]);
-    setHTML("f-detail", `<p>${fmt(wh, displayDigits(wh))} Wh：${escapeHTML(NOTE[cat])}</p>`);
+    setHTML("f-detail", `<p>${fmt(wh, displayDigits(wh))} Wh：${escapeHTML(NOTE[cat])}${cat === "over160" ? "" : "機内では、モバイルバッテリーへの充電も、そこからスマホなどへの充電もできません。"}</p>`);
   }
 
   // 早見表

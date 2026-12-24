@@ -33,7 +33,7 @@ function update() {
       `<dt>総返済額</dt><dd>約 ${fmt(r.total)} 円</dd>` +
       `<dt>利息の合計</dt><dd>約 ${fmt(r.totalInterest)} 円（借入額の ${((r.totalInterest / r.principal) * 100).toFixed(1)}%）</dd>` +
       `<dt>返済期間</dt><dd>${termText}</dd></dl>` +
-      `<p class="note">端数処理は金融機関で異なるため、実際の額とは数円〜数十円ずれることがあります。</p>`
+      `<p class="note">端数処理は金融機関で異なるため、実際の額とは数円〜数十円ずれることがあります。</p><p>手数料・保証料・保険料は入っていません。金利が変わるローンは返済額も変わります。年利は契約の「実質年率」を入れてください（アドオン金利は使えません）。</p>`
   );
   const n = (x) => `<td class="num">${fmt(x)}</td>`;
   setHTML("tbl-year", r.years.map((y) => `<tr><td>${y.year}年目</td>${n(y.payment)}${n(y.principal)}${n(y.interest)}${n(y.balance)}</tr>`).join(""));

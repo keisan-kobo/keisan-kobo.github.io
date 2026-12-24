@@ -41,7 +41,7 @@ function update() {
         : `<p>このページの型番の例には、足りる機種がありません。スイッチを2台に分けるか、給電ポートが${r.n}口以上で、給電の合計が${W(Math.ceil(Math.max(r.need, r.classSum)))}以上の機種を探してください。</p>`;
     const m = r.fits[0];
     // 合計は収まっていて余裕だけが足りないときは、買い替えをすすめない
-    if (m && r.status === "ng") near({ text: r.over.sum ? "給電を増やすなら：" : "条件に合う型番の例：", links: [{ label: `${m.maker} ${m.name}`, q: `${m.maker} ${m.name} PoEスイッチ` }], page: m.article ? ARTICLE : null });
+    if (m && r.status === "ng") near({ text: (r.over.sum ? "給電を増やすなら、" : "条件に合う型番の例。") + "給電の合計（版の違いに注意）を確かめて：", links: [{ label: `${m.maker} ${m.name}`, q: `${m.maker} ${m.name} PoEスイッチ` }], page: m.article ? ARTICLE : null });
   }
   setHTML("r-detail", html);
 }

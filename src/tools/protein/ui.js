@@ -25,7 +25,7 @@ function update() {
       (r.energy == null
         ? `<dt>目標量のグラム数</dt><dd>この年齢区分の「高い」には資料に値がないため出しません</dd>`
         : `<dt>目標量のグラム数</dt><dd>約 ${g1(r.dgGramsMin)}〜${g1(r.dgGramsMax)} g / 日（エネルギー ${fmt(r.energy)} kcal/日の ${r.dgMin}〜${r.dgMax}%）</dd>`) +
-      `</dl><p class="note">健康な人の目安です。持病がある方や、医師などから量の指示がある方は、その指示を優先してください。</p>`
+      `</dl><p class="note">健康な人の目安です。持病がある方や、医師などから量の指示がある方は、その指示を優先してください。</p>${radio("sex") === "female" && num("age") < 50 ? "<p>妊娠中・授乳中の方は付加量がつくため、この数字は使えません。</p>" : ""}`
   );
   setHTML(
     "r-table",

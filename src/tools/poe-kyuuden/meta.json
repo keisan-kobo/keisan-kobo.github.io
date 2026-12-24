@@ -11,7 +11,7 @@
   "checked": "2026-12-24",
   "group": ["cloud"],
   "amazonNear": {
-    "text": "給電を増やすなら：",
+    "text": "給電を増やすなら、給電の合計（版の違いに注意）を確かめて：",
     "links": [{ "label": "TP-Link TL-SG1005P", "q": "TP-Link TL-SG1005P PoEスイッチ" }],
     "page": { "label": "PoEスイッチの比較", "url": "https://ouchicloudlab.github.io/articles/poe-switch-home-network-guide/" }
   },

@@ -7,7 +7,7 @@ import { capacityW, judge } from "../src/tools/power-strip/calc.js";
 import { dryOdd, tooYoung } from "../src/tools/cat-calorie/calc.js";
 import { limitFromIncome, socialLooksMonthly } from "../src/tools/furusato-jougen/calc.js";
 import { runtimeMinutes } from "../src/tools/ups-runtime/calc.js";
-import { shitsugyouTeate } from "../src/tools/shitsugyou-teate/calc.js";
+import { shitsugyouTeate, wageUnitOdd } from "../src/tools/shitsugyou-teate/calc.js";
 import { calcItem } from "../src/tools/rolling-stock/calc.js";
 
 const root = new URL("../src/tools/", import.meta.url);
@@ -155,4 +155,40 @@ test("chintai-shoki・tedori-nenshu・kuruma-kounyu-hikaku・mah-wh の文", () 
   assert.match(src("tedori-nenshu/ui.js"), /r\.revenue < 1500000/);
   assert.match(src("kuruma-kounyu-hikaku/ui.js"), /月額を入れてください/);
   assert.match(src("mah-wh/ui.js"), /toWh && v < 500/);
+});
+
+test("shitsugyou-teate：受け取れる人に「足りない」と出さない（辞めた理由ごとの加入月数。ハローワーク 2026-12-24）", () => {
+  const f = (o) => shitsugyouTeate({ wage6: 1800000, age: 35, months: 6, leaveDate: "2026-12-24", ...o });
+  // [離職理由, 就職困難者の辞めた理由, 要る月数, 給付制限]
+  for (const [reason, konnanWhy, need, limit] of [
+    ["jiko", undefined, 12, 1], ["teinen", undefined, 12, 0], ["seito", undefined, 6, 0], ["kaisha", undefined, 6, 0], ["koushin", undefined, 6, 0],
+    ["konnan", "jiko", 12, 1], ["konnan", "teinen", 12, 0], ["konnan", "rokkagetsu", 6, 0],
+  ]) {
+    const n = `${reason} ${konnanWhy}`;
+    assert.equal(f({ reason, konnanWhy, months: need }).eligible, true, n);
+    assert.equal(f({ reason, konnanWhy, months: need - 1 }).eligible, false, n);
+    assert.equal(f({ reason, konnanWhy }).needMonths, need, n);
+    assert.equal(f({ reason, konnanWhy }).limitMonths, limit, n);
+  }
+  assert.equal(f({ reason: "konnan", konnanWhy: "jiko", jikoCount: 2 }).limitMonths, 3);
+  assert.equal(f({ reason: "konnan", konnanWhy: "rokkagetsu" }).days, 150);
+  assert.equal(f({ reason: "seito", months: 120 }).days, 120); // 日数は一般の表
+  assert.equal(f({ reason: "jiko", konnanWhy: "rokkagetsu" }).needMonths, 12); // 就職困難者のときだけ使う
+  const ui = src("shitsugyou-teate/ui.js"), body = src("shitsugyou-teate/body.html");
+  assert.match(ui, /needMonths === 12 && total >= 6/);
+  for (const v of ["seito", "rokkagetsu"]) assert.match(body, new RegExp(`value="${v}"`));
+  assert.match(body, /11日以上（または80時間以上）/);
+});
+
+test("shitsugyou-teate：上限・下限に当たる正しい月給には、単位を聞かない", () => {
+  for (const [m, odd] of [[30, true], [74999, true], [75000, false], [95000, false], [500000, false], [999999, false], [1000000, true], [5000000, true]]) assert.equal(wageUnitOdd(m * 6), odd, String(m));
+});
+
+test("点検の「あとで」の文が入っている", () => {
+  for (const [f, re] of [
+    ["watt-ampere/ui.js", /volts === 100 && r\.amps > 15/], ["portable-power-jumyou-cost/ui.js", /リコール情報/], ["sentakuki-youryou/ui.js", /防水パン/],
+    ["nas-raid/ui.js", /誤って消した・ウイルス・火災/], ["poe-kyuuden/ui.js", /版の違いに注意/], ["protein/ui.js", /付加量/], ["furusato-jougen/body.html", /70歳以上の親/],
+    ["tedori-nenshu/ui.js", /国民健康保険・国民年金を自分で払う人には使えません/], ["loan-hensai/ui.js", /実質年率/], ["kuruma-kounyu-hikaku/ui.js", /維持費は入れていません/],
+    ["mah-wh/ui.js", /機内では、モバイルバッテリーへの充電/],
+  ]) assert.match(src(f), re, f);
 });

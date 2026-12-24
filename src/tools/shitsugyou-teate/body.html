@@ -15,15 +15,22 @@
 <div class="field"><label for="age">離職日の年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="15" max="64" step="1" value="35"><span>歳</span></div></div>
 <div class="field"><label for="years">被保険者であった期間</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="0" step="1" value="8"><span>年</span></div></div>
 </div>
-<div class="field"><label for="months">端数の月数</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月</span></div><span class="hint">雇用保険に加入していた期間の合計です（転職前の期間も、1年以上あいていなければ通算できます）</span></div>
+<div class="field"><label for="months">端数の月数</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月</span></div><span class="hint">雇用保険に加入していた期間の合計です。転職前の期間は、あいた期間が1年以内で、その間に基本手当や再就職手当を受けていなければ足せます。育児休業給付をもらった休業の期間は引いてください</span></div>
 <div class="field"><label for="reason">離職理由</label>
 <select id="reason">
 <option value="jiko">自己都合（正当な理由のない退職）</option>
+<option value="seito">自己都合（病気・妊娠出産育児・介護・通えなくなったなど、やむを得ない理由）</option>
 <option value="teinen">定年・契約期間満了（更新の希望なし）など</option>
-<option value="kaisha">会社都合（倒産・解雇など。特定受給資格者）</option>
+<option value="kaisha">会社都合（倒産・解雇など。自分の重大な責任による解雇は除く）</option>
 <option value="koushin">契約期間満了で更新されなかった（更新を希望していた）</option>
 <option value="konnan">就職困難者（障害のある方など）</option>
 </select></div>
+<div class="field" id="konnan-wrap" hidden><label for="konnanWhy">辞めた理由</label>
+<select id="konnanWhy">
+<option value="jiko">自己都合（正当な理由のない退職）</option>
+<option value="rokkagetsu">倒産・解雇、希望したのに更新されなかった、病気・介護などやむを得ない理由</option>
+<option value="teinen">定年・契約期間満了（更新の希望なし）など</option>
+</select><span class="hint">必要な加入期間と給付制限は、辞めた理由で変わります</span></div>
 <div class="field" id="jiko-wrap"><label for="jikoCount">過去5年以内の自己都合退職（受給資格決定を受けた回数）</label>
 <select id="jikoCount"><option value="0">0回（今回が初めて）</option><option value="1">1回</option><option value="2">2回以上</option></select>
 <span class="hint">今回を除いた回数です。2回以上だと給付制限が3か月になります</span></div>
@@ -72,15 +79,15 @@
 <div class="table-wrap"><table>
 <thead><tr><th>年齢</th><th class="num">1年未満</th><th class="num">1年以上5年未満</th><th class="num">5年以上10年未満</th><th class="num">10年以上20年未満</th><th class="num">20年以上</th></tr></thead>
 <tbody><tr><td>全年齢</td><td class="num">90日（※）</td><td class="num">90日</td><td class="num">90日</td><td class="num">120日</td><td class="num">150日</td></tr></tbody></table></div>
-<p>※受給資格は、離職前2年間に被保険者期間が通算12か月以上必要です（会社都合などは、離職前1年間に6か月以上）。就職困難者は、1年未満150日、1年以上は45歳未満300日・45歳以上65歳未満360日です。</p>
+<p>※受給資格は、離職前2年間に被保険者期間が通算12か月以上必要です（会社都合、更新されなかった、病気・介護などやむを得ない理由の自己都合は、離職前1年間に6か月以上）。就職困難者は、1年未満150日、1年以上は45歳未満300日・45歳以上65歳未満360日です。</p>
 
 <h2>注意点</h2>
 <div class="box-warn">
 <ul>
 <li>これは<strong>目安</strong>です。金額は令和8年8月1日〜令和9年7月31日の額で、毎年8月1日に改定されます。離職日がこの期間の外だと、日額の上限・下限や式の境界値が変わります。実際の額はハローワークの受給資格決定で確認してください。</li>
 <li>賃金日額の数え方には、賃金の締切日や支払の基礎になった日数などの細かい決まりがあります。このツールは単純に6か月の合計を180で割っています。</li>
-<li>被保険者期間の数え方は、このツールでは加入期間の合計をそのまま使っています。受給資格の判定（離職前2年間に12か月など）は簡略化しています。</li>
-<li>契約期間満了で更新されなかった場合（特定理由離職者）が特定受給資格者と同じ日数になるのは、離職日が2027年3月31日までの間です。そのほかの特定理由離職者（正当な理由のある自己都合退職など）は、日数の扱いがケースで変わるため、ハローワークで確認してください。</li>
+<li>被保険者期間の数え方は、このツールでは加入期間の合計をそのまま使っています。正しくは、賃金の支払いの基礎になった日が11日以上（または80時間以上）ある月だけを1か月と数えます。離職前の期間に病気・けが・出産・育児などで30日以上賃金がなかった人は、数える期間（2年間・1年間）が最長4年まで延びることがあります。</li>
+<li>契約期間満了で更新されなかった場合（特定理由離職者）が特定受給資格者と同じ日数になるのは、離職日が2027年3月31日までの間です。契約の更新で3年以上働いていた人や、更新されると明示されていた人は、特定受給資格者なので「会社都合」を選びます。病気・介護などやむを得ない理由の自己都合は、日数は一般の離職者と同じで、給付制限はありません。どの理由に当たるかはハローワークが判断します（<a href="https://www.hellowork.mhlw.go.jp/insurance/insurance_range.html" rel="noopener">範囲の概要</a>）。</li>
 <li>自己都合の給付制限は、令和7年4月1日以降の離職で原則1か月（過去5年に2回以上で3か月）です。教育訓練を受けた場合などは解除されることがあります。給付制限の前に、待期7日間があります。</li>
 <li>受給期間は原則、離職の翌日から1年間です。病気・出産・育児などで30日以上働けないときは、最長3年まで延ばす申請ができます。</li>
 <li>再就職手当や傷病手当など、このツールで扱わない給付もあります。</li>
