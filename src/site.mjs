@@ -267,6 +267,8 @@ export const published = [
   "kome-nissuu",
   "genjou-kaifuku-futan",
   "jidousha-zei-tsukiwari",
+  // 浄水器のカートリッジ（2026-12-25）
+  "jousuiki-cartridge",
 ];
 
 // ---------- 英語版（/en/） ----------

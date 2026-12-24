@@ -1,0 +1,74 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 箱か説明書に書いてある数字</legend>
+<div class="field"><label for="total">総ろ過水量</label><div class="unit"><input type="number" id="total" inputmode="decimal" min="0" step="any" placeholder="例：900"><span>L</span></div><span class="hint">「浄水能力」の欄の「総ろ過水量 ◯◯L」。「ろ過流量（L/分）」ではありません。物質ごとに違うときは、いちばん小さい値</span></div>
+<div class="field"><label for="period">取替時期の目安</label><div class="unit"><input type="number" id="period" inputmode="numeric" min="1" step="1" placeholder="例：3"><select id="unit" aria-label="取替時期の目安の単位"><option value="month" selected>か月</option><option value="week">週間</option><option value="day">日</option></select></div><span class="hint">「1日10L」「1日15L」のように分かれているときは、水の量が少ないほうの期間。物質ごとに違うときは、いちばん短い期間</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 1日に通す浄水の量（家族全員）</legend>
+<div class="field"><label>量の入れ方</label>
+<div class="choices" role="radiogroup" aria-label="量の入れ方">
+<label><input type="radio" name="dayMode" value="liter" checked> L で入れる</label>
+<label><input type="radio" name="dayMode" value="pot"> ポットの回数から</label>
+<label><input type="radio" name="dayMode" value="tap"> 蛇口を流す時間から</label>
+</div></div>
+<div id="m-liter" class="field"><label for="liter">1日の量</label><div class="unit"><input type="number" id="liter" inputmode="decimal" min="0" step="any" placeholder="例：10"><span>L</span></div><span class="hint">飲む分だけでなく、浄水で使った料理・炊飯・洗いの分も入れます</span></div>
+<div id="m-pot" class="row2" style="display:none">
+<div class="field"><label for="cups">1日に浄水する回数</label><div class="unit"><input type="number" id="cups" inputmode="decimal" min="0" step="any" placeholder="例：3"><span>回</span></div></div>
+<div class="field"><label for="capacity">1回に浄水できる量</label><div class="unit"><input type="number" id="capacity" inputmode="decimal" min="0" step="any" placeholder="例：1.1"><span>L</span></div><span class="hint">「ろ過水容量」の値。ポット全体の容量より小さいことがあります</span></div>
+</div>
+<div id="m-tap" class="row2" style="display:none">
+<div class="field"><label for="minutes">1日に浄水を流す時間</label><div class="unit"><input type="number" id="minutes" inputmode="decimal" min="0" step="any" placeholder="例：5"><span>分</span></div></div>
+<div class="field"><label for="flow">ろ過流量</label><div class="unit"><input type="number" id="flow" inputmode="decimal" min="0" step="any" placeholder="例：2"><span>L/分</span></div><span class="hint">箱か説明書の「ろ過流量」の値</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. あれば入れる（空でも計算できます）</legend>
+<div class="row2">
+<div class="field"><label for="start">使い始めた日</label><input type="date" id="start"></div>
+<div class="field"><label for="spare">家にある予備</label><div class="unit"><input type="number" id="spare" inputmode="numeric" min="0" step="1"><span>個</span></div></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">使い始めてから、交換するまでの目安</p>
+<p class="big"><span id="r-main">—</span> <small>日</small></p>
+<div id="r-detail"></div>
+</div>
+<!-- AMAZON_NEAR -->
+
+<h2 id="hayami">早見表：水の量で決まる日数</h2>
+<p>総ろ過水量を1日の量で割った日数です。箱に書いてある期間のほうが短ければ、そちらで替えます。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>総ろ過水量</th><th class="num">1日3L</th><th class="num">5L</th><th class="num">10L</th><th class="num">15L</th><th class="num">20L</th></tr></thead>
+<tbody>
+<tr data-total="150"><td>150L</td><td class="num">50日</td><td class="num">30日</td><td class="num">15日</td><td class="num">10日</td><td class="num">7日</td></tr>
+<tr data-total="600"><td>600L</td><td class="num">200日</td><td class="num">120日</td><td class="num">60日</td><td class="num">40日</td><td class="num">30日</td></tr>
+<tr data-total="900"><td>900L</td><td class="num">300日</td><td class="num">180日</td><td class="num">90日</td><td class="num">60日</td><td class="num">45日</td></tr>
+<tr data-total="1200"><td>1,200L</td><td class="num">400日</td><td class="num">240日</td><td class="num">120日</td><td class="num">80日</td><td class="num">60日</td></tr>
+</tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>交換するまでの日数</strong>：「水の量」と「期間」の2つのうち、先に来るほうです。どちらで決まったかを答えの下に出します。</li>
+<li><strong>年に使う数</strong>：1年を交換までの日数で割り、切り上げた数です。予備の数を入れると、買い足す数も出ます。</li>
+<li><strong>種類ごとの目安</strong>：浄水器協会の説明では、蛇口直結形と水栓一体形は2〜12か月、据置形とアンダーシンク形は1年くらいの製品が多いとされています。お使いの製品の表示が優先です。</li>
+<li>飲み水の備えを考えるときは、<a href="/tools/bousai-bichiku/">防災備蓄の必要量の計算</a>で、人数と日数から水の量を出せます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">水の量で決まる日数 ＝ 総ろ過水量 ÷ 1日に通す量（切り捨て）<br>期間の日数 ＝ 週は7日、月は 365 ÷ 12 日で数える（切り捨て）<br>交換までの日数 ＝ 2つの短いほう<br>年に使う数 ＝ 365 ÷ 交換までの日数。か月の期間で決まるときは 12 ÷ か月数（どちらも切り上げ）</div>
+<p>例：総ろ過水量 150L・4週間の表示で、1日5L使う場合。水の量では 150 ÷ 5 ＝ 30日、期間では 28日なので、交換までは<strong>28日</strong>、年に使う数は 365 ÷ 28 ＝ 13.04 を切り上げて<strong>14個</strong>です。1日10Lなら、水の量の15日が先に来て、年25個になります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>表示の数字から出した目安の日で、<strong>その日まで水の質を保証するものではありません</strong>。水の出が悪い、においがするときは、日数が残っていても早めに替えてください。</li>
+<li>使う量が少なくても、期間の表示を超えて使わないでください。浄水器協会は、衛生面の心配があるため、メーカー推奨の交換期間を超えた使用は避けるよう案内しています。</li>
+<li>長く使っていなかったカートリッジは、この計算ではなく、説明書の指示に従ってください。</li>
+<li>交換カートリッジは、浄水器のメーカーが指定する型番を選んでください。通販サイトやフリマでは模倣品が見つかることもあると、浄水器協会が注意しています。</li>
+<li>浄水シャワー、逆浸透膜（RO）の浄水器、家全体に付ける浄水器、ウォーターサーバーのフィルターは対象外です。</li>
+</ul>
+</div>
