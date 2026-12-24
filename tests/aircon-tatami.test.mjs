@@ -26,9 +26,9 @@ test("8畳 → 最小 8畳用 2.5kW、1〜2つ上は 10畳 2.8kW〜12畳 3.6kW",
 });
 
 test("部屋の畳数が表の行の間（7畳）→ 次の行（8畳）", () => {
-  assert.equal(recommend({ value: 7, unit: "tatami", structure: "wood" }).min.tatami, 8);
-  assert.equal(recommend({ value: 6, unit: "tatami", structure: "wood" }).min.tatami, 6);
-  assert.equal(recommend({ value: 6.01, unit: "tatami", structure: "wood" }).min.tatami, 8);
+  assert.equal(recommend({ value: 7, unit: "tatami", structure: "rc" }).min.tatami, 8);
+  assert.equal(recommend({ value: 6, unit: "tatami", structure: "rc" }).min.tatami, 6);
+  assert.equal(recommend({ value: 6.01, unit: "tatami", structure: "rc" }).min.tatami, 8);
 });
 
 test("m² 入力：9.72m²＝6畳 → 6畳用。10m² は 6.17畳なので 8畳用", () => {
@@ -90,4 +90,26 @@ test("カタログ表記：6〜9畳 → 木造 6畳、鉄筋 9畳（Panasonic �
   assert.equal(catalogReading({ small: 8, large: "", structure: "rc" }).mine, null);
   assert.equal(catalogReading({ small: 8, large: "", structure: "wood" }).mine, 8);
   assert.equal(catalogReading({ small: 9, large: 6, structure: "wood" }).valid, false);
+});
+
+// 三菱電機 Zシリーズ・パナソニック Xシリーズの公式ページ（2026-12-24）
+test("木造：カタログの小さい方の畳数で選ぶ", () => {
+  assert.deepEqual(CAPACITY_TABLE.map((r) => r.wood), [6, 7, 8, 10, 11, 15, 17, 20, 22, 25]);
+  const kw = (value, structure) => recommend({ value, unit: "tatami", structure }).min?.kw ?? "範囲外";
+  assert.deepEqual([6, 8, 10, 12, 14, 25, 26].map((v) => kw(v, "wood")), [2.2, 2.8, 3.6, 5.6, 5.6, 9, "範囲外"]);
+  assert.deepEqual([8, 14].map((v) => kw(v, "rc")), [2.5, 4]);
+  for (let v = 1; v <= 25; v += 0.1) {
+    const r = recommend({ value: v, unit: "tatami", structure: "wood" });
+    assert.ok(r.min.wood >= v - 1e-6 && (!r.below || r.below.wood < v), String(v));
+    assert.ok(r.min.kw >= recommend({ value: v, unit: "tatami", structure: "rc" }).min.kw); // 鉄筋より小さくならない
+  }
+  const r = recommend({ value: 12, unit: "tatami", structure: "wood" });
+  assert.deepEqual([r.below.kw, r.below.wood], [4, 11]);
+  assert.equal(recommend({ value: 26, unit: "tatami", structure: "wood" }).maxTatami, 25);
+});
+
+test("本文の早見表が、計算の表と同じ", async () => {
+  const { readFileSync } = await import("node:fs");
+  const html = readFileSync(new URL("../src/tools/aircon-tatami/body.html", import.meta.url), "utf8");
+  for (const r of CAPACITY_TABLE) assert.ok(html.includes(`<tr><td>${r.tatami}畳</td><td class="num">${r.kw.toFixed(1)}</td><td class="num">${r.wood}畳</td></tr>`), String(r.kw));
 });

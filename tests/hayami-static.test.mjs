@@ -119,9 +119,12 @@ test("loan-hensai：借入額×年数の毎月の返済額（金利は例）", (
 
 test("aircon-tatami：能力の表（冷房の目安）と冒頭の答え", () => {
   const html = body("aircon-tatami");
-  assert.deepEqual(trs(tbody(html, "table-rows")), aircon.CAPACITY_TABLE.map((r) => [`${r.tatami}畳`, r.kw.toFixed(1)]));
+  assert.deepEqual(trs(tbody(html, "table-rows")), aircon.CAPACITY_TABLE.map((r) => [`${r.tatami}畳`, r.kw.toFixed(1), `${r.wood}畳`]));
   assert.ok(html.includes("<strong>冷房のとき</strong>の目安"));
-  for (const n of [6, 8, 10, 14]) assert.ok(meta("aircon-tatami").lead.includes(`${n}畳で${aircon.recommend({ value: n, unit: "tatami", structure: "wood" }).min.kw.toFixed(1)}kW`));
+  const kw = (value, structure) => `${aircon.recommend({ value, unit: "tatami", structure }).min.kw.toFixed(1)}kW`;
+  for (const n of [8, 14]) assert.ok(meta("aircon-tatami").lead.includes(`${n}畳なら木造で${kw(n, "wood")}・鉄筋で${kw(n, "rc")}`));
+  const a = meta("aircon-tatami").faq[1].a;
+  for (const n of [8, 10]) assert.ok(a.includes(`${n}畳は木造で ${kw(n, "wood").replace("kW", " kW")}・鉄筋で ${kw(n, "rc").replace("kW", " kW")}`) || a.includes(`${n}畳は木造で ${kw(n, "wood")}・鉄筋で ${kw(n, "rc")}`));
 });
 
 test("kashitsuki-tatami：加湿能力の表と冒頭の答え", () => {

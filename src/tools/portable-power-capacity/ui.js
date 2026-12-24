@@ -65,7 +65,7 @@ function update() {
     setText("r-required", fmt(ceilWh(r.requiredWh)));
     setHTML(
       "r-detail",
-      `<dl><dt>家電が使う電力量</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 約 ${fmt(out.ratedW)} W 以上${out.fridge === "preset" ? "（冷蔵庫は動き出すときの分を見て500Wで計算）" : ""}</dd></dl>${pick.msg ? `<p><strong>${pick.msg}</strong></p>` : ""}${out.fridge ? `<p>${fridgeNote(out.fridge)}</p>` : ""}<p class="note">冷蔵庫・炊飯器・電子レンジなどは起動時や加熱時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
+      `<dl><dt>家電が使う電力量</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 約 ${fmt(out.ratedW)} W 以上${out.fridge === "avg" ? "（冷蔵庫は動き出すときの分を見て500Wで計算）" : ""}</dd></dl>${pick.msg ? `<p><strong>${pick.msg}</strong></p>` : ""}${out.fridge ? `<p>${fridgeNote(out.fridge)}</p>` : ""}<p class="note">冷蔵庫・炊飯器・電子レンジなどは起動時や加熱時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
     );
   }
   near(!badHours && !negative && r.valid ? pick.near : null);

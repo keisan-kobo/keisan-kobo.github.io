@@ -12,17 +12,19 @@ export const VALUE_MIN = 0.1;
 export const VALUE_MAX = 1000;
 
 // 冷房時おもに畳数の目安 → 冷房能力（kW）。メーカーの能力ランク
+// wood＝木造で使える広さの上限（畳）。カタログの「X〜Y畳」の X。三菱電機 Zシリーズとパナソニック Xシリーズの
+//   公式ページで、10の能力すべて同じ値（2026-12-24 確認。docs/research/2026-12-24_aircon-tatami-mokuzou.md）
 export const CAPACITY_TABLE = [
-  { tatami: 6, kw: 2.2 },
-  { tatami: 8, kw: 2.5 },
-  { tatami: 10, kw: 2.8 },
-  { tatami: 12, kw: 3.6 },
-  { tatami: 14, kw: 4.0 },
-  { tatami: 18, kw: 5.6 },
-  { tatami: 20, kw: 6.3 },
-  { tatami: 23, kw: 7.1 },
-  { tatami: 26, kw: 8.0 },
-  { tatami: 29, kw: 9.0 },
+  { tatami: 6, kw: 2.2, wood: 6 },
+  { tatami: 8, kw: 2.5, wood: 7 },
+  { tatami: 10, kw: 2.8, wood: 8 },
+  { tatami: 12, kw: 3.6, wood: 10 },
+  { tatami: 14, kw: 4.0, wood: 11 },
+  { tatami: 18, kw: 5.6, wood: 15 },
+  { tatami: 20, kw: 6.3, wood: 17 },
+  { tatami: 23, kw: 7.1, wood: 20 },
+  { tatami: 26, kw: 8.0, wood: 22 },
+  { tatami: 29, kw: 9.0, wood: 25 },
 ];
 
 export const STRUCTURES = [
@@ -44,9 +46,11 @@ const EPS = 1e-9;
 
 export const toTatami = (value, unit) => (unit === "m2" ? value / TATAMI_M2 : value);
 
+// 木造は木造の上限、鉄筋は「おもな畳数」（カタログの鉄筋の上限より小さいので、余裕のある側）で見る
+const limitOf = (row, structure) => (structure === "wood" ? row.wood : row.tatami);
 // room 畳以上の最小の行の添字。なければ -1
-export function classIndexFor(tatami) {
-  return CAPACITY_TABLE.findIndex((r) => r.tatami + EPS >= tatami);
+export function classIndexFor(tatami, structure = "rc") {
+  return CAPACITY_TABLE.findIndex((r) => limitOf(r, structure) + EPS >= tatami);
 }
 const clampIdx = (i) => Math.min(i, CAPACITY_TABLE.length - 1);
 const rowAt = (i) => CAPACITY_TABLE[clampIdx(i)];
@@ -64,10 +68,10 @@ export function recommend({ value, unit, structure, conditions = [] } = {}) {
     return { valid: false };
   const tatami = toTatami(value, unit);
   const max = CAPACITY_TABLE[CAPACITY_TABLE.length - 1];
-  const idx = classIndexFor(tatami);
+  const idx = classIndexFor(tatami, structure);
   const st = STRUCTURES.find((s) => s.key === structure);
   const base = { valid: true, tatami, structure, catalogSide: st.catalog };
-  if (idx < 0) return { ...base, over: true, maxTatami: max.tatami };
+  if (idx < 0) return { ...base, over: true, maxTatami: limitOf(max, structure) };
 
   // 複数の条件が当てはまるときは、メーカーの表に合算の記載がないため、いちばん大きい幅を採る
   const picked = CONDITIONS.filter((c) => conditions.includes(c.key));
@@ -77,7 +81,8 @@ export function recommend({ value, unit, structure, conditions = [] } = {}) {
   return {
     ...base,
     over: false,
-    min: rowAt(idx), // この畳数がおもな畳数の表で収まる最小のランク
+    min: rowAt(idx), // この畳数が収まる最小のランク
+    below: idx > 0 ? CAPACITY_TABLE[idx - 1] : null, // 1つ下のランク（足りない）
     margin: { lo: rowAt(idx + 1), hi: rowAt(idx + 2) }, // 1〜2つ上（メーカー説明）
     cond: picked.length ? { lo: rowAt(idx + condLo), hi: rowAt(idx + condHi), keys: picked.map((c) => c.key) } : null,
     condOver: idx + condHi > CAPACITY_TABLE.length - 1, // 条件のランクアップが、表の最大に収まらない
@@ -114,11 +119,10 @@ export function catalogReading({ small, large, structure } = {}) {
 
 /**
  * 部屋の広さからの答えで、買う物の1行に出す行。合わない物をすすめるおそれがあるときは空
- *  ・木造：表は構造を分けていないので、足りないことがある
  *  ・条件を入れると表の最大を超える：表の最大では足りないことがある
  */
 export function shopRows(r) {
-  if (!r.valid || r.over || r.structure === "wood" || r.condOver) return [];
+  if (!r.valid || r.over || r.condOver) return [];
   if (r.cond) return [r.cond.lo, r.cond.hi];
   return r.atTop ? [r.min] : [r.min, r.margin.lo];
 }

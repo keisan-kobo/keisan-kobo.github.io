@@ -74,11 +74,12 @@ export const RICE_WH = 117; // 炊飯器 SR-KT060（3.5合炊き）の炊飯1回
 
 // 冷蔵庫は、使う電力量は平均のWで、定格出力は動き出すときの分を見て数える
 export const FRIDGE_AVG_W = 35; // プリセットの平均の消費電力
+export const FRIDGE_MIN_W = 150; // NITE の目安の下の値。これより小さい W は、平均の値を入れたとみなす
 export const FRIDGE_RATED_W = 500; // NITE の目安 150〜500W の上の値
 /**
  * 全部を同時に使うときに要る、定格出力の合計（W）。
- * 名前に「冷蔵庫」があり、W がプリセットのままの行だけ 500W で数える。書きかえた行は、書いた値を使う。
- * @returns {{ratedW:number, fridge:""|"preset"|"own"}}
+ * 名前に「冷蔵庫」があり、W が150W未満（平均の値とみなす）の行は 500W で数える。150W以上なら、書いた値を使う。
+ * @returns {{ratedW:number, fridge:""|"avg"|"own"}}
  */
 export function ratedOutput(items) {
   let ratedW = 0;
@@ -90,9 +91,9 @@ export function ratedOutput(items) {
     if (!(w >= 0) || !(h >= 0) || !(c >= 0)) continue;
     let one = w;
     if (c > 0 && w > 0 && String(it.name ?? "").includes("冷蔵庫")) {
-      if (w === FRIDGE_AVG_W) {
+      if (w < FRIDGE_MIN_W) {
         one = FRIDGE_RATED_W;
-        fridge = "preset";
+        fridge = "avg";
       } else if (!fridge) fridge = "own";
     }
     ratedW += one * c;
@@ -103,9 +104,9 @@ export function ratedOutput(items) {
 /** 定格出力の下に出す、冷蔵庫の注記（無ければ空） */
 export function fridgeNote(fridge) {
   if (!fridge) return "";
-  const head = fridge === "preset"
-    ? "冷蔵庫は、使う電力量は平均の35W、定格出力は500Wで計算しています。"
-    : "冷蔵庫の行は、入れたWのまま定格出力に足しています。平均のWを入れたときは、定格出力はこの数字では足りません。";
+  const head = fridge === "avg"
+    ? "冷蔵庫は、使う電力量は入れたW（150W未満なので平均の値とみなします）、定格出力は500Wで計算しています。"
+    : "冷蔵庫の行は、入れたWのまま定格出力に足しています。";
   return head + "NITEの目安では冷蔵庫は150〜500Wで、起動時はさらに大きくなることがあります。お使いの冷蔵庫と電源の説明書で確かめ、停電の前に試してください。";
 }
 

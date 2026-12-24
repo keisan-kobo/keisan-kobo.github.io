@@ -40,16 +40,18 @@ for (const [name, m] of [["teiden-sonae", teiden], ["portable-power-capacity", p
   test(`${name}：冷蔵庫の定格出力は500Wで数え、電力量は35Wのまま`, () => {
     const p = m.PRESETS.find((x) => x.name.includes("冷蔵庫"));
     assert.equal(p.w, m.FRIDGE_AVG_W);
-    assert.deepEqual(m.ratedOutput([p]), { ratedW: 500, fridge: "preset" });
-    assert.deepEqual(m.ratedOutput([{ ...p, name: p.name + "（例）", count: "2" }]), { ratedW: 1000, fridge: "preset" });
-    assert.deepEqual(m.ratedOutput([p, { name: "電気毛布", w: 55, hours: 8, count: "" }]), { ratedW: 555, fridge: "preset" });
+    assert.deepEqual(m.ratedOutput([p]), { ratedW: 500, fridge: "avg" });
+    for (const w of [1, 34, 100, 149.9]) assert.deepEqual(m.ratedOutput([{ ...p, w }]), { ratedW: 500, fridge: "avg" }, String(w)); // 150W未満は平均とみなす
+    assert.deepEqual(m.ratedOutput([{ ...p, w: 150 }]), { ratedW: 150, fridge: "own" });
+    assert.deepEqual(m.ratedOutput([{ ...p, name: p.name + "（例）", count: "2" }]), { ratedW: 1000, fridge: "avg" });
+    assert.deepEqual(m.ratedOutput([p, { name: "電気毛布", w: 55, hours: 8, count: "" }]), { ratedW: 555, fridge: "avg" });
     assert.deepEqual(m.ratedOutput([{ ...p, w: 200 }]), { ratedW: 200, fridge: "own" }); // 書きかえたら、その値
     assert.deepEqual(m.ratedOutput([{ ...p, count: "0" }]), { ratedW: 0, fridge: "" });
     assert.deepEqual(m.ratedOutput([{ name: "ランプ", w: 35, hours: 5 }]), { ratedW: 35, fridge: "" });
     assert.deepEqual(m.ratedOutput([{ name: "冷蔵庫", w: NaN, hours: 5 }]), { ratedW: 0, fridge: "" });
     const wh = m.needEnergy ? m.needEnergy([p], 1, 0.8).requiredWh : m.requiredCapacity([p], 0.8, 1).requiredWh;
     assert.equal(wh, 1050);
-    for (const k of ["preset", "own"]) assert.match(m.fridgeNote(k), /150〜500W.*停電の前に試してください/);
+    for (const k of ["avg", "own"]) assert.match(m.fridgeNote(k), /150〜500W.*停電の前に試してください/);
     assert.equal(m.fridgeNote(""), "");
   });
   test(`${name}：停電中の食品の目安（農林水産省）が、注意点と出典にある`, () => {
@@ -58,9 +60,14 @@ for (const [name, m] of [["teiden-sonae", teiden], ["portable-power-capacity", p
   });
 }
 
-test("エアコン：木造と、条件で表の最大を超えるときは、買う物を出さない", () => {
+test("エアコン：範囲外と、条件で表の最大を超えるときは、買う物を出さない", () => {
   const at = (value, structure, conditions = []) => shopRows(recommend({ value, unit: "tatami", structure, conditions })).map((r) => r.tatami);
-  for (let v = 0.5; v <= 29; v += 0.5) for (const c of [[], ["west"], ["highCeiling"]]) assert.deepEqual(at(v, "wood", c), []);
+  const kw = (value, conditions = []) => shopRows(recommend({ value, unit: "tatami", structure: "wood", conditions })).map((r) => r.kw);
+  assert.deepEqual(kw(14), [5.6, 6.3]);
+  assert.deepEqual(kw(25), [9]);
+  assert.deepEqual(kw(25.1), []);
+  assert.deepEqual(kw(22, ["west"]), []); // 2つ上が表に無い
+  for (let v = 0.5; v <= 40; v += 0.5) for (const r of shopRows(recommend({ value: v, unit: "tatami", structure: "wood" }))) assert.ok(r.wood >= v, String(v));
   assert.deepEqual(at(8, "rc"), [8, 10]);
   assert.deepEqual(at(12, "rc", ["west"]), [14, 18]);
   assert.deepEqual(at(29, "rc"), [29]);
