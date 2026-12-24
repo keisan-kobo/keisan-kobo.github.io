@@ -7,13 +7,13 @@
   "lead": "つなぐ機器の最大消費電力（W）を足して1.3倍し、スイッチの給電の合計以下なら足ります。給電の合計が65Wのスイッチなら、機器の合計は50Wまでが目安です。10Wの機器なら5台ぶんですが、「クラス」の枠で割り当てるスイッチでは4台です。給電できるポートの数も超えられません。1.3倍は、当サイトが見込んだ余裕です。",
   "category": "digital",
   "order": 60,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "checked": "2026-12-24",
   "group": ["cloud"],
   "amazonNear": {
     "text": "給電を増やすなら、給電の合計（版の違いに注意）を確かめて：",
     "links": [{ "label": "TP-Link TL-SG1005P", "q": "TP-Link TL-SG1005P PoEスイッチ" }],
-    "page": { "label": "PoEスイッチの比較", "url": "https://ouchicloudlab.github.io/articles/poe-switch-home-network-guide/" }
+    "page": { "label": "家庭内LANの記事のPoEの節", "url": "https://ouchicloudlab.github.io/articles/home-2-5gbe-network-2026/#poe" }
   },
   "amazon": [
     { "label": "PoEスイッチ（4ポート給電・合計65W）を探す", "q": "TP-Link TL-SG1005P PoEスイッチ" },

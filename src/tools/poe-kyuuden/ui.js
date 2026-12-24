@@ -8,7 +8,7 @@ const zero = (id) => {
   return el.value.trim() === "" && !el.validity.badInput ? 0 : num(id);
 };
 const W = (x) => (Math.round(x * 100) / 100).toLocaleString("ja-JP") + "W";
-const ARTICLE = { label: "PoEスイッチの比較", url: "https://ouchicloudlab.github.io/articles/poe-switch-home-network-guide/" };
+const ARTICLE = { label: "家庭内LANの記事のPoEの節", url: "https://ouchicloudlab.github.io/articles/home-2-5gbe-network-2026/#poe" };
 
 function update() {
   near(null); // 「足りません」で、足りる型番の例があるときだけ、下で出す
