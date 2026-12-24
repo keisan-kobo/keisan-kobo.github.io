@@ -16,7 +16,7 @@
 </div>
 
 <div id="mode-direct" hidden>
-<div class="field"><label for="shotokuwari">住民税の所得割額（調整控除のあと）</label><div class="unit"><input type="number" id="shotokuwari" inputmode="numeric" min="0" step="1" value="235500"><span>円</span></div><span class="hint">住民税決定通知書の「所得割額」。ふるさと納税などの寄附金税額控除を引く前の額です</span></div>
+<div class="field"><label for="shotokuwari">住民税の所得割額（調整控除のあと）</label><div class="unit"><input type="number" id="shotokuwari" inputmode="numeric" min="0" step="1" value="235500"><span>円</span></div><span class="hint">住民税決定通知書の「所得割額」。ふるさと納税などの寄附金税額控除を引く前の額です。<strong>通知書の額は、前の年の収入の分です</strong>（2026年に届いた通知書は2025年の収入）。寄附する年の収入が前の年より減る人は、この欄を使わず「年収から出す」にしてください</span></div>
 <div class="field"><label for="pct">所得税率</label><select id="pct"><option value="5" selected>5%（課税所得 195万円以下）</option><option value="10">10%（〜330万円）</option><option value="20">20%（〜695万円）</option><option value="23">23%（〜900万円）</option><option value="33">33%（〜1,800万円）</option><option value="40">40%（〜4,000万円）</option><option value="45">45%（4,000万円超）</option></select><span class="hint">源泉徴収票の「支払金額」ではなく、課税所得に対する税率です。所得税の課税所得は、給与所得から所得控除の合計を引いた額</span></div>
 </div>
 </form>

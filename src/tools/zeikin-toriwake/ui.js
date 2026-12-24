@@ -104,4 +104,5 @@ rowsEl.addEventListener("click", (e) => {
   if (all) { all.closest(".trow").querySelectorAll(".r-m").forEach((c) => (c.checked = true)); update(); }
 });
 $("#add-row").addEventListener("click", () => { addRow("", "split", "", [], []); update(); });
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { ".r-yearly": 300, ".r-d": 300 });

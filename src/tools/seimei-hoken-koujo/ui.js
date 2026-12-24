@@ -45,4 +45,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { ng: 100, nc: 100, np: 100, og: 100, op: 100, rev: 10000, taxable: 3000 });

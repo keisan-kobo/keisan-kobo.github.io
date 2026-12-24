@@ -87,4 +87,5 @@ rowsEl.addEventListener("click", (e) => {
 });
 $("#add-row").addEventListener("click", () => { addRow("", "", "", ""); update(); });
 exampleButton(rowsEl, () => addRow("", "", "", ""), update);
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { balance: 10000, monthly: 100, ".r-cost": 1000 });

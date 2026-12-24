@@ -40,4 +40,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { amount: () => ({ daily: 100, monthly: 1000, annual: 10000 })[radio("from")] ?? 0 });

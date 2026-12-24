@@ -32,6 +32,7 @@ function update() {
     return;
   }
   setText("r-main", fmt(r.total));
+  const half = form.querySelector('input[name="br"]:checked').value === "half";
   const first = $("#movein").value.endsWith("-01");
   const two = $("#adv").checked && first;
   const mid = !$("#adv").checked && $("#movein").value !== "" && !first;
@@ -43,6 +44,7 @@ function update() {
       `<dt>仲介手数料の上限の参考</dt><dd>0.5か月分＋税 ${yen(r.brokerLimitHalf)} ／ 1か月分＋税 ${yen(r.brokerLimitFull)}</dd></dl>` +
       (two ? `<p class="note">1日からの入居なので、入居月の1か月分と翌月分の、合わせて2か月分の家賃が入っています。翌月分を前払いしないときは「前家賃」のチェックを外してください。</p>` : "") +
       (mid ? `<p class="note">月の途中からの入居です。翌月分の家賃も請求される場合は「前家賃」にチェックを入れてください（${yen(r.monthly)} 増えます）。</p>` : "") +
+      `<p>引越し代・家具家電は入っていません。${half ? `仲介手数料が1か月分なら、あと ${yen(r.brokerLimitFull - r.brokerLimitHalf)}（家賃×0.55）増えます。` : ""}</p>` +
       `<p class="note">目安です。見積書で各項目を確認してください。</p>`
   );
   setHTML(
@@ -51,4 +53,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { rent: 10000 });

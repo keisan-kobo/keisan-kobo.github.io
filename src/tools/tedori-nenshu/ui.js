@@ -24,8 +24,11 @@ function update() {
     return;
   }
   setText("r-main", fmt(r.takeHome));
+  // 150万円未満は当サイトの目安。社会保険に入らない人や、月の額を入れた人が多い
+  const low = r.revenue < 1500000 ? `<p>健康保険・厚生年金に入っている会社員の計算です。扶養内などで入らない人は、実際より少なく出ます。金額は1年分を円で入れてください。</p>` : "";
   setHTML(
     "r-detail",
+    low +
     `<dl><dt>月の手取り（年収の手取り÷12）</dt><dd>約 ${yen(r.monthly)}</dd>` +
       `<dt>手取りの割合</dt><dd>額面の約 ${(r.ratio * 100).toFixed(1)}%</dd>` +
       `<dt>社会保険料・税の合計</dt><dd>約 ${yen(r.revenue - r.takeHome)}</dd></dl>` +
@@ -45,4 +48,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { revenue: 10000, bonus: 1000 });

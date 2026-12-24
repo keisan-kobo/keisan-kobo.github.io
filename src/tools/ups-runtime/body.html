@@ -62,7 +62,8 @@
 <div class="box-warn">
 <ul>
 <li>この計算は<strong>目安</strong>です。いちばん正確なのは、メーカーが機種ごとに公開している<strong>バックアップ時間表（ランタイム表）</strong>です。APC は新品時の期待値を表にしており、実際は充電状態・温度・使用年数でも変わると案内しています。</li>
-<li>負荷が重いと、鉛バッテリーは取り出せる容量が減り、このツールの式より短くなりがちです。重い負荷ほど余裕を見てください。</li>
+<li>負荷が重いと、鉛バッテリーは取り出せる容量が減り、このツールの式より短くなりがちです。重い負荷ほど余裕を見てください。たとえばオムロン BY120S（12V 8.5Ah×2個＝204Wh）で600Wを使うと、このツールの計算は約14分ですが、<a href="https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/datasheet/DS-014F_BY-S_250612-S2.pdf" rel="noopener">メーカーの表</a>では5.5分です。</li>
+<li>PFC回路のある電源（多くのデスクトップパソコンなど）に、矩形波（くけいは）を出す UPS をつなぐと、機器の故障や停止のおそれがあります。パソコンや NAS には<strong>正弦波出力</strong>の UPS を選んでください（<a href="https://socialsolution.omron.com/jp/ja/products_service/ups/choose/sentei.html" rel="noopener">オムロンの選定方法</a>）。</li>
 <li>バッテリーは劣化します。APC もオムロンも、劣化すると新品時の約半分（以下）になると案内しています。定期的な交換が必要です。</li>
 <li>定格 W を超える機器はつながないでください。起動時に大きな電力が流れる機器をつないでよいかは、UPS の取扱説明書で確認してください。</li>
 <li>自宅サーバーや NAS 用に機種を選ぶときは、<a href="https://ouchicloudlab.github.io/articles/homelab-ups-osusume-2026/">自宅サーバーのUPSの選び方と、自動シャットダウン連携の設定</a>（同じ運営者の おうちクラウド Lab）も参考にしてください。</li>

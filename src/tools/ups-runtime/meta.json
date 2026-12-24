@@ -7,18 +7,18 @@
   "lead": "バッテリー容量と接続機器の合計 W を入れると、バックアップ時間の目安が出ます。UPS の定格 W を超えていないかも一緒に確かめます。",
   "category": "digital",
   "order": 2,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "checked": "2026-12-02",
   "group": [
     "cloud",
     "dengen"
   ],
   "amazonNear": {
-    "text": "この大きさで探すなら：",
+    "text": "UPSを探すなら、パソコンやNASには正弦波出力の物を：",
     "links": [
       {
         "label": "UPS 無停電電源装置",
-        "q": "UPS 無停電電源装置"
+        "q": "UPS 無停電電源装置 正弦波"
       }
     ],
     "page": {
@@ -65,7 +65,12 @@
     {
       "name": "オムロン UPS 選定方法",
       "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/choose/sentei.html",
-      "note": "VA 総容量は力率 0.6、W 総容量は力率 1.0 で計算。バックアップ時間は必要時間の2倍以上を確保。劣化で初期値の半分以下になる"
+      "note": "VA 総容量は力率 0.6、W 総容量は力率 1.0 で計算。バックアップ時間は必要時間の2倍以上を確保。劣化で初期値の半分以下になる。PFC回路内蔵の電源には正弦波出力の UPS をすすめている"
+    },
+    {
+      "name": "オムロン BYシリーズ データシート（PDF）",
+      "url": "https://socialsolution.omron.com/jp/ja/products_service/ups/support/download/datasheet/DS-014F_BY-S_250612-S2.pdf",
+      "note": "BY120S（12V 8.5Ah×2個）のバックアップ時間表。600Wで5.5分"
     },
     {
       "name": "APC（シュナイダーエレクトリック）FAQ「バックアップ時間表」",

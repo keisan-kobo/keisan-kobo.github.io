@@ -33,6 +33,16 @@ function update() {
     setHTML("r-detail", escapeHTML(r.reason));
     return;
   }
+  const WHO = `<p class="note">すぐに働ける状態で仕事を探す人が対象です。病気・けが、妊娠・出産・育児、定年後の休養、家事専念などで働けない間は受け取れません。雇用保険に入っていない人（公務員や役員など）も対象外です。</p>`;
+  if (!r.eligible) {
+    // 資格がない見込みなら、金額は出さない
+    setText("r-main", "—");
+    setHTML(
+      "r-detail",
+      `<p><strong>加入${fmt(nz("years") * 12 + nz("months"))}か月では足りないため、このままでは受け取れない見込みです</strong>（離職前${r.needMonths === 6 ? 1 : 2}年間に${r.needMonths}か月以上）。前の勤め先の期間を合わせられることがあるので、ハローワークで確かめてください。</p>` + WHO
+    );
+    return;
+  }
   setText("r-main", fmt(r.benefitDaily));
   let limit = "なし（待期7日間のあとから支給の対象）";
   if (r.limitMonths) limit = `${r.limitMonths}か月（待期7日間のあと）`;
@@ -42,7 +52,10 @@ function update() {
       : r.clamp === "wageMin"
         ? "（下限に引き上げ）"
         : "";
+  const unit = mode === "month" ? "円・1か月分" : "円・6か月の合計";
   let html =
+    (r.clamp ? `<p><strong>単位を確かめてください（${unit}）。</strong>入れた額から出した賃金日額が、${r.clamp === "wageMax" ? "上限を超えています" : "下限より小さくなっています"}。合っていれば、このままで大丈夫です。</p>` : "") +
+    WHO +
     `<dl><dt>賃金日額</dt><dd>${yen(r.wageDaily)}${r.clamp ? `　→ 計算に使う額 ${yen(r.wageApplied)}${clampTxt}` : ""}</dd>` +
     `<dt>基本手当日額</dt><dd>${yen(r.benefitDaily)}（賃金日額の約 ${fmt(r.rate * 100, 1)}%）</dd>` +
     (r.koushinAssumed
@@ -51,9 +64,6 @@ function update() {
     `<dt>総額の目安（全日数をもらった場合）</dt><dd>約 ${yen(r.total)}</dd>` +
     `<dt>4週間（28日）分の目安</dt><dd>約 ${yen(r.per28)}</dd>` +
     `<dt>給付制限</dt><dd>${limit}</dd></dl>`;
-  if (!r.eligible) {
-    html += `<p class="note">被保険者期間が ${r.needMonths} か月に届かないため、このままでは受給資格を満たさない可能性があります（離職前${r.needMonths === 6 ? 1 : 2}年間の期間で判定）。</p>`;
-  }
   if (r.outOfPeriod) {
     html += `<p class="note">離職日が、このツールの金額の適用期間（${LIMITS.periodLabel}）の外です。上限額・下限額は離職日の年度の改定額に変わります。</p>`;
   }
@@ -67,4 +77,5 @@ function update() {
   setHTML("r-detail", html);
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { wage: 1000 });

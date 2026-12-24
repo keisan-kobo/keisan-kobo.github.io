@@ -10,7 +10,8 @@ function pct(id) {
   return Number.isFinite(v) ? v / 100 : NaN;
 }
 
-const ups = (va) => ({ label: `UPS ${va}VA`, q: `UPS 無停電電源装置 ${va}VA` });
+const SINE = "パソコンやNASには正弦波出力の物を：";
+const ups = (va) => ({ label: `UPS ${va}VA`, q: `UPS 無停電電源装置 ${va}VA 正弦波` });
 
 function update() {
   near(null); // 答えが出たときだけ、下で出す
@@ -31,13 +32,13 @@ function update() {
     setText("r-main", "—");
     setHTML("r-detail", r.reason);
   } else {
-    setText("r-main", "約 " + formatMinutes(r.minutes));
+    setText("r-main", "約 " + formatMinutes(r.minutes) + "（計算上）");
     const va = fitVa(loadW, byVa ? num("pf") : 0.6);
     // 売り場の大きさに収まらない合計のときは、何も出さない
     if (!va) near(null);
-    else if (!(r.loadRatio < 0.8)) near({ text: "機器の合計に合う大きさ：", links: [ups(va)] });
-    else near({ text: "UPSを探すなら：", links: [byVa && VAS.includes(num("va")) && num("va") >= va ? ups(num("va")) : { label: "UPS（無停電電源装置）", q: "UPS 無停電電源装置" }] });
-    let html = `<dl><dt>バッテリー容量</dt><dd>${fmt(wh, 1)} Wh</dd>`;
+    else if (!(r.loadRatio < 0.8)) near({ text: "機器の合計に合う大きさ。" + SINE, links: [ups(va)] });
+    else near({ text: "UPSを探すなら、" + SINE, links: [byVa && VAS.includes(num("va")) && num("va") >= va ? ups(num("va")) : { label: "UPS（無停電電源装置）", q: "UPS 無停電電源装置 正弦波" }] });
+    let html = `<p>この式の目安は、メーカーのバックアップ時間表より長く出ることがあります（重い負荷では2倍以上の例もあります）。シャットダウンまでの時間は、買う機種の表で決めてください。</p><dl><dt>バッテリー容量</dt><dd>${fmt(wh, 1)} Wh</dd>`;
     if (Number.isFinite(ratedW)) {
       html += `<dt>定格出力</dt><dd>${fmt(ratedW, 0)} W（負荷は ${fmt(r.loadRatio * 100, 0)}%）</dd>`;
     }

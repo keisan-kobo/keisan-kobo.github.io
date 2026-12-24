@@ -64,4 +64,5 @@ $("#clear-example").addEventListener("click", (e) => {
   update();
 });
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { price1: 1000, price2: 1000, price3: 1000 });

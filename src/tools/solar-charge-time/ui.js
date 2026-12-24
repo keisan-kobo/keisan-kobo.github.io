@@ -51,7 +51,7 @@ function update() {
   const w = num("rated");
   const size = [60, 100, 120, 160, 200, 220, 400].includes(w) ? ` ${w}W` : "";
   // 入力の上限で余るときと、充電に1週間より長くかかるときは、そのパネルをすすめない
-  if (wh > 0 && !sp.limited && !(days > 7)) near({ links: [{ label: `ソーラーパネル${size || "（ポータブル電源用）"}`, q: `ソーラーパネル${size} ポータブル電源` }] });
+  if (wh > 0 && !sp.limited && !(days > 7)) near({ text: "お持ちの電源の端子と入力電圧（V）に合うか確かめてから：", links: [{ label: `ソーラーパネル${size || "（ポータブル電源用）"}`, q: `ソーラーパネル${size} ポータブル電源` }] });
   let h = `<dl><dt>充電したい量</dt><dd>${fmt(wh, 1)} Wh</dd><dt>パネルの出力（係数あり）</dt><dd>約 ${fmt(sp.panelW, 1)} W</dd><dt>電源に入る電力</dt><dd>約 ${fmt(sp.usedW, 1)} W</dd>`;
   if (Number.isFinite(daily)) {
     h += `<dt>1日の発電量の目安</dt><dd>約 ${fmt(daily)} Wh/日</dd>`;
@@ -61,6 +61,7 @@ function update() {
   if (sp.limited) {
     h += `<p class="note">パネルの出力（約 ${fmt(sp.panelW, 1)}W）が電源のソーラー入力の上限を超えているため、超えた約 ${fmt(sp.wastedW, 1)}W は充電に使われない計算です。上限に合わせて、枚数を減らしても充電時間はほぼ同じです。</p>`;
   }
+  if (sp.limited || num("count") >= 2) h += `<p><strong>つなぐ前に、合計の電圧が電源の入力電圧の範囲内か、説明書で確かめてください（直列は電圧が足し算になります）。</strong></p>`;
   if (weather !== 1) h += `<p class="note">充電時間は、選んだ天気の強さで発電し続けた場合の時間です。1日の発電量・日数には天気は反映せず、日射時間（下の欄）を使います。</p>`;
   h += `<p class="note">天候・季節・向き・温度で大きく変わる目安です。メーカーの公表時間はテスト条件の値です。</p>`;
   setHTML("r-detail", h);

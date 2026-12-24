@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { STAGES, KITTEN_WEEKS, WEIGHT_MAX, WEIGHT_MIN, KITTEN_TABLE_MAX_KG, energyNeed, foodGrams, mixedFeeding, treatLimit } from "./calc.js";
+import { STAGES, KITTEN_WEEKS, WEIGHT_MAX, WEIGHT_MIN, KITTEN_TABLE_MAX_KG, energyNeed, foodGrams, mixedFeeding, treatLimit, dryOdd, tooYoung } from "./calc.js";
 
 const form = $("#calc-form");
 
@@ -34,6 +34,14 @@ function update() {
     return;
   }
 
+  if (tooYoung(stage, kg)) {
+    setText("r-main", "—");
+    setHTML("r-detail", "<p><strong>離乳前後の子猫は、子猫用ミルクや与え方を獣医師に相談してください。</strong>この体重（0.8kg未満）では、数字を出しません。</p>");
+    setHTML("f-detail", "");
+    setHTML("stage-hint", "");
+    return;
+  }
+
   const st = STAGES[stage];
   setText("r-main", range(need.kcal, need.kcalMax));
   let html = `<dl><dt>RER（安静時）</dt><dd>${kcal(need.rer)} kcal</dd><dt>係数</dt><dd>${fmt(need.factor, 2)}${need.factorMax !== need.factor ? `〜${fmt(need.factorMax, 2)}` : ""}（${escapeHTML(Number.isNaN(cf) ? st.label : "自分で入れた係数")}）</dd>`;
@@ -44,6 +52,7 @@ function update() {
     html += `<dt>環境省の目安</dt><dd>${range(need.env.min, need.env.max)} kcal（体重 × ${need.env.perKgMin}${need.env.perKgMax !== need.env.perKgMin ? `〜${need.env.perKgMax}` : ""} kcal/kg）</dd>`;
   }
   html += `</dl>`;
+  html += `<p><strong>妊娠中・授乳中、病気や療法食の猫には、この値は使えません。</strong>獣医師に相談してください。</p>`;
   if (stage === "kitten") html += `<p class="note">子猫は、計算方法によって数字が大きく違います（環境省の値との差が大きい）。体重を週1回ほど量り、獣医師に相談しながら量を決めてください。</p>`;
   html += `<p class="note">資料によって数字に幅があります。猫には個体差があるので、体重と体型の変化を見ながら調整してください。</p>`;
   setHTML("r-detail", html);
@@ -60,6 +69,8 @@ function update() {
   let f = "";
   if (!(dry100 > 0)) {
     f = "フードのパッケージにある kcal/100g（100gあたりのカロリー）を入れると、1日のグラム数が出ます。";
+  } else if (dryOdd(dry100)) {
+    f = "<p><strong>100gあたりの値か確かめてください。</strong>ドライフードは、ふつう100gで200〜600kcalです（当サイトの目安）。1kgあたりの値なら10で割ります。</p>";
   } else if (!m.valid) {
     f = "ウェットの量を入れたときは、ウェットの kcal/100g も入れてください。";
   } else {

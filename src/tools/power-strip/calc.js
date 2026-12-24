@@ -44,9 +44,9 @@ export function totalWatts(items) {
   return { total: round6(total), invalid, big };
 }
 
-/** タップの上限 W。表示の W があればそれを優先、なければ 定格A × 100V。 */
+/** タップの上限 W。表示の W と 定格A × 100V の小さいほう。表示の W がなければ 定格A × 100V。 */
 export function capacityW({ amps, labelW }) {
-  if (pos(labelW)) return round6(labelW);
+  if (pos(labelW)) return round6(pos(amps) ? Math.min(labelW, amps * VOLTS) : labelW);
   if (!pos(amps)) return NaN;
   return round6(amps * VOLTS);
 }

@@ -7,6 +7,11 @@
 // 体重の受け付ける範囲（kg）。猫の一般的な範囲を超える値は入力ミスとして扱う。
 export const WEIGHT_MAX = 15;
 export const WEIGHT_MIN = 0.1; // 環境省の表は 0.8kg から。これ未満は入力ミスとして扱う
+export const KITTEN_MIN_KG = 0.8; // 子猫の表の下限。これ未満は離乳前後とみて、数字を出さない
+// ドライフードの熱量として受け付ける範囲（kcal/100g。当サイトの目安）。外なら、1kgや1袋あたりの値とみなす
+export const DRY_KCAL = { min: 200, max: 600 };
+export const dryOdd = (v) => v > 0 && (v < DRY_KCAL.min || v > DRY_KCAL.max);
+export const tooYoung = (stage, kg) => stage === "kitten" && kg < KITTEN_MIN_KG;
 // 環境省の子猫の表は体重 5.0kg まで（これを超えると表の外）
 export const KITTEN_TABLE_MAX_KG = 5;
 

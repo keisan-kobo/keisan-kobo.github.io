@@ -17,8 +17,11 @@ function update() {
     setHTML("r-detail", `<p>${escapeHTML(r.reason)}</p>`);
     return;
   }
+  // リースの月額が空欄・0円や、万円のつもりの数なら、総額を出さない
+  const leaseNg = !(p.leaseMonthly > 0) ? "月額を入れてください" : p.leaseMonthly < 1000 ? "円で入れてください" : "";
   const rows = r.rows
     .map((x) => {
+      if (x.key === "lease" && leaseNg) return `<tr><td>${x.label}</td><td class="num">—</td><td colspan="3">—（${leaseNg}）</td></tr>`;
       const monthly = x.monthly === null ? "—" : yen(x.monthly);
       const keep = x.keeps ? "残る" : "残らない";
       const net = x.keeps ? yen(x.net) : "—（車が残らないため引かない）";
@@ -36,4 +39,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { price: 1000, fees: 1000, resale: 1000, loanDown: 1000, zDown: 1000, zResidual: 1000 });

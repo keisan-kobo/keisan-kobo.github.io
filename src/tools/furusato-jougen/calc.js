@@ -39,3 +39,9 @@ export function limitFromIncome(p = {}) {
   if (!r.valid) return r;
   return { ...r, est: e };
 }
+
+/**
+ * 社会保険料に、1か月分の額を入れていそうか。年収の8%未満で見る（当サイトの目安）。
+ * 年収1,500万円を超える人は、保険料に上限があって1年分でも8%を下回ることがあるので見ない。
+ */
+export const socialLooksMonthly = (revenue, social) => social > 0 && revenue <= 15000000 && social < revenue * 0.08;

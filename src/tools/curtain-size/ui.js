@@ -5,7 +5,7 @@ import { curtain } from "./calc.js";
 const form = $("#calc-form");
 const f = (n) => fmt(Math.round(n * 10) / 10, 1);
 
-const shop = (label, q) => near({ links: [{ label, q }] });
+const shop = (label, q) => near({ text: "この大きさで探すなら（高層の住まいは防炎の表示を確認）：", links: [{ label, q }] });
 const order = () => shop("オーダーカーテン", "オーダーカーテン 1cm単位");
 
 function update() {
@@ -67,6 +67,7 @@ function update() {
     }
     if (r.panels === 2 && r.total / num("rail") >= 1.25) html += `<p>レールの幅に比べて、${f(r.total - r.need)}cmほど幅が余ります。閉めたときに、ひだが多めに寄ります。</p>`;
   }
+  html += `<p class="note">高さ31m超（およそ11階建て以上）のマンションは、何階の部屋でも「防炎」の表示があるカーテンが必要です。</p>`;
   html += `<p class="note">ニトリの既製の基本サイズで選んでいます。ほかの店や、同じ店でも商品によって大きさは違うので、買う商品のサイズを見てください。丈は${where}までの長さから計算しています。</p>`;
   setHTML("r-detail", html);
 }

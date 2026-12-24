@@ -42,4 +42,5 @@ function update() {
   setHTML("r-detail", html);
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { self: 10000, sp: 3000, taxable: 3000 });

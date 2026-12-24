@@ -100,4 +100,5 @@ $("#fill-reserve").addEventListener("click", () => {
   el.querySelector(".r-value").value = res.value;
   update();
 });
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { "take-home": 1000 });

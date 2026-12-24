@@ -44,4 +44,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { oldMaint: 1000, oldSell: 1000, newPrice: 1000, newMaint: 1000 });

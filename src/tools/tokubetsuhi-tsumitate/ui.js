@@ -104,4 +104,5 @@ $("#add-row").addEventListener("click", () => {
 });
 
 DEFAULT_NAMES.forEach((n) => addRow(n));
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { income: 1000, ".r-amount": 300 });

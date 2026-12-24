@@ -77,4 +77,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { price: 10000, downAmount: 1000, costEstimate: 1000, moving: 1000, furniture: 1000, reserve: 1000, saved: 1000, bonus: 1000 });

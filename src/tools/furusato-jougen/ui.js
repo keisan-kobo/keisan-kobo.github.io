@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { limitFromIncome, limitFromResident } from "./calc.js";
+import { limitFromIncome, limitFromResident, socialLooksMonthly } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -33,8 +33,10 @@ function update() {
     m === "income" && r.est
       ? `<dt>年収から求めた値</dt><dd>課税所得（所得税）${fmt(r.est.taxable)} 円、住民税の所得割額 約 ${fmt(r.est.shotokuwari)} 円${r.est.socialIsEstimate ? "（社会保険料は目安）" : ""}</dd>`
       : "";
+  const ask = m === "income" && socialLooksMonthly(num("revenue"), num("social")) ? `<p><strong>社会保険料は1年分の額ですか。</strong>月の額なら12倍してください。このままだと、上限が大きく出ます。</p>` : "";
   setHTML(
     "r-detail",
+    ask +
     `<dl>${src}<dt>使った値</dt><dd>住民税の所得割額 ${yen(r.shotokuwari)}、所得税率 ${r.pct}%</dd>` +
       `<dt>自己負担</dt><dd>${yen(r.selfPay)}（この額までの寄附なら）</dd></dl>` +
       (r.limit === 0 ? `<p class="note">住民税の所得割額が 0 円のため、控除される額はありません。</p>` : "") +
@@ -42,4 +44,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { revenue: 10000, social: 1000, shotokuwari: 1000 });

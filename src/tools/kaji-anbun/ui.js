@@ -48,4 +48,5 @@ function update() {
   );
 }
 
-live(form, update);
+// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
+live(form, update, { "m-rent": 1000, "m-elec": 100, "m-comm": 100 });

@@ -24,7 +24,7 @@ tbody.addEventListener("click", (e) => {
   if (e.target.classList.contains("del")) { e.target.closest("tr").remove(); update(); }
 });
 
-const STATUS = { nostock: "在庫なし", expired: "期限切れ（または今日まで）", skip: "" };
+const STATUS = { nostock: "在庫なし", skip: "" };
 
 function update() {
   const items = [...tbody.querySelectorAll("tr")].map((tr) => ({
@@ -51,8 +51,10 @@ function update() {
       const nm = escapeHTML(x.name || `品目${i + 1}`);
       if (x.status === "ok")
         return `<tr><td>${nm}</td><td>${fmt(x.stock)}</td><td>${fmt(x.months, 1)}か月</td><td><strong>${fmt(x.perMonth)}</strong>個</td><td>${fmt(x.perWeek)}個</td><td>${x.perDay != null ? `毎日 ${fmt(x.perDay)}個ずつ` : `約${fmt(x.intervalDays)}日に1回（${fmt(x.perUse)}個ずつ）`}</td></tr>`;
+      if (x.status === "expired")
+        return `<tr><td>${nm}</td><td colspan="5"><span class="small">${x.days < 0 ? "期限切れ。計算の対象にしていません。賞味期限が過ぎた物は、保存の状態を確かめて判断してください。<strong>「消費期限」が過ぎた物は食べないでください。</strong>" : "今日が期限です。計算の対象にしていません。"}</span></td></tr>`;
       const msg = x.status === "invalid" ? escapeHTML(x.reason) : STATUS[x.status];
-      return `<tr><td>${nm}</td><td colspan="5"><span class="small">${msg}。${x.status === "expired" ? "計算の対象にしていません。先に食べるか、新しいものに替えてください。" : ""}</span></td></tr>`;
+      return `<tr><td>${nm}</td><td colspan="5"><span class="small">${msg}。</span></td></tr>`;
     })
     .join("");
   setHTML(

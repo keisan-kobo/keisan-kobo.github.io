@@ -25,7 +25,7 @@ function update() {
   }
   setText("r-main", fmt(r.totalL, 2));
   const { can, enough } = nearCan(r.totalL);
-  near({ text: enough ? "この量で探すなら：" : `${can}L の缶1つでは足りない量です。${can}L の缶を探すなら：`, links: [{ label: `水性塗料 ${can}L`, q: `水性塗料 ${can}L ${direct ? "" : "屋内 壁"}`.trim() }] });
+  near({ text: (enough ? "" : `${can}L の缶1つでは足りない量です。`) + "壁紙・外壁・床など、塗る場所に使える塗料かを缶で確かめて：", links: [{ label: `水性塗料 ${can}L`, q: `水性塗料 ${can}L` }] });
   let html = `<dl><dt>塗る面積</dt><dd>${fmt(area, 2)} ㎡</dd><dt>ロスなしの量</dt><dd>${fmt(r.netL, 2)} L</dd><dt>1L あたり（1回塗り）</dt><dd>${fmt(coverage, 2)} ㎡/L</dd>`;
   if (r.cans) html += `<dt>${fmt(num("can"), 2)}L の缶</dt><dd>${fmt(r.cans)} 缶（${fmt(r.buyL, 2)} L、余り約 ${fmt(r.leftL, 2)} L）</dd>`;
   html += `</dl><p class="small">缶の表示や下地で変わる目安です。</p>`;

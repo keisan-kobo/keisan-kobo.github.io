@@ -34,6 +34,15 @@ function update() {
       ? `${fmt(v, 2)} mAh × ${fmt(volt, 2)} V ÷ 1000`
       : `${fmt(v, 2)} Wh × 1000 ÷ ${fmt(volt, 2)} V`;
     setHTML("r-detail", `<dl><dt>計算</dt><dd>${escapeHTML(calc)}</dd></dl>`);
+    // 500mAh未満は、WhやAhの数字の入れまちがいとみて、持ち込みの判定を出さない（当サイトの目安）
+    if (toWh && v < 500) {
+      setHTML("r-detail", "<p><strong>mAhの数字としては小さすぎます。単位を確かめてください。</strong></p>");
+      setText("f-label", "—");
+      setHTML("f-detail", "");
+      setText("q-volt", fmt(volt, 2));
+      setHTML("quick", quickRowsHTML(volt));
+      return;
+    }
     const cat = flightCategory(wh);
     // モバイルバッテリーの電圧（3.6〜3.85V）で、よくある容量のとき。飛行機の上限を超える容量には、収まる 20000mAh を出す
     const mah = toWh ? v : result;
