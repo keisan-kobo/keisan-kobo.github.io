@@ -16,9 +16,14 @@ function update() {
     return;
   }
   setText("r-main", fmt(r.payment));
+  const std = standardCount(v("principal"));
+  const differ =
+    std && std !== r.count
+      ? `<p class="note"><strong>この借入総額の算出表の回数は${std}回です。今は${r.count}回で計算しています。</strong>「借入総額から回数を入れる」を押すと、${std}回になります。第一種と第二種の両方を借りて、合計額で決まる回数を入れた人は、このままで合っています。</p>`
+      : "";
   setHTML(
     "r-detail",
-    `<dl><dt>総返済額</dt><dd>約 ${fmt(r.total)} 円</dd>` +
+    `${differ}<dl><dt>総返済額</dt><dd>約 ${fmt(r.total)} 円</dd>` +
       `<dt>利息の合計</dt><dd>約 ${fmt(r.totalInterest)} 円${r.graceInterest > 0 ? `（うち返還開始までの分 約 ${fmt(r.graceInterest)} 円）` : ""}</dd>` +
       `<dt>完済の年月</dt><dd>${r.end.year}年${r.end.month}月（${r.count}回目）</dd>` +
       `<dt>最終回の額</dt><dd>約 ${fmt(r.last)} 円</dd></dl>` +

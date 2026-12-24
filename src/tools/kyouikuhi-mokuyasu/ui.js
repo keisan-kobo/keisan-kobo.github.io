@@ -8,6 +8,16 @@ const v = (id) => {
   return Number.isNaN(n) ? "" : n;
 };
 
+// 医学部・歯学部は6年。系統を「医歯系」にしたら在学年数も6にし、ほかに戻したら4に戻す（自分で6以外を入れたときは変えない）
+let lastCat = $("#u-cat").value;
+$("#u-cat").addEventListener("input", (e) => {
+  const c = e.target.value;
+  if (c === lastCat) return;
+  if (c === "ika") $("#u-years").value = 6;
+  else if (lastCat === "ika" && v("u-years") === 6) $("#u-years").value = 4;
+  lastCat = c;
+});
+
 function update() {
   const mode = $("#u-mode").value;
   $("#w-cat").hidden = mode !== "private";
@@ -46,7 +56,7 @@ function update() {
   parts.push(`<dt>全期間の総額</dt><dd><strong>${yen(r.total)}</strong></dd>`);
   setHTML(
     "r-detail",
-    `<dl>${parts.join("")}</dl><p class="note">調査の平均や標準額による目安です。家庭によって大きく異なります。</p>`
+    `${mode === "private" && $("#u-cat").value === "ika" && r.univ.years < 6 ? `<p class="note"><strong>医学部・歯学部は6年です。</strong>いまは${r.univ.years}年で計算しています。在学年数を確かめてください。</p>` : ""}<dl>${parts.join("")}</dl><p class="note">調査の平均や標準額による目安です。家庭によって大きく異なります。</p>`
   );
 
   const rows = r.items.map(

@@ -24,6 +24,16 @@ export function monthsFromYM(years, months) {
 }
 
 /**
+ * 月額が児童手当だけのときの、毎月の積立額。児童手当は18歳になった年度の3月まで（こども家庭庁）。
+ * 年齢の差×12か月の数え方に合わせ、18歳までの月数だけ足す。
+ */
+export function calcUntil18(input, currentAge) {
+  const m = monthsFromAges(currentAge, 18);
+  const saved = (blank(input.saved) ? 0 : Number(input.saved)) + (blank(input.monthlyOther) ? 0 : Number(input.monthlyOther)) * m;
+  return { ...calcTsumitate({ ...input, saved, monthlyOther: 0 }), teateYears: m / 12 };
+}
+
+/**
  * input:
  *  target: 目標額（円）
  *  saved: 今ある貯蓄（円、空欄は0）

@@ -49,7 +49,10 @@ function update() {
     setHTML("r-detail", `<p>${escapeHTML(r.reason)}</p>`);
     return;
   }
-  setText("r-main", `${yen(r.monthlySum)} / 月`);
+  setText("r-main", r.nowCount && r.monthlySum === 0 ? "—" : `${yen(r.monthlySum)} / 月`);
+  const nowNote = r.nowCount
+    ? `<p class="note"><strong>基準年（${r.baseYear}年）に交換する分 ${yen(r.nowCost)}（${r.nowCount}件）は、上の毎月額に入っていません。</strong>${r.shortfallNow > 0 ? `今の残高 ${yen(r.balance)} では、${yen(r.shortfallNow)} 足りません。` : `今の残高 ${yen(r.balance)} から払う計算です。`}</p>`
+    : "";
 
   const itemRows = r.items
     .map((it) => {
@@ -71,7 +74,7 @@ function update() {
     .map((y) => `<tr><td>${y.year}年</td>${td(y.spend ? fmt(y.spend) : "—")}${td(fmt(y.cumSpend))}${td(fmt(y.after), y.after < 0 ? ";" + neg : "")}${td(fmt(y.endBalance), y.endBalance < 0 ? ";" + neg : "")}</tr>`)
     .join("");
   const yearTable = `<div class="table-wrap"><table><thead><tr><th>年</th><th>支出</th><th>累計支出</th><th>支出直後の残り</th><th>年末残高</th></tr></thead><tbody>${yearRows}</tbody></table></div>`;
-  setHTML("r-detail", `${itemTable}${judge}${minTxt}<p class="small">30年の支出の合計：${yen(r.totalSpend)}。年別の表は次のとおりです（円）。</p>${yearTable}`);
+  setHTML("r-detail", `${nowNote}${itemTable}${judge}${minTxt}<p class="small">30年の支出の合計：${yen(r.totalSpend)}。年別の表は次のとおりです（円）。</p>${yearTable}`);
 }
 
 addRow("給湯器（例）", 2015, 15, 400000);

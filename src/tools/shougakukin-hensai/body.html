@@ -6,7 +6,7 @@
 <div class="field"><label for="rate">年利（固定）</label><div class="unit"><input type="number" id="rate" inputmode="decimal" min="0" step="any" value="3"><span>%</span></div><span class="hint">無利子（第一種）なら 0。初期値は、2026年7〜11月に貸与が終わった人の第二種・利率固定方式の利率（年3.0%が上限）。貸与が終わった月で違うので、書類の利率に書き換えてください</span></div>
 </div>
 <div class="field"><label for="count">返還回数（月数）</label><div class="unit"><input type="number" id="count" inputmode="numeric" min="1" step="1" value="204"><span>回</span></div>
-<div class="choices" style="margin-top:6px"><button type="button" class="sub" id="auto-count">借入総額から回数を入れる</button></div><span class="hint">JASSO の「奨学金返還年数算出表」（月賦返還）で計算します。第一種と第二種を両方借りて貸与終了月が同じ場合は、合計額で回数が決まります</span></div>
+<div class="choices" style="margin-top:6px"><button type="button" class="sub" id="auto-count">借入総額から回数を入れる</button></div><span class="hint">JASSO の「奨学金返還年数算出表」（月賦返還）で計算します。第一種と第二種を両方借りて貸与終了月が同じ場合は、合計額で回数が決まります。その場合は、第一種と第二種を分けて2回計算し、回数はどちらも、合計額で決まる回数を入れます</span></div>
 <div class="row2">
 <div class="field"><label for="sy">返還開始の年（西暦）</label><div class="unit"><input type="number" id="sy" inputmode="numeric" min="1900" step="1" value="2027"><span>年</span></div></div>
 <div class="field"><label for="sm">返還開始の月</label><div class="unit"><input type="number" id="sm" inputmode="numeric" min="1" max="12" step="1" value="10"><span>月</span></div></div>

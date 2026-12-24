@@ -1,6 +1,7 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
 import { compare } from "./calc.js";
 
+const DEDUCTION_MONTHS = 156; // 住宅ローン控除は長くて13年
 const form = $("#calc-form");
 const v = (id) => {
   const n = num(id);
@@ -38,6 +39,9 @@ function update() {
   setHTML(
     "r-table",
     `<h2>2つの方式の比較（試算・目安）</h2><div class="table-wrap"><table><thead><tr><th></th><th class="num">期間短縮型</th><th class="num">返済額軽減型</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>` +
+      (r.prepayMonth < DEDUCTION_MONTHS
+        ? `<p class="note"><strong>住宅ローン控除を受けている人へ：</strong>繰上げで年末の残高が減ると、控除も減ることがあります。最初の返済から最後の返済までが10年未満になると、控除は受けられなくなります。上の「減る利息」からは、この分を引いていません。</p>`
+        : "") +
       `<p class="small">実際の額は金融機関の返済予定表で確認してください。繰上げは ${ym(r.prepayMonth)}後（${r.prepayMonth}回返済後）に ${fmt(r.prepay)} 円として計算しています。</p>`
   );
 }

@@ -87,6 +87,10 @@ export function calcShuzen({ baseYear, balance, monthly, rows } = {}) {
   }
   const monthlySum = items.reduce((a, it) => a + (it.monthlyEach ?? 0), 0);
 
+  // 基準年に交換する分（目安を過ぎた物も含む）。貯める期間がなく、monthlySum に入らない
+  const nowItems = items.filter((it) => it.monthlyEach === null && it.cost > 0);
+  const nowCost = nowItems.reduce((a, it) => a + it.cost, 0);
+
   let cum = 0;
   const years = spend.map((s, t) => {
     cum += s;
@@ -116,6 +120,8 @@ export function calcShuzen({ baseYear, balance, monthly, rows } = {}) {
     monthly: mon,
     items,
     monthlySum,
+    nowCount: nowItems.length,
+    nowCost,
     years,
     totalSpend: cum,
     firstShortageYear: firstShortage ? firstShortage.year : null,

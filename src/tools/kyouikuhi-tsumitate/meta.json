@@ -7,7 +7,7 @@
   "lead": "目標額と、いつまでに必要かを入れると、毎月いくら積み立てればよいかが出ます。今ある貯蓄や、児童手当などをためる月額を入れると、その分を差し引きます。利息や運用益は考えない、単純な割り算です。",
   "category": "money",
   "order": 90,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "checked": "2026-12-08",
   "group": [],
   "booth": "kyouiku",
@@ -34,6 +34,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "こども家庭庁 児童手当制度のご案内",
+      "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+      "note": "支給の対象は、18歳に達する日以後の最初の3月31日までの子（2026-12-25 確認）"
+    },
     {
       "name": "文部科学省 子供の学習費調査（令和5年度）調査結果の概要",
       "url": "https://www.mext.go.jp/content/20260116-mxt_chousa01-000039333_3.pdf",
