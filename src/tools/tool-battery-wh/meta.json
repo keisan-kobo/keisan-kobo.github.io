@@ -80,6 +80,7 @@
     }
   ],
   "checked": "2026-12-02",
+  "boothNear": {"booth": "toolLedger", "text": "手持ちのバッテリーをWhと保証期限で並べるなら", "label": "バッテリー台帳の無料版（4本まで）"},
   "booth": "toolLedger",
   "boothText": "手持ちのバッテリーと工具の互換表、保証期限、充電回数をまとめて管理できる Excel の台帳です。"
 }

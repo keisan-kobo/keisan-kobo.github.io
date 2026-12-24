@@ -24,6 +24,7 @@
     "kojin-jigyouzei",
     "shouhizei-2wari"
   ],
+  "boothNear": {"booth": "shuushi", "text": "この報酬を、申告に向けて1件ずつ残すなら", "label": "収支帳の無料版（取引15行まで）"},
   "booth": "shuushi",
   "boothText": "取引を1行ずつ入れると、勘定科目別・月別の集計と年間の所得を出し、家事按分も科目ごとの設定で計算する Excel シートです。無料お試し版は取引15行まで。単式簿記のため、青色申告の55万円・65万円控除に必要な複式簿記には対応していません。",
   "booth2": "kakutei",

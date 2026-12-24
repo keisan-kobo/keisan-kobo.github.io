@@ -62,6 +62,12 @@ function stopAnswer(els, msg) {
   if (shop) shop.hidden = true;
 }
 
+// 答えのすぐ下の自作シートの案内（#booth-near）は、答えが出ていないときは出さない
+function boothNear() {
+  const p = document.getElementById("booth-near");
+  if (p) p.hidden = /^(—|.*入れてください。)?$/.test(document.getElementById("r-main")?.textContent.trim() ?? "");
+}
+
 function askYen(msg) {
   document.getElementById("yen-ask")?.remove();
   if (msg) document.getElementById("r-detail")?.insertAdjacentHTML("afterbegin", `<p id="yen-ask"><strong>${escapeHTML(msg)}</strong></p>`);
@@ -82,6 +88,7 @@ export function live(form, fn, yen = {}, ask = {}) {
     if (msg) stopAnswer(written, msg);
     else if (Object.keys(ask).length) askYen(findSlip(form, ask, true));
     written = null;
+    boothNear();
   };
   form.addEventListener("input", run);
   form.addEventListener("change", run);

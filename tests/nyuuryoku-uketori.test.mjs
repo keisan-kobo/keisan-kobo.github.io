@@ -9,6 +9,7 @@ const read = (p) => fs.readFileSync(new URL("../" + p, import.meta.url), "utf8")
 
 test("live：フォームの外の form=\"calc-form\" の欄でも再計算する（二重には呼ばない）", () => {
   const doc = new EventTarget();
+  doc.getElementById = () => null;
   const before = globalThis.document;
   globalThis.document = doc;
   try {

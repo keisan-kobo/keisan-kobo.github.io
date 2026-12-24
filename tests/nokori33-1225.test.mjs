@@ -13,3 +13,20 @@ test("割引の逆算：出した元の価格を割り引くと、割引後の�
         assert.equal(discounted({ price, value, mode }).after, after, `${mode} ${value}% ${after}`);
       }
 });
+
+test("答えの下のシート案内：答えが出ていないときは隠し、出たら見せる", async () => {
+  const { live } = await import("../public/assets/common.js");
+  const main = { textContent: "" };
+  const near = { hidden: false };
+  const before = globalThis.document;
+  globalThis.document = Object.assign(new EventTarget(), { getElementById: (id) => ({ "r-main": main, "booth-near": near })[id] ?? null });
+  try {
+    const form = new EventTarget();
+    for (const [text, hidden] of [["—", true], ["品名・予定価格・使う年数の目安を入れてください。", true], ["1,250円", false], ["0", false]]) {
+      live(form, () => (main.textContent = text));
+      assert.equal(near.hidden, hidden, text);
+    }
+  } finally {
+    globalThis.document = before;
+  }
+});

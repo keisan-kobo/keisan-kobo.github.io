@@ -390,7 +390,7 @@ function buildLang(L, tools) {
     // 答えの下の1行は無料版へのリンクなので、製品版だけを出す商品には使わない
     if (m.boothNear && ((m.booth === m.boothNear.booth && m.boothPaidOnly) || (m.booth2 === m.boothNear.booth && m.booth2PaidOnly))) errors.push(`${tag}${tool.slug}: boothNear は、製品版だけを出す商品には使えません`);
     const boothNearHtml = m.boothNear
-      ? `<p class="near-shop"><span class="ad">自作シート</span>${esc(m.boothNear.text)} → <a href="${esc(booth[m.boothNear.booth]?.free)}" rel="noopener" target="_blank">${esc(m.boothNear.label)}</a></p>`
+      ? `<p class="near-shop" id="booth-near"><span class="ad">自作シート</span>${esc(m.boothNear.text)} → <a href="${esc(booth[m.boothNear.booth]?.free)}" rel="noopener" target="_blank">${esc(m.boothNear.label)}</a></p>`
       : "";
     // 関連ツール（まだ無いものは黙って飛ばす）
     const related = (m.related || []).filter((x) => toolBySlug[x]);
