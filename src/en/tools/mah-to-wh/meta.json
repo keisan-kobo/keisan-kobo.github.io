@@ -26,7 +26,7 @@
     "tool-battery-wh"
   ],
   "gumroad": "power",
-  "gumroadText": "Plan capacity and runtime for several devices in a spreadsheet, using the same Wh math as this calculator.",
+  "gumroadText": "Plan power station capacity and runtime for several devices in a spreadsheet.",
   "faq": [
     {
       "q": "How do I convert mAh to Wh?",

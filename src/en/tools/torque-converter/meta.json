@@ -25,7 +25,7 @@
     "power-station-runtime"
   ],
   "gumroad": "toolBattery",
-  "gumroadText": "Keep a list of your tools and batteries, with warranty dates and charge counts, in one spreadsheet.",
+  "gumroadText": "Keep a list of your tools and batteries, with warranty dates and last-charged dates, in one spreadsheet.",
   "faq": [
     {
       "q": "How many N·m is 1,800 in-lbs?",
