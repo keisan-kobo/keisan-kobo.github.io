@@ -101,7 +101,12 @@ export function cartridge(p = {}) {
   const days = Math.min(waterDays, periodDays);
   const perYear = YEAR_DAYS / (rule === "water" ? waterDays : periodExact); // 期間で決まるときは月数のまま数える（3か月なら年4個）
   const yearCount = ceil(perYear);
-  const r = { valid: true, dayLiters: day.liters, waterDays, periodDays, days, rule, perYear, yearCount, buy: Math.max(0, yearCount - spare), spare };
+  // 「1日10Lで約3か月」の 900L のように、箱の月数は1か月を30日とみた丸めのことが多い。水の量の日数が 30日×月数 以上なら
+  // 「表示どおり」とみて、月数で数えた個数（yearLow）も返す。違いが出るのは 3・4・6・12か月（1年の終わりに1個ふえるかどうか）
+  const nearLabel = isMonth && rule === "water" && waterDays >= period * 30;
+  const yearLow = nearLabel ? Math.min(yearCount, ceil(12 / period)) : yearCount;
+  const buyOf = (n) => Math.max(0, n - spare);
+  const r = { valid: true, dayLiters: day.liters, waterDays, periodDays, days, rule, perYear, yearCount, yearLow, buy: buyOf(yearCount), buyLow: buyOf(yearLow), spare };
   if (start) {
     const byWater = addDays(start, waterDays);
     const byPeriod = isMonth ? addMonths(start, period) : addDays(start, periodDays);

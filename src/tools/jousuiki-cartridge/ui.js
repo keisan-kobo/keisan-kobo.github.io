@@ -44,8 +44,10 @@ function update() {
     ["期間の表示", unit === "day" ? `${fmt(period)}日` : `${fmt(period)}${uname}（${unit === "month" ? "約" : ""}${fmt(r.periodDays)}日）`],
   ];
   if (r.next) rows.push(["次の交換の目安の日", `<strong>${ymd(r.next)}</strong>${r.next < today ? "（もう過ぎています）" : r.next === today ? "（今日です）" : ""}`]);
-  rows.push(["1年に使う数", `<strong>${fmt(r.yearCount)}個</strong><br><span class="small">${div}${whole ? "" : ` ＝ ${fmt(r.perYear, 2)} を切り上げ`}</span>`]);
-  if (r.spare > 0) rows.push(["1年分として買い足す数", r.buy ? `<strong>${fmt(r.buy)}個</strong>（予備 ${fmt(r.spare)}個を引いた数）` : `0個（予備 ${fmt(r.spare)}個で1年分に足ります）`]);
+  const range = (a, b) => (a === b ? fmt(b) : `${fmt(a)}〜${fmt(b)}`);
+  const two = r.yearLow < r.yearCount;
+  rows.push(["1年に使う数", two ? `<strong>${range(r.yearLow, r.yearCount)}個</strong><br><span class="small">箱の表示どおり${fmt(period)}か月ごとなら${fmt(r.yearLow)}個。${fmt(r.days)}日ごとにきっちり替えると、1年の終わりに${fmt(r.yearCount)}個目が要ります</span>` : `<strong>${fmt(r.yearCount)}個</strong><br><span class="small">${div}${whole ? "" : ` ＝ ${fmt(r.perYear, 2)} を切り上げ`}</span>`]);
+  if (r.spare > 0) rows.push(["1年分として買い足す数", r.buy ? `<strong>${range(r.buyLow, r.buy)}個</strong>（予備 ${fmt(r.spare)}個を引いた数）` : `0個（予備 ${fmt(r.spare)}個で1年分に足ります）`]);
   const notes = ["箱や説明書の表示から出した目安です。水の出が悪い、においがするときは、早めに替えてください。"];
   if (r.rule === "period") notes.push("水の量では余りますが、期間の表示を超えて使わないでください。");
   if (r.days < 7) notes.push("1週間もたない計算です。総ろ過水量と1日の量を確かめてください。");
