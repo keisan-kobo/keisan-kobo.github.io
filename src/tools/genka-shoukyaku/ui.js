@@ -28,6 +28,7 @@ function update() {
     month: Number($("#month").value),
     life,
     ratio: v("ratio"),
+    intangible: "soft" in $("#life-sel").selectedOptions[0].dataset,
   });
   if (!r.valid) {
     setText("r-main", "—");
@@ -60,7 +61,7 @@ function update() {
     }
     if (r.specialOk) {
       L.push(
-        `<li><strong>青色申告の少額の特例を使えるかもしれません：</strong>${r.year}年に ${yen(r.special.expense)} を全額経費にできます（青色申告などの要件を満たす場合。年間合計300万円まで。一括償却資産とは併用不可）。この資産の上限は ${fmt(r.specialLimit.limit / 10000)}万円未満です。</li>`
+        `<li><strong>青色申告の少額の特例を使えるかもしれません：</strong>${r.year}年に ${yen(r.special.expense)} を全額経費にできます（青色申告などの要件を満たす場合。年間合計300万円まで。一括償却資産とは併用不可）。この資産の上限は ${fmt(r.specialLimit.limit / 10000)}万円未満です（使い始めた日ではなく、取得した日で決まります）。</li>`
       );
     } else if (r.price >= 100000) {
       L.push(

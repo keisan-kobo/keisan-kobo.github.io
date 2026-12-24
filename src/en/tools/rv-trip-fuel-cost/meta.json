@@ -7,7 +7,7 @@
   "lead": "Enter the miles, your MPG and the fuel price. Add a towing MPG drop and campground nights if you want the whole trip. You get gallons, fuel cost and a trip total. These are estimates.",
   "category": "vehicle",
   "order": 3,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "amazon": [
     {

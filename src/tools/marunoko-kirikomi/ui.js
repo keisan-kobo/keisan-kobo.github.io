@@ -46,13 +46,14 @@ function update() {
     setText("r-title", `${what}で切るのに足りる深さは`);
     setText("r-main", r.okNames.length === 3 ? "3つのクラスとも届く" : r.okNames.length ? `${r.okNames.join(" か ")} のクラス` : r.zeroNames.length ? "余りなし。切り残しやすい" : "1回で切れない");
   }
-  let html = "<dl>";
+  const unit = "<p><strong>厚さの単位は mm です。</strong>3.8cm なら 38、8.9cm なら 89 と入れてください。</p>";
+  let html = (thick < 10 ? unit : "") + "<dl>";
   for (const c of r.classes) html += `<dt>${c.name}<br><span class="small">${c.blade}</span></dt><dd>${cellText(c)}<br><span class="small">${WORD[c.state]}</span></dd>`;
   html += "</dl>";
   const none = r.own ? r.own.state === "no" : !r.okNames.length && !r.zeroNames.length;
   if (r.own?.state === "zero") html += `<p>${WORD.zero}です。</p>`;
   if (none) html += "<p>1回で切れません。取扱説明書に従い、無理に切らないでください。</p>";
-  if (thick > 300 || thick < 10) html += "<p>厚さの単位は mm です。3.8cm なら 38、8.9cm なら 89 と入れてください。</p>";
+  if (thick > 300) html += unit;
   html += `<p class="note">「余り」は、刃をそれだけ下に出すという意味ではありません。切る前に、取扱説明書に従って、深さを材の厚さに合わせて浅くしてください。仕様の数字だけの比べです。刃の減り、材のそりや厚さのばらつきで、実際に切れる深さは変わります。</p>`;
   setHTML("r-detail", html);
 }

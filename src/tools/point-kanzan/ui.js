@@ -58,7 +58,7 @@ function update() {
   const b = r.buckets;
   setHTML(
     "r-main",
-    `<p class="big">${b.expired.count ? "期限内の合計" : "合計"} <span>${yenStr(b.expired.count ? r.activeYen : r.totalYen)}</span></p><p class="small">${fmt(r.okCount)}行を、入力したレートで換算した合計です（行ごとに円未満切り捨て）。今日は ${escapeHTML(today)}（日本時間）。${b.expired.count ? `<br>期限切れを含めると ${yenStr(r.totalYen)} です。` : ""}${r.invalidCount ? `<br>確認が必要な行が ${fmt(r.invalidCount)} 件あります（合計に入っていません）。` : ""}</p>`
+    `<p class="big">${b.expired.count ? "期限内の合計" : "合計"} <span>${yenStr(b.expired.count ? r.activeYen : r.totalYen)}</span></p><p class="small">${fmt(r.okCount)}行を、入力したレートで換算した合計です（行ごとに円未満切り捨て）。今日は ${escapeHTML(today)}（日本時間）。${b.expired.count ? `<br>期限切れを含めると ${yenStr(r.totalYen)} です。` : ""}${r.invalidCount ? `<br>確認が必要な行が ${fmt(r.invalidCount)} 件あります（合計に入っていません）。` : ""}${r.rows.some((x) => x.status === "ok" && String(x.name).includes("（例）")) ? "<br><strong>例の行を含みます。</strong>" : ""}</p>`
   );
   const sum = ["expired", "within30", "within90", "later", "none"]
     .map((k) => `<tr><th scope="row">${LABEL[k]}</th><td>${fmt(b[k].count)}件</td><td>${yenStr(b[k].yen)}</td></tr>`)

@@ -23,7 +23,7 @@ function update() {
     setHTML("r-detail", escapeHTML(r.reason));
     return;
   }
-  setText("r-title", `${KIND[r.kind]}の額（所得税）`);
+  setText("r-title", r.kind === "none" ? "控除は受けられません（所得税の控除額）" : `${KIND[r.kind]}の額（所得税）`);
   setText("r-main", fmt(r.tax));
   let html = `<dl><dt>本人の合計所得金額</dt><dd>${yen(r.selfIncome)}</dd><dt>配偶者の合計所得金額</dt><dd>${yen(r.spouseIncome)}</dd>`;
   if (r.kind === "none") {

@@ -26,6 +26,7 @@ function update() {
     const d = int("sd");
     const hasMd = !Number.isNaN(m) || !Number.isNaN(d);
     if (hasMd) {
+      if (Number.isNaN(m) || Number.isNaN(d)) return show("和暦", "—", "月と日は両方入れてください。年だけなら、月と日は空欄にします。");
       const r = toWareki(y, m, d);
       if (!r.valid) return show("和暦", "—", escapeHTML(r.reason));
       return show("和暦", r.full, `<dl><dt>西暦</dt><dd>${y}年${m}月${d}日</dd><dt>元号・年</dt><dd>${r.label}（略号 ${r.abbr}${r.year}）</dd></dl>` + (r.boundaryNote ? `<p class="note">${r.boundaryNote}</p>` : "") + (r.oldCalendar ? OLD : ""));
@@ -41,6 +42,7 @@ function update() {
   const m = int("wm");
   const d = int("wd");
   const hasMd = !Number.isNaN(m) || !Number.isNaN(d);
+  if (hasMd && (Number.isNaN(m) || Number.isNaN(d))) return show("西暦", "—", "月と日は両方入れてください。年だけなら、月と日は空欄にします。");
   const r = fromWareki({ era, year, month: hasMd ? m : null, day: hasMd ? d : null });
   if (!r.valid) return show("西暦", "—", escapeHTML(r.reason));
   if (r.dateGiven) return show("西暦", `${r.y}年${r.m}月${r.d}日`, `<dl><dt>和暦</dt><dd>${r.label}${r.m}月${r.d}日</dd></dl>` + (r.y <= 1872 ? OLD : ""));

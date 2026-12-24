@@ -40,7 +40,7 @@ function update() {
   }
   const main = r.base.finishes ? monthsText(r.base.months) : "完済できない";
   setText("r-main", main);
-  let html = block("上乗せなし（毎月 " + yen(r.payment) + "）", r.base);
+  let html = (v("rate") === "" ? "<p><strong>年利が空欄なので、0%で計算しています。</strong></p>" : "") + block("上乗せなし（毎月 " + yen(r.payment) + "）", r.base);
   if (r.plus) {
     html += block("上乗せあり（毎月 " + yen(r.payment + r.extra) + "）", r.plus);
     if (r.savedMonths !== undefined)

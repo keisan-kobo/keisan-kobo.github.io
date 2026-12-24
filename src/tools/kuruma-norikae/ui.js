@@ -27,7 +27,7 @@ function update() {
     setText("r-unit", "新しい車の累計が少ない");
   } else {
     setText("r-main", fmt(Math.max(0.1, Math.round(r.crossYear * 10) / 10), 1));
-    setText("r-unit", "年目ごろ");
+    setText("r-unit", "年後ごろ");
   }
   setHTML(
     "r-detail",

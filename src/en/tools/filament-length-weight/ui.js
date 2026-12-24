@@ -75,7 +75,7 @@ function update() {
     setText("r-remain", "Enter the weight of the spool with filament to see how much is left.");
   } else {
     const r = remaining(v("gross"), v("spool"), wu, d, rho);
-    setHTML("r-remain", r.valid ? `Filament left: about <strong>${m1(r.netG)}</strong> g = about <strong>${m1(r.meters)}</strong> m (${m1(r.feet)} ft)` : escapeHTML(r.reason));
+    setHTML("r-remain", r.valid ? `Filament left: about <strong>${m1(r.netG)}</strong> g = about <strong>${m1(r.meters)}</strong> m (${m1(r.feet)} ft)${Number.isNaN(num("spool")) ? "<br><span class=\"small\">The empty spool is counted as 0 g. Enter its weight for a lower, more accurate figure.</span>" : ""}` : escapeHTML(r.reason));
   }
 }
 

@@ -1,7 +1,7 @@
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
 <legend>1. 買ったもの</legend>
-<div class="field"><label for="price">取得価額（購入代金＋付随費用）</label><div class="unit"><input type="number" id="price" inputmode="numeric" min="1" step="1" value="250000"><span>円</span></div><span class="hint">税込経理か税抜経理かで金額が変わります。免税事業者や、消費税を気にしていない個人は税込の金額で入れます</span></div>
+<div class="field"><label for="price">取得価額（購入代金＋付随費用）</label><div class="unit"><input type="number" id="price" inputmode="numeric" min="1" step="1" value="250000"><span>円</span></div><span class="hint">税込経理か税抜経理かで金額が変わります。免税事業者や、消費税を気にしていない個人は税込の金額で入れます。新品の場合の計算です（中古は扱いません）</span></div>
 <div class="row2">
 <div class="field"><label for="year">事業で使い始めた年（西暦）</label><input type="number" id="year" inputmode="numeric" min="2007" max="2030" step="1" value="2026"></div>
 <div class="field"><label for="month">使い始めた月</label><select id="month">
@@ -24,7 +24,7 @@
 <option value="6">自動車（普通車の乗用）：6年</option>
 <option value="4">自動車（軽自動車。総排気量0.66リットル以下）：4年</option>
 <option value="5">貨物自動車（ダンプ式を除く）：5年</option>
-<option value="5">ソフトウエア（自社で使うもの）：5年</option>
+<option value="5" data-soft>ソフトウエア（自社で使うもの）：5年</option>
 <option value="custom">その他（耐用年数を自分で入れる）</option>
 </select>
 <span class="hint">国税庁の耐用年数表で確認した主な例です。細目で年数が変わるので、使うものが当てはまるか確かめてください</span></div>
@@ -47,7 +47,7 @@
 <thead><tr><th>年</th><th class="num">月数</th><th class="num">償却費（円）</th><th class="num">経費にできる額（円）</th><th class="num">年末の帳簿価額（円）</th></tr></thead>
 <tbody id="tbl"></tbody>
 </table></div>
-<p class="small">経費にできる額＝償却費×事業で使う割合（1円未満切り捨て）。最後の年は、帳簿価額が備忘価額の1円になるまでです。</p>
+<p class="small">経費にできる額＝償却費×事業で使う割合（1円未満切り捨て）。最後の年は、帳簿価額が備忘価額の1円になるまでです（ソフトウエアは0円まで）。</p>
 
 <h2>結果の見方</h2>
 <ul>

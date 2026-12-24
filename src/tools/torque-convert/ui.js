@@ -57,7 +57,7 @@ function update() {
           .filter((a) => a.key !== "Nm")
           .map((a) => `<dt>${escapeHTML(a.label)}</dt><dd>${fmtTorque(a.value)}${a.key === from ? "（入力した単位）" : ""}</dd>`)
           .join("") +
-        `</dl><p class="note">${fmtTorque(val)} ${escapeHTML(base.label)} を、有効数字6桁で換算しています。</p>`
+        `</dl><p class="note">${fmtTorque(val)} ${escapeHTML(base.label)} を、有効数字6桁で換算しています。</p><p class="note">締め付けに使う値は、整備書や説明書で確かめてください。kgf·m と kgf·cm は100倍違います。</p>`
     );
   }
 

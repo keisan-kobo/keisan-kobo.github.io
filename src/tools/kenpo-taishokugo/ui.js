@@ -48,9 +48,11 @@ function update() {
   const secondYear = r.months > 12 && r.items.some((i) => i.key === "kokuho") ? `<p><strong>国保の保険料は毎年変わるので、2年目は目安です。</strong></p>` : "";
   // 任意継続は標準報酬月額に上限があるので、×2 は高めに出ることがある
   const capNote = nmode === "zaishoku" && r.items.some((i) => i.key === "ninni") ? `<p><strong>在職中の保険料が高かった人は、任意継続の保険料に上限があるため、この額より安くなることがあります。</strong>加入していた健保に確かめてから、国保と比べてください。</p>` : "";
+  // 国保の月額に年額を入れると、差が12倍になる（15万円は当サイトの目安）
+  const yearly = kmode !== "yearly" && num("kokuho") > 150000 ? `<p><strong>国民健康保険の欄は「月額」です。年額を入れていませんか。</strong>年額なら、上で「年額」を選んでください。</p>` : "";
   setHTML(
     "r-detail",
-    `<dl>${list}</dl>${diffs}${capNote}${secondYear}<p class="small">保険料の目安です。どちらが良いかの判定ではありません。制度は変わることがあり、個別の扱いは協会けんぽ・健康保険組合・市区町村の窓口で確認してください。</p>`
+    `${yearly}<dl>${list}</dl>${diffs}${capNote}${secondYear}<p class="small">保険料の目安です。どちらが良いかの判定ではありません。制度は変わることがあり、個別の扱いは協会けんぽ・健康保険組合・市区町村の窓口で確認してください。</p>`
   );
 }
 

@@ -35,7 +35,7 @@ function update() {
       `<dt>すでに源泉徴収された額</dt><dd>${yen(r.withheld.total)}</dd>` +
       `<dt>所得税の分</dt><dd>${sign(r.incomeDiff)}</dd>` +
       `<dt>住民税の分</dt><dd>${sign(r.residentDiff)}（住民税は市区町村で精算されます）</dd>` +
-      `<dt>翌年以後に繰り越せる損失</dt><dd>${yen(r.carryOut)}（繰り越すには、損失が出た年に申告が必要）</dd></dl>` +
+      `<dt>翌年以後に繰り越せる損失</dt><dd>${yen(r.carryOut)}（繰り越すには、損失が出た年に申告が必要${r.carry > 0 && r.carryOut > 0 ? "。3年前の年の損の残りは、今年分が最後で、翌年には繰り越せません" : ""}）</dd></dl>` +
       `<p class="note">目安です。NISA の取引、配当控除・総合課税の選択は含みません。</p>`
   );
   const row = (a, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${b}</td></tr>`;

@@ -40,6 +40,7 @@ const readInput = () => ({ takeHome: parseNum($("#take-home").value), rows: read
 
 function update() {
   for (const el of rowsEl.querySelectorAll(".trow")) {
+    el.querySelector(".r-value").classList.toggle("r-yen", el.querySelector(".r-mode").value === "yen");
     el.querySelector(".r-unit").textContent = el.querySelector(".r-mode").value === "pct" ? "％" : "円";
   }
   const r = calcHaibun(readInput());
@@ -101,4 +102,4 @@ $("#fill-reserve").addEventListener("click", () => {
   update();
 });
 // 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
-live(form, update, { "take-home": 1000 });
+live(form, update, { "take-home": 1000 }, { ".r-yen": 300 });

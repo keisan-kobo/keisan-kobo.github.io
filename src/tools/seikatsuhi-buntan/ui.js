@@ -53,7 +53,7 @@ function names(people) {
 function refreshSelects(nm) {
   for (const sel of paidEl.querySelectorAll(".p-payer")) {
     const cur = sel.options.length ? sel.selectedIndex : Number(sel.dataset.sel);
-    const keep = Math.min(Math.max(cur, 0), nm.length - 1);
+    const keep = cur < nm.length ? cur : -1; // 3人→2人で、いなくなった人の立替を別の人に移さない
     const html = nm.map((n, i) => `<option value="${i}">${escapeHTML(n)}</option>`).join("");
     if (sel.dataset.names !== html) {
       sel.innerHTML = html;
@@ -89,9 +89,9 @@ function update() {
       amount: parseNum(el.querySelector(".r-amount").value),
     })),
     paid: [...paidEl.querySelectorAll(".trow")].map((el) => ({
-      payer: Number(el.querySelector(".p-payer").value),
+      payer: el.querySelector(".p-payer").selectedIndex,
       amount: parseNum(el.querySelector(".p-amount").value),
-    })),
+    })).filter((x) => x.payer >= 0),
   });
   if (!r.valid) {
     setText("r-main", "—");
@@ -120,6 +120,7 @@ function update() {
       .map((t) => `<li>${escapeHTML(t.fromName)} → ${escapeHTML(t.toName)}：<strong>${yen(t.amount)}</strong></li>`)
       .join("")}</ul>`;
   }
+  if ([...paidEl.querySelectorAll(".p-payer")].some((s) => s.selectedIndex < 0)) settle = `<p><strong>「払った人」が空の立替の行があり、計算に入っていません。</strong>払った人を選び直してください。</p>` + settle;
   setHTML("r-detail", `<p class="small" style="margin:0">分担方式：${basis}。円未満は切り捨て、不足分は端数の大きい人から1円ずつ加算。</p><dl>${rows}</dl>${settle}`);
 }
 

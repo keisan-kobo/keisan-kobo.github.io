@@ -87,7 +87,7 @@ function update() {
 <dt>毎月の積立額${catchUp ? "（行ごとの合計）" : "（合計 ÷ 12）"}</dt><dd><strong>${yen(r.monthly)}</strong></dd>
 ${ratio}
 </dl>
-<p class="small" style="margin:.6em 0 .2em">行ごとの月額（円未満は切り上げ）</p>
+${catchUp && rows.some((x) => x.amount > 0 && x.payMonth === Number($("#start-month").value)) ? "<p><strong>積立を始める月に払う分は、この額に入っていません。</strong>次の年の支払いに向けた額です。</p>\n" : ""}<p class="small" style="margin:.6em 0 .2em">行ごとの月額（円未満は切り上げ）</p>
 <dl>${list}</dl>`
   );
 }

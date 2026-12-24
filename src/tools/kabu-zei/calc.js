@@ -56,8 +56,10 @@ export function estimate(p = {}) {
   // 翌年以後に繰り越せる損失（通算しても残る分＋まだ使っていない繰越分）
   const carryOut = pool < 0 ? carry - pool : Math.max(0, carry - pool);
 
-  const incomeDiff = withheld.income - tax.income; // 正＝所得税の還付の目安、負＝追加で納める目安
-  const residentDiff = withheld.resident - tax.resident; // 住民税側の差（住民税は市区町村での精算）
+  // 損も繰越もないときの差は、千円未満の切り捨てだけ。取り戻せる額とは言わない
+  const roundingOnly = g1 >= 0 && g2 >= 0 && carry === 0 && withheld.total > tax.total;
+  const incomeDiff = roundingOnly ? 0 : withheld.income - tax.income; // 正＝所得税の還付の目安、負＝追加で納める目安
+  const residentDiff = roundingOnly ? 0 : withheld.resident - tax.resident; // 住民税側の差（住民税は市区町村での精算）
   return {
     valid: true,
     g1,

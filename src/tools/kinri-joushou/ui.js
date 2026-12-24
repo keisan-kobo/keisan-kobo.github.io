@@ -30,6 +30,7 @@ function update() {
       `<dt>総返済額（金利が変わらない場合）</dt><dd>約 ${fmt(r.base.total)} 円（利息 約 ${fmt(r.base.totalInterest)} 円）</dd>` +
       `<dt>総返済額（金利が変わる場合）</dt><dd>約 ${fmt(r.changed.total)} 円（利息 約 ${fmt(r.changed.totalInterest)} 円）</dd>` +
       `<dt>利息の差</dt><dd>${sign(r.diffInterest)} 円</dd></dl>` +
+      (r.changeMonth < 60 ? `<p class="note">変動金利では、返済額の見直しは5年ごとのローンが一般的です。その場合、返済額が変わる時期は、金利が変わる時期より遅くなります（このツールは、金利が変わった月から計算し直しています）。</p>` : "") +
       note +
       `<p class="note">試算・目安です。実際の返済額は金融機関の返済予定表で確認してください。</p>`
   );

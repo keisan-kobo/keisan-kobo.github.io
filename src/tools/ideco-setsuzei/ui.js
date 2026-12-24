@@ -37,13 +37,24 @@ function update() {
     return;
   }
   setText("r-limit", fmt(r.limit));
+  // 5,000円に届かない掛金では加入できないので、節税額を出さない
+  if (r.belowMin) {
+    setText("r-main", "—");
+    setHTML(
+      "r-detail",
+      r.limit < MIN_MONTHLY
+        ? `<p>この条件の掛金の枠は ${yen(r.limit)} です。月の掛金は ${fmt(MIN_MONTHLY)} 円以上なので、iDeCo には加入できません。</p>`
+        : `<p>月の掛金は ${fmt(MIN_MONTHLY)} 円以上で入れてください（それ未満の額では加入できません）。</p>`
+    );
+    setHTML("tbl", `<tr><td colspan="2">入力を確かめてください。</td></tr>`);
+    return;
+  }
   setText("r-main", fmt(r.annualSaving));
   let warn = "";
   if (type === "spouse") warn += `<p class="note">${escapeHTML(SPOUSE_NOTE)}</p>`;
   if (type === "self")
     warn += `<p class="note"><strong>国民年金の保険料を免除されている人（一部免除も）は、原則、加入できません。</strong>障害基礎年金を受けている人や、産前産後・育児の期間の免除なら加入できます。学生納付特例・納付猶予の人は、申し込む前に金融機関に確かめてください。</p>`;
   if (r.over) warn += `<p class="note">入力した掛金は上限を超えるため、上限の ${yen(r.monthlyUsed)} で計算しています。</p>`;
-  if (r.belowMin) warn += `<p class="note">月の掛金は ${fmt(MIN_MONTHLY)} 円以上で設定します（それ未満の額では加入できません）。</p>`;
   if (r.notUnit) warn += `<p class="note">掛金は 1,000 円単位で設定します（例：23,000 円）。入力した額のままで計算しています。</p>`;
   if (r.limit === 0) warn += `<p class="note">この条件では iDeCo の掛金の枠がありません（上限が 0 円）。</p>`;
   setHTML(

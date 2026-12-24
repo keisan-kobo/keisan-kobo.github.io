@@ -69,7 +69,7 @@ function update() {
     const r = remaining(v("gross"), v("spool"), d, rho);
     setHTML(
       "r-remain",
-      r.valid ? `フィラメントの残り 約 <strong>${fmt(roundTo(r.netG, 1), 1)}</strong> g ＝ 約 <strong>${fmt(roundTo(r.meters, 1), 1)}</strong> m` : escapeHTML(r.reason)
+      r.valid ? `フィラメントの残り 約 <strong>${fmt(roundTo(r.netG, 1), 1)}</strong> g ＝ 約 <strong>${fmt(roundTo(r.meters, 1), 1)}</strong> m${Number.isNaN(num("spool")) ? "<br><span class=\"small\">空スプールを0gとして計算しています。空スプールの重さを入れると、残りは少なくなります。</span>" : ""}` : escapeHTML(r.reason)
     );
   }
 }

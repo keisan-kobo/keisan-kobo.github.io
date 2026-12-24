@@ -41,6 +41,7 @@ export const under10In = (r, y) => (r.under10 && r.under10.year === y ? r.under1
  * @param {number} p.month   事業で使い始めた月（1〜12）
  * @param {number} p.life    法定耐用年数（年）
  * @param {number} [p.ratio] 事業で使う割合（%、空欄=100）
+ * @param {boolean} [p.intangible] 無形固定資産（ソフトウエアなど）。1円を残さず、取得価額まで償却する（国税庁 No.2106）
  */
 export function depreciate(p = {}) {
   const price = Number(p.price);
@@ -61,11 +62,12 @@ export function depreciate(p = {}) {
   // --- 通常の定額法（取得年は月割り、最後は備忘価額1円） ---
   const first = 12 - month + 1; // 使い始めた月を含む月数（1か月未満は切り上げ＝月単位）
   const rows = [];
+  const left = p.intangible ? 0 : 1; // 最後に残す額
   let remain = price;
   let y = year;
-  for (let i = 0; remain > 1 && i < 100; i++, y++) {
+  for (let i = 0; remain > left && i < 100; i++, y++) {
     const full = i === 0 ? Math.floor((annual * first) / 12) : annual;
-    const dep = Math.min(full, remain - 1);
+    const dep = Math.min(full, remain - left);
     remain -= dep;
     rows.push({ year: y, months: i === 0 ? first : 12, dep, expense: share(dep), end: remain });
   }

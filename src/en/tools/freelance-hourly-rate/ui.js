@@ -27,7 +27,8 @@ function update() {
     ["Billable hours per year", `${fmt(r.billableHours, 0)} of ${fmt(r.hoursYear, 0)} hours worked`],
     ["Weeks worked", fmt(r.weeks, 1)],
   ];
-  setHTML("r-detail", `<dl>${rows.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join("")}</dl>`);
+  const t = num("tax");
+  setHTML("r-detail", `${t > 0 && t < 1 ? `<p><strong>Tax is a percent. For 30%, enter 30, not 0.3.</strong></p>` : ""}<dl>${rows.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join("")}</dl>`);
 }
 
 live(form, update);

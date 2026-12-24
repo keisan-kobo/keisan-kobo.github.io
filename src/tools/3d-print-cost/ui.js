@@ -52,6 +52,7 @@ function update() {
   if (r.warnings.length) {
     html += `<p class="small">${r.warnings.map(escapeHTML).join("<br>")}</p>`;
   }
+  if (num("spool") < 10) html = `<p><strong>1巻の重さは g で入れてください。</strong>1kg なら 1000 です。</p>` + html;
   setHTML("r-detail", html);
 
   if (r.price === null) {
@@ -63,7 +64,7 @@ function update() {
     let h = `<h3>販売価格の目安</h3><p class="big" style="margin:.2rem 0">${fmt(p.sell)} <small>円 / 個</small></p>`;
     h += `<dl><dt>手数料</dt><dd>${yen1(p.feeYen)}</dd><dt>手取りの利益</dt><dd>${yen1(p.profit)} / 個（${fmt(p.profitRate * 100, 1)}%）</dd>`;
     if (r.qty > 1) h += `<dt>${fmt(r.qty)} 個の合計</dt><dd>販売 ${fmt(p.sellTotal)} 円・利益 ${fmt(Math.round(p.profitTotal))} 円</dd>`;
-    h += `</dl>`;
+    h += `</dl><p class="note">手数料は率の分だけです。1件ごとに決まった額（○円）がかかるサイトでは、その分も足してください。</p>`;
     setHTML("r-price", h);
   }
 }

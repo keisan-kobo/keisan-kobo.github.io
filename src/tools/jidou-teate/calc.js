@@ -61,7 +61,7 @@ export function monthlyBreakdown(births, ym) {
     const rank = rankOf.get(i) ?? 0;
     // 支給対象：生まれた月の翌月分から、高校生年代の最後の月まで
     const eligible = ym > b && ym <= lastPayIndex(b);
-    if (!eligible) return { index: i, amount: 0, rank, counted: rank > 0, band: rank > 0 ? "対象外（カウントのみ）" : "対象外" };
+    if (!eligible) return { index: i, amount: 0, rank, counted: rank > 0, band: ym === b ? "来月分から" : rank > 0 ? "対象外（カウントのみ）" : "対象外" };
     // 3歳に達した月の翌月分から 10,000円（それ以前は3歳未満）
     const under3 = ym <= b + 36;
     let amount = under3 ? AMOUNT_UNDER3 : AMOUNT_OVER3;
@@ -79,6 +79,7 @@ export function monthlyBreakdown(births, ym) {
 export function jidouTeate(p = {}) {
   const base = toIndex(p.base);
   if (Number.isNaN(base)) return NG("基準の月を入れてください。");
+  if (base < 2024 * 12 + 9) return NG("このツールは、2024年10月分からの制度で計算します。基準の月は 2024年10月以後にしてください。");
   const list = Array.isArray(p.births) ? p.births : [];
   if (list.length === 0) return NG("子どもの生まれ年月を1人以上入れてください。");
   const births = list.map(toIndex);

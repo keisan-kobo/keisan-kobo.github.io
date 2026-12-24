@@ -32,7 +32,7 @@ function update() {
   setText("r-main", `${fmt(s.widthIn, 1)} x ${fmt(s.heightIn, 1)}`);
   let html = `<dl><dt>Width x height</dt><dd>${fmt(s.widthIn, 1)} in x ${fmt(s.heightIn, 1)} in (${fmt(s.widthCm, 1)} cm x ${fmt(s.heightCm, 1)} cm)</dd><dt>Diagonal</dt><dd>${fmt(diagInch, 1)} in = ${fmt(s.diagCm, 1)} cm</dd>`;
   const p = pixelDensity(resW, resH, diagInch);
-  if (p.valid) html += `<dt>Pixel density</dt><dd>About ${fmt(p.ppi, 1)} PPI (pixel pitch about ${fmt(p.pitchMm, 3)} mm)</dd>`;
+  if (p.valid) html += `<dt>Pixel density (at ${resW} x ${resH})</dt><dd>About ${fmt(p.ppi, 1)} PPI (pixel pitch about ${fmt(p.pitchMm, 3)} mm)</dd>`;
   html += `<dt>Viewing distance (OSHA)</dt><dd>${VIEW_DISTANCE_INCH[0]} to ${VIEW_DISTANCE_INCH[1]} in (about 50 to 100 cm, as OSHA puts it), eye to screen</dd></dl>`;
   html += `<p class="note">${aspectNote ? escapeHTML(aspectNote) + ". " : ""}This is the visible screen area. The bezel and stand make the whole monitor larger.</p>`;
   setHTML("r-detail", html);

@@ -36,7 +36,7 @@ function update() {
   if (m) near({ links: [{ label: `${m.word}${m.inch}インチ モニター`, q: `${m.word}モニター ${m.inch}インチ` }] });
   let html = `<dl><dt>画面の幅 × 高さ</dt><dd>${fmt(s.widthCm, 1)} cm × ${fmt(s.heightCm, 1)} cm</dd><dt>対角</dt><dd>${fmt(diagInch, 1)} インチ ＝ ${fmt(s.diagCm, 1)} cm</dd>`;
   const p = pixelDensity(resW, resH, diagInch);
-  if (p.valid) html += `<dt>画素密度</dt><dd>約 ${fmt(p.ppi, 1)} ppi（ドットピッチ約 ${fmt(p.pitchMm, 3)} mm）</dd>`;
+  if (p.valid) html += `<dt>画素密度（${resW}×${resH} の場合）</dt><dd>約 ${fmt(p.ppi, 1)} ppi（ドットピッチ約 ${fmt(p.pitchMm, 3)} mm）</dd>`;
   html += `<dt>視距離の目安</dt><dd>${MIN_VIEW_DISTANCE_CM}cm 以上（厚生労働省のガイドライン解説）</dd></dl>`;
   html += `<p class="note">${aspectNote ? escapeHTML(aspectNote) + "。" : ""}画面の表示部分の寸法です。外枠（ベゼル）やスタンドを含む本体の幅・高さは、これより大きくなります。</p>`;
   setHTML("r-detail", html);

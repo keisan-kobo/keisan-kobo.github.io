@@ -18,7 +18,7 @@ function update() {
   setText("r-water", fmt(r.waterL));
   setHTML(
     "r-detail",
-    `<dl><dt>2Lペットボトル</dt><dd>${fmt(r.bottles)} 本（6本入り箱で約 ${fmt(r.boxes)} 箱）</dd><dt>飲料水だけなら</dt><dd>${fmt(r.drinkL)} L（2Lで ${fmt(r.drinkBottles)} 本）</dd><dt>計算に使った量</dt><dd>${fmt(people)}人 × ${fmt(days)}日 × 3L</dd></dl>`
+    `<dl><dt>2Lペットボトル</dt><dd>${fmt(r.bottles)} 本（6本入り箱で約 ${fmt(r.boxes)} 箱）</dd><dt>うち飲み水の分（調理の水は入っていません）</dt><dd>${fmt(r.drinkL)} L（2Lで ${fmt(r.drinkBottles)} 本）</dd><dt>計算に使った量</dt><dd>${fmt(people)}人 × ${fmt(days)}日 × 3L</dd></dl>`
   );
   const rows = r.items
     .map((it) => `<tr><td>${escapeHTML(it.group)}</td><td>${escapeHTML(it.name)}</td><td><strong>${fmt(it.qty)}</strong> ${escapeHTML(it.unit)}</td></tr>`)

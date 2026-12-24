@@ -11,7 +11,7 @@ function update() {
   const r = calc({ sex: radio("sex"), age, heightCm: num("cm"), weightKg: num("kg") });
   if (!r.valid) {
     setText("r-main", "—");
-    setHTML("r-detail", `年齢は ${AGE_MIN}〜${AGE_MAX} 歳、身長は ${HEIGHT_MIN}〜${HEIGHT_MAX}cm、体重は ${WEIGHT_MIN}〜${WEIGHT_MAX}kg で入れてください。`);
+    setHTML("r-detail", `年齢は ${AGE_MIN}〜${AGE_MAX} 歳の整数、身長は ${HEIGHT_MIN}〜${HEIGHT_MAX}cm、体重は ${WEIGHT_MIN}〜${WEIGHT_MAX}kg で入れてください。`);
     setHTML("r-table", "");
     setHTML("r-eer", "");
     setText("r-why", "");
@@ -50,7 +50,8 @@ function update() {
   setHTML(
     "r-eer",
     `<table><thead><tr><th>身体活動レベル</th><th class="num">方法A × 係数</th><th class="num">方法B × 係数</th><th class="num">食事摂取基準の表の値</th></tr></thead><tbody>${rows}</tbody></table>` +
-      `<p class="small">単位は kcal/日。「食事摂取基準の表の値」は、参照体重の人の推定エネルギー必要量で、あなたの体重では計算していません。${r.levels.some((l) => l.pal == null) ? "75歳以上の「高い」は、資料に値がありません。" : ""}</p>`
+      `<p class="small">単位は kcal/日。「食事摂取基準の表の値」は、参照体重の人の推定エネルギー必要量で、あなたの体重では計算していません。${r.levels.some((l) => l.pal == null) ? "75歳以上の「高い」は、資料に値がありません。" : ""}</p>` +
+      (radio("sex") === "female" && age < 50 ? `<p class="small">妊娠中・授乳中は、この表より多く必要です。</p>` : "")
   );
 }
 

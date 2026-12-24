@@ -61,6 +61,7 @@ export function retirementTax(p = {}) {
   const months = empty(p.months) ? 0 : Number(p.months);
   if (![payment, years, months].every(Number.isFinite)) return NG("数字で入れてください。");
   if (payment < 0 || years < 0 || months < 0) return NG("0 以上の数で入れてください。");
+  if (years > 60) return NG("勤続年数は「年」で入れてください（30年なら 30）。60年を超える場合は、このツールの対象外です。");
   if (months > 11) return NG("勤続の「月」は 0〜11 で入れてください。");
   const role = p.role === "officer" ? "officer" : "employee";
   const disability = Boolean(p.disability);

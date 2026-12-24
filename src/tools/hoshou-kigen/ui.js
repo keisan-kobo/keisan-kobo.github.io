@@ -63,7 +63,7 @@ function update() {
     .join("");
   const state = r.rows
     .filter((x) => x.status === "ok")
-    .map((x) => `<li>${escapeHTML(x.name || `行${x.index + 1}`)}：${STATE[x.state]}</li>`)
+    .map((x) => `<li>${escapeHTML(x.name || `行${x.index + 1}`)}：${x.purchase > today ? "<strong>購入日が今日より後です。日付を確かめてください</strong>" : STATE[x.state]}</li>`)
     .join("");
   setHTML(
     "r-table",

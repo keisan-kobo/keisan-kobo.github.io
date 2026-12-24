@@ -53,7 +53,8 @@ for (const [slug, [stop, ask]] of guards) {
       const min = typeof m === "function" ? m() : m;
       assert.ok(min > 0, key);
       if (key.startsWith(".")) {
-        assert.ok(src(`${slug}/ui.js`).includes(`class="${key.slice(1)}"`), key);
+        const ui = src(`${slug}/ui.js`);
+        assert.ok(ui.includes(`class="${key.slice(1)}"`) || ui.includes(`toggle("${key.slice(1)}"`), key);
         continue;
       }
       const input = body.match(new RegExp(`<input[^>]*\\bid="${key}"[^>]*>`))?.[0];

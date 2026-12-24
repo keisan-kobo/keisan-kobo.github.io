@@ -40,7 +40,7 @@ function update() {
     const standing = { label: "昇降デスク（電動）", q: "昇降デスク 電動" };
     const buy = deskShop(r);
     const need = `高さを変えられる机なら（いちばん低くして${fmt(Math.floor(r.deskMax))}cm以下になる機種）：`;
-    if (buy.footrest) near({ text: "足元で合わせるなら：", links: [{ label: "フットレスト", q: "フットレスト デスク 足置き" }, ...(buy.standing ? [standing] : [])] });
+    if (buy.footrest) near({ text: buy.standing ? `足元で合わせるなら（昇降デスクは、いちばん低くして${fmt(Math.floor(r.deskMax))}cm以下になる機種）：` : "足元で合わせるなら：", links: [{ label: "フットレスト", q: "フットレスト デスク 足置き" }, ...(buy.standing ? [standing] : [])] });
     else if (buy.standing) near({ text: need, links: [standing] });
     let h = `<dl><dt>座面の高さ（下腿高${r.shoe > 0 ? "＋靴底" : ""}）</dt><dd>${cm(r.seat)}</dd>`;
     h += `<dt>差尺（座面から天板まで）</dt><dd>${range(r.diffMin, r.diffMax)}</dd>`;

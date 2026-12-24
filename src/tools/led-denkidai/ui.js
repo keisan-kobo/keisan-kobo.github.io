@@ -36,6 +36,7 @@ function update() {
   const kata = w >= 36 && w <= 40 ? 40 : w >= 54 && w <= 60 ? 60 : w >= 90 && w <= 100 ? 100 : null;
   if (worthLed(r) && kata) near({ links: [{ label: `LED電球 ${kata}形相当`, q: `LED電球 ${kata}形相当` }] });
   let h =
+    (kata && kata !== 60 && $("#led-w").value === $("#led-w").defaultValue ? `<p><strong>LED の ${$("#led-w").defaultValue}W は60形相当の例です。</strong>${kata}形相当の LED の W を入れてください。</p>` : "") +
     `<dl><dt>今の電球の電気代（年）</dt><dd>${yenS(r.oldCost)}（${fmt(roundTo(r.oldKwh, 1), 1)} kWh）</dd>` +
     `<dt>LED の電気代（年）</dt><dd>${yenS(r.ledCost)}（${fmt(roundTo(r.ledKwh, 1), 1)} kWh）</dd>` +
     `<dt>1か月の差額</dt><dd>${yenS(r.monthlySaving)}</dd>`;

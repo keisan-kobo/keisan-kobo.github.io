@@ -69,9 +69,10 @@ export function shussanTeate(p = {}) {
   }
   const preEnd = birth; // 出産日は産前に含む
   const preDays = Math.max(0, preEnd - start + 1);
-  const postStart = birth + 1;
   const postEnd = birth + POST_DAYS;
-  const postDays = POST_DAYS;
+  if (start > postEnd) return NG("休み始めの日が、産後56日を過ぎています。日付を確かめてください。");
+  const postStart = Math.max(birth + 1, start); // 出産のあとに休み始めたときは、休んだ日から
+  const postDays = postEnd - postStart + 1;
   const totalDays = preDays + postDays;
   const late = Math.max(0, birth - due);
   const early = Math.max(0, due - birth);

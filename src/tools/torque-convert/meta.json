@@ -7,7 +7,7 @@
   "lead": "トルクの値と単位を入れると、N·m・kgf·m・kgf·cm・lbf·ft などに一度に換算します。単位がばらばらのカタログ値を、N·m にそろえて比べることもできます。",
   "category": "fab",
   "order": 19,
-  "updated": "2026-12-02",
+  "updated": "2026-12-25",
   "checked": "2026-12-02",
   "group": [
     "kougu"

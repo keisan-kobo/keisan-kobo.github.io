@@ -51,6 +51,15 @@ function update() {
   const r = needEnergy(items, days, eff);
   const out = ratedOutput(items);
   const pick = powerPick(r.requiredWh, out.ratedW);
+  const badHours = items.some((it) => it.hours < 0 || it.hours > 24);
+  const negative = items.some((it) => it.w < 0 || Number(it.count) < 0);
+  if (badHours || negative) {
+    setText("r-required", "—");
+    setHTML("r-detail", badHours ? "1日の使用時間は 0〜24 で入れてください。" : "消費電力と台数は 0 以上で入れてください。");
+    setHTML("r-days", "");
+    near(null);
+    return;
+  }
   if (!r.valid) {
     setText("r-required", "—");
     setHTML("r-detail", "家電の消費電力と使用時間（0より大きい行が1つ以上）、日数、使える割合（1〜100%）を入れてください。");

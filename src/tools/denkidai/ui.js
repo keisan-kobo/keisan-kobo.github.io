@@ -33,6 +33,10 @@ function update() {
   $("#mode-kwh").style.display = mode === "kwh" ? "" : "none";
   $("#season").style.display = mode === "w" ? "" : "none";
 
+  // コンセントに挿す測定器は1500Wまでの物が多いので、超えるときはすすめない
+  const shop = $("#near");
+  if (shop) shop.hidden = mode === "w" && num("watts") > 1500;
+
   renderSeason(num("tariff"), num("hours"), num("mdays"));
 
   if (mode === "w") {

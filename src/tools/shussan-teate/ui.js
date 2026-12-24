@@ -29,12 +29,13 @@ function update() {
   let html =
     `<dl><dt>標準報酬日額（平均÷30）</dt><dd>${yen(r.stdDaily)}</dd>` +
     `<dt>出産手当金の日額（×2/3）</dt><dd>${yen(r.daily)}${r.dailyPaid !== r.daily ? `（給与との差額 ${yen(r.dailyPaid)}）` : ""}</dd>` +
-    `<dt>産前の期間</dt><dd>${dayLabel(r.preStart)} 〜 ${dayLabel(r.preEnd)}（${fmt(r.preDays)} 日）</dd>` +
+    `<dt>産前の期間</dt><dd>${r.preDays ? `${dayLabel(r.preStart)} 〜 ${dayLabel(r.preEnd)}（${fmt(r.preDays)} 日）` : "なし（出産のあとに休み始めたため）"}</dd>` +
     `<dt>産後の期間</dt><dd>${dayLabel(r.postStart)} 〜 ${dayLabel(r.postEnd)}（${fmt(r.postDays)} 日）</dd>` +
     `<dt>支給日数</dt><dd>${fmt(r.totalDays)} 日</dd>` +
     `<dt>総額の目安</dt><dd>約 ${yen(r.total)}</dd></dl>`;
-  if (r.late > 0) html += `<p class="note">予定日より ${fmt(r.late)} 日遅れたぶんも、産前の日数に入っています。</p>`;
-  if (r.early > 0) html += `<p class="note">予定日より ${fmt(r.early)} 日早い出産です。産前は、休み始めた日から出産日までの日数になります。</p>`;
+  if (sal > r.daily * 2) html = `<p><strong>会社から出る給与は、1日あたりの額ですか。</strong>1か月分なら、30で割って入れてください。</p>` + html;
+  if (r.late > 0 && r.preDays > 0) html += `<p class="note">予定日より ${fmt(r.late)} 日遅れたぶんも、産前の日数に入っています。</p>`;
+  if (r.early > 0 && r.preDays > 0) html += `<p class="note">予定日より ${fmt(r.early)} 日早い出産です。産前は、休み始めた日から出産日までの日数になります。</p>`;
   html += `<p class="note"><strong>会社の健康保険などに本人が入っている人向けです。</strong>家族の扶養に入っている人、国民健康保険の人は、ふつう受け取れません。任意継続の間に新しく受け取り始めることもできません。退職した後も続けて受け取るには、退職日までに任意継続を除いて続けて1年以上加入し、退職日に受けられる状態で、その日に出勤していないことが必要です。</p>`;
   html += `<p class="note">目安です。協会けんぽの計算方法です。健保組合は異なることがあります。出産育児一時金（${fmt(r.lumpSum)} 円・1児あたり）は別の給付です。</p>`;
   setHTML("r-detail", html);

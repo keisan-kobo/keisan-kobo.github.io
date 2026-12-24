@@ -7,7 +7,7 @@
   "lead": "Enter the purchase price, the land share and the month the rental was placed in service. You get the yearly depreciation schedule for residential rental property. These are estimates, not tax advice.",
   "category": "money",
   "order": 27,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Landlord record books and rental logs", "q": "landlord rental property record keeping book" },

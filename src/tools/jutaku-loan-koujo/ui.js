@@ -52,6 +52,7 @@ function update() {
   const young = $("#young").checked && limitOf({ year, kind, used, young: false, transitional }).limit !== r.limit;
   setHTML(
     "r-detail",
+    (v("itax") === "" ? `<p><strong>所得税額が空欄なので、0円として計算しています。</strong>控除を引く前の所得税額を入れてください。</p>` : "") +
     `<dl><dt>${escapeHTML(KINDS[kind])}（${used ? "中古" : "新築"}・${year}年入居）</dt><dd>借入限度額 ${man(r.limit)}${young ? "（子育て世帯等の上乗せ後）" : ""}・控除期間 ${r.years} 年</dd>` +
       `<dt>1年に引ける最大額（限度額×0.7%）</dt><dd>${yen(r.maxPerYear)}</dd>` +
       `<dt>所得税から引ける合計</dt><dd>約 ${yen(r.totalIncome)}</dd>` +

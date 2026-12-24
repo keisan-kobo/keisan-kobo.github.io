@@ -8,7 +8,7 @@
   "lead": "Enter the battery capacity and the total watts you plug in, and you get an estimated runtime. It also checks that your load is within the UPS watt rating. These are estimates; the manufacturer's runtime chart is more accurate.",
   "category": "digital",
   "order": 2,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -35,7 +35,7 @@
   "faq": [
     {
       "q": "Can a 1000 VA UPS power 1000 watts?",
-      "a": "Usually not. Watts = VA x power factor, and many consumer UPS units have a power factor well below 1. For example, On some consumer units the watt rating is well below the VA figure, so check both. The watt rating on the spec sheet is the limit that matters."
+      "a": "Usually not. Watts = VA x power factor, and many consumer UPS units have a power factor well below 1. On some consumer units the watt rating is well below the VA figure, so check both. The watt rating on the spec sheet is the limit that matters."
     },
     {
       "q": "Why is my real UPS runtime different from the calculation?",
