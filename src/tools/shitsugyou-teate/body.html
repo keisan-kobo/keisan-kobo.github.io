@@ -12,7 +12,7 @@
 <fieldset>
 <legend>2. 年齢・加入期間・離職理由</legend>
 <div class="row2">
-<div class="field"><label for="age">離職日の年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="15" max="64" step="1" value="35"><span>歳</span></div></div>
+<div class="field"><label for="age">離職日の年齢</label><div class="unit"><input type="number" id="age" inputmode="numeric" min="15" max="64" step="1" value="35"><span>歳</span></div><span class="hint">年齢は誕生日の前日に1つ上がります。誕生日の前日に離職した人は、次の年齢を入れてください</span></div>
 <div class="field"><label for="years">被保険者であった期間</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="0" step="1" value="8"><span>年</span></div></div>
 </div>
 <div class="field"><label for="months">端数の月数</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月</span></div><span class="hint">雇用保険に加入していた期間の合計です。転職前の期間は、あいた期間が1年以内で、その間に基本手当や再就職手当を受けていなければ足せます。育児休業給付をもらった休業の期間は引いてください</span></div>
@@ -22,14 +22,16 @@
 <option value="seito">自己都合（病気・妊娠出産育児・介護・通えなくなったなど、やむを得ない理由）</option>
 <option value="teinen">定年・契約期間満了（更新の希望なし）など</option>
 <option value="kaisha">会社都合（倒産・解雇など。自分の重大な責任による解雇は除く）</option>
+<option value="juseki">重責解雇（自分の重大な責任による解雇）</option>
 <option value="koushin">契約期間満了で更新されなかった（更新を希望していた）</option>
 <option value="konnan">就職困難者（障害のある方など）</option>
 </select></div>
 <div class="field" id="konnan-wrap" hidden><label for="konnanWhy">辞めた理由</label>
 <select id="konnanWhy">
 <option value="jiko">自己都合（正当な理由のない退職）</option>
-<option value="rokkagetsu">倒産・解雇、希望したのに更新されなかった、病気・介護などやむを得ない理由</option>
+<option value="rokkagetsu">倒産・解雇（重責解雇を除く）、希望したのに更新されなかった、病気・介護などやむを得ない理由</option>
 <option value="teinen">定年・契約期間満了（更新の希望なし）など</option>
+<option value="juseki">重責解雇（自分の重大な責任による解雇）</option>
 </select><span class="hint">必要な加入期間と給付制限は、辞めた理由で変わります</span></div>
 <div class="field" id="jiko-wrap"><label for="jikoCount">過去5年以内の自己都合退職（受給資格決定を受けた回数）</label>
 <select id="jikoCount"><option value="0">0回（今回が初めて）</option><option value="1">1回</option><option value="2">2回以上</option></select>
@@ -86,10 +88,11 @@
 <ul>
 <li>これは<strong>目安</strong>です。金額は令和8年8月1日〜令和9年7月31日の額で、毎年8月1日に改定されます。離職日がこの期間の外だと、日額の上限・下限や式の境界値が変わります。実際の額はハローワークの受給資格決定で確認してください。</li>
 <li>賃金日額の数え方には、賃金の締切日や支払の基礎になった日数などの細かい決まりがあります。このツールは単純に6か月の合計を180で割っています。</li>
+<li>雇用保険では、誕生日の前日に年齢が1つ上がります。たとえば65歳の誕生日の前日以降に離職した人は、基本手当ではなく高年齢求職者給付金になります（<a href="https://jsite.mhlw.go.jp/ishikawa-roudoukyoku/content/contents/001763032.pdf" rel="noopener">石川労働局のQ&amp;A</a>）。</li>
 <li>被保険者期間の数え方は、このツールでは加入期間の合計をそのまま使っています。正しくは、賃金の支払いの基礎になった日が11日以上（または80時間以上）ある月だけを1か月と数えます。離職前の期間に病気・けが・出産・育児などで30日以上賃金がなかった人は、数える期間（2年間・1年間）が最長4年まで延びることがあります。</li>
 <li>契約期間満了で更新されなかった場合（特定理由離職者）が特定受給資格者と同じ日数になるのは、離職日が2027年3月31日までの間です。契約の更新で3年以上働いていた人や、更新されると明示されていた人は、特定受給資格者なので「会社都合」を選びます。病気・介護などやむを得ない理由の自己都合は、日数は一般の離職者と同じで、給付制限はありません。どの理由に当たるかはハローワークが判断します（<a href="https://www.hellowork.mhlw.go.jp/insurance/insurance_range.html" rel="noopener">範囲の概要</a>）。</li>
-<li>自己都合の給付制限は、令和7年4月1日以降の離職で原則1か月（過去5年に2回以上で3か月）です。教育訓練を受けた場合などは解除されることがあります。給付制限の前に、待期7日間があります。</li>
-<li>受給期間は原則、離職の翌日から1年間です。病気・出産・育児などで30日以上働けないときは、最長3年まで延ばす申請ができます。</li>
+<li>自己都合の給付制限は、令和7年4月1日以降の離職で原則1か月、それより前の離職で原則2か月です。過去5年に2回以上なら、離職日によらず3か月です。教育訓練を受けた場合などは解除されることがあります。自分の重大な責任による解雇（重責解雇）も3か月で、受け取るには離職前2年間に12か月以上の加入が要ります。給付制限の前に、待期7日間があります。</li>
+<li>受給期間は原則、離職の翌日から1年間です（所定給付日数が330日の人は1年と30日、360日の人は1年と60日）。病気・出産・育児などで30日以上働けないときは、最長3年まで延ばす申請ができます。</li>
 <li>再就職手当や傷病手当など、このツールで扱わない給付もあります。</li>
 </ul>
 </div>

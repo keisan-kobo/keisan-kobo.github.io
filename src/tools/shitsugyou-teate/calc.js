@@ -87,14 +87,16 @@ export const REASONS = {
   seito: "自己都合（病気・妊娠出産育児・介護・通えなくなったなど、やむを得ない理由。特定理由離職者）",
   teinen: "定年・契約期間満了（更新の希望なし）など",
   kaisha: "会社都合（倒産・解雇など。特定受給資格者）",
+  juseki: "重責解雇（自分の重大な責任による解雇）",
   koushin: "契約期間満了で更新されなかった（更新を希望していた）",
   konnan: "就職困難者（障害のある方など）",
 };
 
 // 就職困難者を選んだときの、辞めた理由。必要な加入の月数と給付制限は、就職困難者でも辞めた理由で決まる
-export const KONNAN_WHY = ["jiko", "teinen", "rokkagetsu"];
+export const KONNAN_WHY = ["jiko", "teinen", "rokkagetsu", "juseki"];
 
-/** 受け取るのに要る被保険者期間（月）。6＝離職前1年間に6か月、12＝離職前2年間に12か月（ハローワーク「基本手当について」。2026-12-24 確認） */
+/** 受け取るのに要る被保険者期間（月）。6＝離職前1年間に6か月、12＝離職前2年間に12か月（ハローワーク「基本手当について」。2026-12-24 確認）。
+ * 重責解雇は特定受給資格者から除かれるので12（雇用保険法13条2項・23条2項2号） */
 export const needMonths = (reason, konnanWhy) =>
   ["kaisha", "koushin", "seito"].includes(reason) || (reason === "konnan" && konnanWhy === "rokkagetsu") ? 6 : 12;
 
@@ -152,9 +154,11 @@ export function shitsugyouTeate(p = {}) {
   const { days, table } = benefitDays({ reason: p.reason, age, months, leaveDate });
 
   let limitMonths = 0;
-  if (why === "jiko") {
-    if (leaveDate && leaveDate < "2025-04-01") limitMonths = 2;
-    else limitMonths = Number(p.jikoCount) >= 2 ? 3 : 1;
+  // 重責解雇と、5年に2回以上の自己都合は、離職日によらず3か月。原則の月数だけが2025年4月1日の離職から変わる
+  if (why === "juseki") limitMonths = 3;
+  else if (why === "jiko") {
+    if (Number(p.jikoCount) >= 2) limitMonths = 3;
+    else limitMonths = leaveDate && leaveDate < "2025-04-01" ? 2 : 1;
   }
   const outOfPeriod = leaveDate !== "" && (leaveDate < LIMITS.from || leaveDate > LIMITS.to);
   return {

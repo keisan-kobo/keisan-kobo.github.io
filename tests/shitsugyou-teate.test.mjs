@@ -104,3 +104,13 @@ test("端数・不正入力", () => {
   assert.equal(shitsugyouTeate({ wage6: 1e6, age: 35, months: 0, reason: "jiko" }).valid, false);
   assert.equal(shitsugyouTeate({ wage6: 1e6, age: 35, months: 12, reason: "x" }).valid, false);
 });
+
+test("給付制限：2回以上は離職日によらず3か月、原則だけが2025-04-01で2→1か月、重責解雇はいつも3か月（厚生労働省 2026-12-24）", () => {
+  for (const base of [{ reason: "jiko" }, { reason: "konnan", konnanWhy: "jiko" }])
+    for (const [leaveDate, count, want] of [["2025-03-31", 0, 2], ["2025-03-31", 1, 2], ["2025-03-31", 2, 3], ["2025-04-01", 0, 1], ["2025-04-01", 1, 1], ["2025-04-01", 2, 3], ["", 0, 1], ["", 2, 3]])
+      assert.equal(shitsugyouTeate({ wage6: 1800000, age: 35, months: 24, ...base, leaveDate, jikoCount: count }).limitMonths, want, `${base.reason} ${leaveDate} ${count}`);
+  for (const base of [{ reason: "juseki" }, { reason: "konnan", konnanWhy: "juseki" }])
+    for (const leaveDate of ["2025-03-31", "2026-12-24", ""]) assert.equal(shitsugyouTeate({ wage6: 1800000, age: 35, months: 24, ...base, leaveDate, jikoCount: 0 }).limitMonths, 3);
+  const r = shitsugyouTeate({ wage6: 1800000, age: 47, months: 120, reason: "juseki", leaveDate: "2026-12-24" });
+  assert.equal(r.days, 120); // 会社都合の270日ではなく、一般の表
+});

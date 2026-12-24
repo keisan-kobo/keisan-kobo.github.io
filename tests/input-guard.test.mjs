@@ -163,6 +163,7 @@ test("shitsugyou-teate：受け取れる人に「足りない」と出さない�
   for (const [reason, konnanWhy, need, limit] of [
     ["jiko", undefined, 12, 1], ["teinen", undefined, 12, 0], ["seito", undefined, 6, 0], ["kaisha", undefined, 6, 0], ["koushin", undefined, 6, 0],
     ["konnan", "jiko", 12, 1], ["konnan", "teinen", 12, 0], ["konnan", "rokkagetsu", 6, 0],
+    ["juseki", undefined, 12, 3], ["konnan", "juseki", 12, 3],
   ]) {
     const n = `${reason} ${konnanWhy}`;
     assert.equal(f({ reason, konnanWhy, months: need }).eligible, true, n);
@@ -176,7 +177,7 @@ test("shitsugyou-teate：受け取れる人に「足りない」と出さない�
   assert.equal(f({ reason: "jiko", konnanWhy: "rokkagetsu" }).needMonths, 12); // 就職困難者のときだけ使う
   const ui = src("shitsugyou-teate/ui.js"), body = src("shitsugyou-teate/body.html");
   assert.match(ui, /needMonths === 12 && total >= 6/);
-  for (const v of ["seito", "rokkagetsu"]) assert.match(body, new RegExp(`value="${v}"`));
+  for (const v of ["seito", "rokkagetsu", "juseki"]) assert.match(body, new RegExp(`value="${v}"`));
   assert.match(body, /11日以上（または80時間以上）/);
 });
 
