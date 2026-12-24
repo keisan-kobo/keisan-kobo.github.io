@@ -1,0 +1,89 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 前回の交換</legend>
+<div class="row2">
+<div class="field"><label for="last">前回の交換日</label><input type="date" id="last"><span class="hint">初めの日付は例です。書き換えてください</span></div>
+<div class="field"><label for="last-km">そのときの走行距離</label><div class="unit"><input type="number" id="last-km" inputmode="numeric" min="0" max="2000000" step="1" value="50000"><span>km</span></div><span class="hint">交換のときのシールや、整備の明細に書いてあります</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. 走る距離</legend>
+<div class="row2">
+<div class="field"><label for="per-month">1か月の走行距離</label><div class="unit"><input type="number" id="per-month" inputmode="numeric" min="0" max="30000" step="any" value="1000"><span>km</span></div></div>
+<div class="field"><label for="now-km">今の走行距離（任意）</label><div class="unit"><input type="number" id="now-km" inputmode="numeric" min="0" max="2000000" step="1" value=""><span>km</span></div><span class="hint">入れると、今日から数え直します</span></div>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. 交換の間隔（車の説明書の値）</legend>
+<div class="row2">
+<div class="field"><label for="int-km">距離</label><div class="unit"><input type="number" id="int-km" inputmode="numeric" min="500" max="50000" step="any" value="15000"><span>km</span></div></div>
+<div class="field"><label for="int-month">期間</label><div class="unit"><input type="number" id="int-month" inputmode="numeric" min="1" max="60" step="1" value="12"><span>か月</span></div></div>
+</div>
+<p class="hint">初めの 15,000km・12か月は例です。車種、エンジン、使い方で違うので、取扱説明書かメンテナンスノートの値に書き換えてください。片方しか書いていなければ、もう片方は空欄にします。</p>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<!-- BOOTH_NEAR -->
+
+<h2 id="hayami">早見表：前回から何か月で交換か</h2>
+<p>間隔と、1か月の走行距離から計算した月数です。<strong>太字は、期間より距離が先に来る</strong>場合です。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>間隔</th><th class="num">月500km</th><th class="num">月1,000km</th><th class="num">月1,500km</th><th class="num">月2,000km</th></tr></thead>
+<tbody>
+<tr><td>15,000km・12か月</td><td class="num">12か月</td><td class="num">12か月</td><td class="num"><strong>10か月</strong></td><td class="num"><strong>7.5か月</strong></td></tr>
+<tr><td>10,000km・12か月</td><td class="num">12か月</td><td class="num"><strong>10か月</strong></td><td class="num"><strong>約6.7か月</strong></td><td class="num"><strong>5か月</strong></td></tr>
+<tr><td>10,000km・6か月</td><td class="num">6か月</td><td class="num">6か月</td><td class="num">6か月</td><td class="num"><strong>5か月</strong></td></tr>
+<tr><td>7,500km・6か月</td><td class="num">6か月</td><td class="num">6か月</td><td class="num"><strong>5か月</strong></td><td class="num"><strong>約3.8か月</strong></td></tr>
+<tr><td>5,000km・6か月</td><td class="num">6か月</td><td class="num"><strong>5か月</strong></td><td class="num"><strong>約3.3か月</strong></td><td class="num"><strong>2.5か月</strong></td></tr>
+</tbody>
+</table></div>
+<p>15,000km・12か月の車なら、月1,250kmが境目です。それより走らない人は、距離が残っていても1年で交換の時期になります。</p>
+
+<h2 id="maker">メーカーが案内している間隔</h2>
+<p>各社のサイトにある目安です。同じメーカーでも車種で違うので、<strong>自分の車の説明書を先に見て</strong>、手元に無いときの参考にしてください。</p>
+<div class="table-wrap"><table id="maker-table">
+<thead><tr><th>メーカー・車</th><th>ふつうの使い方</th><th>シビアコンディション</th></tr></thead>
+<tbody>
+<tr><td>トヨタ ガソリン車（ターボを除く）</td><td>15,000kmか1年</td><td>7,500kmか6か月</td></tr>
+<tr><td>トヨタ ガソリンターボ車</td><td>5,000〜10,000kmか半年〜1年</td><td>2,500kmか3か月</td></tr>
+<tr><td>トヨタ ディーゼル車</td><td>5,000〜20,000kmか半年〜1年</td><td>2,500〜10,000kmか3か月〜半年</td></tr>
+<tr><td>ホンダ（車種で2通り）</td><td>15,000kmか12か月<br>10,000kmか12か月</td><td>7,500kmか6か月<br>5,000kmか6か月</td></tr>
+<tr><td>ホンダ ターボ車</td><td>5,000kmか6か月</td><td>記載なし</td></tr>
+<tr><td>ダイハツ 軽自動車</td><td>10,000kmか6か月<br>（ターボ車は5,000km）</td><td>5,000kmごと<br>（ターボ車は2,500km）</td></tr>
+<tr><td>マツダ アテンザ（GJ）ガソリン</td><td>15,000kmか1年</td><td>7,500kmか6か月</td></tr>
+<tr><td>マツダ アテンザ（GJ）ディーゼル</td><td>10,000kmか1年</td><td>5,000kmか6か月</td></tr>
+</tbody>
+</table></div>
+<p class="small">ホンダとマツダは、距離と期間の早いほうで交換すると案内しています。トヨタとダイハツは「または」という書き方です。2026年12月24日に各社のページで確認しました。</p>
+
+<h2>シビアコンディションとは</h2>
+<p>オイルが傷みやすい、厳しい使い方のことです。間隔が、ふつうの半分くらいになります。ホンダは次のような走り方を挙げ、どれかが走行距離の約30%以上なら当てはまるとしています。</p>
+<ul>
+<li>短い距離の走行を繰り返す</li>
+<li>山道や坂道が多い、未舗装の道をよく走る</li>
+<li>アイドリングや低速で走ることが多い</li>
+<li>外の気温が氷点下の日が続く所で使う</li>
+<li>走行距離が多い</li>
+</ul>
+<p>条件の細かい決め方はメーカーで違います。当てはまるか迷うときは、説明書を見るか、販売店で聞いてください。当てはまるなら、上の計算の「間隔」に短いほうの値を入れます。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">次回の距離 ＝ 前回の走行距離 ＋ 間隔のkm<br>距離に届くまでの月数 ＝ 残りのkm ÷ 1か月の走行距離<br>期間の期限 ＝ 前回の交換日 ＋ 間隔の月数<br>この2つの早いほうが、次の交換</div>
+<p>例：2026年10月1日に 80,000km で交換し、月2,000km 走り、間隔が 10,000km・12か月の車。距離は 10,000 ÷ 2,000 ＝ 5か月で届くので2027年3月1日ごろ、期限は2027年10月1日です。早いほうの2027年3月1日ごろ、90,000km が次の交換です。</p>
+<p>月に走る距離が分からないときは、1年の走行距離を12で割ります。ガソリン代の計算は<a href="/tools/nenpi/">燃費・ガソリン代</a>で、今の車に乗り続けるか迷うときは<a href="/tools/kuruma-norikae/">車の乗り換えの計算</a>で確かめられます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>結果は<strong>目安</strong>です。このページは、車種ごとの正しい間隔を判定しません。</li>
+<li>警告灯がついたとき、オイルが減っているとき、漏れや異音があるときは、次回の日を待たずに販売店や整備工場で見てもらってください。</li>
+<li>距離に届く日は、同じペースで走った場合の見込みです。旅行や帰省で多く走ったあとは、「今の走行距離」を入れ直してください。</li>
+<li>オイルフィルターは、間隔がオイルと違うことがあります。いっしょに説明書で確かめてください。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>
