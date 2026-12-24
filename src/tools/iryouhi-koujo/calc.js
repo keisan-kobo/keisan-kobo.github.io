@@ -83,12 +83,31 @@ export function selfMedDeduction(purchase) {
   return Math.min(SELFMED_CAP, Math.max(0, Math.floor(purchase) - SELFMED_BASE));
 }
 
+/** 所得税の基礎控除（令和8年分・9年分。国税庁 No.1199）。2,350万円を超える人は、ここでは扱わない（NaN）。 */
+export function basicDeduction(income) {
+  if (income <= 4890000) return 1040000;
+  if (income <= 6550000) return 670000;
+  if (income <= 23500000) return 620000;
+  return NaN;
+}
+
+/**
+ * 住民税で医療費控除が効く上限（住民税の課税所得の目安）。所得控除の合計のうち基礎控除を、所得税の額から住民税の43万円に入れ替える。
+ * 生命保険料控除などの、所得税と住民税の差は入らない目安。所得45万円以下は、住民税がかからない人が多いので 0。
+ */
+export function residentLimit(income, deductions) {
+  if (income <= 450000) return 0;
+  const basic = basicDeduction(income);
+  if (deductions === null || Number.isNaN(basic)) return Infinity;
+  return Math.max(0, income - Math.max(0, deductions - basic) - 430000);
+}
+
 /** 控除額から、所得税の還付の目安（復興特別所得税込み）と住民税の軽減の目安。 */
-export function effect(deduction, pct, taxable) {
+export function effect(deduction, pct, taxable, resLimit = Infinity) {
   const known = Number.isFinite(taxable);
   const d = known ? Math.min(deduction, floor1000(Math.max(0, taxable))) : deduction; // 課税所得を超える分は効かない
   const simple = Math.floor((d * pct * 1021) / 100000);
-  const resident = Math.floor(floorYen(d * RESIDENT_RATE)); // 住民税の課税所得による頭打ちは考えない目安
+  const resident = Math.floor(floorYen(Math.min(deduction, resLimit) * RESIDENT_RATE)); // 所得税の課税所得ではなく、住民税の課税所得で頭打ちにする
   let bracket = NaN;
   if (known) {
     const t = floor1000(Math.max(0, taxable));
@@ -136,8 +155,9 @@ export function refund(p = {}) {
 
   const med = medicalDeduction(paid, reimb, income);
   const selfDed = selfMedDeduction(otc);
-  const medEffect = effect(med.deduction, pct, taxable);
-  const selfEffect = effect(selfDed, pct, taxable);
+  const resLimit = residentLimit(income, deductions);
+  const medEffect = effect(med.deduction, pct, taxable, resLimit);
+  const selfEffect = effect(selfDed, pct, taxable, resLimit);
   const mainRefund = (e) => (Number.isFinite(e.bracket) ? e.bracket : e.simple);
   return {
     valid: true,

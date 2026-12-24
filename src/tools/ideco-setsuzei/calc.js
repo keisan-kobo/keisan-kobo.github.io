@@ -15,6 +15,11 @@ export const WORK_TYPES = {
   spouse: { name: "専業主婦（夫）など（第3号）", base: 23000, needs: null, sub: "月額23,000円" },
 };
 
+// 第3号（扶養に入っている配偶者）で、本人の額として大きすぎる区切り。年収130万円は扶養の一般的な基準、課税所得50万円は当サイトの目安
+export const SPOUSE_REVENUE = 1300000;
+export const SPOUSE_TAXABLE = 500000;
+export const SPOUSE_NOTE = "ここには、本人の年収を入れます（配偶者の年収ではありません）。第3号の人の年収は、ふつう130万円未満です。収入がない人は、掛金を出しても税金は減りません。";
+
 const empty = (v) => v === undefined || v === null || v === "";
 const NG = (reason) => ({ valid: false, reason });
 const floor1000 = (x) => Math.floor(x / 1000) * 1000;
@@ -64,6 +69,8 @@ export function simulate(p = {}) {
   const belowMin = used > 0 && used < MIN_MONTHLY;
   const notUnit = used % UNIT !== 0; // 掛金は 1,000円単位（iDeCo公式）
   const annual = used * 12; // 1年間（12か月分）の掛金＝小規模企業共済等掛金控除
+
+  if (p.type === "spouse" && (p.mode === "taxable" ? Number(p.taxable) >= SPOUSE_TAXABLE : Number(p.revenue) >= SPOUSE_REVENUE)) return { ...NG(SPOUSE_NOTE), limit };
 
   let taxSaving;
   let resSaving;

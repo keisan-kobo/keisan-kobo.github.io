@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { simulate, WORK_TYPES, MIN_MONTHLY } from "./calc.js";
+import { simulate, WORK_TYPES, MIN_MONTHLY, SPOUSE_NOTE } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -33,12 +33,15 @@ function update() {
     setText("r-main", "—");
     setHTML("r-detail", escapeHTML(r.reason));
     setHTML("tbl", `<tr><td colspan="2">入力を確かめてください。</td></tr>`);
-    setText("r-limit", "—");
+    setText("r-limit", r.limit === undefined ? "—" : fmt(r.limit));
     return;
   }
   setText("r-limit", fmt(r.limit));
   setText("r-main", fmt(r.annualSaving));
   let warn = "";
+  if (type === "spouse") warn += `<p class="note">${escapeHTML(SPOUSE_NOTE)}</p>`;
+  if (type === "self")
+    warn += `<p class="note"><strong>国民年金の保険料を免除されている人（一部免除も）は、原則、加入できません。</strong>障害基礎年金を受けている人や、産前産後・育児の期間の免除なら加入できます。学生納付特例・納付猶予の人は、申し込む前に金融機関に確かめてください。</p>`;
   if (r.over) warn += `<p class="note">入力した掛金は上限を超えるため、上限の ${yen(r.monthlyUsed)} で計算しています。</p>`;
   if (r.belowMin) warn += `<p class="note">月の掛金は ${fmt(MIN_MONTHLY)} 円以上で設定します（それ未満の額では加入できません）。</p>`;
   if (r.notUnit) warn += `<p class="note">掛金は 1,000 円単位で設定します（例：23,000 円）。入力した額のままで計算しています。</p>`;

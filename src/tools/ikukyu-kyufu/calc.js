@@ -16,6 +16,9 @@ export const RATE_FIRST = 0.67; // 休業開始から180日目まで
 export const RATE_AFTER = 0.5; // 181日目以降
 export const RATE_SUPPORT = 0.13; // 出生後休業支援給付金
 export const SUPPORT_MAX_DAYS = 28;
+export const SUPPORT_MIN_DAYS = 14; // 対象期間に通算14日以上（厚生労働省 Q&A Q35）
+export const MAX_DAYS = 731; // 延長しても子が2歳になる前の日まで（同 Q14）
+export const BASE_DAYS = 300; // これを超えたら、原則は子が1歳になる前の日までと伝える（当サイトの目安）
 
 const NG = (reason) => ({ valid: false, reason });
 const fl = (x) => Math.floor(x + 1e-9);
@@ -43,7 +46,7 @@ export function ikukyuKyufu(p = {}) {
   const days = Math.floor(Number(p.days));
   if (!Number.isFinite(wage6) || wage6 <= 0) return NG("休業前の賃金（月額）を入れてください。");
   if (!Number.isFinite(days) || days < 1) return NG("育児休業の日数を1日以上で入れてください。");
-  if (days > 1100) return NG("育児休業の日数は1,100日以内で入れてください。");
+  if (days > MAX_DAYS) return NG("育児休業給付は、延長しても子が2歳になる前の日までです。それより長い育休の分は出ません。日数は731日以内で入れてください。");
 
   const { raw, applied, clamp } = ikukyuWageDaily(wage6);
   const first = Math.min(days, 180);
@@ -56,6 +59,7 @@ export function ikukyuKyufu(p = {}) {
   if (p.support) {
     const sd = Number.isFinite(Number(p.supportDays)) && p.supportDays !== "" ? Math.floor(Number(p.supportDays)) : SUPPORT_MAX_DAYS;
     supportDays = Math.max(0, Math.min(SUPPORT_MAX_DAYS, sd, days));
+    if (supportDays < SUPPORT_MIN_DAYS) supportDays = 0; // 14日未満は上乗せなし
   }
   const supportAmt = fl(applied * supportDays * RATE_SUPPORT);
   const total = amt67 + amt50 + supportAmt;

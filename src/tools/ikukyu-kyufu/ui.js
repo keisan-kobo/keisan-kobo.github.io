@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { ikukyuKyufu, LIMITS } from "./calc.js";
+import { ikukyuKyufu, LIMITS, BASE_DAYS } from "./calc.js";
 
 const form = $("#calc-form");
 const yen = (n) => fmt(n) + " 円";
@@ -26,15 +26,18 @@ function update() {
     `<dt>月額（181日目以降・30日分）</dt><dd>${yen(r.unit50)}</dd>` +
     `<dt>67%の期間（${fmt(r.firstDays)} 日）</dt><dd>約 ${yen(r.amount67)}</dd>` +
     `<dt>50%の期間（${fmt(r.afterDays)} 日）</dt><dd>約 ${yen(r.amount50)}</dd>` +
-    (support ? `<dt>出生後休業支援給付金（${fmt(r.supportDays)} 日分）</dt><dd>約 ${yen(r.supportAmount)}</dd>` : "") +
+    (r.supportDays > 0 ? `<dt>出生後休業支援給付金（${fmt(r.supportDays)} 日分）</dt><dd>約 ${yen(r.supportAmount)}</dd>` : "") +
     `<dt>総額の目安</dt><dd>約 ${yen(r.total)}</dd></dl>`;
   if (r.ratioToNet !== null) {
     html += `<p class="note">月額（67%）は、休業前の手取りの約 ${fmt(r.ratioToNet * 100, 0)}%です。` +
-      (support ? `支援給付金の13%を加えた期間は約 ${fmt(r.ratioToNetWithSupport * 100, 0)}%です。` : "") +
+      (r.supportDays > 0 ? `支援給付金の13%を加えた期間は約 ${fmt(r.ratioToNetWithSupport * 100, 0)}%です。` : "") +
       `</p>`;
   }
-  if (support && r.days < 14) {
-    html += `<p class="note">育休の日数が14日未満です。支援給付金は通算14日以上の育休が要件です。</p>`;
+  if (support && r.supportDays === 0) {
+    html += `<p class="note">14日未満なので、出生後休業支援給付金の上乗せは入れていません（対象の期間に通算14日以上の育休が要件です）。</p>`;
+  }
+  if (r.days > BASE_DAYS) {
+    html += `<p class="note"><strong>育児休業給付は原則、子が1歳になる前の日（1歳の誕生日の前々日）までの分だけです</strong>（出産した人は、産後8週間のあとからなので約10か月）。父母がともに育休をとる「パパ・ママ育休プラス」は1歳2か月まで、保育所に入れないなどのときは1歳6か月・2歳まで延びます。</p>`;
   }
   html += `<p class="note">目安です。適用額：${LIMITS.periodLabel}（毎年8月1日に改定）。賃金が支払われた場合の減額や受給要件は計算に入れていません。</p>`;
   setHTML("r-detail", html);

@@ -56,6 +56,11 @@
   ],
   "sources": [
     {
+      "name": "国税庁 タックスアンサー No.1199 基礎控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+      "note": "所得税の基礎控除（合計所得489万円以下は104万円など）。住民税の43万円との差に使用。2026-12-25 確認"
+    },
+    {
       "name": "国税庁 タックスアンサー No.1120 医療費を支払ったとき（医療費控除）",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
       "note": "控除額＝（支払額−補てん額）−10万円（総所得金額等200万円未満は5%）、上限200万円。令和8年4月1日現在法令等"

@@ -48,7 +48,10 @@ function update() {
       `<dt>所得税率</dt><dd>${taxableTxt}${r.pct}%${r.pctAuto ? "（課税所得から自動判定）" : "（選択）"}</dd>` +
       `<dt>翌年の住民税の軽減</dt><dd>約 ${yen(best.resident)}</dd></dl>` +
       `<p class="note">目安です。源泉徴収された税額や税額控除によっては、これより少なくなります。</p>` +
-      (best.effective < best.deduction ? `<p class="note">控除額が課税所得を超えているため、所得税に効くのは ${yen(best.effective)} までです。</p>` : "")
+      (r.taxable === 0 && best.refund === 0 && best.resident > 0
+        ? `<p class="note"><strong>所得税は戻りませんが、住民税が安くなることがあります。</strong>確定申告をしない人は、住んでいる市区町村に住民税の申告をします。</p>`
+        : "") +
+      (r.taxable !== 0 && best.effective < best.deduction ? `<p class="note">控除額が課税所得を超えているため、所得税に効くのは ${yen(best.effective)} までです。</p>` : "")
   );
 
   const row = (name, e, mark) =>

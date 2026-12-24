@@ -50,7 +50,7 @@ test("180日／181日の境界（67%→50%）", () => {
 
 test("支援給付金：日数は28日が上限、休業日数を超えない、チェックなしは0", () => {
   assert.equal(ikukyuKyufu({ monthly: 300000, days: 100, support: true, supportDays: 40 }).supportDays, 28);
-  assert.equal(ikukyuKyufu({ monthly: 300000, days: 10, support: true }).supportAmount, 13000); // 10000×10×0.13
+  assert.equal(ikukyuKyufu({ monthly: 300000, days: 13, support: true }).supportAmount, 0); // 14日未満は上乗せなし
   assert.equal(ikukyuKyufu({ monthly: 300000, days: 100, support: false }).supportAmount, 0);
 });
 
@@ -66,5 +66,5 @@ test("手取り比較・不正入力", () => {
   assert.ok(Math.abs(r.ratioToNet - 201000 / 240000) < 1e-12);
   assert.equal(ikukyuKyufu({ monthly: 0, days: 30 }).valid, false);
   assert.equal(ikukyuKyufu({ monthly: 300000, days: 0 }).valid, false);
-  assert.equal(ikukyuKyufu({ monthly: 300000, days: 1101 }).valid, false);
+  assert.equal(ikukyuKyufu({ monthly: 300000, days: 732 }).valid, false);
 });

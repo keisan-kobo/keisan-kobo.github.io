@@ -7,7 +7,7 @@
   "lead": "売却損益・配当・繰り越している損失を入れると、20.315% の税額と、確定申告で損益通算・繰越控除をしたときに取り戻せる額の目安が出ます。令和8年分（2026年1〜12月）の目安です。",
   "category": "money",
   "order": 59,
-  "updated": "2026-12-08",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "group": [],
   "booth": "nisa",
@@ -43,6 +43,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "国税庁 タックスアンサー 専門用語集（合計所得金額）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/yogo/senmon.htm",
+      "note": "合計所得金額は、上場株式等の譲渡損失の繰越控除の適用前の金額。2026-12-25 確認"
+    },
     {
       "name": "国税庁 タックスアンサー No.1463 株式等を譲渡したときの課税（申告分離課税）",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1463.htm",

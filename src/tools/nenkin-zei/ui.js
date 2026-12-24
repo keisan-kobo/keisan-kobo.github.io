@@ -27,7 +27,7 @@ function update() {
     const why = [];
     if (!r.okPension) why.push("公的年金等の収入が400万円を超える");
     if (!r.okOther) why.push("他の所得が20万円を超える");
-    judge = `<strong>確定申告が必要</strong>（${why.join("、")}）`;
+    judge = `<strong>確定申告不要制度は使えません</strong>（${why.join("、")}）。所得控除を引いて税金が残る人は、申告が必要です`;
   }
   setHTML(
     "r-detail",

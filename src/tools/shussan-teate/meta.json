@@ -7,7 +7,7 @@
   "lead": "標準報酬月額の12か月の平均と出産予定日を入れると、出産手当金の1日あたりの額、産前産後の支給期間と日数、総額の目安が出ます。出産が予定日より遅れた場合も計算できます。",
   "category": "money",
   "order": 46,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "group": [],
   "amazon": [
@@ -33,6 +33,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "協会けんぽ 任意継続の加入条件・保険給付",
+      "url": "https://www.kyoukaikenpo.or.jp/benefit/voluntary_continuation/",
+      "note": "任意継続の期間中に発生した出産手当金は支給されない。2026-12-25 確認"
+    },
     {
       "name": "協会けんぽ 出産手当金",
       "url": "https://www.kyoukaikenpo.or.jp/benefit/childbirth/001/index.html",

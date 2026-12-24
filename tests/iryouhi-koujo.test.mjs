@@ -103,6 +103,7 @@ test("手計算7：控除額が課税所得を超える。課税所得50,000・�
   assert.equal(r.med.effective, 50000);
   assert.equal(r.med.bracket, 2552);
   assert.equal(r.med.refund, 2552);
+  assert.equal(r.med.resident, 20000); // 住民税の課税所得の目安は 3,000,000−(2,950,000−1,040,000)−430,000＝660,000 で、控除の全部が効く
 });
 
 test("手計算8：所得控除が所得を超える（課税所得0）→ 還付0。所得0でも有効", () => {

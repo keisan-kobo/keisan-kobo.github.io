@@ -22,7 +22,7 @@
 <div class="field"><label for="balance">1年目の年末ローン残高（銀行の年末残高証明書の額）</label><div class="unit"><input type="number" id="balance" inputmode="numeric" min="0" step="1" value="35000000"><span>円</span></div><span class="hint">家屋や土地の取得対価がローン残高より小さいときは、その対価の額を入れます</span></div>
 <div class="field"><label for="repay">毎年減る元本の目安</label><div class="unit"><input type="number" id="repay" inputmode="numeric" min="0" step="1" value="1000000"><span>円</span></div><span class="hint">毎年の元本返済額。空欄だと、残高が減らないものとして計算します（返済表で確認できます）</span></div>
 <div class="row2">
-<div class="field"><label for="itax">控除を引く前の所得税額（年額）</label><div class="unit"><input type="number" id="itax" inputmode="numeric" min="0" step="1" value="150000"><span>円</span></div><span class="hint">源泉徴収票の「源泉徴収税額」が近い額です（住宅ローン控除前）。毎年同じと仮定します</span></div>
+<div class="field"><label for="itax">控除を引く前の所得税額（年額）</label><div class="unit"><input type="number" id="itax" inputmode="numeric" min="0" step="1" value="150000"><span>円</span></div><span class="hint">源泉徴収票の「源泉徴収税額」が近い額です（住宅ローン控除前）。年末調整でこの控除を受けた年の票は、引いたあとの額です。「住宅借入金等特別控除の額」を足してください。毎年同じと仮定します</span></div>
 <div class="field"><label for="taxable">課税総所得金額等（所得税）</label><div class="unit"><input type="number" id="taxable" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">所得税の課税所得。住民税の上限（×5%、97,500円まで）の計算に使います。空欄＝住民税からの控除なし</span></div>
 </div>
 </fieldset>
@@ -76,6 +76,7 @@
 <ul>
 <li>これは<strong>目安</strong>です。このツールは、2024〜2030年に入居し、<strong>床面積50㎡以上</strong>で、控除を受ける年の合計所得金額が<strong>2,000万円以下</strong>の人を前提にしています。<strong>床面積40〜50㎡の特例、買取再販住宅、増改築、要耐震改修住宅、連帯債務・ペアローンの按分は扱いません</strong>。</li>
 <li>令和8年（2026年）以降に居住した、40〜50㎡の認定住宅等では、子育て世帯・若者夫婦世帯の上乗せ措置は使えません（国税庁の表の注記）。</li>
+<li>土砂災害特別警戒区域などの災害レッドゾーンに建てる新築は、2028年（令和10年）以後の入居では対象外です。建てかえ・中古・リフォームは対象です（国土交通省）。</li>
 <li>控除を受けるには、省エネ性能などの証明書類、年末残高証明書、登記事項証明書などが必要です。最初の年は確定申告が必要で、会社員は2年目以降、年末調整で受けられます。</li>
 <li>所得税額、課税所得、ローン残高は毎年同じではありません。このツールは入力した値をもとに、毎年同じ税額と仮定して概算します。実際の額は、毎年の源泉徴収票や年末残高証明書で確認してください。</li>
 <li>居住開始から6か月以内の入居、10年以上の返済期間、居住年の前2年・後3年に居住用財産の譲渡の特例を使っていないことなど、ほかにも要件があります。国税庁の案内で確認してください。</li>

@@ -1,4 +1,5 @@
 <form id="calc-form" class="calc" autocomplete="off">
+<p class="small">会社などから<strong>給与をもらっている人向け</strong>の判定です。給与がない人（専業主婦（夫）・学生・自営業など）には、20万円の決まりは当てはまりません。</p>
 <div class="field"><label>本業の給与</label>
 <div class="choices" role="radiogroup" aria-label="本業の給与">
 <label><input type="radio" name="kind" value="one" checked> 給与は1か所だけ（年末調整済み）</label>
@@ -8,7 +9,7 @@
 <fieldset>
 <legend>副業などの収入（給与以外）</legend>
 <div class="row2">
-<div class="field"><label for="revenue">収入金額（1年分）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="300000"><span>円</span></div><span class="hint">ネット販売・ライティング・せどり・投資の雑所得など。給与にあたる副業は下の欄へ</span></div>
+<div class="field"><label for="revenue">収入金額（1年分）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="300000"><span>円</span></div><span class="hint">ネット販売・ライティング・せどり・投資の雑所得など。給与にあたる副業は下の欄へ。<strong>自分が使っていた服・家具などを売ったお金は入れません</strong>（非課税。1個または1組が30万円を超える貴金属・宝石・書画・骨とうなどは別）。売るために仕入れた物は入れます</span></div>
 <div class="field"><label for="expense">必要経費</label><div class="unit"><input type="number" id="expense" inputmode="numeric" min="0" step="1" value="120000"><span>円</span></div><span class="hint">仕入れ・材料費・通信費の按分など。収入に対応するものだけ</span></div>
 </div>
 </fieldset>

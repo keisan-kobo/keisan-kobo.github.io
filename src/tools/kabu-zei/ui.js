@@ -28,6 +28,9 @@ function update() {
   const sign = (n) => (n >= 0 ? `取り戻せる ${yen(n)}` : `追加で納める ${yen(-n)}`);
   setHTML(
     "r-detail",
+    (d > 0
+      ? `<p class="note"><strong>申告すると、源泉徴収ありの口座の利益も合計所得に入ります</strong>（繰越控除の前の額）。扶養に入っている人、国民健康保険の人は、扶養から外れたり保険料が上がったりすることがあるので、先に確かめてください。</p>`
+      : "") +
     `<dl><dt>申告した場合の税額</dt><dd>${yen(r.tax.total)}（所得税 ${fmt(r.tax.income)} 円＋住民税 ${fmt(r.tax.resident)} 円）</dd>` +
       `<dt>すでに源泉徴収された額</dt><dd>${yen(r.withheld.total)}</dd>` +
       `<dt>所得税の分</dt><dd>${sign(r.incomeDiff)}</dd>` +

@@ -7,7 +7,7 @@
   "lead": "副業の収入と経費を入れると、所得税の確定申告が必要かどうかを、国税庁の基準（20万円）にそって判定します。結論と理由を表示します。",
   "category": "money",
   "order": 33,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "group": [],
   "amazon": [
@@ -48,6 +48,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "国税庁 タックスアンサー No.3105 譲渡所得の対象となる資産と課税方法",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3105.htm",
+      "note": "家具・衣服などの生活用動産の売却は課税されない。1個または1組の価額が30万円を超える貴金属・宝石・書画・骨とうなどは除く。2026-12-25 確認"
+    },
     {
       "name": "国税庁 タックスアンサー No.1900 給与所得者で確定申告が必要な人",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
