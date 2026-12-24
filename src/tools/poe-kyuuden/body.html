@@ -36,7 +36,7 @@
 <!-- AMAZON_NEAR -->
 
 <h2 id="hayami">早見表：同じ機器を何台までつなげるか</h2>
-<p>30%の余裕を入れた台数です。給電できるポートの数は見ていないので、<strong>表の台数とポート数の、少ないほう</strong>が上限です。</p>
+<p>機器の最大消費電力で数えて、30%の余裕を入れた台数です。給電できるポートの数は見ていないので、<strong>表の台数とポート数の、少ないほう</strong>が上限です。</p>
 <div class="table-wrap"><table id="hayami-table">
 <thead><tr><th>1台の<br>最大W</th><th class="num">合計63W</th><th class="num">合計65W</th><th class="num">合計83W</th><th class="num">合計126W</th></tr></thead>
 <tbody>
@@ -48,7 +48,7 @@
 <tr><td>25.5W</td><td class="num">1台</td><td class="num">1台</td><td class="num">2台</td><td class="num">3台</td></tr>
 </tbody>
 </table></div>
-<p class="small">12.95Wを超える機器は、PoE+（1ポート30W）のポートが要ります。</p>
+<p class="small">「クラスの枠」で割り当てるスイッチでは、これより少なくなることがあります（合計65Wで7Wか10Wの機器なら、どちらも4台）。くわしくは<a href="#kazoekata">数え方は2通り</a>へ。12.95Wを超える機器は、PoE+（1ポート30W）のポートが要ります。</p>
 
 <h2>スイッチの型番の例</h2>
 <div class="table-wrap"><table id="model-table">
@@ -63,10 +63,10 @@
 <tr><td>TP-Link<br>TL-SG1218MP</td><td class="num">16</td><td class="num">250W</td><td class="num">192Wまで</td></tr>
 </tbody>
 </table></div>
-<p class="small">給電の合計は、2026年12月24日に各社の公式ページで確認した値です。どれも1ポート最大30W（PoE+）です。「機器の合計の目安」は、給電の合計を1.3で割って1W未満を切り捨てた値です。同じ型番でも、版によって合計が違うことがあります。</p>
+<p class="small">給電の合計は、2026年12月24日に各社の公式ページで確認した値です。どれも1ポート最大30W（PoE+）です。「機器の合計の目安」は、給電の合計を1.3で割って1W未満を切り捨てた値です。同じ型番でも、版によって合計が違うことがあります。TL-SG1005P は、販売ページに合計60Wと書かれている場合があります。買う版の仕様表を確かめてください（60Wなら、機器の合計は46Wまで）。</p>
 <p>上の3つは、おうちクラウド Lab（同じ運営者・広告を含みます）の<a href="https://ouchicloudlab.github.io/articles/poe-switch-home-network-guide/">PoEスイッチの比較</a>で、VLANの有無や電気代も含めて比べています。</p>
 
-<h2>数え方は2通りあります</h2>
+<h2 id="kazoekata">数え方は2通りあります</h2>
 <ul>
 <li><strong>機器の最大消費電力を足す</strong>：バッファローの「接続可能台数換算表」は、機器の最大消費電力をもとに台数を出しています（ケーブルの損失は含まない、と注記）。上の判定もこの数え方で、損失や増設のために余裕を足しています。</li>
 <li><strong>クラスの枠で足す</strong>：機器は、受け取る電力の大きさで「クラス」に分かれます。NETGEAR とパナソニックの資料は、下の表のスイッチ側のWで数えるように案内しています。機器が7Wしか使わなくても、クラス3なら15.4Wと数えます。</li>

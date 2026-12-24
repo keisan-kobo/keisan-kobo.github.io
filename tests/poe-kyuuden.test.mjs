@@ -66,3 +66,11 @@ test("表・冒頭・説明文が計算と同じ", () => {
   assert.equal(maxCount(10, 65), 5); assert.equal(maxCount(5, 65), 10); assert.equal(maxCount(7, 65), 7); assert.equal(maxCount(25.5, 65), 1);
   for (const s of [meta.lead, meta.description]) assert.match(s, /65W.*50Wまで/);
 });
+
+test("クラスの枠で数えた台数（本文の「65Wで7Wか10Wなら4台」）と、60Wのときの46W", () => {
+  for (const w of [7, 10]) {
+    assert.equal(run([[w, 4]], { ports: 8 }).classOver, false);
+    assert.equal(run([[w, 5]], { ports: 8 }).classOver, true);
+  }
+  assert.equal(Math.floor(60 / 1.3), 46);
+});
