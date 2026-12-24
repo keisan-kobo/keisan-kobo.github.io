@@ -1,0 +1,89 @@
+{
+  "title": "PoEスイッチの給電は足りる？何台までつなげるかを合計Wで計算",
+  "h1": "PoEスイッチの給電は足りるか（合計W・台数の計算）",
+  "short": "PoE給電の合計W",
+  "cardText": "アクセスポイントやカメラの消費電力と台数から、PoEスイッチの給電の合計（W）で足りるかを計算",
+  "description": "PoEスイッチは、つなぐ機器の最大消費電力の合計を1.3倍した値が、給電の合計以下なら足ります。合計65Wのスイッチなら機器の合計は50Wまで、10Wの機器なら5台まで（ポートが4つなら4台）。台数の早見表と、クラスの枠で数えた値も出ます。",
+  "lead": "つなぐ機器の最大消費電力（W）を足して1.3倍し、スイッチの給電の合計以下なら足ります。給電の合計が65Wのスイッチなら、機器の合計は50Wまでが目安です。10Wの機器だけなら計算上は5台ですが、給電できるポートが4つなら4台までです。1.3倍は、当サイトが見込んだ余裕です。",
+  "category": "digital",
+  "order": 60,
+  "updated": "2026-12-24",
+  "checked": "2026-12-24",
+  "group": ["cloud"],
+  "amazonNear": {
+    "text": "給電を増やすなら：",
+    "links": [{ "label": "TP-Link TL-SG1005P", "q": "TP-Link TL-SG1005P PoEスイッチ" }],
+    "page": { "label": "PoEスイッチの比較", "url": "https://ouchicloudlab.github.io/articles/poe-switch-home-network-guide/" }
+  },
+  "amazon": [
+    { "label": "PoEスイッチ（4ポート給電・合計65W）を探す", "q": "TP-Link TL-SG1005P PoEスイッチ" },
+    { "label": "PoEスイッチ（8ポート給電・合計126W）を探す", "q": "TP-Link TL-SG1008MP PoEスイッチ" }
+  ],
+  "related": ["rokuga-nissuu", "ups-runtime", "nas-raid", "denkidai"],
+  "faq": [
+    {
+      "q": "65WのPoEスイッチには、何台までつなげますか？",
+      "a": "30%の余裕を入れると、1台5Wなら10台、7Wなら7台、10Wなら5台、25.5Wなら1台ぶんです。ただし、給電できるポートの数が上限になります。合計65Wの TL-SG1005P は給電ポートが4つなので、小さい機器でも4台までです。"
+    },
+    {
+      "q": "給電の合計を超えると、どうなりますか？",
+      "a": "NETGEAR と TP-Link の説明では、優先度の低いポートから給電が止まります。止まったポートにつないだカメラやアクセスポイントは、電源が切れます。どのポートから止まるかは機種で違うので、説明書で確かめてください。"
+    },
+    {
+      "q": "PoEとPoE+は、どちらを選べばよいですか？",
+      "a": "機器の最大消費電力が12.95W以下ならPoE（1ポート15.4W）、25.5W以下ならPoE+（1ポート30W）が目安です。仕様表に「IEEE 802.3at」と書かれた機器には、PoE+のスイッチを選びます。PoE+のスイッチは、PoEの機器にも給電できます。"
+    }
+  ],
+  "sources": [
+    {
+      "name": "NETGEAR：PoE の規格とクラス（英語）",
+      "url": "https://kb.netgear.com/12902/Power-over-Ethernet-PoE-standards-and-compatibility",
+      "note": "クラスごとの、機器が受け取るWとスイッチ側のW（最長100mの場合）。クラスで合計を数えること。合計を超えたときの止まり方。2026-12-24 確認"
+    },
+    {
+      "name": "バッファロー：PoE動作確認済機器一覧（PDF）",
+      "url": "https://www.buffalo.jp/product/other/__icsFiles/afieldfile/2026/10/06/poe_list.pdf",
+      "note": "機器の最大消費電力をもとにした接続可能台数（ケーブル損失含まず）。2026-12-24 確認"
+    },
+    {
+      "name": "パナソニック：PoEカメラ電源ユニットの接続台数（PDF）",
+      "url": "https://content.connect.panasonic.com/jp-ja/fai/file/21556",
+      "note": "クラスごとの電源側の規格値（クラス0は15.4W）、ケーブルの損失。2026-12-24 確認"
+    },
+    {
+      "name": "TP-Link TL-SG1005P",
+      "url": "https://www.tp-link.com/jp/business-networking/unmanaged-switch/tl-sg1005p/",
+      "note": "給電4ポート・合計65W・1ポート最大30W。超えたときは優先度の低いポートから停止。2026-12-24 確認"
+    },
+    {
+      "name": "TP-Link TL-SG1210P",
+      "url": "https://www.tp-link.com/jp/business-networking/unmanaged-switch/tl-sg1210p/",
+      "note": "給電8ポート・合計63W。2026-12-24 確認"
+    },
+    {
+      "name": "TP-Link TL-SG1008MP",
+      "url": "https://www.tp-link.com/jp/business-networking/unmanaged-switch/tl-sg1008mp/",
+      "note": "給電8ポート・合計126W。2026-12-24 確認"
+    },
+    {
+      "name": "TP-Link TL-SG1218MP",
+      "url": "https://www.tp-link.com/jp/business-networking/unmanaged-switch/tl-sg1218mp/",
+      "note": "給電16ポート・合計250W。2026-12-24 確認"
+    },
+    {
+      "name": "NETGEAR GS305P（v3）",
+      "url": "https://www.netgear.com/jp/business/wired/switches/unmanaged/gs305p/",
+      "note": "給電4ポート・合計63W。2026-12-24 確認"
+    },
+    {
+      "name": "NETGEAR GS308PP",
+      "url": "https://www.netgear.com/jp/business/wired/switches/unmanaged/gs308pp/",
+      "note": "給電8ポート・合計83W。2026-12-24 確認"
+    },
+    {
+      "name": "NETGEAR GS316PP",
+      "url": "https://www.netgear.com/jp/business/wired/switches/unmanaged/gs316pp/",
+      "note": "給電16ポート・合計183W。2026-12-24 確認"
+    }
+  ]
+}

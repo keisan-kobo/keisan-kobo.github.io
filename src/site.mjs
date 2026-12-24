@@ -255,6 +255,8 @@ export const published = [
   "cassette-bombe-nanbon",
   "curtain-size",
   "sentakuki-youryou",
+  // 計算ページ3つ（2026-12-24 夕方）
+  "poe-kyuuden",
 ];
 
 // ---------- 英語版（/en/） ----------
