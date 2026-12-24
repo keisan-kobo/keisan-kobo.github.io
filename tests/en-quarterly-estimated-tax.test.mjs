@@ -98,3 +98,20 @@ test("fixed: payments already made do not make estimated tax 'not required' (Pub
   const w = quarterlyPlan({ incomeTax: 3000, priorTax: 2000 });
   assert.ok(w.warnings.length > 0); // 2025 AGI blank warns
 });
+
+test("期日が過ぎた分は割らない：今日の日付ごとの残りの回数と1回分（必要額14,000）", () => {
+  const f = (today, paid = 0) => {
+    const r = quarterlyPlan({ incomeTax: 12000, seProfit: 80000, priorTax: 14000, priorAgi: 95000, paid, today });
+    return [r.ahead, Math.round(r.perPayment), Math.round(r.behind)];
+  };
+  assert.deepEqual(f("2026-04-15"), [4, 3500, 0]); // 期日の当日は残りに数える
+  assert.deepEqual(f("2026-04-16"), [3, 4667, 3500]);
+  assert.deepEqual(f("2026-04-16", 3500), [3, 3500, 0]);
+  assert.deepEqual(f("2026-12-25", 10500), [1, 3500, 0]);
+  assert.deepEqual(f("2026-12-25"), [1, 14000, 10500]);
+  assert.deepEqual(f("2027-01-15", 10500), [1, 3500, 0]);
+  assert.deepEqual(f("2027-01-16", 10500), [0, 0, 3500]);
+  assert.deepEqual(f("2027-04-15", 10500), [0, 0, 3500]);
+  const r = quarterlyPlan({ incomeTax: 12000, seProfit: 80000, priorTax: 14000, priorAgi: 95000, paid: 10500, today: "2026-12-25" });
+  assert.deepEqual(r.schedule.map((s) => [s.past, Math.round(s.amount)]), [[true, 0], [true, 0], [true, 0], [false, 3500]]);
+});

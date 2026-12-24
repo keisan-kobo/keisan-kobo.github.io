@@ -28,7 +28,7 @@
 </form>
 
 <div class="result" aria-live="polite">
-<p style="margin:0">Estimated amount per payment, 4 equal payments ($)</p>
+<p style="margin:0" id="r-title">Estimated amount per payment ($)</p>
 <p class="big"><small>$</small><span id="r-main">—</span></p>
 <div id="r-detail"></div>
 </div>
@@ -36,14 +36,14 @@
 <h2>How to read the results</h2>
 <ul>
 <li><strong>Required annual payment</strong>: the smaller of 90% of your 2026 tax and 100% of your 2025 tax. If your 2025 AGI was above $150,000 ($75,000 if married filing separately), the second figure is 110%. Paying at least this much by the due dates is the "safe harbor".</li>
-<li><strong>Still to pay</strong>: the required annual payment minus withholding and payments already made, split into four equal payments.</li>
+<li><strong>Still to pay</strong>: the required annual payment minus withholding and payments already made, split equally across the due dates still ahead of today. Past due dates are marked and get no amount.</li>
 <li><strong>To owe nothing at filing</strong>: the full 2026 tax minus what you have paid. This is more than the safe harbor, and the extra is a choice, not a rule.</li>
 <li><strong>Not required</strong>: shown when you would owe less than $1,000 at filing, or when withholding and payments already cover the required amount.</li>
 </ul>
 
 <h2>How it works</h2>
-<div class="formula">2026 tax = income tax + SE tax + other tax<br>A = 90% x 2026 tax<br>B = 100% x 2025 tax (110% if 2025 AGI is over $150,000; $75,000 if MFS)<br>Required = smaller of A and B<br>Still to pay = Required - withholding - payments made<br>Each payment = still to pay / 4</div>
-<p>Example: expected 2026 tax is $12,000 income tax plus about $11,300 SE tax, so $23,300. A is $20,970. The 2025 tax was $14,000 and AGI $95,000, so B is $14,000. The required annual payment is $14,000, or $3,500 per payment. Due dates for tax year 2026: April 15, June 15 and September 15 of 2026, and January 15, 2027. If a date falls on a weekend or holiday, the next business day counts.</p>
+<div class="formula">2026 tax = income tax + SE tax + other tax<br>A = 90% x 2026 tax<br>B = 100% x 2025 tax (110% if 2025 AGI is over $150,000; $75,000 if MFS)<br>Required = smaller of A and B<br>Still to pay = Required - withholding - payments made<br>Each payment = still to pay / number of due dates still ahead</div>
+<p>Example: expected 2026 tax is $12,000 income tax plus about $11,300 SE tax, so $23,300. A is $20,970. The 2025 tax was $14,000 and AGI $95,000, so B is $14,000. The required annual payment is $14,000, or $3,500 per payment if you start in April. If you have paid $10,500 by late December, one date is left and the January 15 payment is $3,500. If you have paid nothing by then, it is the full $14,000. Due dates for tax year 2026: April 15, June 15 and September 15 of 2026, and January 15, 2027. If a date falls on a weekend or holiday, the next business day counts.</p>
 
 <h2>Notes</h2>
 <div class="box-warn">
