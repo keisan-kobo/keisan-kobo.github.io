@@ -3,9 +3,15 @@
 // 対象：居住年 2024〜2030年、床面積50㎡以上、合計所得金額2,000万円以下。控除率は全期間 0.7%。金額は円。結果は目安。
 // 扱わない：買取再販住宅、増改築、床面積40〜50㎡の特例、要耐震改修住宅、連帯債務・ペアローンの按分、年の途中の所得変動。
 
+import { basicDeductionTax } from "../shotokuzei/calc.js";
+
 export const RATE = 0.007; // 控除率（全期間）
 export const RESIDENT_RATE = 0.05; // 住民税：前年分の課税総所得金額等の5%
 export const RESIDENT_CAP = 97500; // 住民税の上限
+export const RESIDENT_ADD_UNTIL = 2025; // この年までの入居は、所得税の基礎控除の引き上げ分（基礎控除−48万円）を足してから5%をかける（地方税法附則5条の4）
+export const INCOME_BANDS = [4890000, 6550000, 6550001]; // 合計所得金額の3択（489万円以下／655万円以下／それより上）を代表する額
+/** 住民税の上限を出すとき、課税総所得金額等に足す額（令和8・9年分の基礎控除で計算） */
+export const residentAdd = (year, income = INCOME_BANDS[0]) => (year <= RESIDENT_ADD_UNTIL ? Math.max(0, basicDeductionTax(income) - 480000) : 0);
 export const YEARS = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
 
 export const KINDS = {
@@ -63,6 +69,7 @@ export function limitOf({ year, kind, used = false, young = false, transitional 
  * @param {number} p.balance      1年目の年末のローン残高（円）。住宅の取得対価が小さいときは対価の額を入れる
  * @param {number} [p.repay]      毎年減る元本の額（円、空欄=0＝残高が減らないと仮定）
  * @param {number} p.incomeTax    住宅ローン控除を引く前の所得税額（円/年、毎年同じと仮定）
+ * @param {number} [p.income]     合計所得金額（円、空欄=489万円以下とみなす。2025年までの入居のときだけ使う）
  * @param {number} [p.taxable]    住民税の上限計算に使う、所得税の課税総所得金額等（円、空欄=0＝住民税からの控除なし）
  */
 export function estimate(p = {}) {
@@ -76,7 +83,8 @@ export function estimate(p = {}) {
   const lim = limitOf({ year, kind: p.kind, used: !!p.used, young: !!p.young, transitional: !!p.transitional });
   if (!lim.ok) return { valid: true, eligible: false, note: lim.note };
 
-  const residentCap = Math.min(Math.floor(taxable * RESIDENT_RATE), RESIDENT_CAP);
+  const add = empty(p.taxable) ? 0 : residentAdd(year, empty(p.income) ? undefined : Number(p.income));
+  const residentCap = Math.min(Math.floor((taxable + add) * RESIDENT_RATE), RESIDENT_CAP);
   const rows = [];
   let totalIncome = 0;
   let totalResident = 0;
@@ -100,6 +108,7 @@ export function estimate(p = {}) {
     note: lim.note || "",
     maxPerYear: Math.floor((lim.limit * RATE) / 100) * 100,
     residentCap,
+    residentAdd: add,
     rows,
     totalIncome,
     totalResident,

@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { estimate, limitOf, KINDS } from "./calc.js";
+import { estimate, limitOf, KINDS, RESIDENT_ADD_UNTIL } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -23,6 +23,7 @@ function update() {
         ? "令和5年末までに建築確認を受けた、または令和6年6月末までに建築された（経過措置）"
         : "令和9年末までに建築確認を受けた、または令和10年6月末までに建築された（経過措置）";
   }
+  $("#income-box").hidden = year > RESIDENT_ADD_UNTIL; // 2025年までの入居だけ、住民税の上限の計算に使う
   const transitional = needTrans && $("#trans").checked;
 
   const r = estimate({
@@ -35,6 +36,7 @@ function update() {
     repay: v("repay"),
     incomeTax: v("itax"),
     taxable: v("taxable"),
+    income: Number($("#income").value),
   });
   if (!r.valid) {
     setText("r-main", "—");
@@ -58,6 +60,7 @@ function update() {
       `<dt>所得税から引ける合計</dt><dd>約 ${yen(r.totalIncome)}</dd>` +
       `<dt>住民税から引ける合計（1年の上限 ${yen(r.residentCap)}）</dt><dd>約 ${yen(r.totalResident)}</dd>` +
       `<dt>使いきれない分</dt><dd>${yen(r.totalLost)}</dd></dl>` +
+      (r.residentAdd > 0 ? `<p class="note">住民税の上限は、課税総所得金額等に${man(r.residentAdd)}を足してから5%をかけています（2025年までに入居した人の計算）。</p>` : "") +
       (r.note ? `<p class="note">${escapeHTML(r.note)}</p>` : "") +
       (young || !$("#young").checked
         ? ""

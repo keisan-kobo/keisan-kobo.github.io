@@ -19,6 +19,7 @@ export const CARE_RATE = 1.62; // 介護保険料率（%、全国一律。40〜6
 export const PENSION_RATE = 18.3; // 厚生年金保険料率（%。労使折半）
 export const PENSION_MAX_STD = 650000; // 厚生年金の標準報酬月額の上限（32等級）
 export const PENSION_BONUS_CAP = 1500000; // 標準賞与額の上限（厚生年金。1回につき）
+export const HEALTH_BONUS_YEAR_CAP = 5730000; // 健康保険の標準賞与額の上限（年度＝4月〜翌年3月の累計）
 export const EMPLOYMENT_RATE = 0.5; // 雇用保険 労働者負担（%。一般の事業・令和8年度）
 
 // 標準報酬月額の等級表（健康保険 1〜50等級）。[標準報酬月額, 報酬月額の下限]（下限以上、次の下限未満）
@@ -79,9 +80,15 @@ export function estimateTedori(p = {}) {
   // 月額（労使折半の本人分）
   const healthMonth = half50((std * healthRate) / 200);
   const pensionMonth = half50((pensionStd * PENSION_RATE) / 200);
-  // 賞与（1000円未満切り捨て。厚生年金は1回150万円まで。健康保険の年間上限は反映しない）
+  // 賞与（1000円未満切り捨て。厚生年金は1回150万円まで、健康保険は年の合計573万円まで）
   const perBonus = bonus > 0 ? Math.floor(bonus / bonusCount / 1000) * 1000 : 0;
-  const healthBonus = bonus > 0 ? half50((perBonus * healthRate) / 200) * bonusCount : 0;
+  let healthBonus = 0;
+  if (bonus > 0) {
+    // 上限に届くまでの回はそのまま、届いた回は残りの分だけ、そのあとの回は0
+    const fullTimes = perBonus > 0 ? Math.min(bonusCount, Math.floor(HEALTH_BONUS_YEAR_CAP / perBonus)) : 0;
+    const last = fullTimes < bonusCount ? Math.min(perBonus, HEALTH_BONUS_YEAR_CAP - perBonus * fullTimes) : 0;
+    healthBonus = half50((perBonus * healthRate) / 200) * fullTimes + half50((last * healthRate) / 200);
+  }
   const pensionBonus = bonus > 0 ? half50((Math.min(perBonus, PENSION_BONUS_CAP) * PENSION_RATE) / 200) * bonusCount : 0;
   const health = healthMonth * 12 + healthBonus;
   const pension = pensionMonth * 12 + pensionBonus;

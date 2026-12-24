@@ -165,3 +165,22 @@ test("極端な値：残高100億円・認定・2030年 → 4,500万×0.7%＝31.
   assert.equal(r.total, 315000 * 13);
   assert.equal(r.rows[12].year, 2042);
 });
+
+test("2025年までの入居：基礎控除の引き上げ分（−48万円）を足して住民税の上限を出す", () => {
+  const base = { kind: "cert", balance: 35000000, incomeTax: 72250, taxable: 1445000 };
+  for (const year of [2024, 2025]) {
+    const r = estimate({ ...base, year });
+    assert.equal(r.residentCap, 97500); // (1,445,000＋560,000)×5%=100,250 → 97,500
+    assert.equal(r.total, 2206750); // (72,250＋97,500)×13
+  }
+  const y26 = estimate({ ...base, year: 2026 });
+  assert.equal(y26.residentCap, 72250);
+  assert.equal(y26.residentAdd, 0);
+  const cap = (taxable, income) => estimate({ ...base, year: 2025, taxable, income }).residentCap;
+  assert.equal(cap(1000000, 4890000), 78000); // 156万×5%
+  assert.equal(cap(1000000, 6550000), 59500); // 119万×5%
+  assert.equal(cap(1000000, 6550001), 57000); // 114万×5%
+  assert.equal(cap(1390000), 97500);
+  assert.equal(cap(1389999), 97499);
+  assert.equal(cap("", 4890000), 0); // 空欄は、住民税からの控除なし
+});
