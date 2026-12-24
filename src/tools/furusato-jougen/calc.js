@@ -3,9 +3,10 @@
 // 年収から出すときは shotokuzei の estimate を使う。金額は円。円未満は切り捨て。
 
 import { estimate } from "../shotokuzei/calc.js";
-import { RATES } from "../iryouhi-koujo/calc.js";
+import { RATES, MED_CAP } from "../iryouhi-koujo/calc.js";
 
 export const SELF_PAY = 2000; // 自己負担額
+export const MEDICAL_CAP = MED_CAP; // 医療費控除の上限 200万円
 export const TAX_RATES = RATES; // 所得税率の選択肢（%）
 
 const empty = (v) => v === undefined || v === null || v === "";
@@ -30,10 +31,18 @@ export function limitFromResident(shotokuwari, pct) {
 
 /**
  * 年収から控除上限額の目安を出す（shotokuzei の estimate を使う）。
- * @param {object} p estimate と同じ入力（revenue, social, general, specific, elderCohab, elder, otherTax）
+ * @param {object} p estimate と同じ入力（revenue, social, general, specific, elderCohab, elder, otherTax）と、medical（医療費控除の額。払った医療費ではない）
  */
 export function limitFromIncome(p = {}) {
-  const e = estimate(p);
+  let q = p;
+  if (!empty(p.medical)) {
+    const med = Number(p.medical);
+    if (!Number.isFinite(med) || med < 0) return NG("医療費控除の額を 0 以上の数で入れてください。");
+    if (med > MEDICAL_CAP) return NG("医療費控除の額は、最大200万円です。払った医療費ではなく、控除の額を入れてください。");
+    const other = empty(p.otherTax) ? 0 : Number(p.otherTax);
+    if (other >= 0) q = { ...p, otherTax: other + med }; // ほかの所得控除と同じ扱い（所得税・住民税の両方から引く）。負の数は estimate が止める
+  }
+  const e = estimate(q);
   if (!e.valid) return e;
   const r = limitFromResident(e.shotokuwari, e.taxable > 0 ? e.pct : 0); // 所得税の課税所得が0なら所得税率0%
   if (!r.valid) return r;

@@ -21,6 +21,7 @@ function update() {
           general: v("n-general"),
           specific: v("n-specific"),
           otherTax: v("other"),
+          medical: v("medical"),
         })
       : limitFromResident(v("shotokuwari"), Number($("#pct").value));
   if (!r.valid) {
@@ -41,8 +42,9 @@ function update() {
       (r.limit === 0 ? `<p class="note">住民税の所得割額が 0 円のため、控除される額はありません。</p>` : "") +
       `<p class="note">目安です。住宅ローン控除などで変わります。余裕を見て上限の8〜9割程度に収める人もいます。</p>`
   );
+  if (m === "income" && num("medical") > 0) $("#r-detail").insertAdjacentHTML("afterbegin", `<p><strong>医療費控除を受けるには確定申告が要ります。</strong>確定申告をすると、ワンストップ特例の申請は無効になるので、寄附の分も一緒に申告してください。</p>`);
   if (ask) $("#r-detail").insertAdjacentHTML("afterbegin", ask); // 答えのすぐ下
 }
 
 // 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
-live(form, update, { revenue: 10000 }, { social: 1000, shotokuwari: 1000 });
+live(form, update, { revenue: 10000 }, { social: 1000, medical: 1000, shotokuwari: 1000 });

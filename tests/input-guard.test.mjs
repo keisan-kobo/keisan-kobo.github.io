@@ -41,7 +41,7 @@ test("止める欄は主な額だけ。足し引きの小さな欄は聞くだ�
       assert.match(label, MAIN, `${slug} ${key} ${label}`);
     }
   const askOf = (s) => Object.keys(guards.find(([x]) => x === s)[1][1] ?? {});
-  for (const [s, ks] of [["furusato-jougen", ["social", "shotokuwari"]], ["aoiro-koujo", ["income", "other"]], ["nenkin-zei", ["other"]], ["shotokuzei", ["social", "other"]], ["fukugyou-shinkoku", ["revenue", "sub", "total", "ded"]], ["kojin-jigyouzei", ["income", "special"]], ["iryouhi-koujo", ["paid", "income", "ded"]], ["haigusha-koujo", ["sp", "taxable"]], ["nisa-waku", ["thisT", "thisG", "prevG"]]])
+  for (const [s, ks] of [["furusato-jougen", ["social", "medical", "shotokuwari"]], ["aoiro-koujo", ["income", "other"]], ["nenkin-zei", ["other"]], ["shotokuzei", ["social", "other"]], ["fukugyou-shinkoku", ["revenue", "sub", "total", "ded"]], ["kojin-jigyouzei", ["income", "special"]], ["iryouhi-koujo", ["paid", "income", "ded"]], ["haigusha-koujo", ["sp", "taxable"]], ["nisa-waku", ["thisT", "thisG", "prevG"]]])
     assert.deepEqual(askOf(s), ks, s);
 });
 

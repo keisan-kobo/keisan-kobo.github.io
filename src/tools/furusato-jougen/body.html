@@ -12,7 +12,8 @@
 <div class="field"><label for="n-general">一般の扶養親族・配偶者（人）</label><input type="number" id="n-general" inputmode="numeric" min="0" step="1" value="0"><span class="hint"><strong>16歳未満の子（中学生以下など）は数えません</strong>（年齢は、その年の12月31日で数えます）。配偶者控除を受ける人は、配偶者も1人と数えます（70歳未満の配偶者で、ご本人の合計所得が900万円以下のとき、控除額が同じため）。70歳以上の親などを扶養している人は、控除額がちがい、少し大きく出ることがあるので、8割ほどに控えてください</span></div>
 <div class="field"><label for="n-specific">特定扶養親族（人・19〜22歳）</label><input type="number" id="n-specific" inputmode="numeric" min="0" step="1" value="0"></div>
 </div>
-<div class="field"><label for="other">その他の所得控除（生命保険料控除・iDeCo など）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
+<div class="field"><label for="other">その他の所得控除（生命保険料控除・iDeCo など）</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">医療費控除はここに入れず、下の欄に入れてください</span></div>
+<div class="field"><label for="medical">医療費控除の額</label><div class="unit"><input type="number" id="medical" inputmode="numeric" min="0" max="2000000" step="1" placeholder="空欄＝0"><span>円</span></div><span class="hint">払った医療費ではなく、<strong>控除の額</strong>です。<a href="/tools/iryouhi-koujo/">医療費控除の計算</a>のページで出せます</span></div>
 </div>
 
 <div id="mode-direct" hidden>
@@ -34,7 +35,8 @@
 <li>収入は1か所からの給与だけ。社会保険料は年収の15%と仮定</li>
 <li>「独身・共働き」は、配偶者控除・配偶者特別控除も扶養控除も受けない人</li>
 <li>「配偶者控除あり」は、70歳未満の配偶者の配偶者控除（所得税38万円・住民税33万円）だけを受ける人</li>
-<li>住宅ローン控除、医療費控除、生命保険料控除、iDeCo などは含みません（あると上限は下がることがあります）</li>
+<li>早見表の額は、医療費控除・生命保険料控除・iDeCo などを入れない場合です。ある人は、上の欄に入れてください（上限は下がります）</li>
+<li>住宅ローン控除も入れていません。上の計算欄でも計算できず、上限が下がることがあります</li>
 </ul>
 <div class="table-wrap"><table id="hayami-table">
 <thead><tr><th>給与の年収</th><th class="num">独身・共働き</th><th class="num">配偶者控除あり</th></tr></thead>

@@ -125,3 +125,38 @@ test("ワンストップ特例の期限：2027年1月10日は日曜・12日は�
   assert.equal(urls.length, 4);
   for (const u of urls) assert.ok(meta.sources.some((s) => s.url === u), u);
 });
+
+// 医療費控除：ツールの部品を使わない別の計算（独身・社会保険料は年収の15%・年収360万〜660万円・合計所得489万円以下）
+function byHand(revenue, med) {
+  const income = revenue - (revenue / 5 + 440000);
+  const base = income - revenue * 0.15 - med;
+  const taxable = Math.floor((base - 1040000) / 1000) * 1000;
+  const res = Math.floor((base - 430000) / 1000) * 1000;
+  const wari = Math.floor((res / 10 - (res > 2000000 ? 2500 : 0)) / 100) * 100; // 200万円を超える人の調整控除は2,500円
+  const pct = taxable >= 1950000 ? 10 : 5;
+  return { taxable, wari, pct, limit: Math.floor((wari * 20000) / (90000 - pct * 1021)) + 2000 };
+}
+
+test("医療費控除：年収500万円・10万円 → 所得割225,500円、上限55,124円（2,356円下がる）。0円・空欄は今までと同じ", () => {
+  for (const medical of [undefined, "", 0]) assert.equal(limitFromIncome({ revenue: 5000000, medical }).limit, 57480);
+  const r = limitFromIncome({ revenue: 5000000, medical: 100000 });
+  assert.equal(r.est.shotokuwari, 225500);
+  assert.equal(r.limit, 55124); // 45,100÷0.84895＝53,124.4…＋2,000
+  assert.deepEqual(byHand(5000000, 100000), { taxable: 1670000, wari: 225500, pct: 5, limit: 55124 });
+  assert.equal(limitFromIncome({ revenue: 5000000, otherTax: 100000 }).limit, 55124); // その他の欄に入れたのと同じ
+  assert.equal(limitFromIncome({ revenue: 5000000, otherTax: 40000, medical: 60000 }).limit, 55124);
+});
+
+test("医療費控除：税率の境目（年収550万円。課税所得195万円は10%、194万9千円は5%）", () => {
+  const a = limitFromIncome({ revenue: 5500000, medical: 145000 });
+  const b = limitFromIncome({ revenue: 5500000, medical: 146000 });
+  assert.deepEqual([a.est.taxable, a.pct, b.est.taxable, b.pct], [1950000, 10, 1949000, 5]);
+  assert.equal(a.limit, byHand(5500000, 145000).limit);
+  assert.equal(b.limit, byHand(5500000, 146000).limit);
+});
+
+test("医療費控除：負の数・文字・200万円超は止める。その他の欄の負の数も止める", () => {
+  for (const medical of [-1, "abc", 2000001]) assert.equal(limitFromIncome({ revenue: 5000000, medical }).valid, false);
+  assert.equal(limitFromIncome({ revenue: 5000000, medical: 2000000 }).valid, true);
+  assert.equal(limitFromIncome({ revenue: 5000000, otherTax: -10, medical: 100 }).valid, false);
+});
