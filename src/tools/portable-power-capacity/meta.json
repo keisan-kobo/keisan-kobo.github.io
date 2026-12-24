@@ -7,7 +7,7 @@
   "lead": "容量1,000Whのポータブル電源で使える時間の目安は、冷蔵庫（年間300kWh）が約23時間、電気毛布（敷き・強）が約25時間、ノートパソコン（60W）が約13時間です。使いたい家電と時間を入れると、必要な容量（Wh）と定格出力も計算できます。",
   "category": "power",
   "order": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "booth": "power",
   "boothText": "家電リストの保存や、気になる機種の容量・価格・Wh単価の比較までまとめてできる Excel シートです。",
   "group": ["dengen"],
@@ -38,10 +38,11 @@
   "sources": [
     { "name": "Jackery Japan「ポータブル電源の容量の選び方」", "url": "https://www.jackery.jp/blogs/power-station/portable-power-capacity", "note": "家電ごとの容量の選び方" },
     { "name": "Anker Japan「ポータブル電源の容量の目安」", "url": "https://www.ankerjapan.com/blogs/magazine/capacity-power", "note": "ロスを考えて表示容量に80%を掛ける目安" },
-    { "name": "NITE「テーブルタップなどの配線器具をチェックしましょう」（2017年1月26日、PDF）", "url": "https://www.nite.go.jp/data/000083717.pdf", "note": "12ページの「主な電気製品の消費電力の目安」で、電子レンジ（30Lクラス）1,500W、電気ケトル 1,200〜1,400W、ヘアドライヤー 600〜1,200W、炊飯器 350〜1,200W。2026年12月16日確認" },
+    { "name": "NITE「テーブルタップなどの配線器具をチェックしましょう」（2017年1月26日、PDF）", "url": "https://www.nite.go.jp/data/000083717.pdf", "note": "12ページの「主な電気製品の消費電力の目安」で、電子レンジ（30Lクラス）1,500W、電気ケトル 1,200〜1,400W、ヘアドライヤー 600〜1,200W、冷蔵庫 150〜500W、炊飯器 350〜1,200W。2026年12月16日確認" },
     { "name": "パナソニック 炊飯器 SR-KT060 仕様", "url": "https://panasonic.jp/suihan/products/SR-KT060/spec.html", "note": "0.5〜3.5合。炊飯時 約700W、炊飯1回 117Wh。2026年12月21日確認" },
     { "name": "パナソニック 電気しき毛布 DB-U13T 仕様", "url": "https://panasonic.jp/danbo/products/DB-U13T/spec.html", "note": "定格54W、1時間の電気代は強で約1.0円（室温10℃）。2026年12月21日確認" },
-    { "name": "パナソニック 電気かけしき毛布 DB-RM4M 仕様", "url": "https://panasonic.jp/danbo/products/DB-RM4M/spec.html", "note": "定格75W、1時間の電気代は強で約1.7円（室温10℃）。2026年12月21日確認" }
+    { "name": "パナソニック 電気かけしき毛布 DB-RM4M 仕様", "url": "https://panasonic.jp/danbo/products/DB-RM4M/spec.html", "note": "定格75W、1時間の電気代は強で約1.7円（室温10℃）。2026年12月21日確認" },
+    {"name": "農林水産省「停電や断水、大雨による浸水に遭われた地域の皆様へ」", "url": "https://www.maff.go.jp/j/fs/foodpois_flooding.html", "note": "停電中、扉を開けない場合に低温が保てる時間の目安（冷蔵庫 約4時間、冷凍庫 約1〜2日）と、傷みやすい食品の廃棄。2026年12月24日確認"}
   ],
   "checked": "2026-12-02"
 }

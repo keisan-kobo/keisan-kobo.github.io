@@ -52,3 +52,14 @@ export function formatMinutes(min) {
   const m = total % 60;
   return h > 0 ? `${h}時間${m}分` : `${m}分`;
 }
+
+// 売り場でよく見る VA の区切り
+export const VAS = [550, 750, 1000, 1200, 1500];
+/**
+ * 機器の合計（W）が、定格の80%に収まる、いちばん小さい VA。無ければ null（すすめる物がない）
+ * 力率は機種で違うので、0.6 より大きい値を入れていても 0.6 で見る（足りない物をすすめないため）
+ */
+export function fitVa(loadW, pf = 0.6) {
+  const p = Math.min(pos(pf) ? pf : 0.6, 0.6);
+  return VAS.find((x) => x * p * 0.8 >= loadW - 1e-9) ?? null;
+}

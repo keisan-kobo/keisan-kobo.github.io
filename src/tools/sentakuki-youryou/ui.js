@@ -22,7 +22,9 @@ function update() {
   }
   setText("r-title", `${people}人で、週に${times}回まわすなら`);
   setText("r-main", r.size ? `${r.size}kg以上` : `週${r.enough}回に増やす`);
-  shop(r.size ? `洗濯機 ${r.size}kg` : "洗濯機 12kg");
+  // 12kgでも1日に2回より多くまわす量なら、すすめる物がない
+  if (r.size || r.enough <= 14) shop(r.size ? `洗濯機 ${r.size}kg` : "洗濯機 12kg");
+  else near(null);
   let html = `<dl><dt>1回に洗う量</dt><dd>約${f(r.load)}kg<br><span class="small">洗濯物 約${f(r.clothes)}kg${extra ? ` ＋ 余裕 ${f(extra)}kg` : ""}</span></dd>
 <dt>1週間の洗濯物</dt><dd>約${f(r.week)}kg</dd></dl>`;
   if (!r.size) html += `<p>1回の量が12kgを超えます。週${r.enough}回まわせば、12kgの洗濯機で1回に約${f(r.week / r.enough + extra)}kgになります。${r.enough > 7 ? "1日に2回以上まわす日があります。" : ""}</p>`;

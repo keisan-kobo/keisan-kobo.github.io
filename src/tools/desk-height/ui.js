@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
 import { near } from "/assets/near.js";
-import { PURPOSES, MHLW, OFFICE_DESK_CM, deskPlan, standingDeskTop, monitorTopMax, validHeight } from "./calc.js";
+import { PURPOSES, MHLW, OFFICE_DESK_CM, deskPlan, standingDeskTop, monitorTopMax, validHeight, deskShop } from "./calc.js";
 
 const form = $("#calc-form");
 
@@ -38,8 +38,10 @@ function update() {
     setText("r-seat", cm(r.seat).replace(" cm", ""));
     // 手持ちの机が合うなら出さない。高すぎる机には、足台を先に出す
     const standing = { label: "昇降デスク（電動）", q: "昇降デスク 電動" };
-    if (!r.desk || r.desk.tooLow) near({ text: "高さを変えられる机なら：", links: [standing] });
-    else if (r.desk.footrest >= 0.5) near({ text: "足元で合わせるなら：", links: [{ label: "フットレスト", q: "フットレスト デスク 足置き" }, standing] });
+    const buy = deskShop(r);
+    const need = `高さを変えられる机なら（いちばん低くして${fmt(Math.floor(r.deskMax))}cm以下になる機種）：`;
+    if (buy.footrest) near({ text: "足元で合わせるなら：", links: [{ label: "フットレスト", q: "フットレスト デスク 足置き" }, ...(buy.standing ? [standing] : [])] });
+    else if (buy.standing) near({ text: need, links: [standing] });
     let h = `<dl><dt>座面の高さ（下腿高${r.shoe > 0 ? "＋靴底" : ""}）</dt><dd>${cm(r.seat)}</dd>`;
     h += `<dt>差尺（座面から天板まで）</dt><dd>${range(r.diffMin, r.diffMax)}</dd>`;
     h += `<dt>座高</dt><dd>${cm(r.sitting)}（${r.sittingEstimated ? "身長 × 0.53 の推定" : "入力値"}）</dd>`;

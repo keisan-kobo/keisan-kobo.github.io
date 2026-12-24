@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
 import { near } from "/assets/near.js";
-import { CAPACITY_TABLE, CONDITIONS, recommend, kwToTatami, catalogReading } from "./calc.js";
+import { CAPACITY_TABLE, CONDITIONS, recommend, kwToTatami, catalogReading, shopRows } from "./calc.js";
 
 const form = $("#calc-form");
 const d1 = (x) => fmt(Math.round(x * 10) / 10, 1);
@@ -54,9 +54,8 @@ function update() {
     setText("r-main", `${r.min.kw.toFixed(1)}`);
     setText("r-main-unit", `kW（${r.min.tatami}畳用）が最小の目安（簡易的な当てはめ）`);
     renderTable(r.min.tatami);
-    if (r.cond) shop(r.cond.lo, r.cond.hi);
-    else if (r.atTop) shop(r.min);
-    else shop(r.min, r.margin.lo);
+    const rows = shopRows(r);
+    if (rows.length) shop(...rows);
     const wood = r.structure === "wood";
     let html =
       `<dl><dt>部屋の広さ</dt><dd>約 ${d1(r.tatami)} 畳</dd>` +
@@ -64,9 +63,13 @@ function update() {
     if (r.cond) {
       html += `<dt>部屋の条件を入れると</dt><dd>${cls(r.cond.lo)}${r.cond.lo === r.cond.hi ? "" : " 〜 " + cls(r.cond.hi)}</dd>`;
     }
+    const warn = [];
+    if (wood) warn.push("木造は、カタログの小さい方の畳数が部屋の畳数以上の機種を選んでください。上の kW では足りないことがあります。");
+    if (r.condOver) warn.push("表の最大を超える能力が必要になることがあります。販売店に相談してください。");
     html +=
       `<dt>カタログで見る数字</dt><dd>「X〜Y畳」の<strong>${wood ? "小さい方（X）" : "大きい方（Y）"}</strong>が ${d1(r.tatami)} 畳以上</dd></dl>` +
-      `<p class="note">冷房の目安です。${wood ? "木造は小さい方の数字で見るため、表の kW より大きい能力になることがあります。" : ""}暖房は畳数が小さくなるので、暖房の畳数表記も確かめてください。条件ありは、メーカーの12畳の例に基づく目安です。</p>`;
+      warn.map((x) => `<p><strong>${x}</strong></p>`).join("") +
+      `<p class="note">冷房の目安です。暖房は畳数が小さくなるので、暖房の畳数表記も確かめてください。条件ありは、メーカーの12畳の例に基づく目安です。</p>`;
     setHTML("r-detail", html);
   } else if (mode === "kw") {
     setText("r-title", "おもな畳数の目安（冷房）");

@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { near, powerNear } from "/assets/near.js";
-import { PRESETS, requiredCapacity, runtimeHours, sizeClass, ceilWh } from "./calc.js";
+import { near, powerPick } from "/assets/near.js";
+import { PRESETS, requiredCapacity, runtimeHours, sizeClass, ceilWh, ratedOutput, fridgeNote } from "./calc.js";
 
 const tbody = $("#items");
 const form = $("#calc-form");
@@ -47,10 +47,12 @@ const val = (tr, cls) => {
 
 function update() {
   const trs = [...tbody.querySelectorAll("tr")];
-  const items = trs.map((tr) => ({ w: val(tr, ".i-w"), hours: val(tr, ".i-h"), count: tr.querySelector(".i-c").value }));
+  const items = trs.map((tr) => ({ name: tr.querySelector(".i-name").value, w: val(tr, ".i-w"), hours: val(tr, ".i-h"), count: tr.querySelector(".i-c").value }));
   const eff = num("eff") / 100;
   const days = num("days");
   const r = requiredCapacity(items, eff, days);
+  const out = ratedOutput(items);
+  const pick = powerPick(r.requiredWh, out.ratedW);
   const badHours = items.some((it) => it.hours < 0 || it.hours > 24);
   const negative = items.some((it) => it.w < 0 || Number(it.count) < 0);
   if (badHours || negative) {
@@ -63,10 +65,10 @@ function update() {
     setText("r-required", fmt(ceilWh(r.requiredWh)));
     setHTML(
       "r-detail",
-      `<dl><dt>家電が使う電力量</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 ${fmt(r.peakW)} W 以上</dd></dl><p class="note">冷蔵庫・炊飯器・電子レンジなどは起動時や加熱時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
+      `<dl><dt>家電が使う電力量</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 約 ${fmt(out.ratedW)} W 以上${out.fridge === "preset" ? "（冷蔵庫は動き出すときの分を見て500Wで計算）" : ""}</dd></dl>${pick.msg ? `<p><strong>${pick.msg}</strong></p>` : ""}${out.fridge ? `<p>${fridgeNote(out.fridge)}</p>` : ""}<p class="note">冷蔵庫・炊飯器・電子レンジなどは起動時や加熱時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
     );
   }
-  near(!badHours && !negative && r.valid ? powerNear(r.requiredWh) : null);
+  near(!badHours && !negative && r.valid ? pick.near : null);
   // 使用時間の早見
   const cap = num("cap");
   const rows = trs

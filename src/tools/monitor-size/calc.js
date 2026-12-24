@@ -55,3 +55,18 @@ export function diagFromWidthCm(widthCm, a, b) {
   if (!(widthCm > 0) || !(a > 0) || !(b > 0)) return NaN;
   return round6((widthCm / CM_PER_INCH) * (Math.sqrt(a * a + b * b) / a));
 }
+
+// 売り場にある、比率ごとの大きさ（インチ）。無い組み合わせは、買う物の1行に出さない（当サイトの区切り）
+const SOLD = [
+  { a: 16, b: 9, word: "", sizes: [22, 24, 27, 28, 32, 40, 42, 43] },
+  { a: 16, b: 10, word: "", sizes: [24] },
+  { a: 21, b: 9, word: "ウルトラワイド ", sizes: [29, 34, 38, 40, 45] },
+  { a: 32, b: 9, word: "スーパーウルトラワイド ", sizes: [49] },
+];
+/** @returns {{word:string, inch:number}|null} */
+export function soldMonitor(diagInch, a, b) {
+  const inch = Math.round(diagInch * 10) / 10;
+  // 解像度から出した比率（3440:1440 など）は、21:9 とわずかに違うので、3%までは同じとみなす
+  const x = SOLD.find((s) => Math.abs(a / b / (s.a / s.b) - 1) <= 0.03);
+  return x && x.sizes.includes(inch) ? { word: x.word, inch } : null;
+}

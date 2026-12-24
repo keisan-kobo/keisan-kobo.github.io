@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
 import { near } from "/assets/near.js";
-import { LUMEN_E26, ledSaving, roundTo } from "./calc.js";
+import { LUMEN_E26, ledSaving, roundTo, worthLed } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -34,7 +34,7 @@ function update() {
   // 白熱電球の W から「○形」が決まるときだけ（60形＝54〜60W など）。元が取れない条件では出さない
   const w = num("old-w");
   const kata = w >= 36 && w <= 40 ? 40 : w >= 54 && w <= 60 ? 60 : w >= 90 && w <= 100 ? 100 : null;
-  if (r.saves && kata) near({ links: [{ label: `LED電球 ${kata}形相当`, q: `LED電球 ${kata}形相当` }] });
+  if (worthLed(r) && kata) near({ links: [{ label: `LED電球 ${kata}形相当`, q: `LED電球 ${kata}形相当` }] });
   let h =
     `<dl><dt>今の電球の電気代（年）</dt><dd>${yenS(r.oldCost)}（${fmt(roundTo(r.oldKwh, 1), 1)} kWh）</dd>` +
     `<dt>LED の電気代（年）</dt><dd>${yenS(r.ledCost)}（${fmt(roundTo(r.ledKwh, 1), 1)} kWh）</dd>` +

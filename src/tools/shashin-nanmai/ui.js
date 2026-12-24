@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
 import { near } from "/assets/near.js";
-import { nanmai, roundPhotos, minutesText, monthsText, PHOTO, VIDEO, USABLE } from "./calc.js";
+import { nanmai, roundPhotos, minutesText, monthsText, PHOTO, VIDEO, USABLE, moveTo } from "./calc.js";
 
 const form = $("#calc-form");
 // 空欄は 0、数字でない入力は NaN（注意を出す）
@@ -27,8 +27,6 @@ $("#cap-unit").addEventListener("change", (e) => {
 });
 const gbText = (mb) => (mb >= 1000 ? `約${fmt(Math.round(mb / 100) / 10, 1)}GB` : `約${fmt(Math.round(mb))}MB`);
 
-const MOVE = { links: [{ label: "外付け SSD 1TB", q: "外付け SSD 1TB" }, { label: "外付けHDD 2TB", q: "外付けHDD 2TB" }] };
-
 function update() {
   near(null); // 答えが出たときだけ、下で出す
   const gb = num("cap") * ($("#cap-unit").value === "TB" ? 1000 : 1);
@@ -39,7 +37,10 @@ function update() {
     return;
   }
   // 空きが無いか、1年以内に一杯になるときだけ、移し先を出す
-  if (r.full || (r.months !== null && r.months <= 12)) near(MOVE);
+  if (r.full || (r.months !== null && r.months <= 12)) {
+    const links = moveTo(zero("used"), r.monthMb);
+    if (links.length) near({ links });
+  }
   if (r.full) {
     setText("r-main", "空きがありません");
     setHTML("r-detail", `<p>もう使っている量が、使える量（約${fmt(Math.floor((gb * num("usable")) / 100))}GB）と同じか、こえています。</p>`);

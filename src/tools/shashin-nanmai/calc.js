@@ -43,3 +43,11 @@ export function monthsText(mo) {
   const y = Math.floor(m / 12);
   return `約${y ? y + "年" : ""}${m % 12 ? (m % 12) + "か月" : ""}`;
 }
+
+/** 移し先：いま使っている量＋1年で増える量が、9割までに収まる、いちばん小さい外付け。無ければ空 */
+export function moveTo(usedGb, monthMb) {
+  const need = (usedGb + (monthMb * 12) / 1000) / 0.9 / 1000; // TB
+  const ssd = [1, 2, 4].find((t) => t >= need);
+  const hdd = [2, 4, 6, 8].find((t) => t >= need);
+  return [...(ssd ? [{ label: `外付け SSD ${ssd}TB`, q: `外付け SSD ${ssd}TB` }] : []), ...(hdd ? [{ label: `外付けHDD ${hdd}TB`, q: `外付けHDD ${hdd}TB` }] : [])];
+}

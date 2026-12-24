@@ -24,7 +24,8 @@ function update() {
     return;
   }
   setText("r-main", daysText(r.days));
-  near({
+  // 1日分も入らない・1回の量が最小より少ないときは、自動給餌器をすすめない
+  if (r.days >= 1 && r.down > 0) near({
     links: [{ label: "猫 自動給餌器", q: "猫 自動給餌器" }],
     page: num("cats") > 1 ? { label: "2匹以上の自動給餌器の選び方", url: `${NEKO}neko-jidou-kyujiki-tatougai/` } : { label: "猫の自動給餌器の比較", url: `${NEKO}neko-jidou-kyujiki-hikaku/` },
   });

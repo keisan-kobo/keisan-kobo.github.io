@@ -80,6 +80,7 @@ export function recommend({ value, unit, structure, conditions = [] } = {}) {
     min: rowAt(idx), // この畳数がおもな畳数の表で収まる最小のランク
     margin: { lo: rowAt(idx + 1), hi: rowAt(idx + 2) }, // 1〜2つ上（メーカー説明）
     cond: picked.length ? { lo: rowAt(idx + condLo), hi: rowAt(idx + condHi), keys: picked.map((c) => c.key) } : null,
+    condOver: idx + condHi > CAPACITY_TABLE.length - 1, // 条件のランクアップが、表の最大に収まらない
     atTop: idx + 1 > CAPACITY_TABLE.length - 1,
   };
 }
@@ -109,4 +110,15 @@ export function catalogReading({ small, large, structure } = {}) {
   const rc = hasLarge ? large : null;
   const mine = structure === "wood" ? wood : rc;
   return { valid: true, wood, rc, mine, single: !hasLarge, structure };
+}
+
+/**
+ * 部屋の広さからの答えで、買う物の1行に出す行。合わない物をすすめるおそれがあるときは空
+ *  ・木造：表は構造を分けていないので、足りないことがある
+ *  ・条件を入れると表の最大を超える：表の最大では足りないことがある
+ */
+export function shopRows(r) {
+  if (!r.valid || r.over || r.structure === "wood" || r.condOver) return [];
+  if (r.cond) return [r.cond.lo, r.cond.hi];
+  return r.atTop ? [r.min] : [r.min, r.margin.lo];
 }

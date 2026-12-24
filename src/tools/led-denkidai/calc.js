@@ -104,3 +104,10 @@ export function roundTo(n, digits = 0) {
   const k = 10 ** digits;
   return Math.round(Math.round(n * k * 1e6) / 1e6) / k;
 }
+
+/** 元が取れるのが LED の寿命より先のときは false（買い替えをすすめない）。購入費が空欄なら、電気代の差だけで見る */
+export function worthLed(r) {
+  if (!r.valid || !r.saves) return false;
+  if (r.paybackMonths === null || r.paybackMonths === undefined) return true;
+  return r.paybackMonths <= (r.ledYears === null || r.ledYears === undefined ? 120 : r.ledYears * 12);
+}

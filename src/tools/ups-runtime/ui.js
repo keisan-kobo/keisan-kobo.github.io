@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, $ } from "/assets/common.js";
 import { near } from "/assets/near.js";
-import { ratedWatts, batteryWh, runtimeMinutes, requiredWh, formatMinutes } from "./calc.js";
+import { ratedWatts, batteryWh, runtimeMinutes, requiredWh, formatMinutes, VAS, fitVa } from "./calc.js";
 
 const form = $("#calc-form");
 const modeSel = $("#rated-mode");
@@ -10,8 +10,6 @@ function pct(id) {
   return Number.isFinite(v) ? v / 100 : NaN;
 }
 
-// 売り場でよく見る VA の区切り。機器の合計が定格の80%に収まる、いちばん小さいもの
-const VAS = [550, 750, 1000, 1200, 1500];
 const ups = (va) => ({ label: `UPS ${va}VA`, q: `UPS 無停電電源装置 ${va}VA` });
 
 function update() {
@@ -34,11 +32,11 @@ function update() {
     setHTML("r-detail", r.reason);
   } else {
     setText("r-main", "約 " + formatMinutes(r.minutes));
-    if (r.overloaded || r.loadRatio >= 0.8) {
-      const pf = byVa ? num("pf") : 0.6;
-      const va = VAS.find((x) => x * pf * 0.8 >= loadW - 1e-9);
-      if (va) near({ text: "機器の合計に合う大きさ：", links: [ups(va)] });
-    } else near({ text: "UPSを探すなら：", links: [byVa && VAS.includes(num("va")) ? ups(num("va")) : { label: "UPS（無停電電源装置）", q: "UPS 無停電電源装置" }] });
+    const va = fitVa(loadW, byVa ? num("pf") : 0.6);
+    // 売り場の大きさに収まらない合計のときは、何も出さない
+    if (!va) near(null);
+    else if (!(r.loadRatio < 0.8)) near({ text: "機器の合計に合う大きさ：", links: [ups(va)] });
+    else near({ text: "UPSを探すなら：", links: [byVa && VAS.includes(num("va")) && num("va") >= va ? ups(num("va")) : { label: "UPS（無停電電源装置）", q: "UPS 無停電電源装置" }] });
     let html = `<dl><dt>バッテリー容量</dt><dd>${fmt(wh, 1)} Wh</dd>`;
     if (Number.isFinite(ratedW)) {
       html += `<dt>定格出力</dt><dd>${fmt(ratedW, 0)} W（負荷は ${fmt(r.loadRatio * 100, 0)}%）</dd>`;

@@ -80,6 +80,43 @@ export function ceilWh(wh) {
   return Math.ceil(round6(wh));
 }
 
+// 冷蔵庫は、使う電力量は平均のWで、定格出力は動き出すときの分を見て数える
+export const FRIDGE_AVG_W = 35; // プリセットの平均の消費電力
+export const FRIDGE_RATED_W = 500; // NITE の目安 150〜500W の上の値
+/**
+ * 全部を同時に使うときに要る、定格出力の合計（W）。
+ * 名前に「冷蔵庫」があり、W がプリセットのままの行だけ 500W で数える。書きかえた行は、書いた値を使う。
+ * @returns {{ratedW:number, fridge:""|"preset"|"own"}}
+ */
+export function ratedOutput(items) {
+  let ratedW = 0;
+  let fridge = "";
+  for (const it of items) {
+    const w = toNum(it.w);
+    const h = toNum(it.hours);
+    const c = it.count === undefined || it.count === null || it.count === "" ? 1 : Number(it.count);
+    if (!(w >= 0) || !(h >= 0) || !(c >= 0)) continue;
+    let one = w;
+    if (c > 0 && w > 0 && String(it.name ?? "").includes("冷蔵庫")) {
+      if (w === FRIDGE_AVG_W) {
+        one = FRIDGE_RATED_W;
+        fridge = "preset";
+      } else if (!fridge) fridge = "own";
+    }
+    ratedW += one * c;
+  }
+  return { ratedW, fridge };
+}
+
+/** 定格出力の下に出す、冷蔵庫の注記（無ければ空） */
+export function fridgeNote(fridge) {
+  if (!fridge) return "";
+  const head = fridge === "preset"
+    ? "冷蔵庫は、使う電力量は平均の35W、定格出力は500Wで計算しています。"
+    : "冷蔵庫の行は、入れたWのまま定格出力に足しています。平均のWを入れたときは、定格出力はこの数字では足りません。";
+  return head + "NITEの目安では冷蔵庫は150〜500Wで、起動時はさらに大きくなることがあります。お使いの冷蔵庫と電源の説明書で確かめ、停電の前に試してください。";
+}
+
 // 容量の目安クラス（市販品のよくある区切り。表示用）
 export function sizeClass(requiredWh) {
   if (!(requiredWh > 0)) return "";

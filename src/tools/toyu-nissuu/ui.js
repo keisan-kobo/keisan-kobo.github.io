@@ -42,7 +42,7 @@ function update() {
       `<dt>1か月の使用量</dt><dd>約 ${fmt(roundTo(r.monthL, 1), 1)} L</dd>` +
       `<dt>18L 缶の本数（1か月）</dt><dd>${fmt(r.monthCans)} 本（${fmt(roundTo(r.monthCansExact, 2), 2)} 本分、切り上げ）</dd>` +
       money +
-      `</dl><p class="note">入れた燃料消費量でずっと運転した場合の目安です。火力が自動で変わる機種は、実際の平均が最大と最小の間になります。</p>`
+      `</dl><p class="note">入れた燃料消費量でずっと運転した場合の目安です。火力が自動で変わる機種は、実際の平均が最大と最小の間になります。残った灯油は次のシーズンに持ち越さないでください。</p>`
   );
 }
 

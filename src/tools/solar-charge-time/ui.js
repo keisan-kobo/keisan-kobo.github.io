@@ -50,7 +50,8 @@ function update() {
   setText("r-hours", wh === 0 ? "0" : fmt(hours, 1));
   const w = num("rated");
   const size = [60, 100, 120, 160, 200, 220, 400].includes(w) ? ` ${w}W` : "";
-  if (wh > 0) near({ links: [{ label: `ソーラーパネル${size || "（ポータブル電源用）"}`, q: `ソーラーパネル${size} ポータブル電源` }] });
+  // 入力の上限で余るときと、充電に1週間より長くかかるときは、そのパネルをすすめない
+  if (wh > 0 && !sp.limited && !(days > 7)) near({ links: [{ label: `ソーラーパネル${size || "（ポータブル電源用）"}`, q: `ソーラーパネル${size} ポータブル電源` }] });
   let h = `<dl><dt>充電したい量</dt><dd>${fmt(wh, 1)} Wh</dd><dt>パネルの出力（係数あり）</dt><dd>約 ${fmt(sp.panelW, 1)} W</dd><dt>電源に入る電力</dt><dd>約 ${fmt(sp.usedW, 1)} W</dd>`;
   if (Number.isFinite(daily)) {
     h += `<dt>1日の発電量の目安</dt><dd>約 ${fmt(daily)} Wh/日</dd>`;

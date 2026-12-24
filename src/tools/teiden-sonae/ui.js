@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { near, powerNear } from "/assets/near.js";
-import { PRESETS, needEnergy, daysLasting, solarNeededPerDay, sizeClass, ceilWh } from "./calc.js";
+import { near, powerPick } from "/assets/near.js";
+import { PRESETS, needEnergy, daysLasting, solarNeededPerDay, sizeClass, ceilWh, ratedOutput, fridgeNote } from "./calc.js";
 
 const tbody = $("#items");
 const form = $("#calc-form");
@@ -45,10 +45,12 @@ const val = (tr, cls) => {
 
 function update() {
   const trs = [...tbody.querySelectorAll("tr")];
-  const items = trs.map((tr) => ({ w: val(tr, ".i-w"), hours: val(tr, ".i-h"), count: tr.querySelector(".i-c").value }));
+  const items = trs.map((tr) => ({ name: tr.querySelector(".i-name").value, w: val(tr, ".i-w"), hours: val(tr, ".i-h"), count: tr.querySelector(".i-c").value }));
   const eff = num("eff") / 100;
   const days = num("days");
   const r = needEnergy(items, days, eff);
+  const out = ratedOutput(items);
+  const pick = powerPick(r.requiredWh, out.ratedW);
   if (!r.valid) {
     setText("r-required", "—");
     setHTML("r-detail", "家電の消費電力と使用時間（0より大きい行が1つ以上）、日数、使える割合（1〜100%）を入れてください。");
@@ -56,11 +58,11 @@ function update() {
     setText("r-required", fmt(ceilWh(r.requiredWh)));
     setHTML(
       "r-detail",
-      `<dl><dt>1日に使う電力量</dt><dd>${fmt(r.dailyWh, 1)} Wh</dd><dt>${fmt(days, 1)}日分の電力量</dt><dd>${fmt(r.totalWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 ${fmt(r.peakW)} W 以上</dd></dl><p class="note">冷蔵庫・電子レンジなどは起動時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
+      `<dl><dt>1日に使う電力量</dt><dd>${fmt(r.dailyWh, 1)} Wh</dd><dt>${fmt(days, 1)}日分の電力量</dt><dd>${fmt(r.totalWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 約 ${fmt(out.ratedW)} W 以上${out.fridge === "preset" ? "（冷蔵庫は動き出すときの分を見て500Wで計算）" : ""}</dd></dl>${pick.msg ? `<p><strong>${pick.msg}</strong></p>` : ""}${out.fridge ? `<p>${fridgeNote(out.fridge)}</p>` : ""}<p class="note">冷蔵庫・電子レンジなどは起動時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
     );
   }
 
-  near(r.valid ? powerNear(r.requiredWh) : null);
+  near(r.valid ? pick.near : null);
 
   // 手持ちの容量で何日もつか
   const cap = num("cap");
@@ -83,7 +85,7 @@ function update() {
   let html = "";
   if (solar > 0) {
     html += d.sustainable
-      ? `<p><strong>ソーラーの入力で、1日に使う量をまかなえる計算です</strong>（毎日 ${fmt(solar)} Wh 入る前提。天気が悪い日は別です）。</p>`
+      ? `<p><strong>ソーラーの入力で、1日に使う量をまかなえる計算です</strong>（毎日 ${fmt(solar)} Wh 入る前提。天気が悪い日は別です）。夜は電池だけで動くので、一晩分の容量は別に必要です。</p>`
       : `<p>ソーラーありで <strong>約 ${fmt(d.days, 1)} 日</strong>もつ計算です（なしだと約 ${fmt(base.days, 1)} 日）。</p>`;
   } else {
     html += `<p>ソーラーなしで <strong>約 ${fmt(base.days, 1)} 日</strong>もつ計算です（1日に電源から約 ${fmt(base.netDailyWh)} Wh 減る）。</p>`;
@@ -91,7 +93,7 @@ function update() {
   if (need > 0) {
     html += `<p>${fmt(days, 1)}日もたせるには、1日あたり約 <strong>${fmt(ceilWh(need))} Wh</strong> をソーラーなどで電源に補う必要があります。</p>`;
   } else {
-    html += `<p>${fmt(days, 1)}日分は、補充なしで足りる計算です。</p>`;
+    html += `<p>${fmt(days, 1)}日分は、容量（Wh）の上では${solar > 0 && base.days < days ? "ソーラーの分を入れれば" : "補充なしで"}足ります。定格出力も確かめてください。</p>`;
   }
   setHTML("r-days", html);
 }

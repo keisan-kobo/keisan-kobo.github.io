@@ -119,3 +119,14 @@ export function monitorTopMax(eyeHeight) {
   const e = toNum(eyeHeight);
   return ok(e, 80, 150) ? round6(e) : NaN;
 }
+
+export const FOOTREST_MAX_CM = 15; // 市販の足置きで届く高さの目安（当サイトの区切り）
+export const STAND_MIN_CM = 60; // これより低い天板は、電動の昇降デスクでは作りにくい（当サイトの区切り）
+/** 買う物：机（standing）と足置き（footrest）を出すか。合わないときは出さない */
+export function deskShop(r) {
+  if (!r.valid) return { standing: false, footrest: false };
+  const low = r.deskMax < STAND_MIN_CM;
+  if (!r.desk || r.desk.tooLow) return { standing: !low, footrest: false };
+  if (r.desk.footrest < 0.5) return { standing: false, footrest: false };
+  return { standing: !low, footrest: r.desk.footrest <= FOOTREST_MAX_CM };
+}
