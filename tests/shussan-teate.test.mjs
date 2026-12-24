@@ -71,3 +71,57 @@ test("不正入力", () => {
   assert.equal(shussanTeate({ avgStd: 300000, dueDate: "2027-03-31", birthDate: "2027-09-01" }).valid, false);
   assert.ok(Number.isNaN(dayNo("2027-13-01")));
 });
+
+// 健康保険法102条1項：出産の日（予定日後の出産は予定日）以前42日〔多胎98日〕から、出産の日後56日まで
+const T = (birthDate, leaveStart, o = {}) => shussanTeate({ avgStd: 300000, dueDate: "2026-10-20", birthDate, leaveStart, ...o });
+const days = (r) => [r.preDays, r.postDays, r.total];
+
+test("予定日より43日以上早い出産（休み始め空欄）→ 産前0日・産後56日。産後は減らない", () => {
+  assert.deepEqual(days(T("2026-08-20")), [0, 56, 373352]); // 6,667×56
+  assert.deepEqual(days(T("2026-06-30")), [0, 56, 373352]); // 前は計算が止まった
+  assert.equal(dayLabel(T("2026-08-20").postStart), "2026年8月21日");
+  assert.equal(T("2026-08-20").leaveAfterBirth, false);
+  // 境目：予定の休み始めは 9/9（10/20 の41日前）
+  assert.deepEqual(days(T("2026-09-07")), [0, 56, 373352]);
+  assert.deepEqual(days(T("2026-09-08")), [0, 56, 373352]);
+  assert.deepEqual(days(T("2026-09-09")), [1, 56, 6667 * 57]);
+});
+
+test("予定日より早い出産で、先に休んでいた日を数える（出産日以前42日まで）", () => {
+  assert.deepEqual(days(T("2026-10-10", "2026-09-01")), [40, 56, 640032]);
+  assert.deepEqual(days(T("2026-10-10", "2026-08-01")), [42, 56, 653366]); // 8/30〜10/10
+  assert.equal(dayLabel(T("2026-10-10", "2026-08-01").preStart), "2026年8月30日");
+  assert.deepEqual(days(T("2026-08-20", "2026-08-10")), [11, 56, 446689]);
+  assert.deepEqual(days(T("2026-10-10")), [32, 56, 6667 * 88]); // 空欄は 9/9 から
+});
+
+test("多胎で99日以上早い出産：空欄は産前0日、先に休んでいれば98日まで", () => {
+  // 予定日 10/20 の97日前は 7/15。7/13 は99日前、7/14 は98日前
+  assert.deepEqual(days(T("2026-07-13", "", { multi: true })), [0, 56, 373352]);
+  assert.deepEqual(days(T("2026-07-14", "", { multi: true })), [0, 56, 373352]);
+  assert.deepEqual(days(T("2026-07-15", "", { multi: true })), [1, 56, 6667 * 57]);
+  assert.deepEqual(days(T("2026-07-13", "2026-01-05", { multi: true })), [98, 56, 6667 * 154]);
+  assert.deepEqual(days(T("2026-07-13", "2026-07-01", { multi: true })), [13, 56, 6667 * 69]);
+});
+
+test("予定日どおり・遅い出産・出産のあとに休み始めた場合は変わらない", () => {
+  assert.deepEqual(days(T("")), [42, 56, 653366]);
+  assert.deepEqual(days(T("", "2026-08-01")), [42, 56, 653366]);
+  assert.deepEqual(days(T("2026-10-25")), [47, 56, 686701]);
+  assert.deepEqual(days(T("2026-10-25", "2026-08-01")), [47, 56, 686701]); // 遅れたときは予定日以前42日から
+  const r = T("2026-10-20", "2026-10-30"); // 産後10日目から
+  assert.deepEqual(days(r), [0, 47, 6667 * 47]);
+  assert.equal(r.leaveAfterBirth, true);
+  assert.deepEqual(days(T("2026-08-20", "2026-08-30")), [0, 47, 6667 * 47]); // 早い出産でも同じ
+  assert.equal(T("2026-08-20", "2026-10-16").valid, false); // 10/15 が56日目
+  assert.equal(T("2026-08-20", "2026-10-15").totalDays, 1);
+});
+
+test("全部の日付で、条文どおりに1日ずつ数えた日数と一致", () => {
+  const due = dayNo("2026-10-20"), iso = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+  for (const multi of [false, true]) for (let b = due - 120; b <= due + 30; b += 3) for (let l = b - 130; l <= b + 56; l += 5) {
+    let n = 0;
+    for (let d = Math.min(b, due) - (multi ? 97 : 41); d <= b + 56; d++) if (d >= l) n++;
+    assert.equal(T(iso(b), iso(l), { multi }).totalDays, n);
+  }
+});

@@ -1,5 +1,5 @@
 // 出産手当金の目安（協会けんぽ基準。純粋関数。ブラウザと Node の両方で使う）
-// 根拠：協会けんぽ「出産手当金」「出産育児一時金」。
+// 根拠：健康保険法102条1項、協会けんぽ「出産手当金」「出産育児一時金」。
 // 1日あたり ＝ 支給開始日以前の継続した12か月の標準報酬月額の平均 ÷ 30（10円未満四捨五入）× 2/3（1円未満四捨五入）
 // 支給期間 ＝ 出産日（出産が予定日より遅れたときは予定日）以前42日（多胎98日）〜 出産日の翌日以後56日。出産日は産前に含む。
 // 予定日より遅れた日数も支給対象。健保組合は独自の上乗せ・計算があり、協会けんぽと異なることがある。
@@ -43,7 +43,7 @@ export function dailyAmount(avgStd) {
  * @param {string} p.dueDate      出産予定日 "YYYY-MM-DD"
  * @param {string} [p.birthDate]  実際の出産日 "YYYY-MM-DD"（省略時は予定日どおり）
  * @param {boolean} [p.multi]     多胎妊娠（産前98日）
- * @param {string} [p.leaveStart] 会社を休み始めた日（省略時は、産前の最も早い日から休む前提）
+ * @param {string} [p.leaveStart] 会社を休み始めた日（省略時は、予定日以前42日〔多胎98日〕の最初の日から休む前提）
  * @param {number} [p.salaryDaily] 休業中に会社から支払われる給与の日額（省略時0）。出産手当金の日額より少なければ差額が支給される
  */
 export function shussanTeate(p = {}) {
@@ -58,15 +58,18 @@ export function shussanTeate(p = {}) {
   if (Math.abs(birth - due) > 120) return NG("出産日と出産予定日が大きく離れています。日付を確かめてください。");
 
   const preMax = p.multi ? PRE_DAYS_MULTI : PRE_DAYS;
-  // 産前の最も早い日：予定日（遅れたときも予定日）から preMax 日さかのぼる（予定日を含めて数える）
-  const preEarliest = due - (preMax - 1);
-  let start = preEarliest;
+  // 産前の最も早い日：出産日（予定日より遅れたときは予定日）を含めて preMax 日さかのぼる
+  const preEarliest = Math.min(due, birth) - (preMax - 1);
+  // 休み始めが空欄のとき：予定日を含めて preMax 日前から休む前提。出産がそれより早ければ、産前は0日、産後は出産の翌日から
+  const planned = due - (preMax - 1);
+  let start = Math.min(planned, birth + 1);
   const hasLeave = p.leaveStart !== undefined && p.leaveStart !== null && String(p.leaveStart).trim() !== "";
   if (hasLeave) {
     const ls = dayNo(p.leaveStart);
     if (Number.isNaN(ls)) return NG("休み始めの日の形式を確かめてください。");
     start = Math.max(ls, preEarliest);
   }
+  const leaveAfterBirth = hasLeave && start > birth; // 出産のあとに休み始めた
   const preEnd = birth; // 出産日は産前に含む
   const preDays = Math.max(0, preEnd - start + 1);
   const postEnd = birth + POST_DAYS;
@@ -97,6 +100,10 @@ export function shussanTeate(p = {}) {
     totalDays,
     late,
     early,
+    hasLeave,
+    leaveAfterBirth,
+    preMax,
+    planned,
     total: dailyPaid * totalDays,
     totalNoSalary: daily * totalDays,
     lumpSum: LUMP_SUM,
