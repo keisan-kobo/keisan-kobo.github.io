@@ -55,7 +55,8 @@ function next() {
     special: $("#special").checked,
   });
   if (!r.valid) return stop(escapeHTML(r.reason));
-  const ex = example("revenue", "支払金額は、例の300万円のままです。2026年の源泉徴収票の額に書きかえてください。");
+  const ex = example("revenue", "支払金額は、例の300万円のままです。2026年の源泉徴収票の額に書きかえてください。") +
+    (r.socialHigh ? "<p><strong>社会保険料が、支払金額の半分を超えています。確かめてください。</strong>自分で払った国民健康保険・国民年金を足した額なら、このままで合っています。</p>" : "");
   const base = `<dt>給与所得</dt><dd>${yen(r.income)}</dd>`;
   if (r.state === "exempt") {
     setText("n-main", "0");

@@ -40,16 +40,18 @@ export function fourPayments(total, perCapita = 5000) {
 export function nextYear(p = {}) {
   if (empty(p.revenue) || bad(p.revenue)) return NG("2026年の支払金額を入れてください。給与がなかった人は 0 と入れてください。");
   const revenue = Math.floor(Number(p.revenue));
-  if (!empty(p.social) && Number(p.social) > revenue / 2 && revenue > 0) return NG("社会保険料が、支払金額の半分を超えています。源泉徴収票の「社会保険料等の金額」を確かめてください。");
+  // 自分で払った国保・年金も入る欄なので、年の初めに辞めた人は半分を超えることがある。止めずに知らせるだけ
+  const socialHigh = revenue > 0 && !empty(p.social) && Number(p.social) > revenue / 2;
   const income = salaryIncomeTable(revenue);
   const e = estimate({ ...p, revenue, salaryIncome: income, otherTax: 0, otherRes: p.other });
   if (!e.valid) return e;
-  if (p.special && income <= 1350000) return { valid: true, state: "exempt", income, total: 0, payments: [] };
+  if (p.special && income <= 1350000) return { valid: true, state: "exempt", income, socialHigh, total: 0, payments: [] };
   const state = e.perCapitaState === "varies" ? "varies" : e.residentTotal > 0 ? "ok" : "zero";
   return {
     valid: true,
     state,
     income,
+    socialHigh,
     social: e.social,
     socialIsEstimate: e.socialIsEstimate,
     taxable: e.residentTaxable,

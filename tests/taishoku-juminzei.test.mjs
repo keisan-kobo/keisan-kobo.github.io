@@ -54,6 +54,11 @@ test("かからない人・市区町村で違う人・均等割だけの人", ()
   // 配偶者か16歳未満の子が1人：均等割の線は82.8万〜101万円、所得割の線は112万円
   assert.deepEqual(s({ revenue: 1750000, social: 0, family: 1 }), ["varies", 0]);
   assert.deepEqual(s({ revenue: 1860000, social: 0, family: 1 }), ["ok", 5000]);
-  assert.equal(nextYear({ revenue: 3000000, social: 1600000 }).valid, false);
+  // 社会保険料が支払金額の半分を超えても止めない（自分で払った国保・年金も入る欄）。知らせるだけ
+  const h = nextYear({ revenue: 600000, social: 350000 });
+  assert.deepEqual([h.valid, h.state, h.total, h.socialHigh], [true, "zero", 0, true]); // 給与所得0円
+  const g = nextYear({ revenue: 1500000, social: 800000 }); // 給与所得76万円−80万円−43万円→所得割0、均等割だけ
+  assert.deepEqual([g.state, g.income, g.total, g.socialHigh], ["ok", 760000, 5000, true]);
+  assert.equal(nextYear({ revenue: 3000000, social: 1500000 }).socialHigh, false); // ちょうど半分は知らせない
   assert.equal(nextYear({ revenue: "" }).valid, false);
 });
