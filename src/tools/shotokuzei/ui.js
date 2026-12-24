@@ -26,12 +26,22 @@ function update() {
   }
   setText("r-main", fmt(r.totalBurden));
   const rate = r.revenue > 0 ? ((r.totalBurden / r.revenue) * 100).toFixed(1) : "0.0";
+  // 所得が少ない人の住民税：均等割だけの人、市区町村で違う人、非課税の人
+  const low =
+    r.perCapitaState === "varies"
+      ? `<p><strong>住民税の均等割（目安5,000円）は、市区町村で違います。</strong>所得${yen(r.income)}は、かからない所と、かかる所がある額です。上の合計には入れていません。お住まいの市区町村で確かめてください。</p>`
+      : r.perCapitaState === "due" && r.shotokuwari === 0
+        ? "<p>住民税は、所得割が0円で、均等割（目安5,000円）だけがかかる計算です。</p>"
+        : "";
+  const family = r.income <= 1360000 ? '<p class="note">配偶者や16歳未満の子を扶養している人、障害者・未成年・寡婦・ひとり親の人は、住民税がかからない所得の線が上がります（この計算には入っていません）。</p>' : "";
   setHTML(
     "r-detail",
+    low +
     `<dl><dt>所得税（復興特別所得税込み）</dt><dd>約 ${yen(r.tax)}（税率${r.pct}%）</dd>` +
       `<dt>住民税（令和9年度）</dt><dd>約 ${yen(r.residentTotal)}</dd>` +
       `<dt>手取りの目安</dt><dd>約 ${yen(r.takeHome)}（年収の ${rate}% が所得税・住民税）</dd></dl>` +
-      `<p class="note">令和8年分の目安です。${r.socialIsEstimate ? "社会保険料は年収×15%の目安で計算しています。" : ""}</p>`
+      `<p class="note">令和8年分の目安です。${r.socialIsEstimate ? "社会保険料は年収×15%の目安で計算しています。" : ""}</p>` +
+      family
   );
   const row = (a, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${b}</td></tr>`;
   setHTML(

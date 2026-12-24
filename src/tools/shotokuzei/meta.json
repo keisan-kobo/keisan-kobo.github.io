@@ -7,7 +7,7 @@
   "lead": "給与の年収と社会保険料を入れると、令和8年分（2026年）の所得税と、令和9年度の住民税の目安、手取りの目安が出ます。扶養家族がいる場合の控除にも対応しています。",
   "category": "money",
   "order": 32,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "group": [],
   "booth": "kanpu",
@@ -43,6 +43,16 @@
     }
   ],
   "sources": [
+    {
+      "name": "e-Gov 法令検索 地方税法（295条、附則3条の3）",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000226",
+      "note": "住民税がかからない人の範囲、所得割がかからない所得。均等割の線は同法施行令47条の3と施行規則9条の21（2026-12-25 確認）"
+    },
+    {
+      "name": "東京都主税局 個人住民税（非課税）",
+      "url": "https://www.tax.metro.tokyo.lg.jp/kazei/life/kojin_ju",
+      "note": "東京23区の非課税の線：扶養がいない人は合計所得45万円以下（2026-12-25 確認）"
+    },
     {
       "name": "国税庁 タックスアンサー No.1199 基礎控除",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",

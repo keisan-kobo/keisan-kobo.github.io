@@ -29,6 +29,7 @@ function update() {
   setHTML(
     "r-detail",
     low +
+    (r.perCapitaState === "varies" ? "<p>この年収では、住民税の均等割（目安5,000円）がかかるかが市区町村で違います。上の額には入れていません。</p>" : "") +
     `<dl><dt>月の手取り（年収の手取り÷12）</dt><dd>約 ${yen(r.monthly)}</dd>` +
       `<dt>手取りの割合</dt><dd>額面の約 ${(r.ratio * 100).toFixed(1)}%</dd>` +
       `<dt>社会保険料・税の合計</dt><dd>約 ${yen(r.revenue - r.takeHome)}</dd></dl>` +

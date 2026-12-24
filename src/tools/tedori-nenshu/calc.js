@@ -104,6 +104,7 @@ export function estimateTedori(p = {}) {
     social,
     incomeTax: tax.tax,
     residentTax: tax.residentTotal,
+    perCapitaState: tax.perCapitaState,
     takeHome,
     monthly: Math.floor(takeHome / 12),
     ratio: revenue > 0 ? takeHome / revenue : 0,

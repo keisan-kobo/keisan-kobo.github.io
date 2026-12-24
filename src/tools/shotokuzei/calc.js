@@ -11,6 +11,23 @@ export const SOCIAL_RATE = 0.15; // 社会保険料の目安（年収×約15%）
 export const RESIDENT_RATE = 0.1; // 住民税の所得割（標準 10%）
 export const PER_CAPITA = 5000; // 均等割の目安（標準 4,000円＋森林環境税 1,000円）
 
+/**
+ * 住民税がかからない所得の線（合計所得）。n＝扶養している人数（同一生計配偶者・16歳未満の子も本来は数える）。
+ * 所得割：全国で同じ（地方税法 附則3条の3）。35万円×(n+1)＋10万円、扶養がいれば＋32万円。
+ * 均等割：市町村の条例（法295条3項・令47条の3）。35万円×(n+1)＋10万円、扶養がいれば＋21万円 が基準で、
+ *   35万円と21万円は、地域の区分（規則9条の21：1.0／0.9／0.8）で低くなる。
+ */
+export function residentLines(n = 0) {
+  const per = (rate) => 350000 * rate * (n + 1) + 100000 + (n > 0 ? 210000 * rate : 0);
+  return { shotokuwari: 350000 * (n + 1) + 100000 + (n > 0 ? 320000 : 0), perCapitaLow: Math.round(per(0.8)), perCapitaHigh: Math.round(per(1)) };
+}
+
+/** 均等割がかかるか。"none"＝どの地域でもかからない、"varies"＝市区町村で違う、"due"＝かかる */
+export function perCapitaStatus(income, n = 0) {
+  const l = residentLines(n);
+  return income <= l.perCapitaLow ? "none" : income <= l.perCapitaHigh ? "varies" : "due";
+}
+
 // 扶養控除（所得税 / 住民税）。調整控除に使う差額もここから出す。
 export const DEPENDENT = {
   general: { name: "一般", tax: 380000, res: 330000 },
@@ -134,9 +151,14 @@ export function estimate(p = {}) {
         : Math.max(diffSum - (residentTaxable - 2000000), 50000) * 0.05;
     adjust = Math.floor(adjust);
   }
-  const shotokuwari = residentTaxable > 0 ? Math.max(0, floor100(gross - adjust)) : 0;
-  // 均等割は所得が非課税限度額以下なら課されないが、ここでは簡易に、所得割が出る人だけに加える
-  const residentTotal = shotokuwari > 0 ? shotokuwari + PER_CAPITA : 0;
+  // 所得割は、所得が非課税の線以下なら0。線を少し超えた人は、引いたあとの所得が線を下回らない額まで（附則3条の3）
+  const people = n.general + n.specific + n.elderCohab + n.elder;
+  const over = income - residentLines(people).shotokuwari;
+  const shotokuwari = residentTaxable > 0 && over > 0 ? Math.max(0, floor100(Math.min(gross - adjust, over))) : 0;
+  // 均等割は、所得割が0でも、所得が非課税の線を超えていればかかる。線が市区町村で違う間は0にして、画面で知らせる
+  const perCapitaState = perCapitaStatus(income, people);
+  const perCapita = perCapitaState === "due" ? PER_CAPITA : 0;
+  const residentTotal = shotokuwari + perCapita;
 
   const totalBurden = tax + residentTotal;
   return {
@@ -161,7 +183,9 @@ export function estimate(p = {}) {
     gross,
     adjust,
     shotokuwari,
-    perCapita: shotokuwari > 0 ? PER_CAPITA : 0,
+    people,
+    perCapitaState,
+    perCapita,
     residentTotal,
     totalBurden,
     takeHome: Math.max(0, revenue - social - totalBurden),
