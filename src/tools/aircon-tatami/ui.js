@@ -65,6 +65,9 @@ function update() {
     let html =
       `<dl><dt>部屋の広さ</dt><dd>約 ${d1(r.tatami)} 畳</dd>` +
       `${wood && r.below ? `<dt>1つ下の能力では</dt><dd>${kwText(r.below)}は木造${r.below.wood}畳まで</dd>` : ""}` +
+      (r.heat?.up ? `<dt>暖房にも使うなら</dt><dd>${kwText(r.heat.up)}（暖房は木造${r.heat.up.woodHeat}畳まで）</dd>` : "") +
+      (r.heat?.over ? `<dt>暖房にも使うなら</dt><dd>表の最大（9.0kW）でも、暖房は木造23畳までです。販売店に相談してください</dd>` : "") +
+      (r.heat?.lowEnd ? `<dt>暖房にも使うなら</dt><dd>2.2kWの下位機は、暖房が木造5畳までの物があります</dd>` : "") +
       `<dt>余裕を見る（1〜2つ上）</dt><dd>${r.atTop ? "表の最大です" : r.margin.lo === r.margin.hi ? name(r.margin.lo) : `${name(r.margin.lo)} 〜 ${name(r.margin.hi)}`}</dd>`;
     if (r.cond) {
       html += `<dt>部屋の条件を入れると</dt><dd>${name(r.cond.lo)}${r.cond.lo === r.cond.hi ? "" : " 〜 " + name(r.cond.hi)}</dd>`;

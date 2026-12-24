@@ -12,19 +12,20 @@ export const VALUE_MIN = 0.1;
 export const VALUE_MAX = 1000;
 
 // 冷房時おもに畳数の目安 → 冷房能力（kW）。メーカーの能力ランク
+// woodHeat＝同じ機種の暖房の「X〜Y畳」の X（上位機。冷房能力2.2kWだけは、下位機に木造5畳までの物がある）
 // wood＝木造で使える広さの上限（畳）。カタログの「X〜Y畳」の X。三菱電機 Zシリーズとパナソニック Xシリーズの
 //   公式ページで、10の能力すべて同じ値（2026-12-24 確認。docs/research/2026-12-24_aircon-tatami-mokuzou.md）
 export const CAPACITY_TABLE = [
-  { tatami: 6, kw: 2.2, wood: 6 },
-  { tatami: 8, kw: 2.5, wood: 7 },
-  { tatami: 10, kw: 2.8, wood: 8 },
-  { tatami: 12, kw: 3.6, wood: 10 },
-  { tatami: 14, kw: 4.0, wood: 11 },
-  { tatami: 18, kw: 5.6, wood: 15 },
-  { tatami: 20, kw: 6.3, wood: 17 },
-  { tatami: 23, kw: 7.1, wood: 20 },
-  { tatami: 26, kw: 8.0, wood: 22 },
-  { tatami: 29, kw: 9.0, wood: 25 },
+  { tatami: 6, kw: 2.2, wood: 6, woodHeat: 6 },
+  { tatami: 8, kw: 2.5, wood: 7, woodHeat: 6 },
+  { tatami: 10, kw: 2.8, wood: 8, woodHeat: 8 },
+  { tatami: 12, kw: 3.6, wood: 10, woodHeat: 9 },
+  { tatami: 14, kw: 4.0, wood: 11, woodHeat: 11 },
+  { tatami: 18, kw: 5.6, wood: 15, woodHeat: 15 },
+  { tatami: 20, kw: 6.3, wood: 17, woodHeat: 16 },
+  { tatami: 23, kw: 7.1, wood: 20, woodHeat: 19 },
+  { tatami: 26, kw: 8.0, wood: 22, woodHeat: 21 },
+  { tatami: 29, kw: 9.0, wood: 25, woodHeat: 23 },
 ];
 
 export const STRUCTURES = [
@@ -55,6 +56,16 @@ export function classIndexFor(tatami, structure = "rc") {
 const clampIdx = (i) => Math.min(i, CAPACITY_TABLE.length - 1);
 const rowAt = (i) => CAPACITY_TABLE[clampIdx(i)];
 
+export const LOW_END_HEAT = 5; // 2.2kW の下位機の、暖房の木造の上限（畳）
+/**
+ * 木造で、暖房の畳数でも足りるか。
+ * @returns {{up:object|null, over:boolean, lowEnd:boolean}} up＝暖房にも使うなら要る、上のランク（同じなら null）／over＝表の最大でも足りない／lowEnd＝2.2kWの下位機では足りない
+ */
+function woodHeating(tatami, idx) {
+  const h = CAPACITY_TABLE.findIndex((r) => r.woodHeat + EPS >= tatami);
+  return { up: h > idx ? CAPACITY_TABLE[h] : null, over: h < 0, lowEnd: idx === 0 && h === 0 && tatami > LOW_END_HEAT + EPS };
+}
+
 /**
  * 部屋の広さ → 能力ランクの目安
  * @param {object} p
@@ -82,6 +93,7 @@ export function recommend({ value, unit, structure, conditions = [] } = {}) {
     ...base,
     over: false,
     min: rowAt(idx), // この畳数が収まる最小のランク
+    heat: structure === "wood" ? woodHeating(tatami, idx) : null,
     below: idx > 0 ? CAPACITY_TABLE[idx - 1] : null, // 1つ下のランク（足りない）
     margin: { lo: rowAt(idx + 1), hi: rowAt(idx + 2) }, // 1〜2つ上（メーカー説明）
     cond: picked.length ? { lo: rowAt(idx + condLo), hi: rowAt(idx + condHi), keys: picked.map((c) => c.key) } : null,

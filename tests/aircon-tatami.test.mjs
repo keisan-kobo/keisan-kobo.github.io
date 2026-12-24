@@ -113,3 +113,18 @@ test("本文の早見表が、計算の表と同じ", async () => {
   const html = readFileSync(new URL("../src/tools/aircon-tatami/body.html", import.meta.url), "utf8");
   for (const r of CAPACITY_TABLE) assert.ok(html.includes(`<tr><td>${r.tatami}畳</td><td class="num">${r.kw.toFixed(1)}</td><td class="num">${r.wood}畳</td></tr>`), String(r.kw));
 });
+
+// 暖房の木造の上限（三菱電機 Z・パナソニック X。グループ社長の側の5社の調べとも同じ）
+test("木造：暖房の畳数で選ぶと上がるときだけ、上のランクを出す。答えは冷房のまま", () => {
+  assert.deepEqual(CAPACITY_TABLE.map((r) => r.woodHeat), [6, 6, 8, 9, 11, 15, 16, 19, 21, 23]);
+  const h = (value) => recommend({ value, unit: "tatami", structure: "wood" });
+  const up = {};
+  for (let v = 1; v <= 25; v++) if (h(v).heat.up) up[v] = [h(v).min.kw, h(v).heat.up.kw];
+  assert.deepEqual(up, { 7: [2.5, 2.8], 10: [3.6, 4], 17: [6.3, 7.1], 20: [7.1, 8], 22: [8, 9] });
+  assert.deepEqual([5, 6, 7].map((v) => h(v).heat.lowEnd), [false, true, false]);
+  assert.deepEqual([23, 24, 25].map((v) => h(v).heat.over), [false, true, true]);
+  // 鉄筋は、今の答えで暖房の大きい方の畳数にも足りる
+  const RC_HEAT = [7, 8, 10, 12, 14, 18, 20, 23, 26, 29];
+  CAPACITY_TABLE.forEach((r, i) => assert.ok(RC_HEAT[i] >= r.tatami));
+  assert.equal(recommend({ value: 10, unit: "tatami", structure: "rc" }).heat, null);
+});
