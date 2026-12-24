@@ -68,7 +68,7 @@ function boothNear() {
   const p = el("booth-near") ?? el("sheet-near");
   if (!p) return;
   const answer = el("r-main") ?? el("r-mile") ?? el("r-month"); // 英語の EV 充電は r-mile、電気代は r-month が主な答え
-  p.hidden = /^(—|.*入れてください。)?$/.test(answer?.textContent.trim() ?? "");
+  p.hidden = /^(—|.*入れてください。|計算できる行がありません。.*)?$/.test(answer?.textContent.trim() ?? "");
 }
 
 function askYen(msg) {
@@ -101,6 +101,11 @@ export function live(form, fn, yen = {}, ask = {}) {
   };
   document.addEventListener("input", outside);
   document.addEventListener("change", outside);
+  // 行の削除・例の行を消す などのボタンは update を直接呼ぶので、そのあとにもう一度、万円止めと案内の出し入れを通す。
+  // フォームの外のボタン（ボーナス配分の「予備の枠に回す」など）もあるので document で受ける
+  document.addEventListener("click", (e) => {
+    if (e.target.closest?.("button")) run();
+  });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     run();
