@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-24 11:45（12/28 の nengajou-maisuu を枝 nenga-1228 に用意ずみ・合格・未公開。待ち。1/1の年の切り替えは枝 newyear-2027 に用意ずみ・合格・未公開。その前：paint-amount の10L超の1文を直して公開・本番確認ずみ。答えに合わせて変わる1行 near.js を20ページに追加、新ページ curtain-size・sentakuki-youryou を公開・本番確認ずみ。日本語ツールは115本。グループ社長の依頼は残りなし。ボンベの2ページも公開ずみ。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-24 12:08（引っ越し・新生活の案内6つを5ページの本文に公開・本番確認ずみ。12/28 の nengajou-maisuu を枝 nenga-1228 に用意ずみ・合格・未公開。待ち。1/1の年の切り替えは枝 newyear-2027 に用意ずみ・合格・未公開。その前：paint-amount の10L超の1文を直して公開・本番確認ずみ。答えに合わせて変わる1行 near.js を20ページに追加、新ページ curtain-size・sentakuki-youryou を公開・本番確認ずみ。日本語ツールは115本。グループ社長の依頼は残りなし。ボンベの2ページも公開ずみ。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -133,6 +133,7 @@
 - 2026-12-24 新ページ **curtain-size**・**sentakuki-youryou** と、tatami-m2 に照明の明るさの表（グループ社長の依頼。b6987b2）：カーテンはニトリの基本サイズ、床に付く丈はすすめない。洗濯機は「週に何回まわすか」の式。社員の点検の指摘10件を反映。
 - 2026-12-24 **答えに合わせて変わる1行**（グループ社長の優先依頼。0997e4b・977edee）：`public/assets/near.js` の `near()` を ui.js から呼ぶ。null で1行ごと消える。言葉と出さない条件の表は依頼書の末尾。1/20 まで測定中のページにも入れた（題名・説明文・冒頭は変えていない）。新しいページで買う物が決まるときは、これを使う。
 - 2026-12-24 08:20 **paint-amount の1行**（グループ社長の点検の指摘。292752f）：10Lを超えるときは「10L の缶1つでは足りない量です。…」に。残り15ページもグループ社長の点検で合格。
+- 2026-12-24 引っ越し・新生活の人向けに本文の案内を6つ追加（グループ社長の依頼。34f4594）：chintai-shoki → tedori-nenshu・curtain-size、tedori-nenshu → chintai-shoki、tatami-m2 → aircon-tatami、curtain-size → sentakuki-youryou、denkidai → watt-ampere。題名・説明文・冒頭・計算は変更なし。本番200・照合0件・IndexNow 200。**tedori-nenshu と denkidai は E15 の測定中のページ（1/20 の比較のとき、12/24 に1文増えたことを考える）**
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
@@ -163,6 +164,7 @@
    - **E19 の測定（1/20 に比較）：nisa-waku の説明文を変えた日** ＝ 2026-12-23（答えの数字を入れた。127c8ff）、2027-01-01 予定（「2026年の枠は受渡日が年内の買付まで。」を外す。枝 newyear-2027。実際の公開日：未記入）
    - 2027-01-20 のあと：kaden-kaikae と hoshou-kigen の冒頭に答えの数字を足す（E19 の測定中なので待つ。文は `自立型AI\docs\2026-12-23_けいさん工房_上位ページの点検.md` の8・9）
    - 2027-01-20 のあと：portable-power-capacity・teiden-sonae・solar-charge-time・mah-wh の関連ツールに portable-power-jumyou-cost を足す（12/23 は測定中のページなので足していない）
+   - 2027-01-20 のあと：`自立型AI\docs\2026-12-24_新生活の足し込み_けいさん工房.md` の2章（aircon-tatami の早見表の下に16畳用 5.0kW の1文と出典。calc.js の表には行を足さない）と3章（kaden-kaikae の注意点 → sentakuki-youryou の1文。sentakuki-youryou → kaden-kaikae も検討）
    - 2027-04-01：新年度の直し（一覧の5章。国民年金の例、雇止めの期限の延長の有無など）。zeikomi と shokuhin-shouhizei-1pct の「今は8%」「2027年4月から」の書き方も直す。6月に値札の特例の説明を外す。shouhizei-2wari の初めの年を令和9年分にし、冒頭も直す
    - 2027-08-01 以後：一覧の6章（雇用保険の額、厚生年金の上限、社会保険の企業規模など）
    - 原文を確認できたら：灯油の価格（資源エネルギー庁が403）、英語のガソリンの例（EIA が403）、東京ガスの2月分、奨学金の12月以降の利率
