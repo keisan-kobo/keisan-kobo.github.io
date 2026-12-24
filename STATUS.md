@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-24 08:21（paint-amount の10L超の1文を直して公開・本番確認ずみ。答えに合わせて変わる1行 near.js を20ページに追加、新ページ curtain-size・sentakuki-youryou を公開・本番確認ずみ。日本語ツールは115本。グループ社長の依頼は残りなし。ボンベの2ページも公開ずみ。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-24 11:42（1/1の年の切り替えを枝 newyear-2027 に用意ずみ・未公開。グループ社長の合格待ち。その前：paint-amount の10L超の1文を直して公開・本番確認ずみ。答えに合わせて変わる1行 near.js を20ページに追加、新ページ curtain-size・sentakuki-youryou を公開・本番確認ずみ。日本語ツールは115本。グループ社長の依頼は残りなし。ボンベの2ページも公開ずみ。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -151,7 +151,8 @@
 11. **日付つきの直し**（くわしい値は `自立型AI\docs\2026-12-21_けいさん工房_年度切り替えの一覧.md`。直す前に原文を確かめる）：
    - **otc-ruiji-futan：12/28 と 1/6 に、厚労省のページ（https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/otc.html ）で消費税の扱いを確認**し、決まっていたらすぐ計算・本文・FAQ を直す。2027年3月1日に「2月まで」「3月から」の書き方、4月1日に対象薬リストと薬価（drugs.js を作り直す）
    - **2026-12-28：nengajou-maisuu（忘れない）**。「元日に届けるには12月27日まで」が過ぎるので、遅れて出す場合・寒中見舞いの説明を中心にする。説明文も `自立型AI\docs\2026-12-23_けいさん工房_説明文の案.md` の2の案に変える（12/28 より前は変えない。日本郵便の公式の文を確かめてから） 同じ日に `body.html` 12行の「どれか1つに合計を入れれば足ります。」を「内訳を分けないときは、どれか1つに合計を入れ、ほかは0にします。」に変える
-   - **2027-01-01：結果の下の1行**（文は `自立型AI\docs\2026-12-23_けいさん工房_上位10ページの案内.md` の2と3）。①nengajou-maisuu の boothNear を1月用の文に差し替え ②shougakukin-hensai に手取りの計算と JASSO の窓口の1行を足す（12/31 の効果確認の後。公開前にリンク先の200と、JASSO のページの内容を確かめる）
+   - **2027-01-01 の年の切り替えは用意ずみ（未公開・push なし。合格のあと、1/1 の最初の巡回の指示で公開）**：手元だけの枝 `newyear-2027`（先頭 5f7a0f1）。下の3行のうち、日本語は全部、英語は standard-deduction・tax-bracket-calculator・child-tax-credit・hsa-contribution の4つが入っている。手順と前→後・未確認は `自立型AI\handoff\2026-12-24_グループ社長_ツール工房へ（1月1日の年の切り替えを先に用意する・公開しない）.md` の末尾。shougakukin-hensai は 12/31 の効果確認のあと。**E19 の nisa-waku の説明文から年の表記が外れるのは、この公開の日（予定 1/1）。公開したら実際の日をここに書く。**
+  - **2027-01-01：結果の下の1行**（文は `自立型AI\docs\2026-12-23_けいさん工房_上位10ページの案内.md` の2と3）。①nengajou-maisuu の boothNear を1月用の文に差し替え ②shougakukin-hensai に手取りの計算と JASSO の窓口の1行を足す（12/31 の効果確認の後。公開前にリンク先の200と、JASSO のページの内容を確かめる）
    - 2027-01-01：年の表記と初期値（furusato-jougen、nisa-waku、jutaku-loan-koujo、genka-shoukyaku、iryouhi-koujo、shotokuzei・tedori-nenshu・taishokukin-zei、jikyu-nenshu、kinenbi-hizuke、wareki）。英語は 2026年分を初期値のまま、2027年の額を選べるように（standard-deduction、tax-bracket-calculator、child-tax-credit、capital-gains-tax、hsa-contribution、retirement-contribution、self-employment-tax、quarterly-estimated-tax、mileage-deduction）。一覧の2章・3章。**nenrei-hayami に早見表（生まれ年と年齢・学年、2027年）を足して公開**（E15 の組3）。mah-wh の「2027年から」を過去形に
    - **2027-01-01：furusato-jougen の冒頭（meta.json の lead）から「2026年分は12月31日までの寄附です。」の1文を外す**（12/23 に入れた）
    - 2027-01-10〜12：furusato-jougen のワンストップの期限の節を外す
