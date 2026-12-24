@@ -1,0 +1,104 @@
+<p class="box-warn">この計算は、<strong>借主の責任で付いた傷や汚れ</strong>を直す費用についての目安です。普通に暮らしていて付いた傷みや、年数による古びは、原則として借主の負担ではありません。契約に特約がある場合や、貸主との話し合いの結果によって、実際の負担は変わります。</p>
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 傷めた場所と年数</legend>
+<div class="field"><label>どんな傷・汚れですか</label>
+<div class="choices" role="radiogroup" aria-label="どんな傷・汚れですか">
+<label><input type="radio" name="cause" value="fault" checked> 不注意・手入れ不足・わざと（落書き、たばこのヤニ、ペットの傷、放置したカビなど）</label>
+<label><input type="radio" name="cause" value="normal"> ふつうに暮らしていて付いた（家具の跡、日焼け、画びょうの穴など）</label>
+</div></div>
+<div class="field"><label for="part">傷めた場所</label><select id="part"><option value="cloth" selected>クロス（壁紙）</option><option value="carpet">カーペット</option><option value="cushion">クッションフロア</option><option value="floorAll">フローリング（全面の張替え）</option><option value="noAge">フローリングの部分補修・襖紙・障子紙・畳表</option></select></div>
+<div id="age">
+<p class="small" style="margin:0"><strong id="age-label">入居していた年数</strong></p>
+<div class="row2">
+<div class="field"><label for="years">年</label><div class="unit"><input type="number" id="years" inputmode="numeric" min="0" max="100" step="1" value="4"><span>年</span></div></div>
+<div class="field"><label for="months">か月</label><div class="unit"><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0"><span>か月</span></div></div>
+</div>
+</div>
+<div class="field" id="before-field"><label for="before">入居したとき、張替えから経っていた年数</label><div class="unit"><input type="number" id="before" inputmode="numeric" min="0" max="100" step="1" value="0"><span>年</span></div><span class="hint">入居の直前に張り替えられていたなら 0。分からないときは貸主か管理会社に聞いてください（0のままだと、負担が大きめに出ます）</span></div>
+<div class="field" id="structure-field" style="display:none"><label for="structure">建物の構造（耐用年数）</label><select id="structure"><option value="wood" selected>木造（22年）</option><option value="mortar">木骨モルタル造（20年）</option><option value="rc">鉄筋コンクリート造・鉄骨鉄筋コンクリート造（47年）</option><option value="brick">れんが・石・ブロック造（38年）</option><option value="steel34">金属造・骨格材の厚さ 4mm超（34年）</option><option value="steel27">金属造・骨格材の厚さ 3mm超〜4mm（27年）</option><option value="steel19">金属造・骨格材の厚さ 3mm以下（19年）</option></select></div>
+</fieldset>
+<fieldset>
+<legend>2. 工事の費用（見積書の数字）</legend>
+<div class="row2">
+<div class="field"><label for="area">張替え・補修の量</label><div class="unit"><input type="number" id="area" inputmode="decimal" min="0" step="any" value="10"><span>㎡</span></div><span class="hint">クロスは、傷のある壁の一面分まで（幅×天井の高さ）。畳・襖は枚数</span></div>
+<div class="field"><label for="price">工事の単価</label><div class="unit"><input type="number" id="price" inputmode="decimal" min="0" step="any" value="1200"><span>円</span></div><span class="hint">1㎡（畳・襖は1枚）あたり。初めの値は国の計算例の単価で、相場ではありません。全額しか分からないときは、量を1にして、ここに全額を入れます</span></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">借主の負担の目安</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+<!-- BOOTH_NEAR -->
+
+<h2 id="hayami">早見表：クロス・カーペット・クッションフロアの負担割合</h2>
+<p>張替えの費用が全部で12,000円（10㎡ × 1,200円）で、入居時に新品だった場合です。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>入居年数</th><th class="num">借主の負担割合</th><th class="num">借主の負担額</th></tr></thead>
+<tbody>
+<tr data-years="1"><td>1年</td><td class="num">83.3%</td><td class="num">10,000円</td></tr>
+<tr data-years="2"><td>2年</td><td class="num">66.7%</td><td class="num">8,000円</td></tr>
+<tr data-years="3"><td>3年</td><td class="num">50.0%</td><td class="num">6,000円</td></tr>
+<tr data-years="4"><td>4年</td><td class="num">33.3%</td><td class="num">4,000円</td></tr>
+<tr data-years="5"><td>5年</td><td class="num">16.7%</td><td class="num">2,000円</td></tr>
+<tr data-years="6"><td>6年以上</td><td class="num">ほぼ0%</td><td class="num">1円</td></tr>
+</tbody>
+</table></div>
+<p>6年を過ぎても、わざと付けた落書きを消す費用などは、借主の負担になることがあります。</p>
+
+<h3 id="hayami-floor">フローリングを全面張り替える場合</h3>
+<p>費用が全部で150,000円（10㎡ × 15,000円）の例です。こちらは入居年数でなく、建物の築年数で計算しています。</p>
+<div class="table-wrap"><table id="hayami-floor-table">
+<thead><tr><th>築年数</th><th class="num">木造<br>（22年）</th><th class="num">鉄筋コンクリート造<br>（47年）</th></tr></thead>
+<tbody>
+<tr data-built="5"><td>5年</td><td class="num">77.3%<br>115,909円</td><td class="num">89.4%<br>134,043円</td></tr>
+<tr data-built="10"><td>10年</td><td class="num">54.5%<br>81,818円</td><td class="num">78.7%<br>118,085円</td></tr>
+<tr data-built="15"><td>15年</td><td class="num">31.8%<br>47,727円</td><td class="num">68.1%<br>102,128円</td></tr>
+<tr data-built="20"><td>20年</td><td class="num">9.1%<br>13,636円</td><td class="num">57.4%<br>86,170円</td></tr>
+</tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>借主の負担の目安</strong>：張替えの費用のうち、年数による値下がりを引いた残りです。長く住むほど小さくなります。</li>
+<li><strong>貸主の負担の目安</strong>：費用の全額から、借主の負担を引いた額です。</li>
+<li>見積書と比べるときは、「面積」「単価」「負担割合」がそれぞれ書かれているかを見ると、どこが違うのか話しやすくなります。</li>
+<li>次の部屋に入るときにかかるお金は、<a href="/tools/chintai-shoki/">賃貸の初期費用の計算</a>で出せます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">借主の負担割合 ＝ 1 − 経過年数 ÷ 耐用年数<br>借主の負担額 ＝ 量 × 単価 × 負担割合（円未満は四捨五入、最低1円）</div>
+<ul>
+<li>クロス・カーペット・クッションフロアの耐用年数は<strong>6年</strong>です。経過年数は、入居年数に、入居したときにすでに経っていた年数を足して数えます。</li>
+<li>フローリングは、傷の部分だけ直すなら年数を考えず、その費用が負担の対象になります。<strong>全面を張り替える場合だけ</strong>、建物の耐用年数で割合を出します。</li>
+<li>襖紙・障子紙・畳表は消耗品とされ、年数を考えません。</li>
+</ul>
+<p>国土交通省の資料にある計算例と、このツールの結果は次のとおり一致します。</p>
+<div class="table-wrap"><table id="kuni-table">
+<thead><tr><th>国の計算例</th><th class="num">借主の負担</th></tr></thead>
+<tbody>
+<tr><td>クロス 20㎡ × 1,200円、入居4年</td><td class="num">8,000円</td></tr>
+<tr><td>クロス 15㎡ × 1,200円、入居4年</td><td class="num">6,000円</td></tr>
+<tr><td>フローリング全面 13㎡ × 15,000円、木造・築14年</td><td class="num">70,909円</td></tr>
+<tr><td>フローリング全面 10㎡ × 15,000円、鉄筋コンクリート造・新築から20年</td><td class="num">86,170円</td></tr>
+<tr><td>フローリングの部分補修 2㎡ × 15,000円</td><td class="num">30,000円</td></tr>
+</tbody>
+</table></div>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>ガイドラインは、守らなければならない決まりではありません。契約の内容や部屋の使い方によって、個別に判断されます。<strong>契約書に特約があるかを先に確かめてください。</strong></li>
+<li>入居したときにクロスなどがすでに古かった場合、負担はこの表より小さくなります。張替えの時期は、貸主か管理会社に聞いてください。</li>
+<li>クロスの負担は、傷のある箇所を含む一面分までが目安です。色や模様をそろえるために、傷のない面まで張り替える分は、借主の負担としないのがガイドラインの考え方です。</li>
+<li>たばこのヤニや臭いが部屋全体に付いた場合は、部屋全体の張替えやクリーニングが借主の負担とされることがあります。</li>
+<li>実際の請求には、廃材の処分費などが別に入ることがあります。単価も、工事の内容や地域で変わります。</li>
+<li>フローリング全面の経過年数は、国の計算例に合わせて築年数で数えています。途中で張り替えられている場合などは、数え方を貸主と確かめてください。</li>
+<li>ガイドラインは、住まいとして借りた部屋についての考え方です。店や事務所として借りた場合は、このツールの対象外です。</li>
+<li>ハウスクリーニング、鍵の交換、エアコンなどの設備は、このツールの対象外です。</li>
+<li>これは計算の目安で、法律の助言ではありません。請求に納得できないときは、消費生活センター（電話188）などの相談窓口があります。</li>
+</ul>
+</div>
