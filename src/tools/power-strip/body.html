@@ -13,7 +13,7 @@
 <div class="field"><label for="amps">定格電流</label>
 <select id="amps"></select>
 <span class="hint">タップや延長コードの本体・プラグ付近に「15A 125V」「合計1500Wまで」などの表示があります。「15A 125V」なら 15A を選びます。家庭のコンセントは 100V なので、A × 100V で計算します。</span></div>
-<div class="field"><label for="labelw">「合計○○Wまで」の表示がある場合</label><div class="unit"><input type="number" id="labelw" inputmode="decimal" min="0" step="any" value="" placeholder="例：1200"><span>W</span></div><span class="hint">入れると、上の定格電流より優先します。</span></div>
+<div class="field"><label for="labelw">「合計○○Wまで」の表示がある場合</label><div class="unit"><input type="number" id="labelw" inputmode="decimal" min="0" step="any" value="" placeholder="例：1200"><span>W</span></div><span class="hint">入れると、上の定格電流（A）×100V と比べて、小さいほうで判定します。</span></div>
 </fieldset>
 </form>
 

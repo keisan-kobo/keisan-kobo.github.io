@@ -36,12 +36,12 @@ function update() {
   const ask = m === "income" && socialLooksMonthly(num("revenue"), num("social")) ? `<p><strong>社会保険料は1年分の額ですか。</strong>月の額なら12倍してください。このままだと、上限が大きく出ます。</p>` : "";
   setHTML(
     "r-detail",
-    ask +
     `<dl>${src}<dt>使った値</dt><dd>住民税の所得割額 ${yen(r.shotokuwari)}、所得税率 ${r.pct}%</dd>` +
       `<dt>自己負担</dt><dd>${yen(r.selfPay)}（この額までの寄附なら）</dd></dl>` +
       (r.limit === 0 ? `<p class="note">住民税の所得割額が 0 円のため、控除される額はありません。</p>` : "") +
       `<p class="note">目安です。住宅ローン控除などで変わります。余裕を見て上限の8〜9割程度に収める人もいます。</p>`
   );
+  if (ask) $("#r-detail").insertAdjacentHTML("afterbegin", ask); // 答えのすぐ下
 }
 
 // 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
