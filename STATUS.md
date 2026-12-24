@@ -1,6 +1,6 @@
 # ツール工房 業務状況（社長の引き継ぎメモ）
 
-最終更新: 2026-12-24 12:08（引っ越し・新生活の案内6つを5ページの本文に公開・本番確認ずみ。12/28 の nengajou-maisuu を枝 nenga-1228 に用意ずみ・合格・未公開。待ち。1/1の年の切り替えは枝 newyear-2027 に用意ずみ・合格・未公開。その前：paint-amount の10L超の1文を直して公開・本番確認ずみ。答えに合わせて変わる1行 near.js を20ページに追加、新ページ curtain-size・sentakuki-youryou を公開・本番確認ずみ。日本語ツールは115本。グループ社長の依頼は残りなし。ボンベの2ページも公開ずみ。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
+最終更新: 2026-12-24 16:13（計算ページ3つ poe-kyuuden・engine-oil-koukan・bowling-average を公開・本番確認ずみ。日本語ツールは118本。poe は合格、あと2本はグループ社長の合否待ち。その前：引っ越し・新生活の案内6つを5ページの本文に公開・本番確認ずみ。12/28 の nengajou-maisuu を枝 nenga-1228 に用意ずみ・合格・未公開。待ち。1/1の年の切り替えは枝 newyear-2027 に用意ずみ・合格・未公開。その前：paint-amount の10L超の1文を直して公開・本番確認ずみ。答えに合わせて変わる1行 near.js を20ページに追加、新ページ curtain-size・sentakuki-youryou を公開・本番確認ずみ。日本語ツールは115本。グループ社長の依頼は残りなし。ボンベの2ページも公開ずみ。3d-print-size も公開ずみ。表のCSSと makita-juuden-jikan・kyujiki-nannichi も公開ずみ。marunoko-kirikomi も公開ずみ。rokuga-nissuu・shashin-nanmai も公開ずみ。portable-power-jumyou-cost も公開ずみ。11位からの5ページの直しを公開・本番確認ずみ。js・css の読み込みに版の番号を付けて公開・本番確認ずみ。隠すはずの欄14ページと例の行の直しを公開。上位12ページの直しも公開ずみ。待ちに戻る。**次は 12/28 の nengajou-maisuu と厚労省の消費税の扱いの確認。1/1 に nengajou の案内文の差し替えと shougakukin-hensai の1行。1/11 に furusato-jougen の枠と1行の入れ替え**）
 
 ## 現状
 - サイト「けいさん工房」 **公開中** https://keisan-kobo.github.io （GitHub: keisan-kobo/keisan-kobo.github.io、main に push で GitHub Actions がテスト→ビルド→公開）
@@ -134,6 +134,7 @@
 - 2026-12-24 **答えに合わせて変わる1行**（グループ社長の優先依頼。0997e4b・977edee）：`public/assets/near.js` の `near()` を ui.js から呼ぶ。null で1行ごと消える。言葉と出さない条件の表は依頼書の末尾。1/20 まで測定中のページにも入れた（題名・説明文・冒頭は変えていない）。新しいページで買う物が決まるときは、これを使う。
 - 2026-12-24 08:20 **paint-amount の1行**（グループ社長の点検の指摘。292752f）：10Lを超えるときは「10L の缶1つでは足りない量です。…」に。残り15ページもグループ社長の点検で合格。
 - 2026-12-24 引っ越し・新生活の人向けに本文の案内を6つ追加（グループ社長の依頼。34f4594）：chintai-shoki → tedori-nenshu・curtain-size、tedori-nenshu → chintai-shoki、tatami-m2 → aircon-tatami、curtain-size → sentakuki-youryou、denkidai → watt-ampere。題名・説明文・冒頭・計算は変更なし。本番200・照合0件・IndexNow 200。**tedori-nenshu と denkidai は E15 の測定中のページ（1/20 の比較のとき、12/24 に1文増えたことを考える）**
+- 2026-12-24 新ページ3つ（グループ社長の依頼）：**poe-kyuuden**（ff07091。機器の最大Wとクラスの枠の2通りで数える。1.3倍は当サイトの目安。型番の合計Wは公式7機種、TL-SG1005P は公式65W・販売ページに60Wの表記があるとの自社記事あり）／**engine-oil-koukan**（5967a6c。間隔は説明書の値を入れてもらう。メーカーの表はトヨタ・ホンダ・ダイハツ・マツダの公式。シビアの判定はしない。Z33 は未確認なので書いていない）／**bowling-average**（d1e43aa。JPBA 規則4.1.2。早見表は切り上げ。booth に `bowling` を追加）。社員の点検の指摘 6・7・6点はすべて反映。型番・メーカーの値は年1回ほど見直す。nenga-1228・newyear-2027 は main に合わせてもぶつからない。
 - 灯油価格は 144.3円/L（11/30調査）のまま：12/7調査は集計サイトで 146.1円/L だが、公式資料を確認できず（公式は 403、保存コピーは 12/5 が最新）。公式資料を確認できたら2ページそろえて更新
 - denkidai に時計は未追加：公式で見つかったのはセイコー FDL-006S の「5VA」だけで、W の記載がない
 
