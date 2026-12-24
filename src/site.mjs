@@ -266,6 +266,7 @@ export const published = [
   // 春の計算3本（2026-12-25。1月の予定から前倒し）
   "kome-nissuu",
   "genjou-kaifuku-futan",
+  "jidousha-zei-tsukiwari",
 ];
 
 // ---------- 英語版（/en/） ----------

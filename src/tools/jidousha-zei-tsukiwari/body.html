@@ -1,0 +1,93 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 車</legend>
+<div class="field"><label>初めて新規登録した時期</label>
+<div class="choices" role="radiogroup" aria-label="初めて新規登録した時期">
+<label><input type="radio" name="era" value="after" checked> 2019年10月1日以降</label>
+<label><input type="radio" name="era" value="before"> 2019年9月30日以前</label>
+<label><input type="radio" name="era" value="heavy"> 13年を超えた車（ディーゼル車は11年）</label>
+</div><span class="hint">中古車は、買った日ではなく、その車が最初に登録された日（車検証の「初度登録年月」）で選びます。「13年を超えた車」は税額がおよそ15%高くなり、2026年度（2026年4月〜2027年3月）は2013年3月まで、2027年度は2014年3月までに登録したガソリン車です（ディーゼル車は2015年3月まで、2016年3月まで）。電気自動車とガソリンのハイブリッド車は割増しがないので、「2019年9月30日以前」を選びます</span></div>
+<div class="field"><label for="size">総排気量</label><select id="size"><option value="1000">1L以下・電気自動車</option><option value="1500">1L超〜1.5L以下</option><option value="2000" selected>1.5L超〜2L以下</option><option value="2500">2L超〜2.5L以下</option><option value="3000">2.5L超〜3L以下</option><option value="3500">3L超〜3.5L以下</option><option value="4000">3.5L超〜4L以下</option><option value="4500">4L超〜4.5L以下</option><option value="6000">4.5L超〜6L以下</option><option value="over">6L超</option><option value="kei">軽自動車（660cc以下）</option></select><span class="hint">車検証の「総排気量」で選びます。自家用の普通車（乗用車）が対象です</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 手続きと月</legend>
+<div class="field"><label>手続き</label>
+<div class="choices" role="radiogroup" aria-label="手続き">
+<label><input type="radio" name="type" value="new" checked> 新規登録（新車か、ナンバーのない中古車を買った）</label>
+<label><input type="radio" name="type" value="scrap"> 廃車（抹消登録）</label>
+<label><input type="radio" name="type" value="move"> 名義変更（ナンバー付きの車の売買）・ほかの県への引っ越し</label>
+</div></div>
+<div class="field"><label for="month" id="month-label">新規登録した月</label><select id="month"><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8" selected>8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option><option value="1">1月</option><option value="2">2月</option><option value="3">3月</option></select></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">その年度の自動車税</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+<!-- BOOTH_NEAR -->
+
+<h2 id="hayami">早見表：新規登録・廃車の月別の自動車税</h2>
+<p><strong id="month-title">1年分が36,000円の車（1.5L超〜2L以下）の月別の税額</strong>。上で車を選び直すと、この表も変わります。</p>
+<div class="table-wrap"><table id="month-table">
+<thead><tr><th>登録した月</th><th class="num">新規登録</th><th class="num">廃車<br>（抹消登録）</th></tr></thead>
+<tbody id="month-rows">
+<tr data-month="4"><td>4月</td><td class="num">33,000円<br><span class="small">11か月分</span></td><td class="num">3,000円<br><span class="small">1か月分</span></td></tr>
+<tr data-month="5"><td>5月</td><td class="num">30,000円<br><span class="small">10か月分</span></td><td class="num">6,000円<br><span class="small">2か月分</span></td></tr>
+<tr data-month="6"><td>6月</td><td class="num">27,000円<br><span class="small">9か月分</span></td><td class="num">9,000円<br><span class="small">3か月分</span></td></tr>
+<tr data-month="7"><td>7月</td><td class="num">24,000円<br><span class="small">8か月分</span></td><td class="num">12,000円<br><span class="small">4か月分</span></td></tr>
+<tr data-month="8"><td>8月</td><td class="num">21,000円<br><span class="small">7か月分</span></td><td class="num">15,000円<br><span class="small">5か月分</span></td></tr>
+<tr data-month="9"><td>9月</td><td class="num">18,000円<br><span class="small">6か月分</span></td><td class="num">18,000円<br><span class="small">6か月分</span></td></tr>
+<tr data-month="10"><td>10月</td><td class="num">15,000円<br><span class="small">5か月分</span></td><td class="num">21,000円<br><span class="small">7か月分</span></td></tr>
+<tr data-month="11"><td>11月</td><td class="num">12,000円<br><span class="small">4か月分</span></td><td class="num">24,000円<br><span class="small">8か月分</span></td></tr>
+<tr data-month="12"><td>12月</td><td class="num">9,000円<br><span class="small">3か月分</span></td><td class="num">27,000円<br><span class="small">9か月分</span></td></tr>
+<tr data-month="1"><td>1月</td><td class="num">6,000円<br><span class="small">2か月分</span></td><td class="num">30,000円<br><span class="small">10か月分</span></td></tr>
+<tr data-month="2"><td>2月</td><td class="num">3,000円<br><span class="small">1か月分</span></td><td class="num">33,000円<br><span class="small">11か月分</span></td></tr>
+<tr data-month="3"><td>3月</td><td class="num">0円<br><span class="small">0か月分</span></td><td class="num">36,000円<br><span class="small">12か月分</span></td></tr>
+</tbody>
+</table></div>
+<p class="small">3月の新規登録（0か月分）は、「登録した月の翌月から3月まで」という式での計算です。確認した東京都と宮城県の資料には、3月に登録した場合の例は載っていません。</p>
+
+<h2 id="nengaku">1年分の自動車税（自家用の普通車）</h2>
+<div class="table-wrap"><table id="rate-table">
+<thead><tr><th>総排気量</th><th class="num">2019年10月<br>以降に登録</th><th class="num">2019年9月<br>以前に登録</th><th class="num">13年超<br>の車</th></tr></thead>
+<tbody>
+<tr data-size="1000"><td>1L以下・電気自動車</td><td class="num">25,000円</td><td class="num">29,500円</td><td class="num">33,900円</td></tr>
+<tr data-size="1500"><td>1L超〜1.5L以下</td><td class="num">30,500円</td><td class="num">34,500円</td><td class="num">39,600円</td></tr>
+<tr data-size="2000"><td>1.5L超〜2L以下</td><td class="num">36,000円</td><td class="num">39,500円</td><td class="num">45,400円</td></tr>
+<tr data-size="2500"><td>2L超〜2.5L以下</td><td class="num">43,500円</td><td class="num">45,000円</td><td class="num">51,700円</td></tr>
+<tr data-size="3000"><td>2.5L超〜3L以下</td><td class="num">50,000円</td><td class="num">51,000円</td><td class="num">58,600円</td></tr>
+<tr data-size="3500"><td>3L超〜3.5L以下</td><td class="num">57,000円</td><td class="num">58,000円</td><td class="num">66,700円</td></tr>
+<tr data-size="4000"><td>3.5L超〜4L以下</td><td class="num">65,500円</td><td class="num">66,500円</td><td class="num">76,400円</td></tr>
+<tr data-size="4500"><td>4L超〜4.5L以下</td><td class="num">75,500円</td><td class="num">76,500円</td><td class="num">87,900円</td></tr>
+<tr data-size="6000"><td>4.5L超〜6L以下</td><td class="num">87,000円</td><td class="num">88,000円</td><td class="num">101,200円</td></tr>
+<tr data-size="over"><td>6L超</td><td class="num">110,000円</td><td class="num">111,000円</td><td class="num">127,600円</td></tr>
+</tbody>
+</table></div>
+<p class="small">「登録」は、その車が初めて新規登録された日です。標準の税率で、環境性能による軽減は入っていません。「13年超の車」は、4月1日の時点で最初の登録から13年を超えたガソリン車（ディーゼル車は11年）の割増しの額です。電気自動車とガソリンのハイブリッド車には、割増しがありません。</p>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>その年度の自動車税</strong>：新規登録なら、登録した次の月から3月までの分です。廃車なら、4月から抹消登録をした月までの分です。1年分を納めたあとの廃車なら、残りが戻ります。</li>
+<li><strong>1年分との差</strong>：1年分の税額から、月割の税額を引いた額です。</li>
+<li>今の車に乗り続けるか買い替えるかで迷うときは、<a href="/tools/kuruma-norikae/">車の買い替えの損益分岐の計算</a>で、何年で元が取れるかを見られます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">税額 ＝ 1年分の税額 × 課税される月数 ÷ 12（100円未満は切り捨て）<br>新規登録の月数 ＝ 登録した月の翌月から3月まで<br>廃車の月数 ＝ 4月から抹消登録をした月まで</div>
+<p>例：1年分が30,500円の車を4月に新規登録すると、5月から3月までの11か月分で、30,500 × 11 ÷ 12 ＝ 27,958.3… となり、100円未満を切り捨てて27,900円です。</p>
+<p>月割の税額は、宮城県が公表している一覧表（20通りの税額 × 12か月）と、すべて一致することを確かめています。13年を超えた車の割増しの税額は、東京都の税率表（10通り × 12か月）と一致します。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>対象は<strong>自家用の普通車（乗用車）の標準の税率</strong>だけです。営業用・貨物車・キャンピング車は税額が違います。</li>
+<li>環境性能のよい車の軽減（登録した次の年度の分）は計算に入れていません。都道府県独自の免除もあります（東京都の電気自動車など）。</li>
+<li>名義変更や、ほかの都道府県への転出・転入は月割になりません。4月1日の所有者に、その年度の全額がかかります。<strong>下取りや売却に出しただけでは、税金は戻りません。</strong></li>
+<li><strong>軽自動車には月割がありません。</strong>4月1日の所有者に1年分がかかり、年度の途中で廃車しても戻りません。</li>
+<li>2026年4月から、「自動車税種別割」は「自動車税」という名前に変わりました。買うときにかかっていた「環境性能割」は、2026年3月31日で廃止されています。</li>
+<li>2028年10月以後に新しく登録する電気自動車・ハイブリッド車などは、車の重さで決まる税額に変わる予定です（<a href="https://storage.jimin.jp/pdf/news/policy/214884_1.pdf" rel="noopener">2026年12月18日の与党の税制改正大綱</a>。法律の改正はこれから）。それより前に登録した車は対象になりません。</li>
+<li>実際の税額は、都道府県の税事務所からの通知や窓口で確かめてください。</li>
+</ul>
+</div>
