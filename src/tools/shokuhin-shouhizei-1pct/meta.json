@@ -13,7 +13,7 @@
   "booth": "kakeibo",
   "boothLabel": "関連する Excel シート（自作です）",
   "boothText": "1か月の食費がいくらか分からないときに、支出を費目ごとに記録して集計できる家計簿の Excel シートです。消費税の差額の計算はしません。",
-  "related": ["zeikomi", "seikatsuhi-buntan", "koteihi-minaoshi", "waribiki"],
+  "related": ["zeikomi", "seikatsuhi-buntan", "koteihi-minaoshi", "waribiki", "kome-nissuu"],
   "faq": [
     {
       "q": "食料品の消費税が1%になるのは、いつからいつまでですか？",

@@ -1,0 +1,75 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. お米の量と人数</legend>
+<div class="row2">
+<div class="field"><label for="amount">お米の量</label><div class="unit"><input type="number" id="amount" inputmode="decimal" min="0" step="any" value="5"><select id="unit" aria-label="お米の量の単位"><option value="kg" selected>kg</option><option value="gou">合</option></select></div></div>
+<div class="field"><label for="people">食べる人数</label><div class="unit"><input type="number" id="people" inputmode="numeric" min="1" max="20" step="1" value="2"><span>人</span></div></div>
+</div>
+<div class="field"><label for="kind">米の種類</label><select id="kind"><option value="seihaku" selected>精白米（1合 150g）</option><option value="musenmai">無洗米（1合 160g）</option></select><span class="hint">合と重さの換算に使います</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 食べる量</legend>
+<div class="field"><label>食べる量の決め方</label>
+<div class="choices" role="radiogroup" aria-label="食べる量の決め方">
+<label><input type="radio" name="mode" value="average" checked> 全国平均（1人1日 142.6g）</label>
+<label><input type="radio" name="mode" value="own"> 自分で決める</label>
+</div></div>
+<div id="own" style="display:none">
+<div class="row2">
+<div class="field"><label for="bowl">ご飯1回の量（炊いたあと、1人分）</label><div class="unit"><input type="number" id="bowl" inputmode="decimal" min="50" max="500" step="any" value="150"><span>g</span></div><span class="hint">150g は仮の値です。いつもの茶碗によそって、はかった重さを入れてください</span></div>
+<div class="field"><label for="times">1日の回数</label><div class="unit"><input type="number" id="times" inputmode="numeric" min="1" max="6" step="1" value="3"><span>回</span></div></div>
+</div>
+<div class="field"><label for="ratio">ご飯の重さは米の何倍か</label><select id="ratio"><option value="2.2" selected>2.2倍</option><option value="2.3">2.3倍</option></select></div>
+</div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">このお米がもつ目安</p>
+<p class="big">約 <span id="r-days">—</span> <small>日</small></p>
+<div id="r-detail"></div>
+</div>
+<!-- AMAZON_NEAR -->
+
+<h2 id="hayami">早見表：お米2kg・5kg・10kgは何日もつ？</h2>
+<p>全国平均の1人1日 142.6g で計算した日数です。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>お米の量</th><th class="num">1人</th><th class="num">2人</th><th class="num">3人</th><th class="num">4人</th></tr></thead>
+<tbody>
+<tr data-kg="2"><td>2kg</td><td class="num">14.0日</td><td class="num">7.0日</td><td class="num">4.7日</td><td class="num">3.5日</td></tr>
+<tr data-kg="5"><td>5kg</td><td class="num">35.1日</td><td class="num">17.5日</td><td class="num">11.7日</td><td class="num">8.8日</td></tr>
+<tr data-kg="10"><td>10kg</td><td class="num">70.1日</td><td class="num">35.1日</td><td class="num">23.4日</td><td class="num">17.5日</td></tr>
+<tr data-month="30"><td>1か月（30日）に必要な量</td><td class="num">4.3kg</td><td class="num">8.6kg</td><td class="num">12.8kg</td><td class="num">17.1kg</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="hayami-own">毎日3食ご飯なら、5kgは何日？</h3>
+<p>全員が1日3回、炊いたご飯を150gずつ食べる場合の例です。全国平均で見るより早くなくなります。</p>
+<div class="table-wrap"><table id="hayami-own-table">
+<thead><tr><th>ご飯の炊き上がり</th><th class="num">1人</th><th class="num">2人</th><th class="num">3人</th><th class="num">4人</th></tr></thead>
+<tbody>
+<tr data-ratio="2.2"><td>米の2.2倍</td><td class="num">24.4日</td><td class="num">12.2日</td><td class="num">8.1日</td><td class="num">6.1日</td></tr>
+<tr data-ratio="2.3"><td>米の2.3倍</td><td class="num">25.6日</td><td class="num">12.8日</td><td class="num">8.5日</td><td class="num">6.4日</td></tr>
+</tbody>
+</table></div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>もつ日数</strong>：お米の量を、全員が1日に食べる量で割った日数です。次に買う日の見当をつけるときは、少し早めに見ておくと切らしにくくなります。</li>
+<li><strong>1か月に必要な量</strong>：同じ食べ方を30日続けた場合の量です。5kg袋や10kg袋をいくつ買うかの目安になります。</li>
+<li>災害に備えて多めに置いておく量を考えるときは、<a href="/tools/bousai-bichiku/">防災備蓄の必要量の計算</a>で、水とほかの食料も合わせて出せます。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">1人が1日に食べる米（g）＝ 142.6（全国平均）、または ご飯1回の量 × 回数 ÷ 2.2（か 2.3）<br>もつ日数 ＝ 米の量（g）÷（人数 × 1人が1日に食べる米）<br>1か月に必要な量（kg）＝ 人数 × 1人が1日に食べる米 × 30 ÷ 1,000<br>合数 ＝ 米の量（g）÷ 150（無洗米は 160）</div>
+<p>例：5kg を2人で食べると、5,000 ÷（2 × 142.6）＝ 17.53… で、約17.5日です。日数・kg・合数は、最後に小数第1位で四捨五入しています。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>全国平均の 142.6g は、国内に供給された米を人口で割った量で、<strong>実際に食べた量ではありません</strong>。外食や加工品、菓子などに使われた分も含むため、家で炊く量とはずれます。</li>
+<li>「自分で決める」の 150g は、計算のための仮の値です。国が決めた茶碗1杯の量ではありません。</li>
+<li>パンや麺の日が多い、食べ盛りの子どもがいる、お弁当を作るなど、食べ方で日数は大きく変わります。</li>
+<li>玄米・もち米・雑穀は対象外です。お米の値段は計算しません。</li>
+</ul>
+</div>

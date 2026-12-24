@@ -263,6 +263,8 @@ export const published = [
   // 退職の計算ページ2つ（2026-12-25）
   "taishoku-kanpu",
   "taishoku-juminzei",
+  // 春の計算3本（2026-12-25。1月の予定から前倒し）
+  "kome-nissuu",
 ];
 
 // ---------- 英語版（/en/） ----------

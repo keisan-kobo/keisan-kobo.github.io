@@ -19,7 +19,7 @@
   "booth": "kakeibo",
   "boothLabel": "関連する Excel シート（自作です）",
   "boothText": "灯油代を毎月の家計の中で見たいときの、家計簿の Excel シートです。支出の費目は名前を書き換えられるので、どれか1つを「灯油代」に変えれば月ごとに集計できます（無料版は2027年1〜2月分・記録120行）。灯油の使用日数の計算はしません。",
-  "related": ["danbou-hikaku", "denkidai", "ofuro-kosuto", "teiden-sonae", "cassette-stove-jikan", "cassette-bombe-nanbon"],
+  "related": ["danbou-hikaku", "denkidai", "ofuro-kosuto", "teiden-sonae", "cassette-stove-jikan", "cassette-bombe-nanbon", "kome-nissuu"],
   "faq": [
     {
       "q": "燃料消費量（L/h）はどこで見ればいいですか？",
