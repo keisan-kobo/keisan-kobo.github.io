@@ -37,6 +37,7 @@ export function ownerDeduction(months) {
  */
 export function estimate(p = {}) {
   if (empty(p.income)) return NG("事業所得を入れてください。");
+  if (p.special === "") return NG("青色申告特別控除額を入れてください。白色申告や受けていないときは 0 と入れてください。");
   const income = Number(p.income);
   const special = empty(p.special) ? 0 : Number(p.special);
   const months = empty(p.months) ? 12 : Number(p.months);

@@ -55,6 +55,7 @@ export function capitalGains(p = {}) {
     if (!blank(p[k]) && !(Number(p[k]) >= 0)) return { valid: false, reason: label + " must be zero or more. Enter net gains after netting losses." };
   }
   if (!blank(p.magi) && !(Number(p.magi) >= 0)) return { valid: false, reason: "MAGI must be zero or more." };
+  if (p.income === "") return { valid: false, reason: "Enter your ordinary taxable income. It sets the rate on your gains. If you have none, enter 0." };
   const income = n0(p.income);
   const lt = n0(p.ltGain);
   const st = n0(p.stGain);

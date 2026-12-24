@@ -31,12 +31,13 @@ export function rentalCashFlow(p = {}) {
   for (const k of opt) if (!blank(p[k]) && !(Number(p[k]) >= 0)) return { valid: false, reason: "Use numbers of zero or more." };
   if (n0(p.vacancyPct) > 100 || n0(p.mgmtPct) > 100) return { valid: false, reason: "Percentages must be between 0 and 100." };
 
+  if (p.price === "" && blank(p.loan)) return { valid: false, reason: "Enter the purchase price, or the loan amount (0 if there is no loan)." };
   const price = n0(p.price), down = n0(p.down), closing = n0(p.closing);
   const loan = blank(p.loan) ? Math.max(0, price - down) : Number(p.loan);
   const warnings = [];
   if (down > price && price > 0) warnings.push("Down payment is larger than the price.");
   if (loan > 0 && blank(p.ratePct)) return { valid: false, reason: "Enter the loan interest rate (use 0 only for an interest-free loan)." };
-  if (loan > 0 && !(n0(p.years) > 0)) warnings.push("Enter the loan term in years, or the mortgage payment stays at $0.");
+  if (loan > 0 && !(n0(p.years) > 0)) return { valid: false, reason: "Enter the loan term in years." };
 
   const gross = Number(p.rent) * 12;
   const vacancy = gross * n0(p.vacancyPct) / 100;

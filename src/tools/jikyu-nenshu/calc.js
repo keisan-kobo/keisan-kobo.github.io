@@ -54,6 +54,15 @@ export function convert(p = {}) {
   return { valid: true, hourly, daily, weekly, monthly, annual, daysPerWeek, hoursPerWeek, hoursPerYear: hoursPerDay * daysPerMonth * 12 };
 }
 
+// 社会保険の「4分の3」：週の時間と月の日数の両方で見る。正社員が週40時間・月21日の会社の例
+export const FULL_WEEK_HOURS = 40;
+export const FULL_MONTH_DAYS = 21;
+/** @returns {"both"|"hoursOnly"|"none"} 上の会社の例で、時間も日数も4分の3以上／時間だけ4分の3以上／時間が足りない */
+export function threeQuarters(hoursPerWeek, daysPerMonth) {
+  if (Math.round(hoursPerWeek * 1e6) / 1e6 < FULL_WEEK_HOURS * 0.75) return "none";
+  return daysPerMonth >= FULL_MONTH_DAYS * 0.75 ? "both" : "hoursOnly";
+}
+
 /** 年収（円）が各「壁」の金額を超えているか。 */
 export function wallStatus(annual) {
   return {

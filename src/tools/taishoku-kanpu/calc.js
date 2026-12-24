@@ -44,6 +44,7 @@ export function taishokuKanpu(p = {}) {
   const social = nonneg(p.social);
   const selfPaid = nonneg(p.selfPaid);
   const other = nonneg(p.other);
+  if (p.social === "") return NG("社会保険料等の金額を入れてください。引かれていない人は 0 と入れてください。");
   if ([revenue, withheld, social, selfPaid, other].some(Number.isNaN)) return NG("0 以上の数で入れてください。");
   if (withheld > revenue / 2) return NG("源泉徴収税額が、支払金額の半分を超えています。欄を取り違えていないか、源泉徴収票で確かめてください。");
   if (social > revenue / 2) return NG("社会保険料等の金額が、支払金額の半分を超えています。欄を取り違えていないか、源泉徴収票で確かめてください。");

@@ -20,6 +20,7 @@ const n0 = (v) => (blank(v) ? 0 : Number(v));
 export function childTaxCredit(p = {}) {
   const status = PHASEOUT[p.status] ? p.status : "single";
   if (blank(p.magi) || !Number.isFinite(Number(p.magi))) return { valid: false, reason: "Enter your modified AGI (MAGI)." };
+  if (p.children === "" && blank(p.others)) return { valid: false, reason: "Enter the number of children or other dependents." };
   const children = n0(p.children);
   const others = n0(p.others);
   if (![children, others].every((x) => Number.isInteger(x) && x >= 0 && x <= 50))
@@ -44,10 +45,14 @@ export function childTaxCredit(p = {}) {
   const nonrefundable = taxGiven ? Math.min(credit, tax) : null;
   const left = taxGiven ? credit - nonrefundable : credit;
   const refundable = Math.min(left, actcCap, earnedLimit);
+  // Without earned income the refundable part is unknown (not zero)
+  const earnedBlank = children > 0 && blank(p.earned);
+  const needEarned = earnedBlank && taxGiven && left > 0;
   const usable = taxGiven ? nonrefundable + refundable : null; // what you can actually use
   return {
     valid: true, usable, status, magi, children, others, maxCredit, threshold, excess, reduction, credit,
     actcCap, earnedLimit, taxGiven, nonrefundable, refundable,
+    earnedBlank, needEarned,
     refundableMayApply: children > 0,
     threeOrMore: children >= 3,
   };

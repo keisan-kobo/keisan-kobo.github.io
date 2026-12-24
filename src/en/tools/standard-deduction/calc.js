@@ -27,6 +27,7 @@ export function standardDeduction(p = {}) {
   if (![seniors, blind].every((x) => Number.isInteger(x) && x >= 0 && x <= maxPeople))
     return { valid: false, reason: `For this filing status, enter 0 to ${maxPeople} for each of the 65-or-older and blind counts.` };
   const dependent = !!p.dependent;
+  if (dependent && p.earned === "") return { valid: false, reason: "Enter your earned income. If you had none, enter 0." };
   if (dependent && !blank(p.earned) && !(Number(p.earned) >= 0)) return { valid: false, reason: "Earned income must be zero or more." };
   if (!blank(p.magi) && !Number.isFinite(Number(p.magi))) return { valid: false, reason: "Enter MAGI as a number, or leave it blank." };
 

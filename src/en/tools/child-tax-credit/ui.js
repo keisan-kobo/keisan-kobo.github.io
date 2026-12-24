@@ -23,6 +23,13 @@ function update() {
     setHTML("r-detail", escapeHTML(r.reason));
     return;
   }
+  if (r.needEarned) {
+    setText("r-title", "Credit you can use: estimated");
+    setText("r-main", "—");
+    setText("r-note", "");
+    setHTML("r-detail", `<p><strong>Enter your earned income.</strong> Your income tax is smaller than the credit (${usd(r.credit)}), and how much of the rest can be refunded depends on earned income. If you had none, enter 0.</p>`);
+    return;
+  }
   setText("r-title", r.taxGiven ? "Credit you can use: estimated" : "Maximum credit: estimated");
   setText("r-main", fmt(r.taxGiven ? r.usable : r.credit, 0));
   const unused = r.taxGiven ? r.credit - r.usable : 0;
@@ -42,10 +49,10 @@ function update() {
       rows.push(["Offsets your income tax (nonrefundable)", usd(r.nonrefundable)]);
       rows.push(["Refundable (ACTC)", usd(r.refundable)]);
     } else {
-      rows.push(["Most that could be refundable (ACTC)", usd(r.refundable)]);
+      rows.push(["Most that could be refundable (ACTC)", r.earnedBlank ? "enter earned income" : usd(r.refundable)]);
     }
     rows.push(["Cap: $1,700 per child", usd(r.actcCap)]);
-    rows.push(["Cap: 15% of earned income over $2,500", usd(r.earnedLimit)]);
+    rows.push(["Cap: 15% of earned income over $2,500", r.earnedBlank ? "enter earned income" : usd(r.earnedLimit)]);
   } else if (r.taxGiven) {
     rows.push(["Offsets your income tax (nonrefundable)", usd(r.nonrefundable)]);
   }

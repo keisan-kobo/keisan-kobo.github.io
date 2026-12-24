@@ -29,7 +29,7 @@ const bad = (v) => !blank(v) && !(Number.isFinite(Number(v)) && Number(v) >= 0);
 export function quarterlyPlan(p = {}) {
   for (const k of ["incomeTax", "seProfit", "otherTax", "withholding", "paid", "priorTax", "priorAgi", "w2Wages"])
     if (bad(p[k])) return { valid: false, reason: "Enter zero or positive numbers." };
-  if (blank(p.incomeTax) && blank(p.seProfit)) return { valid: false, reason: "Enter your expected income tax or your net self-employment profit." };
+  if (p.incomeTax === "" || (blank(p.incomeTax) && blank(p.seProfit))) return { valid: false, reason: "Enter your expected income tax. If you expect none, enter 0." };
 
   const se = blank(p.seProfit) ? null : seTax({ profit: Number(p.seProfit), w2Wages: p.w2Wages, status: p.mfs ? "mfs" : "single" });
   const seAmount = se && se.valid ? se.total : 0;

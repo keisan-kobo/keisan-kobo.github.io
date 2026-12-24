@@ -14,6 +14,7 @@ export function hourlyRate(p = {}) {
   if (!(Number(p.hoursPerWeek) > 0)) return { valid: false, reason: "Enter the hours you work per week." };
   if (!(Number(p.daysPerWeek) > 0) || Number(p.daysPerWeek) > 7) return { valid: false, reason: "Days per week must be between 1 and 7." };
   if (!(Number(p.billablePct) > 0) || Number(p.billablePct) > 100) return { valid: false, reason: "Billable share must be above 0 and at most 100%." };
+  if (p.taxPct === "") return { valid: false, reason: "Enter a tax and contribution percentage. Enter 0 to leave taxes out." };
   const tax = n0(p.taxPct);
   if (tax >= 100) return { valid: false, reason: "Tax rate must be under 100%." };
   const weeksOff = n0(p.weeksOff);

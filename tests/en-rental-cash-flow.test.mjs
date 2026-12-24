@@ -88,10 +88,10 @@ test("月額→年額、無効入力", () => {
   assert.equal(rentalCashFlow({ rent: 1000, vacancyPct: 100 }).noi, 0);
 });
 
-test("ローンありで期間空欄：警告（返済0のまま）", () => {
+test("ローンありで期間空欄：返済0で答えず、期間を聞く", () => {
   const r = rentalCashFlow({ rent: 2000, price: 300000, down: 60000, ratePct: 6 });
-  assert.equal(r.payment, 0);
-  assert.ok(r.warnings.some((w) => /term/i.test(w)));
+  assert.equal(r.valid, false);
+  assert.match(r.reason, /term/i);
 });
 
 test("極端値：家賃100万・価格1億 でも有限値", () => {

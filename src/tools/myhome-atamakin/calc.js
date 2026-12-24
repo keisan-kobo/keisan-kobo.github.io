@@ -50,6 +50,7 @@ export function calcAtamakin(input = {}) {
 
   // 頭金
   const downMode = input.downMode === "amount" ? "amount" : "rate";
+  if ((downMode === "amount" ? input.downAmount : input.downRate) === "") return NG(`頭金の${downMode === "amount" ? "額" : "割合"}を入れてください。頭金なしなら 0 と入れてください。`);
   let down;
   let downRate;
   if (downMode === "rate") {

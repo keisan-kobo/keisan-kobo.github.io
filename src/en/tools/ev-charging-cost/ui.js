@@ -24,6 +24,13 @@ $("#mode").addEventListener("change", () => {
   if (!(next > 0)) return;
   swapped = { from: cur, to: next };
   $("#eff-val").value = String(next);
+  const unit = $("#mode").value === "mikwh" ? ["kWh/100 mi", "mi/kWh"] : ["mi/kWh", "kWh/100 mi"];
+  setHTML("eff-conv", `<strong>Converted ${fmt(cur, 2)} ${unit[0]} to ${fmt(next, 2)} ${unit[1]}.</strong> If ${fmt(cur, 2)} was already in ${unit[1]}, type it again.`);
+  $("#eff-conv").hidden = false;
+});
+
+$("#eff-val").addEventListener("input", () => {
+  $("#eff-conv").hidden = true;
 });
 
 function update() {

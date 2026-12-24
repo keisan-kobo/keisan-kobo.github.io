@@ -49,7 +49,7 @@ export function monthlyLimit(type, other = 0) {
  * @param {number} p.monthly    iDeCo の月の掛金【必須】
  * @param {string} p.mode       "salary"（給与の年収から）または "taxable"（課税所得を直接）
  * @param {number} [p.revenue]  給与の年収（mode=salary）
- * @param {number} [p.social]   社会保険料（mode=salary。空欄=年収×15%の目安）
+ * @param {number} [p.social]   社会保険料（mode=salary。空欄=年収×15%の目安。第3号は自分で年金・健康保険の保険料を払わないので、空欄=0）
  * @param {number} [p.otherDeduct] iDeCo 以外のその他の所得控除（mode=salary。空欄=0）
  * @param {number} [p.taxable]  iDeCo を除いた所得税の課税所得（mode=taxable）
  * @param {number} [p.residentTaxable] iDeCo を除いた住民税の課税所得（mode=taxable。空欄=所得税の課税所得と同額）
@@ -93,7 +93,7 @@ export function simulate(p = {}) {
     if (empty(p.revenue)) return NG("給与の年収を入れてください。");
     const od = nonneg(p.otherDeduct, 0);
     if (Number.isNaN(od)) return NG("0 以上の数で入れてください。");
-    const common = { revenue: p.revenue, social: p.social };
+    const common = { revenue: p.revenue, social: p.type === "spouse" && empty(p.social) ? 0 : p.social };
     const a = estimate({ ...common, otherTax: od });
     if (!a.valid) return a;
     const b = estimate({ ...common, otherTax: od + annual });

@@ -36,6 +36,7 @@ export function rentalDepreciation(p = {}) {
   const year = Math.round(Number(p.year));
   if (!(year >= 1990 && year <= 2100)) return { valid: false, reason: "Enter a year such as 2026." };
 
+  if (p.landPct === "" && blank(p.landValue)) return { valid: false, reason: "Enter the land share. Land cannot be depreciated. Enter 0 only if the price does not include land." };
   const costs = n0(p.costs);
   const impr = n0(p.improvements);
   const total = price + costs;

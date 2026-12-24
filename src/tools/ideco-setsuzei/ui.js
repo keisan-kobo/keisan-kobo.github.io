@@ -15,6 +15,8 @@ function update() {
   const m = mode();
   $("#other-field").hidden = !w.needs;
   if (w.needs) $("#other-label").textContent = w.needs;
+  $("#social").placeholder = type === "spouse" ? "空欄＝0円" : "空欄＝年収×15%の目安";
+  $("#social-hint").hidden = type !== "spouse";
   $("#mode-salary").hidden = m !== "salary";
   $("#mode-taxable").hidden = m !== "taxable";
   const r = simulate({

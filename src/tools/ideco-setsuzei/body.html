@@ -22,7 +22,7 @@
 </div></div>
 <div id="mode-salary">
 <div class="field"><label for="revenue">給与の年収（源泉徴収票の「支払金額」）</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="5000000"><span>円</span></div></div>
-<div class="field"><label for="social">社会保険料</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" placeholder="空欄＝年収×15%の目安"><span>円</span></div></div>
+<div class="field"><label for="social">社会保険料</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" placeholder="空欄＝年収×15%の目安"><span>円</span></div><span class="hint" id="social-hint" hidden>第3号の人は、年金と健康保険の保険料を自分では払わないので、空欄なら0円で計算します。給与から雇用保険料などが引かれている人は、その年額を入れてください</span></div>
 <div class="field"><label for="other-deduct">iDeCo 以外のその他の所得控除（配偶者控除・生命保険料控除など）</label><div class="unit"><input type="number" id="other-deduct" inputmode="numeric" min="0" step="1" placeholder="空欄＝0"><span>円</span></div></div>
 </div>
 <div id="mode-taxable" hidden>
