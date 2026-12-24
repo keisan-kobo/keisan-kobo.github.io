@@ -109,7 +109,8 @@ test("書き方：医師の判断・含まない費用・消費税を書き、�
   assert.ok(html.indexOf("医師が判断します") < html.indexOf("<form"));
   assert.ok(html.includes("必要な受診はこれまでどおりできます"));
   assert.ok(read("ui.js").includes("診察料・処方箋料・薬局の調剤の手数料は含みません"));
-  assert.ok(html.includes("消費税の扱いは決まっていません"));
+  assert.ok(html.includes("消費税は、非課税になる方向です") && html.includes("法律の改正はこれからです"));
+  assert.ok(!html.includes("消費税の扱いは決まって"));
   for (const s of [html, JSON.stringify(m)]) {
     assert.ok(s.includes("がん、指定難病、小児慢性特定疾病の治療に関連して使う")); // 「など」を付けない（対象はこの3つ）
     assert.ok(s.includes("リフィル処方箋の2回目以降も同じです"));
