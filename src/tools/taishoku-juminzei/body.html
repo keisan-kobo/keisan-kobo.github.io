@@ -1,0 +1,100 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 今の年度の住民税（2027年5月分まで）</legend>
+<div class="field"><label for="monthly">給与から引かれている住民税（月額）</label><div class="unit"><input type="number" id="monthly" inputmode="numeric" min="0" step="1" value="12500"><span>円</span></div><span class="hint">給与明細の「住民税」。6月分だけ端数で違うことがあるので、7月以降の額を入れます。引かれていない人は 0</span></div>
+<div class="field"><label for="month">退職する月</label>
+<select id="month">
+<option value="6">2026年6月</option>
+<option value="7">2026年7月</option>
+<option value="8">2026年8月</option>
+<option value="9">2026年9月</option>
+<option value="10">2026年10月</option>
+<option value="11">2026年11月</option>
+<option value="12">2026年12月</option>
+<option value="1">2027年1月</option>
+<option value="2">2027年2月</option>
+<option value="3" selected>2027年3月</option>
+<option value="4">2027年4月</option>
+<option value="5">2027年5月</option>
+</select></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 次の年度の住民税（2027年6月から払う分）</legend>
+<div class="field"><label for="revenue">2026年の支払金額</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">2026年1〜12月の源泉徴収票の額（2枚以上なら合計）。2027年の給与ではありません。退職金は入れません</span></div>
+<div class="field"><label for="social">2026年の社会保険料</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" placeholder="空欄＝支払金額×15%の目安"><span>円</span></div><span class="hint">源泉徴収票の「社会保険料等の金額」と、自分で払った国民健康保険・国民年金の合計</span></div>
+<details>
+<summary>家族・ほかの控除がある人</summary>
+<div class="row2">
+<div class="field"><label for="n-general">一般の扶養親族（人）</label><input type="number" id="n-general" inputmode="numeric" min="0" step="1" value="0"><span class="hint">16歳以上で、19歳未満・23歳以上70歳未満</span></div>
+<div class="field"><label for="n-specific">特定扶養親族（人）</label><input type="number" id="n-specific" inputmode="numeric" min="0" step="1" value="0"><span class="hint">19歳以上23歳未満</span></div>
+<div class="field"><label for="n-cohab">老人扶養・同居の老親等（人）</label><input type="number" id="n-cohab" inputmode="numeric" min="0" step="1" value="0"><span class="hint">70歳以上の父母・祖父母で同居</span></div>
+<div class="field"><label for="n-elder">老人扶養・それ以外（人）</label><input type="number" id="n-elder" inputmode="numeric" min="0" step="1" value="0"><span class="hint">70歳以上で別居など</span></div>
+<div class="field"><label for="n-family">扶養している配偶者と16歳未満の子（人）</label><input type="number" id="n-family" inputmode="numeric" min="0" step="1" value="0"><span class="hint">住民税がかからない所得の線にだけ使います。合計所得62万円以下の人が対象</span></div>
+<div class="field"><label for="other">ほかの所得控除の合計</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">配偶者控除（住民税は33万円。本人の所得と配偶者の年齢で変わります）・生命保険料控除など、住民税の控除の額</span></div>
+</div>
+</details>
+<div class="field"><div class="choices">
+<label><input type="checkbox" id="special"> 障害者・未成年者・寡婦・ひとり親に当てはまる</label>
+<label><input type="checkbox" id="has-other"> 2026年に、給与のほかの所得がある（年金・副業・事業・不動産など）</label>
+</div></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">今の年度の、残りの住民税</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">2027年6月から払う住民税の目安（令和9年度・1年分）</p>
+<p class="big"><span id="n-main">—</span> <small>円</small></p>
+<div id="n-detail"></div>
+</div>
+<!-- BOOTH_NEAR -->
+
+<h2>使い方</h2>
+<ol>
+<li>給与明細の住民税の額と、退職する月を入れると、今の年度の残りと払い方が出ます。</li>
+<li>2026年の源泉徴収票の支払金額と社会保険料を入れると、2027年6月から払う額と、4回に分けたときの1回分が出ます。</li>
+</ol>
+
+<h2>退職したあとの住民税は、2つに分けて考える</h2>
+<p>住民税は、前の年の所得で決まり、6月から翌年5月にかけて払います。そのため、退職して収入がなくなっても、払う分が残ります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>退職する月</th><th>今の年度の残り</th><th>次の年度の分</th></tr></thead>
+<tbody>
+<tr><td>6月〜12月</td><td>納付書で分けて払う。申し出れば、最後の給与などから一括</td><td rowspan="3">前の年の所得で決まり、6月ごろに市区町村から通知が届く</td></tr>
+<tr><td>1月〜4月</td><td>最後の給与や退職金から一括で引かれる（足りないときは納付書）</td></tr>
+<tr><td>5月</td><td>5月の給与で払い終わる</td></tr>
+</tbody></table></div>
+
+<h2>早見表：2027年6月から払う住民税</h2>
+<p>扶養なし、社会保険料は支払金額の15%、均等割5,000円とした目安です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>2026年の支払金額</th><th class="num">1年分</th><th class="num">1回目</th><th class="num">2〜4回目</th></tr></thead>
+<tbody>
+<tr><td>200万円</td><td class="num">55,500円</td><td class="num">16,500円</td><td class="num">13,000円</td></tr>
+<tr><td>250万円</td><td class="num">89,000円</td><td class="num">23,000円</td><td class="num">22,000円</td></tr>
+<tr><td>300万円</td><td class="num">116,500円</td><td class="num">29,500円</td><td class="num">29,000円</td></tr>
+<tr><td>350万円</td><td class="num">144,000円</td><td class="num">36,000円</td><td class="num">36,000円</td></tr>
+<tr><td>400万円</td><td class="num">175,500円</td><td class="num">46,500円</td><td class="num">43,000円</td></tr>
+<tr><td>500万円</td><td class="num">240,500円</td><td class="num">60,500円</td><td class="num">60,000円</td></tr>
+</tbody></table></div>
+
+<h2>計算の考え方</h2>
+<div class="formula">今の年度の残り ＝ 月額 × 残りの月数（6〜12月の退職は 17 − 月、1〜4月は 5 − 月、5月は 0）<br>次の年度の所得割 ＝（給与所得 − 社会保険料 − 基礎控除43万円 − 扶養控除など。千円未満切り捨て）× 10% − 調整控除（100円未満切り捨て）<br>次の年度の1年分 ＝ 所得割 ＋ 均等割（目安5,000円。うち1,000円は国の森林環境税）<br>4回に分ける額 ＝ 1年分 ÷ 4 の千円未満を切り捨て、余りは1回目に足す</div>
+<p>例：月12,500円で3月に退職すると、残りは4月分と5月分の2か月で25,000円です。6月に退職すると、7月分から翌5月分までの11か月で137,500円です。</p>
+<p>例：2026年の支払金額300万円・社会保険料45万円なら、給与所得は202万円、202万 − 45万 − 43万 ＝ 114万円です。114,000 − 2,500（調整控除）＋ 5,000 ＝ 116,500円で、1回目が29,500円、2〜4回目が29,000円です。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。税率・均等割・納期・端数の扱いは市区町村の条例で決まり、少し違う所があります。正しい額は、市区町村から届く税額決定の通知で確かめてください。</li>
+<li>均等割がかからない所得は、扶養がいない人で45万円以下が基準です。市区町村によっては41万5千円・38万円以下です。</li>
+<li>次の年度の住民税は、2027年1月1日に住んでいた市区町村に払います。そのあと引っ越しても、払う先は変わりません。</li>
+<li>退職金の住民税は、退職金が払われるときに別に引かれます。<a href="/tools/taishokukin-zei/">退職金の税金</a>のページで目安を見られます。</li>
+<li>払うのが難しいときは、納期の前に市区町村の窓口に相談してください。</li>
+</ul>
+</div>

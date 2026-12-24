@@ -17,6 +17,7 @@
   "booth2PaidOnly": true,
   "booth2Text": "確定申告に必要な書類を、ケースに○をつけて一覧にする Excel シートです。年の途中で退職した人のケースは製品版だけに入っています（無料版にはありません）。",
   "related": [
+    "taishoku-juminzei",
     "shitsugyou-teate",
     "kenpo-taishokugo",
     "taishokukin-zei",

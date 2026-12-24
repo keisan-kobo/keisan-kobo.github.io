@@ -262,6 +262,7 @@ export const published = [
   "bowling-average",
   // 退職の計算ページ2つ（2026-12-25）
   "taishoku-kanpu",
+  "taishoku-juminzei",
 ];
 
 // ---------- 英語版（/en/） ----------

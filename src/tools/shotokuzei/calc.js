@@ -97,6 +97,8 @@ export function incomeTaxWithReconstruction(taxable) {
  * @param {number} [p.elder]        老人扶養親族（それ以外）
  * @param {number} [p.otherTax]     その他の所得控除（所得税用。配偶者控除・生命保険料控除など。空欄=0）
  * @param {number} [p.otherRes]     その他の所得控除（住民税用。空欄なら所得税用と同額）
+ * @param {number} [p.salaryIncome] 給与所得。別表第五の額で計算したいときに渡す（空欄=式で出す）
+ * @param {number} [p.family]       控除の欄にない家族（同一生計配偶者・16歳未満の子）の人数。住民税の非課税の線だけに使う
  */
 export function estimate(p = {}) {
   if (empty(p.revenue)) return NG("給与の年収を入れてください。");
@@ -117,7 +119,7 @@ export function estimate(p = {}) {
 
   const social = socialIn === null ? socialInsurance(revenue, "") : Math.floor(socialIn);
   const socialIsEstimate = socialIn === null;
-  const income = Math.floor(sal.income); // 給与所得（合計所得金額として扱う）
+  const income = Math.floor(empty(p.salaryIncome) ? sal.income : Number(p.salaryIncome)); // 給与所得（合計所得金額として扱う）
 
   // 扶養控除
   let depTax = 0;
@@ -152,7 +154,7 @@ export function estimate(p = {}) {
     adjust = Math.floor(adjust);
   }
   // 所得割は、所得が非課税の線以下なら0。線を少し超えた人は、引いたあとの所得が線を下回らない額まで（附則3条の3）
-  const people = n.general + n.specific + n.elderCohab + n.elder;
+  const people = n.general + n.specific + n.elderCohab + n.elder + (count(p.family) || 0);
   const over = income - residentLines(people).shotokuwari;
   const shotokuwari = residentTaxable > 0 && over > 0 ? Math.max(0, floor100(Math.min(gross - adjust, over))) : 0;
   // 均等割は、所得割が0でも、所得が非課税の線を超えていればかかる。線が市区町村で違う間は0にして、画面で知らせる
