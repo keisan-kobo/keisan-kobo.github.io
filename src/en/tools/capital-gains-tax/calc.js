@@ -47,7 +47,7 @@ export function marginalRate(status, income) {
 
 /**
  * p: { status, income (ordinary taxable income, before gains), ltGain (net long-term gain, >= 0), stGain (net short-term gain, >= 0),
- *      otherNii (optional other net investment income: interest, dividends, rents), magi (optional) }
+ *      otherNii (optional other net investment income: interest, dividends, rents; already part of income, so it is not added to MAGI again), magi (optional) }
  */
 export function capitalGains(p = {}) {
   const status = BRACKETS[p.status] ? p.status : "single";
@@ -75,7 +75,7 @@ export function capitalGains(p = {}) {
 
   const nii = lt + st + otherNii;
   const magiEstimated = blank(p.magi);
-  const magi = magiEstimated ? income + st + lt + otherNii + STANDARD_DEDUCTION[status] : Number(p.magi);
+  const magi = magiEstimated ? income + st + lt + STANDARD_DEDUCTION[status] : Number(p.magi);
   const niitThreshold = NIIT_THRESHOLD[status];
   const niitBase = Math.min(nii, Math.max(0, magi - niitThreshold));
   const niit = niitBase * NIIT_RATE;

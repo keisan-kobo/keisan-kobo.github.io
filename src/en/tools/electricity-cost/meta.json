@@ -8,7 +8,7 @@
   "lead": "Enter your rate per kWh, then each appliance's watts and hours per day. You get the cost per day, month and year, and a total. The default rate is a national average; use the rate on your bill. These are estimates.",
   "category": "power",
   "order": 10,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "checked": "2026-12-02",
   "amazon": [
     {

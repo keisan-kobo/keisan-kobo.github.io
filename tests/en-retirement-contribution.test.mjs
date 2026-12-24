@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { retirement, catchUpFor, iraDeductionShare, DEFERRAL, CATCH_UP, SUPER_CATCH_UP, IRA, IRA_CATCH_UP, ROTH_RANGE } from "../src/en/tools/retirement-contribution/calc.js";
+import { retirement, catchUpFor, iraDeductionShare, DEFERRAL, CATCH_UP, SUPER_CATCH_UP, IRA, IRA_CATCH_UP, ROTH_RANGE, rothLimit } from "../src/en/tools/retirement-contribution/calc.js";
 
 const close = (a, b, eps = 0.005) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -71,4 +71,15 @@ test("Pub 590-A Worksheet 1-2：控除上限=7,500x(91,000-MAGI)/10,000 を $10 
   // 拠出 5,000、MAGI 86,000：上限 3,750 → 控除 3,750（ツールは 2,500）
   const r = retirement({ age: 40, cIra: 5000, typeIra: "traditional", rate: 100, status: "single", covered: true, magi: 86000 });
   close(r.iraDeductible, 3750);
+});
+
+test("Roth IRA の上限（Pub 590-A Worksheet 2-2）：45歳 Single 167,000→510、最低200、168,000以上→0", () => {
+  const r = (magi, o = {}) => retirement({ age: 45, typeIra: "roth", cIra: 7500, status: "single", magi, ...o });
+  const a = r(167000);
+  assert.equal(a.iraLimit, 510); assert.equal(a.limit401 + a.iraLimit, 25010); assert.equal(a.overIra, 6990); assert.equal(a.remainingIra, 0);
+  assert.equal(r(153000).iraLimit, 7500); assert.equal(r("").iraLimit, 7500);
+  assert.equal(r(167990).iraLimit, 200); assert.equal(r(168000).iraLimit, 0); assert.equal(r(168000).overIra, 7500);
+  assert.equal(r(167000, { typeIra: "traditional" }).iraLimit, 7500);
+  // 同じ紙の例（2025年：上限7,000、150,000 から 15,000 の幅で 1,000 超）と同じ手順：7,000 x (1 - 0.067) = 6,531 → 6,540
+  assert.equal(rothLimit(7000, "single", 154000), 6540);
 });

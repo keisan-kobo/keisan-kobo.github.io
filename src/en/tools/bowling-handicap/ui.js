@@ -11,6 +11,8 @@ function update() {
   const basisOther = $("#basissel").value === "other";
   const pctOther = $("#pctsel").value === "other";
   $("#custom-row").hidden = !(basisOther || pctOther);
+  $("#basis-field").hidden = !basisOther;
+  $("#pct-field").hidden = !pctOther;
   const basis = basisOther ? v("basis") : Number($("#basissel").value);
   const pct = pctOther ? v("pct") : Number($("#pctsel").value);
   const bowlers = [];

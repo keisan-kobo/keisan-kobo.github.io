@@ -7,7 +7,7 @@
   "lead": "Enter the monthly rent and the move-in or move-out date. You get the days charged, the daily rate and the prorated rent for three common methods. These are estimates; follow your lease.",
   "category": "money",
   "order": 21,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Landlord record books and rental logs", "q": "landlord rental property record keeping book" },

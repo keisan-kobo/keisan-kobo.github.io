@@ -48,11 +48,13 @@ export function rentalCashFlow(p = {}) {
   const pmt = monthlyPayment(loan, p.ratePct, p.years);
   const debtYear = pmt * 12;
   const cfYear = noi - debtYear;
-  const cash = down + closing;
+  // All cash (loan entered as 0): the whole price is paid in cash, not just the down payment
+  const allCash = !blank(p.loan) && loan === 0 && price > 0;
+  const cash = (allCash ? price : down) + closing;
   return {
     valid: true, warnings, gross, vacancy, collected, mgmt, tax, insurance: ins, hoa, repairs, opex, noi,
     loan, payment: pmt, debtYear, cfYear, cfMonth: cfYear / 12,
-    cashInvested: cash,
+    cashInvested: cash, allCash,
     capRate: price > 0 ? noi / price : null,
     cashOnCash: cash > 0 ? cfYear / cash : null,
     dscr: debtYear > 0 ? noi / debtYear : null,

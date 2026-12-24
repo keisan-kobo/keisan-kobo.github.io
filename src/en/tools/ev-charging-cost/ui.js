@@ -15,12 +15,21 @@ $("#eff").addEventListener("input", () => {
 
 const form = $("#calc-form");
 
+// Switching the unit converts the number (30 kWh/100 mi <-> 3.33 mi/kWh). Switching straight back restores what was typed.
+let swapped = null;
+$("#mode").addEventListener("change", () => {
+  const cur = num("eff-val");
+  if (!(cur > 0)) return;
+  const next = swapped && swapped.to === cur ? swapped.from : Math.round(10000 / cur) / 100;
+  if (!(next > 0)) return;
+  swapped = { from: cur, to: next };
+  $("#eff-val").value = String(next);
+});
+
 function update() {
   const mode = $("#mode").value;
   setText("eff-unit", mode === "mikwh" ? "mi/kWh" : "kWh/100 mi");
   const includesLoss = $("#loss").value === "yes";
-  $("#eff").disabled = includesLoss;
-  $("#level").disabled = includesLoss;
 
   const ev = evCost({
     mode,
@@ -46,7 +55,7 @@ function update() {
   const full = ev.fullCost !== undefined ? `<dt>Full charge (0 to 100%)</dt><dd>${money(ev.fullCost)} (${fmt(ev.fullKwhWall, 1)} kWh from the wall)</dd>` : "";
   setHTML(
     "r-detail",
-    `<dl><dt>Per 100 miles</dt><dd>${money(ev.costPer100)}</dd><dt>Energy from the wall</dt><dd>${fmt(ev.wallKwhPerMile * 100, 1)} kWh per 100 miles</dd>${full}</dl><p class="note">Estimate. Uses ${fmt(ev.eff * 100, 1)}% charging efficiency.</p>`
+    `<dl><dt>Per 100 miles</dt><dd>${money(ev.costPer100)}</dd><dt>Energy from the wall</dt><dd>${fmt(ev.wallKwhPerMile * 100, 1)} kWh per 100 miles</dd>${full}</dl><p class="note">Estimate. ${includesLoss ? `The per-mile cost uses your figure as is, since it already includes charging loss.${ev.fullCost !== undefined ? ` The full charge uses ${fmt(num("eff"), 1)}% charging efficiency.` : ""}` : `Uses ${fmt(ev.eff * 100, 1)}% charging efficiency.`}</p>`
   );
 
   if (ev.monthCost === undefined) {

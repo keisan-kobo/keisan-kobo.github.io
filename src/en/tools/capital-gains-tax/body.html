@@ -2,13 +2,13 @@
 <fieldset>
 <legend>Your 2026 numbers</legend>
 <div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select></div>
-<div class="field"><label for="income">Ordinary taxable income (before these gains)</label><div class="unit"><span>$</span><input type="number" id="income" inputmode="decimal" min="0" step="any" value="60000"></div><span class="hint">Wages and other income after deductions, not counting the gains below. 60,000 is a placeholder</span></div>
-<div class="field"><label for="lt">Net long-term capital gain</label><div class="unit"><span>$</span><input type="number" id="lt" inputmode="decimal" min="0" step="any" value="20000"></div><span class="hint">Assets held more than one year, after netting losses</span></div>
+<div class="field"><label for="income">Ordinary taxable income (before these gains)</label><div class="unit"><span>$</span><input type="number" id="income" inputmode="decimal" min="0" step="any" value="60000"></div><span class="hint">Wages and other income after deductions, not counting the gains below. 60,000 is a placeholder. If your deductions are larger than your other income, enter 0 here and subtract the unused deduction from your long-term gain. Example: single, no other income, $60,000 gain: enter 0 here and $43,900 as the gain</span></div>
+<div class="field"><label for="lt">Net long-term capital gain</label><div class="unit"><span>$</span><input type="number" id="lt" inputmode="decimal" min="0" step="any" value="20000"></div><span class="hint">Assets held more than one year, after netting losses. Not for selling your home: much of that gain may be excluded</span></div>
 <div class="field"><label for="st">Net short-term capital gain</label><div class="unit"><span>$</span><input type="number" id="st" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Assets held one year or less, after netting losses</span></div>
 </fieldset>
 <fieldset>
 <legend>For the 3.8% investment income tax (optional)</legend>
-<div class="field"><label for="nii">Other investment income</label><div class="unit"><span>$</span><input type="number" id="nii" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Interest, dividends, rental income and similar, if any</span></div>
+<div class="field"><label for="nii">Other investment income</label><div class="unit"><span>$</span><input type="number" id="nii" inputmode="decimal" min="0" step="any" placeholder="0"></div><span class="hint">Interest, dividends, rental income and similar, if any. Already included in the income box above. Entered here only for the 3.8% tax</span></div>
 <div class="field"><label for="magi">Modified adjusted gross income (MAGI)</label><div class="unit"><span>$</span><input type="number" id="magi" inputmode="decimal" min="0" step="any" placeholder="leave blank to estimate"></div><span class="hint">Roughly your adjusted gross income. If blank, the tool adds the standard deduction to your taxable income and gains</span></div>
 </fieldset>
 </form>

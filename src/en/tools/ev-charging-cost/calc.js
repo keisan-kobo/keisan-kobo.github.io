@@ -33,7 +33,8 @@ export function gasCostPerMile(mpg, pricePerGal) {
 /**
  * Main calculation.
  * input: { mode, value, rate, efficiency, includesLoss, batteryKwh, milesPerMonth }
- *  - efficiency: 0-1, wall to battery. Ignored (treated as 1) when includesLoss is true (the figure is already measured at the wall).
+ *  - efficiency: 0-1, wall to battery. When includesLoss is true the per-mile figure is already measured at the wall, so it is
+ *    used only for the full-charge cost (battery kWh / efficiency).
  * Returns per-mile cost, full charge cost, monthly and yearly cost.
  */
 export function evCost({ mode, value, rate, efficiency, includesLoss = false, batteryKwh, milesPerMonth }) {
@@ -41,13 +42,15 @@ export function evCost({ mode, value, rate, efficiency, includesLoss = false, ba
   const kpm = kwhPerMile(mode, value);
   if (!Number.isFinite(kpm)) return bad;
   if (!ok(rate) || Number(rate) < 0) return bad;
-  const eff = includesLoss ? 1 : Number(efficiency);
-  if (!(eff > 0 && eff <= 1)) return bad;
+  const chargeEff = Number(efficiency);
+  const effOk = ok(efficiency) && chargeEff > 0 && chargeEff <= 1;
+  if (!includesLoss && !effOk) return bad;
+  const eff = includesLoss ? 1 : chargeEff;
   const wallKwhPerMile = kpm / eff;
   const costPerMile = wallKwhPerMile * Number(rate);
   const out = { ok: true, kwhPerMile: kpm, wallKwhPerMile, costPerMile, costPer100: costPerMile * 100, eff };
-  if (pos(batteryKwh)) {
-    out.fullKwhWall = Number(batteryKwh) / eff;
+  if (pos(batteryKwh) && effOk) {
+    out.fullKwhWall = Number(batteryKwh) / chargeEff;
     out.fullCost = out.fullKwhWall * Number(rate);
   }
   if (ok(milesPerMonth) && Number(milesPerMonth) >= 0) {

@@ -32,11 +32,11 @@ function update() {
   const rows = [
     ["401(k) / 403(b) limit" + (r.catchUp ? " (includes " + usd(r.catchUp) + " catch-up)" : ""), usd(r.limit401)],
     ["401(k) still allowed", usd(r.remaining401)],
-    ["IRA limit (Traditional and Roth combined)", usd(r.iraLimit)],
-    ["IRA still allowed", usd(r.remainingIra)],
+    [r.iraLimit < r.iraLimitAll ? "Roth IRA limit at your income" : "IRA limit (Traditional and Roth combined)", usd(r.iraLimit)],
+    [r.iraLimit < r.iraLimitAll ? "Roth IRA still allowed" : "IRA still allowed", usd(r.remainingIra)],
   ];
   if (r.over401 > 0) rows.push(["401(k) over the limit by", usd(r.over401)]);
-  if (r.overIra > 0) rows.push(["IRA over the limit by", usd(r.overIra)]);
+  if (r.overIra > 0) rows.push([r.iraLimit < r.iraLimitAll ? "Roth IRA over the limit by" : "IRA over the limit by", usd(r.overIra)]);
   rows.push(
     ["Income tax saved by 401(k) (estimate)", usd(r.save401)],
     ["Income tax saved by IRA deduction (estimate)", usd(r.saveIra)],
@@ -52,8 +52,8 @@ function update() {
     else if (!d.known && d.reason === "no-magi") notes.push("Enter your MAGI to check the Traditional IRA deduction. Until then the tool assumes it is fully deductible.");
     else if (!d.known) notes.push("The IRS release does not list a deduction range for this situation, so the tool assumes the IRA is fully deductible. Check IRS Publication 590-A.");
   }
-  if (r.typeIra === "roth" && r.rothZone === "none") notes.push("Your MAGI is above the Roth IRA range for your filing status ($" + fmt(r.rothRange[0]) + " to $" + fmt(r.rothRange[1]) + "), so you may not contribute directly.");
-  else if (r.typeIra === "roth" && r.rothZone === "partial") notes.push("Your MAGI is inside the Roth IRA phase-out range ($" + fmt(r.rothRange[0]) + " to $" + fmt(r.rothRange[1]) + "), so your Roth limit is reduced.");
+  if (r.typeIra === "roth" && r.rothZone === "none") notes.push("Your MAGI is above the Roth IRA range for your filing status ($" + fmt(r.rothRange[0]) + " to $" + fmt(r.rothRange[1]) + "), so your Roth limit is $0 and you may not contribute directly.");
+  else if (r.typeIra === "roth" && r.rothZone === "partial") notes.push("Your MAGI is inside the Roth IRA phase-out range ($" + fmt(r.rothRange[0]) + " to $" + fmt(r.rothRange[1]) + "), so your Roth limit is reduced from " + usd(r.iraLimitAll) + " to " + usd(r.iraLimit) + " (Publication 590-A, Worksheet 2-2).");
   setHTML("r-detail", `<dl>${rows.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join("")}</dl>${notes.map((n) => `<p>${n}</p>`).join("")}`);
 }
 

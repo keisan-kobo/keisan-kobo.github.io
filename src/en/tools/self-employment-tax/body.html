@@ -2,7 +2,7 @@
 <fieldset>
 <legend>Your 2026 numbers</legend>
 <div class="field"><label for="profit">Net profit from self-employment</label><div class="unit"><span>$</span><input type="number" id="profit" inputmode="decimal" step="any" value="100000"></div><span class="hint">Business income minus business expenses (Schedule C line 31, or your share of partnership income). $100,000 is a placeholder</span></div>
-<div class="field"><label for="w2">W-2 wages with Social Security and Medicare tax (optional)</label><div class="unit"><span>$</span><input type="number" id="w2" inputmode="decimal" min="0" step="any" placeholder="0 if none"></div><span class="hint">If you also have a job. Enter Box 5 (Medicare wages) from your W-2. The tool caps it at the wage base for Social Security</span></div>
+<div class="field"><label for="w2">W-2 wages with Social Security and Medicare tax (optional)</label><div class="unit"><span>$</span><input type="number" id="w2" inputmode="decimal" min="0" step="any" placeholder="0 if none"></div><span class="hint">If you also have a job. Enter Box 5 (Medicare wages) from your W-2. The tool caps it at the wage base for Social Security. Your own wages only. Married filing jointly: a spouse's wages also count toward the 0.9% tax, which this tool does not add</span></div>
 <div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="hoh">Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select><span class="hint">Only used for the 0.9% Additional Medicare Tax threshold</span></div>
 </fieldset>
 </form>

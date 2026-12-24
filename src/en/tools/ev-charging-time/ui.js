@@ -36,7 +36,7 @@ function update() {
   const lim = r.limitedBy === "onboard" ? ` (limited by the car's onboard charger; the charger is rated ${fmt(num("kw"), 1)} kW)` : "";
   setHTML(
     "r-detail",
-    `<dl><dt>About</dt><dd>${formatHours(r.hours)}</dd><dt>Energy added to the battery</dt><dd>${fmt(r.addedKwh, 1)} kWh</dd><dt>Energy from the wall</dt><dd>${fmt(r.wallKwh, 1)} kWh</dd><dt>Power used</dt><dd>${fmt(r.power, 1)} kW${lim}</dd><dt>Charge gained</dt><dd>about ${fmt(r.pctPerHour, 1)}% per hour</dd>${done}</dl><p class="note">Estimate at a steady power. Real charging slows near full and in the cold.</p>`
+    `<dl><dt>About</dt><dd>${formatHours(r.hours)}</dd><dt>Energy added to the battery</dt><dd>${fmt(r.addedKwh, 1)} kWh</dd><dt>Energy from the wall</dt><dd>${fmt(r.wallKwh, 1)} kWh</dd><dt>Power used</dt><dd>${fmt(r.power, 1)} kW${lim}</dd><dt>Charge gained</dt><dd>about ${fmt(r.pctPerHour, 1)}% per hour</dd>${done}</dl><p class="note">Estimate at a steady power. Real charging slows near full and in the cold.</p>${num("kw") > 19.2 ? "<p><strong>This looks like DC fast charging. This calculator is for AC only.</strong></p>" : ""}`
   );
 }
 

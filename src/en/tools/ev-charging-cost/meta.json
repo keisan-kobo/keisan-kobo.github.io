@@ -7,7 +7,7 @@
   "lead": "Enter your car's kWh per 100 miles (or miles per kWh), your price per kWh and your monthly miles. You get an estimated cost per mile, per month and per full charge, and an optional comparison with a gas car. These are estimates.",
   "category": "vehicle",
   "order": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Level 2 EV chargers (240V)", "q": "level 2 EV charger 240V 40 amp" },

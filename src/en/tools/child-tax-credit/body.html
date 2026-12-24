@@ -6,13 +6,14 @@
 <div class="field"><label for="children">Qualifying children under 17 with a Social Security number</label><input type="number" id="children" inputmode="numeric" min="0" step="1" value="2"><span class="hint">Under 17 on December 31, 2026</span></div>
 <div class="field"><label for="others">Other dependents</label><input type="number" id="others" inputmode="numeric" min="0" step="1" value="0"><span class="hint">Includes children 17 or older, and children without the required SSN (an ITIN is enough for this credit)</span></div>
 <div class="field"><label for="earned">Earned income (for the refundable part)</label><div class="unit"><span>$</span><input type="number" id="earned" inputmode="decimal" min="0" step="any" value="80000"></div><span class="hint">Wages, tips and net self-employment earnings. $80,000 is a placeholder</span></div>
-<div class="field"><label for="tax">Income tax before credits (optional)</label><div class="unit"><span>$</span><input type="number" id="tax" inputmode="decimal" min="0" step="any" placeholder="leave blank if unknown"></div><span class="hint">From the tax bracket tool. If blank, the tool shows the most that could be refundable</span></div>
+<div class="field"><label for="tax">Income tax before credits (optional)</label><div class="unit"><span>$</span><input type="number" id="tax" inputmode="decimal" min="0" step="any" placeholder="leave blank if unknown"></div><span class="hint">From the tax bracket tool. If filled in, the large number is the credit you can use. If blank, it is the maximum</span></div>
 </fieldset>
 </form>
 
 <div class="result" aria-live="polite">
-<p style="margin:0">Estimated 2026 Child Tax Credit and credit for other dependents</p>
+<p style="margin:0"><span id="r-title">Maximum credit: estimated</span> 2026 Child Tax Credit and credit for other dependents</p>
 <p class="big"><small>$</small><span id="r-main">—</span></p>
+<p id="r-note"></p>
 <div id="r-detail"></div>
 </div>
 

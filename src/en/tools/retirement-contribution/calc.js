@@ -44,6 +44,19 @@ export function iraDeductionShare({ status, covered, spouseCovered, magi }) {
 }
 
 /**
+ * Roth IRA limit after the income reduction. Pub 590-A Worksheet 2-2: (MAGI - lower) / range as a decimal
+ * (three places), limit x that decimal is taken off, rounded up to the next $10, at least $200; 0 at the top of the range.
+ */
+export function rothLimit(limit, status, magi) {
+  const [lo, hi] = ROTH_RANGE[status] || ROTH_RANGE.single;
+  if (blank(magi) || !Number.isFinite(Number(magi)) || Number(magi) <= lo) return limit;
+  if (Number(magi) >= hi) return 0;
+  const dec = Math.round(((Number(magi) - lo) / (hi - lo)) * 1000) / 1000;
+  const cap = Math.ceil(Math.round(limit * (1 - dec) * 1e6) / 1e6 / 10) * 10;
+  return Math.min(limit, Math.max(200, cap));
+}
+
+/**
  * p: { age (age on Dec 31, 2026), c401, type401: "traditional"|"roth", cIra, typeIra: "traditional"|"roth",
  *      rate (marginal percent), status: "single"|"hoh"|"mfj"|"mfs", covered (bool), spouseCovered (bool),
  *      magi (optional), priorWages (optional, prior-year wages from the plan sponsor) }
@@ -62,7 +75,8 @@ export function retirement(p = {}) {
 
   const catchUp = catchUpFor(age);
   const limit401 = DEFERRAL + catchUp;
-  const iraLimit = IRA + (age >= 50 ? IRA_CATCH_UP : 0);
+  const iraLimitAll = IRA + (age >= 50 ? IRA_CATCH_UP : 0); // Traditional and Roth together, before the Roth income reduction
+  const iraLimit = typeIra === "roth" ? rothLimit(iraLimitAll, status, p.magi) : iraLimitAll;
   const c401 = n0(p.c401);
   const cIra = n0(p.cIra);
   const used401 = Math.min(c401, limit401);
@@ -92,7 +106,7 @@ export function retirement(p = {}) {
   const save401 = (trad401 * rate) / 100;
   const saveIra = (iraDeductible * rate) / 100;
   return {
-    valid: true, age, status, catchUp, limit401, iraLimit, c401, cIra,
+    valid: true, age, status, catchUp, limit401, iraLimit, iraLimitAll, c401, cIra,
     remaining401: Math.max(0, limit401 - c401), over401: Math.max(0, c401 - limit401),
     remainingIra: Math.max(0, iraLimit - cIra), overIra: Math.max(0, cIra - iraLimit),
     rothCatchRule, forcedRoth, trad401, iraDeductible, ded, rothRange: rr, rothZone,

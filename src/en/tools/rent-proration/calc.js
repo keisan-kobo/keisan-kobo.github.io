@@ -19,6 +19,7 @@ export function parseYMD(s) {
  * mode "in": the move-in day counts, through the end of the month.
  * mode "out": from the 1st through the move-out day (counted).
  * "30": rent/30 per day; "365": rent x 12 / 365 per day. Charge never exceeds one month's rent.
+ * A full month (move-in on the 1st, move-out on the last day) is always the full rent.
  */
 export function prorate(p = {}) {
   const rent = Number(p.rent);
@@ -31,7 +32,8 @@ export function prorate(p = {}) {
   const days = mode === "in" ? dim - dt.d + 1 : dt.d;
   const daily = method === "actual" ? rent / dim : method === "30" ? rent / 30 : (rent * 12) / 365;
   const raw = daily * days;
+  const fullMonth = days === dim; // moved in on the 1st, or out on the last day
   const capped = raw > rent;
-  const amount = Math.round(Math.min(raw, rent) * 100) / 100;
-  return { valid: true, days, daysInMonth: dim, daily, raw, capped, amount, remainder: Math.round((rent - amount) * 100) / 100, leapYear: isLeap(dt.y), method, mode };
+  const amount = fullMonth ? Math.round(rent * 100) / 100 : Math.round(Math.min(raw, rent) * 100) / 100;
+  return { valid: true, days, daysInMonth: dim, daily, raw, capped, fullMonth, amount, remainder: Math.round((rent - amount) * 100) / 100, leapYear: isLeap(dt.y), method, mode };
 }

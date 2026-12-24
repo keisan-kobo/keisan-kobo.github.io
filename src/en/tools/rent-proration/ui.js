@@ -26,7 +26,8 @@ function update() {
     ["Rest of the month's rent", usd(r.remainder)],
   ];
   let html = `<dl>${rows.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join("")}</dl>`;
-  if (r.capped) html += `<p class="small">The daily rate times the days came to ${usd(r.raw)}, which is more than a full month, so the charge is capped at one month's rent.</p>`;
+  if (r.fullMonth) html += `<p class="small">A full month is charged the full rent.</p>`;
+  else if (r.capped) html += `<p class="small">The daily rate times the days came to ${usd(r.raw)}, which is more than a full month, so the charge is capped at one month's rent.</p>`;
   setHTML("r-detail", html);
 }
 

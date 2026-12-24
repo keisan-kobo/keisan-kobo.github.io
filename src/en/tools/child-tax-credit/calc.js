@@ -44,8 +44,9 @@ export function childTaxCredit(p = {}) {
   const nonrefundable = taxGiven ? Math.min(credit, tax) : null;
   const left = taxGiven ? credit - nonrefundable : credit;
   const refundable = Math.min(left, actcCap, earnedLimit);
+  const usable = taxGiven ? nonrefundable + refundable : null; // what you can actually use
   return {
-    valid: true, status, magi, children, others, maxCredit, threshold, excess, reduction, credit,
+    valid: true, usable, status, magi, children, others, maxCredit, threshold, excess, reduction, credit,
     actcCap, earnedLimit, taxGiven, nonrefundable, refundable,
     refundableMayApply: children > 0,
     threeOrMore: children >= 3,

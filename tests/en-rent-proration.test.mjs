@@ -50,8 +50,8 @@ test("上限：30日方式で31日分は満額に丸める（capped=true）", ()
   assert.equal(prorate({ rent: 1500, date: "2026-12-15", mode: "in" }).capped, false);
 });
 
-test("30日方式で2月1日入居は 28×50 = 1400（満額にならない）", () => {
-  assert.equal(prorate({ rent: 1500, date: "2027-02-01", mode: "in", method: "30" }).amount, 1400);
+test("30日方式でも、2月1日入居は1か月分（28×50 = 1,400 にしない）", () => {
+  assert.equal(prorate({ rent: 1500, date: "2027-02-01", mode: "in", method: "30" }).amount, 1500); // 1日入居は1か月分
 });
 
 test("無効入力：家賃0・空・負、日付空・不正月日、未知の method は actual", () => {
@@ -67,4 +67,13 @@ test("無効入力：家賃0・空・負、日付空・不正月日、未知の 
 test("小数家賃・極端値：1234.56 の 30日方式 10日 = 411.52、家賃1億でも有限", () => {
   assert.equal(prorate({ rent: 1234.56, date: "2026-04-21", mode: "in", method: "30" }).amount, 411.52); // 10日 x 41.152
   assert.ok(Number.isFinite(prorate({ rent: 1e8, date: "2026-06-10", mode: "out" }).amount));
+});
+
+test("1日入居・末日退去は、どの計算方法でも1か月分", () => {
+  for (const method of ["actual", "30", "365"])
+    for (const [date, mode] of [["2026-11-01", "in"], ["2026-11-30", "out"], ["2027-02-01", "in"], ["2027-02-28", "out"], ["2026-12-31", "out"]]) {
+      const r = prorate({ rent: 1500, date, mode, method });
+      assert.equal(r.amount, 1500); assert.equal(r.fullMonth, true); assert.equal(r.remainder, 0);
+    }
+  assert.equal(prorate({ rent: 1500, date: "2027-02-02", mode: "in", method: "30" }).amount, 1350);
 });

@@ -19,10 +19,19 @@ function update() {
   });
   if (!r.valid) {
     setText("r-main", "—");
+    setText("r-note", "");
     setHTML("r-detail", escapeHTML(r.reason));
     return;
   }
-  setText("r-main", fmt(r.credit, 0));
+  setText("r-title", r.taxGiven ? "Credit you can use: estimated" : "Maximum credit: estimated");
+  setText("r-main", fmt(r.taxGiven ? r.usable : r.credit, 0));
+  const unused = r.taxGiven ? r.credit - r.usable : 0;
+  setText(
+    "r-note",
+    r.taxGiven
+      ? unused >= 0.5 ? `The other ${usd(unused)} of the credit goes unused: your income tax is smaller than the credit, and only part of it can be refunded.` : ""
+      : r.credit > 0 ? "Maximum credit. With little tax or earned income you may get less, even $0. Enter your income tax above to see what you can use." : ""
+  );
   const rows = [
     ["Maximum before phase-out", usd(r.maxCredit)],
     [`Phase-out starts at MAGI of ${usd(r.threshold)}`, r.excess > 0 ? `reduced by ${usd(r.reduction)}` : "no reduction"],

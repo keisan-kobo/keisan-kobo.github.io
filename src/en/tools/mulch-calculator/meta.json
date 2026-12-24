@@ -2,12 +2,12 @@
   "title": "Mulch Calculator: Cubic Yards and Bags (Mulch, Gravel, Topsoil)",
   "h1": "Mulch Calculator (Cubic Yards and Bags)",
   "short": "Mulch calculator",
-  "cardText": "Cubic feet, cubic yards and 2 or 3 cu ft bags of mulch, gravel or topsoil for a rectangular or round area",
-  "description": "Estimate how much mulch, gravel or topsoil you need: area, depth, cubic feet, cubic yards and bags (2 or 3 cu ft), with an optional cost. Free, runs in your browser.",
-  "lead": "Enter the size of the bed and the depth you want. You get the volume in cubic feet and cubic yards, the number of 2 or 3 cubic foot bags, and an optional cost. The depth guide is an estimate.",
+  "cardText": "Cubic feet, cubic yards and bags (0.5 to 3 cu ft) of mulch, gravel or topsoil for a rectangular or round area",
+  "description": "Estimate how much mulch, gravel or topsoil you need: area, depth, cubic feet, cubic yards and bags (0.5 to 3 cu ft), with an optional cost. Free, runs in your browser.",
+  "lead": "Enter the size of the bed and the depth you want. You get the volume in cubic feet and cubic yards, the number of bags (0.5 to 3 cubic feet), and an optional cost. The depth guide is an estimate.",
   "category": "life",
   "order": 9,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "amazon": [
     {

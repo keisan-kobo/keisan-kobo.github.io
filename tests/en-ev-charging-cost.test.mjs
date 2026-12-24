@@ -74,3 +74,10 @@ test("extreme and helpers: 1e6 miles/month; wallKwh; LEVELS 85% and 90%; money f
   assert.equal(money(NaN), "—");
   assert.equal(money(0.060567, 3), "$0.061");
 });
+
+test("EPA の数字（ロス込み）でも満充電は効率で割る：60 kWh / 0.9 = 66.7 kWh、$12.11。1マイルはそのまま", () => {
+  const r = evCost({ mode: "kwh100", value: 30, rate: 0.1817, efficiency: 0.9, includesLoss: true, batteryKwh: 60 });
+  close(r.fullKwhWall, 66.6666667, 1e-6); close(r.fullCost, 12.113333, 1e-6); close(r.costPerMile, 0.05451, 1e-9);
+  const b = evCost({ mode: "kwh100", value: 30, rate: 0.1817, efficiency: "", includesLoss: true, batteryKwh: 60 });
+  assert.equal(b.ok, true); assert.equal(b.fullCost, undefined);
+});

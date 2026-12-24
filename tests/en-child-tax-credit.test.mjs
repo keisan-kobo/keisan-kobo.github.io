@@ -64,3 +64,12 @@ test("無効入力・0", () => {
   assert.equal(c({ magi: 1000, children: 0, others: 0 }).credit, 0);
   assert.equal(c({ magi: 1000, children: 51 }).valid, false);
 });
+
+test("使える額：税0・勤労0→0、勤労10,000→1,125、税が十分なら満額、税が空欄なら null", () => {
+  const u = (o) => c({ status: "single", magi: 0, children: 2, others: 0, ...o }).usable;
+  assert.equal(u({ earned: 0, tax: 0 }), 0);
+  assert.equal(u({ earned: 10000, tax: 0 }), 1125);
+  assert.equal(u({ earned: 80000, tax: 0 }), 3400);
+  assert.equal(u({ earned: 80000, tax: 9000 }), 4400);
+  assert.equal(u({ earned: 80000, tax: "" }), null);
+});

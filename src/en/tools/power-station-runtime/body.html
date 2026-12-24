@@ -2,6 +2,7 @@
 <fieldset>
 <legend>1. What do you want to power?</legend>
 <div class="field"><select id="preset" aria-label="Add an appliance"></select><span class="hint">Wattages are typical US values, not exact. Overwrite them with the number on your appliance's label or manual.</span></div>
+<p><button type="button" id="clear-example" class="sub">Clear the list and enter my own</button></p>
 <div class="table-wrap"><table class="items-table">
 <thead><tr><th>Appliance</th><th>Watts</th><th>Hours/day</th><th>Qty</th><th></th></tr></thead>
 <tbody id="items"></tbody>
@@ -23,7 +24,7 @@
 <h2>How long will each appliance run?</h2>
 <div class="calc">
 <div class="field"><label for="cap">Your power station's capacity</label><div class="unit"><input type="number" id="cap" form="calc-form" inputmode="decimal" min="0" step="any" value="1000"><span>Wh</span></div></div>
-<div class="table-wrap"><table><thead><tr><th>Appliance</th><th class="num">Draw</th><th class="num">Runtime (that appliance alone)</th></tr></thead><tbody id="runtime"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Appliance</th><th class="num">Draw</th><th class="num">Runtime (that row alone)</th></tr></thead><tbody id="runtime"></tbody></table></div>
 <p class="small">Uses the usable share entered above. These are estimates.</p>
 </div>
 

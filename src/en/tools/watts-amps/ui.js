@@ -42,6 +42,7 @@ function update() {
       else html += `<p>At or under 80% of the breaker rating. Other loads on the same circuit still count.</p>`;
     }
   }
+  if (!dc && r.watts >= 1000) html += `<p>Plug space heaters straight into a wall outlet, never into a power strip or extension cord.</p>`;
   html += `<p class="small">Estimates only. The nameplate on the device and your local code decide.</p>`;
   setHTML("r-detail", html);
 }

@@ -7,13 +7,13 @@
   "lead": "Enter your battery size, where you start and where you want to stop, and your charger's power. You get the estimated hours and the time it will be done. This is for AC charging, and the result is an estimate.",
   "category": "vehicle",
   "order": 2,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Level 2 EV chargers (240V)", "q": "level 2 EV charger 48 amp" },
     { "label": "Level 1 portable EV chargers (120V)", "q": "EV charger level 1 120V portable" },
     { "label": "NEMA 14-50 outlets and adapters", "q": "NEMA 14-50 outlet EV charging" },
-    { "label": "EV charging extension cords", "q": "EV charging extension cable J1772" }
+    { "label": "EV charger cable holders", "q": "EV charger cable holder J1772 wall mount" }
   ],
   "related": ["ev-charging-cost", "solar-charge-time", "battery-runtime", "watts-amps"],
   "faq": [

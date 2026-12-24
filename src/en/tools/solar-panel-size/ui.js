@@ -24,6 +24,11 @@ $("#dod").addEventListener("input", () => {
 
 const form = $("#calc-form");
 
+// The daily Wh box wins over watts x hours, so clear it once the reader starts on the other two boxes.
+for (const id of ["watts", "hours"]) $("#" + id).addEventListener("input", (e) => {
+  if (e.target.value !== "") $("#wh").value = "";
+});
+
 function update() {
   const daily = dailyNeedWh({ wh: Number.isNaN(num("wh")) ? "" : num("wh"), watts: num("watts"), hours: num("hours") });
   const psh = num("psh");
@@ -41,7 +46,7 @@ function update() {
   const bWh = batteryWhNeeded(daily, num("days"), dod);
   if (Number.isFinite(bWh)) {
     const volts = Number($("#volts").value);
-    h += `<p><strong>Battery (rough)</strong>: about ${fmt(Math.ceil(bWh))} Wh rated, which is about ${fmt(Math.ceil(batteryAh(bWh, volts)))} Ah at ${fmt(volts)} V, for ${fmt(num("days"), 1)} day(s) of backup at ${fmt(dod * 100)}% usable.</p>`;
+    h += `<p><strong>Battery (rough)</strong>: about ${fmt(Math.ceil(bWh))} Wh rated, which is about ${fmt(Math.ceil(batteryAh(bWh, volts)))} Ah at ${fmt(volts)} V, for ${fmt(num("days"), 1)} day(s) of backup at ${fmt(dod * 100)}% usable. Does not include inverter loss. For AC devices, plan about 15% more (85% inverter).</p>`;
   }
   h += `<p class="note">Sized for an average day at your peak sun hours. Winter, shade and angle can cut output a lot. It is an estimate.</p>`;
   setHTML("r-detail", h);

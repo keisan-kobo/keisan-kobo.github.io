@@ -8,7 +8,7 @@
   "lead": "Enter watts to get amps, or amps to get watts, for the voltage you use. Power factor defaults to 1, which fits heaters and most resistive loads. Results are estimates; the nameplate on the device has the final say.",
   "category": "power",
   "order": 7,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -18,10 +18,6 @@
     {
       "label": "Clamp meters for measuring amps",
       "q": "clamp meter AC current"
-    },
-    {
-      "label": "Heavy-duty 12-gauge extension cords",
-      "q": "12 gauge extension cord 15 amp"
     }
   ],
   "related": [
@@ -61,6 +57,11 @@
       "name": "NIST: Office safety standard (S 7101.62)",
       "url": "https://www.nist.gov/system/files/documents/2026/07/17/NIST%20S%207101-62_Office%20Safety_01122021.pdf",
       "note": "example of the 80% practice: load on permanent outlets not above 12 A (1,440 W) on 15 A circuits and 16 A (1,920 W) on 20 A circuits. A workplace rule, not residential code"
+    },
+    {
+      "name": "U.S. CPSC: Tips for using generators, furnaces and space heaters",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/Keep-Warm-and-Safe-This-Winter-Tips-for-Using-Generators-Furnaces-and-Space-Heaters",
+      "note": "plug electric space heaters directly into a wall outlet, never into an extension cord or power strip"
     }
   ]
 }

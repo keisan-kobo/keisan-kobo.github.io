@@ -81,3 +81,11 @@ test("空欄・0・不正値・極端値", () => {
   const big = capitalGains({ income: 0, ltGain: 1e9, magi: 1e9 });
   close(big.at0, 49450); close(big.at15, 545500 - 49450); close(big.at20, 1e9 - 545500);
 });
+
+test("MAGI 概算に otherNii を二重に足さない：163,900・長期20,000・他30,000 → 税3,000、NIIT 0", () => {
+  const r = capitalGains({ status: "single", income: 163900, ltGain: 20000, otherNii: 30000 });
+  assert.equal(r.magi, 200000); assert.equal(r.niit, 0); close(r.total, 3000);
+});
+test("控除が余るとき：0 と 43,900（60,000-16,100）を入れると税0", () => {
+  assert.equal(capitalGains({ status: "single", income: 0, ltGain: 43900 }).total, 0);
+});

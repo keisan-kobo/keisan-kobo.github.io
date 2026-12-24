@@ -7,7 +7,7 @@
   "lead": "Enter your daily energy use in Wh, your peak sun hours and a system efficiency. You get the panel watts and the number of panels, plus a rough battery size for days of backup. These are estimates.",
   "category": "power",
   "order": 9,
-  "updated": "2026-12-02",
+  "updated": "2026-12-25",
   "checked": "2026-12-02",
   "amazon": [
     {

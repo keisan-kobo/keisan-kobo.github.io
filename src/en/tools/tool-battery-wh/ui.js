@@ -59,7 +59,7 @@ function update() {
   } else {
     const first = valid[0];
     setText("r-main", fmt(first.wh, displayDigits(first.wh, 1)));
-    setHTML("r-detail", `<dl><dt>First valid row</dt><dd>${escapeHTML(rowFormula(items[first.index]))}</dd></dl>`);
+    setHTML("r-detail", `<dl><dt>First valid row</dt><dd>${escapeHTML(rowFormula(items[first.index]))}</dd></dl>${valid.some((r) => Number(items[r.index].volt) === 40) ? "<p>40V MAX packs are usually 36 V nominal. Check the label.</p>" : ""}`);
     setHTML(
       "cmp",
       rows
@@ -89,7 +89,7 @@ function update() {
       let html = `<dl><dt>${nm}, ${fmt(t, 1)} full charge(s)</dt><dd>about ${fmt(ceilWh(draw))} Wh taken from the power station's rated capacity</dd>`;
       const n = chargesFromPortable(cap, target.wh, eff);
       if (Number.isFinite(n)) html += `<dt>A ${fmt(cap)} Wh station</dt><dd>about ${fmt(Math.floor(n * 10) / 10, 1)} full charges from empty</dd>`;
-      html += `</dl>`;
+      html += `</dl><p>Also check that your charger's watts (on its label) are within the power station's AC output.</p>`;
       setHTML("p-detail", html);
     }
   }

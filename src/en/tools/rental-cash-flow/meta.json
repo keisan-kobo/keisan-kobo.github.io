@@ -7,7 +7,7 @@
   "lead": "Enter rent, expenses, the purchase price and loan terms. You get monthly and yearly cash flow, NOI, cap rate, cash-on-cash return and a debt coverage ratio. These are estimates and leave out income tax and depreciation.",
   "category": "money",
   "order": 20,
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "amazon": [
     { "label": "Landlord record books and rental logs", "q": "landlord rental property record keeping book" },

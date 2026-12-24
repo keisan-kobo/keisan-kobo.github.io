@@ -2,7 +2,7 @@
 // Pure functions: importable from Node and from the browser.
 
 export const FT3_PER_YD3 = 27;
-export const BAG_SIZES = [2, 3]; // cubic feet per bag (common retail sizes)
+export const BAG_SIZES = [0.5, 0.75, 2, 3]; // cubic feet per bag the reader can pick
 
 // Typical depth ranges in inches. Mulch: Iowa State Extension, "many hardwood chipped or shredded mulches are spread between 2 and 4 inches thick".
 // Topsoil: Penn State Extension, "a minimum of 4 to 6 inches (firmed or settled depth)" for establishing turf.

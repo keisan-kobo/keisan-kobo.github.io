@@ -76,3 +76,8 @@ test("materials: defaults inside their ranges; money format", () => {
   assert.equal(money(121.5), "$121.50");
   assert.equal(money(NaN), "—");
 });
+
+test("小さい袋：52.5 ft3 → 0.75 で70袋、0.5 で105袋", () => {
+  const r = (bagFt3) => mulchResult({ shape: "rect", a: 20, b: 10, depthIn: 3, extraPct: 5, bagFt3 }).chosenBags;
+  assert.equal(r(0.75), 70); assert.equal(r(0.5), 105);
+});

@@ -8,7 +8,7 @@
   "lead": "Enter the capacity and voltage printed on your battery. You get Wh, plus where it falls against the 100 Wh and 160 Wh limits used for flying. These are estimates; the label and your airline have the final say.",
   "category": "power",
   "order": 2,
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -56,6 +56,11 @@
       "name": "TSA: Power Banks",
       "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/power-banks",
       "note": "spare batteries are not allowed in checked baggage"
+    },
+    {
+      "name": "American Airlines: Restricted items (portable chargers)",
+      "url": "https://www.aa.com/i18n/travel-info/baggage/restricted-items.jsp",
+      "note": "limit of 2 portable chargers per passenger, 100 Wh or less each, carry-on only. Checked December 25, 2026"
     },
     {
       "name": "Japan MLIT: Items restricted in cabin and checked baggage (in Japanese)",

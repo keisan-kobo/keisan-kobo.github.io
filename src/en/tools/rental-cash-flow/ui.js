@@ -38,6 +38,7 @@ function update() {
     ["Cash invested", usd(r.cashInvested)],
   ];
   let html = `<dl>${rows.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join("")}</dl>`;
+  if (r.allCash) html += `<p class="small">All cash: cash invested = price + closing costs.</p>`;
   if (r.warnings.length) html += `<p class="small">${r.warnings.map(escapeHTML).join("<br>")}</p>`;
   setHTML("r-detail", html);
 }

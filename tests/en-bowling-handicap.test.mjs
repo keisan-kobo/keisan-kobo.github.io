@@ -73,3 +73,7 @@ test("invalid: no bowlers, bad basis, bad percentage, average out of range", () 
   assert.equal(bowlingHandicap({ basis: 200, pct: 90, bowlers: [{ average: 300 }] }).ok, true);
   assert.equal(bowlingHandicap({ basis: 300, pct: 100, bowlers: [{ average: 0 }] }).bowlers[0].handicap, 300);
 });
+
+test("Other の割合 95%：基準220・平均155 → 61ピン", () => {
+  assert.equal(bowlingHandicap({ basis: 220, pct: 95, bowlers: [{ average: 155 }] }).bowlers[0].handicap, 61);
+});

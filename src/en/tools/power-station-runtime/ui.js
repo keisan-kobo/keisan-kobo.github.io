@@ -1,4 +1,4 @@
-import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { num, fmt, live, setText, setHTML, escapeHTML, exampleButton, $ } from "/assets/common.js";
 import { PRESETS, DEFAULT_EFFICIENCY, requiredCapacity, runtimeHours, sizeClass, ceilWh, amps } from "./calc.js";
 
 const tbody = $("#items");
@@ -65,14 +65,17 @@ function update() {
   const rows = trs
     .map((tr) => {
       const name = tr.querySelector(".i-name").value || "(unnamed)";
-      const w = val(tr, ".i-w");
+      const qty = tr.querySelector(".i-c").value.trim();
+      const n = qty === "" ? 1 : Number(qty);
+      const w = val(tr, ".i-w") * n;
       const h = runtimeHours(cap, w, eff);
       return Number.isFinite(h)
-        ? `<tr><td>${escapeHTML(name)}</td><td class="num">${fmt(w)} W</td><td class="num">about ${fmt(h, 1)} h</td></tr>`
+        ? `<tr><td>${escapeHTML(name)}${n !== 1 ? ` x ${fmt(n, 1)}` : ""}</td><td class="num">${fmt(w)} W</td><td class="num">about ${fmt(h, 1)} h</td></tr>`
         : "";
     })
     .join("");
   setHTML("runtime", rows || `<tr><td colspan="3">Enter a capacity and each appliance's watts to see runtimes.</td></tr>`);
 }
 
+exampleButton(tbody, () => addRow(), update);
 live(form, update);

@@ -1,4 +1,4 @@
-import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
+import { num, fmt, live, setText, setHTML, escapeHTML, exampleButton, $ } from "/assets/common.js";
 import { PRESETS, costTable, yearlyKwhCost, money } from "./calc.js";
 
 const tbody = $("#items");
@@ -82,4 +82,5 @@ function update() {
   );
 }
 
+exampleButton(tbody, () => addRow(), update);
 live(form, update);

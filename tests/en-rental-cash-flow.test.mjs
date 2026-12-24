@@ -54,11 +54,12 @@ test("空欄の既定：家賃のみ。経費0、ローン0、cap・CoC・DSCR �
   assert.equal(r.dscr, null);
 });
 
-test("現金購入（ローン欄 0）：CoC = NOI / (頭金+諸費用)、DSCR null", () => {
+test("現金購入（ローン欄 0）：CoC = NOI / (価格+諸費用)、DSCR null", () => {
   const r = rentalCashFlow({ ...base, loan: 0 });
   assert.equal(r.payment, 0);
   assert.equal(r.cfYear, 17100);
-  close(r.cashOnCash, 17100 / 66000, 1e-12);
+  assert.equal(r.cashInvested, 306000); assert.equal(r.allCash, true);
+  close(r.cashOnCash, 17100 / 306000, 1e-12); // 5.59%
   assert.equal(r.dscr, null);
 });
 
