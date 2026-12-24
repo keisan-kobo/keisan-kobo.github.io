@@ -342,8 +342,8 @@ function buildLang(L, tools) {
       if (!/^https:\/\/(youtu\.be|(www\.)?youtube\.com)\//.test(m.video.url || "")) errors.push(`${tool.slug}: video.url は YouTube の URL にしてください`);
       else extra.push(`<aside class="promo"><p class="promo-label">${isEn ? "Video" : "解説動画（YouTube）"}</p><p><strong>${esc(m.video.title)}</strong></p><p><a class="btn" href="${esc(m.video.url)}" rel="noopener" target="_blank">${isEn ? "Watch on YouTube" : "YouTube で見る"}</a></p></aside>`);
     }
-    // BOOTH（日本語のみ）。booth2 / booth2Text で2つ目の案内も置ける。無料版で試せない内容のときは booth2PaidOnly で製品版だけを出す
-    for (const [bk, bt, bl, paidOnly] of [[m.booth, m.boothText, m.boothLabel, false], [m.booth2, m.booth2Text, undefined, m.booth2PaidOnly]]) {
+    // BOOTH（日本語のみ）。booth2 / booth2Text で2つ目の案内も置ける。無料版で試せない内容のときは boothPaidOnly / booth2PaidOnly で製品版だけを出す
+    for (const [bk, bt, bl, paidOnly] of [[m.booth, m.boothText, m.boothLabel, m.boothPaidOnly], [m.booth2, m.booth2Text, undefined, m.booth2PaidOnly]]) {
       if (!bk || isEn) continue;
       const b = booth[bk];
       if (!b) errors.push(`${tool.slug}: 不明な booth "${bk}"`);
@@ -387,6 +387,8 @@ function buildLang(L, tools) {
     const boothNearCount = tool.body.split(BOOTH_NEAR).length - 1;
     if (boothNearCount !== (m.boothNear ? 1 : 0)) errors.push(`${tag}${tool.slug}: meta.boothNear と body.html の ${BOOTH_NEAR} は1つずつ対で置いてください`);
     if (m.boothNear && (isEn || ![m.booth, m.booth2].includes(m.boothNear.booth))) errors.push(`${tag}${tool.slug}: boothNear は、同じ商品の booth 枠がある日本語ツールだけで使えます`);
+    // 答えの下の1行は無料版へのリンクなので、製品版だけを出す商品には使わない
+    if (m.boothNear && ((m.booth === m.boothNear.booth && m.boothPaidOnly) || (m.booth2 === m.boothNear.booth && m.booth2PaidOnly))) errors.push(`${tag}${tool.slug}: boothNear は、製品版だけを出す商品には使えません`);
     const boothNearHtml = m.boothNear
       ? `<p class="near-shop"><span class="ad">自作シート</span>${esc(m.boothNear.text)} → <a href="${esc(booth[m.boothNear.booth]?.free)}" rel="noopener" target="_blank">${esc(m.boothNear.label)}</a></p>`
       : "";
