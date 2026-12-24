@@ -1,0 +1,58 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 今までの成績</legend>
+<div class="row2">
+<div class="field"><label for="games">今までのゲーム数</label><div class="unit"><input type="number" id="games" inputmode="numeric" min="1" max="10000" step="1" value="12"><span>ゲーム</span></div></div>
+<div class="field"><label for="mode">点数の入れ方</label><select id="mode"><option value="total" selected>合計点で入れる</option><option value="avg">アベレージで入れる</option></select></div>
+</div>
+<div class="field" id="f-total"><label for="total">今までの合計点</label><div class="unit"><input type="number" id="total" inputmode="numeric" min="0" max="3000000" step="1" value="2160"><span>点</span></div></div>
+<div class="field" id="f-avg" hidden><label for="avg">今のアベレージ</label><div class="unit"><input type="number" id="avg" inputmode="decimal" min="0" max="300" step="any" value="180"><span>点</span></div><span class="hint">小数第2位まで入れてください。ゲーム数が多いと、必要な点が数点ずれることがあります</span></div>
+</fieldset>
+<fieldset>
+<legend>2. 目標</legend>
+<div class="row2">
+<div class="field"><label for="target">目標のアベレージ</label><div class="unit"><input type="number" id="target" inputmode="decimal" min="1" max="300" step="any" value="185"><span>点</span></div></div>
+<div class="field"><label for="next">次に投げるゲーム数</label><div class="unit"><input type="number" id="next" inputmode="numeric" min="1" max="1000" step="1" value="3"><span>ゲーム</span></div></div>
+</div>
+<div class="field"><label for="pace">これから出せそうな平均（任意）</label><div class="unit"><input type="number" id="pace" inputmode="decimal" min="0" max="300" step="any" value="195"><span>点</span></div><span class="hint">入れると、目標まであと何ゲームかが出ます</span></div>
+</fieldset>
+<p class="hint">点数は、ハンデを足す前のスコアで入れます。</p>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0" id="r-title">結果</p>
+<p class="big" id="r-main">—</p>
+<div id="r-detail"></div>
+</div>
+<!-- BOOTH_NEAR -->
+
+<h2 id="hayami">早見表：次の3ゲームで、目標より何点上が要るか</h2>
+<p>次の3ゲームの平均が、目標のアベより何点上なら届くかです（小数第2位を切り上げ）。<strong>今までのゲーム数が多いほど、アベは動きにくく</strong>なります。</p>
+<div class="table-wrap"><table id="hayami-table">
+<thead><tr><th>目標までの差</th><th class="num">今まで<br>10ゲーム</th><th class="num">今まで<br>20ゲーム</th><th class="num">今まで<br>50ゲーム</th></tr></thead>
+<tbody>
+<tr><td>1点</td><td class="num">＋3.4点</td><td class="num">＋6.7点</td><td class="num">＋16.7点</td></tr>
+<tr><td>3点</td><td class="num">＋10点</td><td class="num">＋20点</td><td class="num">＋50点</td></tr>
+<tr><td>5点</td><td class="num">＋16.7点</td><td class="num">＋33.4点</td><td class="num">＋83.4点</td></tr>
+</tbody>
+</table></div>
+<p>例：20ゲームでアベ182の人が185にするには、差が3点なので、次の3ゲームは 185 ＋ 20 ＝ 平均205点です。足した点が300点を超えるなら、3ゲームでは届きません。</p>
+
+<h2>計算の考え方</h2>
+<div class="formula">必要な合計 ＝ 目標のアベ × （今までのゲーム数 ＋ 次のゲーム数） － 今までの合計<br>必要な平均 ＝ 必要な合計 ÷ 次のゲーム数<br>届くまでのゲーム数 ＝ 今までのゲーム数 × （目標 － 今のアベ） ÷ （これからの平均 － 目標）</div>
+<p>例：12ゲームで合計2,160点（アベ180）の人が、次の3ゲームで185にする場合。185 × 15 － 2,160 ＝ 615点、3で割って平均205点です。</p>
+<p>同じ人が平均195点で投げ続けるなら、12 × （185 － 180） ÷ （195 － 185） ＝ 6ゲームで届きます。計算が割り切れないときは、点数もゲーム数も切り上げます。</p>
+
+<h2>1ゲームでアベを1点上げるには</h2>
+<p>「今のアベ ＋ 今までのゲーム数 ＋ 1」点が要ります。10ゲームでアベ180なら、次の1ゲームが191点で、アベは181になります。30ゲーム投げたあとだと、211点が要ります。この点が300点を超えるときは、1ゲームでは1点上がりません。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>アベレージは小数第2位まで（第3位は切り捨て）で表示しています。日本プロボウリング協会の競技会規則と同じ数え方です。</li>
+<li>センターのリーグや月例会、アマチュアの大会では、小数の扱いや、数えるゲームの範囲が違うことがあります。ハンデの計算に使うアベは、主催者の決まりで確かめてください。</li>
+<li>1ゲームは最高300点です。必要な平均が300点を超えるときは「届きません」と出します。</li>
+<li>入力した値はブラウザの外には送られません。</li>
+</ul>
+</div>
+<p>スコアとボールの手入れを1つのファイルで記録する方法は、<a href="https://ryomatravelblog.hatenablog.com/entry/2026/11/28/092000">ブログの紹介記事</a>（同じ運営者）にあります。</p>

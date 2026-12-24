@@ -259,6 +259,7 @@ export const published = [
   // 計算ページ3つ（2026-12-24 夕方）
   "poe-kyuuden",
   "engine-oil-koukan",
+  "bowling-average",
 ];
 
 // ---------- 英語版（/en/） ----------
