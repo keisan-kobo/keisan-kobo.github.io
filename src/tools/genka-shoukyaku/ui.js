@@ -80,5 +80,5 @@ function update() {
   $("#tbl").insertAdjacentHTML("beforeend", rows);
 }
 
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { price: 1000 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, {}, { price: 1000 });

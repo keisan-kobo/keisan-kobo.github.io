@@ -22,23 +22,25 @@ export function fmt(n, digits = 0) {
 }
 export const yen = (n) => (Number.isFinite(n) ? "約" + fmt(Math.round(n)) + "円" : "—");
 
-/** 円の欄に万円のつもりで小さい数を入れたときの文。0・空欄・min 以上は ""（min は当サイトの目安） */
-export function yenSlip(label, v, min) {
+/** 円の欄に万円のつもりで小さい数を入れたときの文。0・空欄・min 以上は ""（min は当サイトの目安）。
+ * ask＝答えは出したまま聞くだけの文（本当に小さい額がありえる欄） */
+export function yenSlip(label, v, min, ask = false) {
   if (!(v > 0) || !(v < min)) return "";
   const name = String(label).replace(/（.*$/s, "").trim() || "金額";
-  return `「${name}」は円で入れてください（${fmt(v, 4)}万円なら ${fmt(Math.round(v * 10000))}）。`;
+  const eg = `（${fmt(v, 4)}万円なら ${fmt(Math.round(v * 10000))}）。本当に${fmt(v, 4)}円なら、`;
+  return ask ? `「${name}」は円で入れていますか${eg}このままで大丈夫です。` : `「${name}」は円で入れてください${eg}額が小さすぎて、このツールの対象外です。`;
 }
 
 let written = null; // いまの計算で書いた場所（万円の入れまちがいのとき、答えを消すため）
 
 // yen の欄（id か .class → この額より小さければ万円とみなす額。0は見ない）を調べる。使っていない（隠れている）欄は見ない
-function findSlip(form, yen) {
+function findSlip(form, yen, ask = false) {
   for (const [key, m] of Object.entries(yen)) {
     const min = typeof m === "function" ? m() : m;
     for (const el of key.startsWith(".") ? form.querySelectorAll(key) : [document.getElementById(key)]) {
       if (!el || el.closest("[hidden]")) continue;
       const label = el.id ? form.querySelector(`label[for="${el.id}"]`) : el.closest(".field")?.querySelector("label");
-      const msg = yenSlip(label?.textContent ?? "", toNum(el.value), min);
+      const msg = yenSlip(label?.textContent ?? "", toNum(el.value), min, ask);
       if (msg) return msg;
     }
   }
@@ -60,9 +62,15 @@ function stopAnswer(els, msg) {
   if (shop) shop.hidden = true;
 }
 
+function askYen(msg) {
+  document.getElementById("yen-ask")?.remove();
+  if (msg) document.getElementById("r-detail")?.insertAdjacentHTML("afterbegin", `<p id="yen-ask"><strong>${escapeHTML(msg)}</strong></p>`);
+}
+
 // フォームのどこかが変わるたびに fn を呼ぶ（初回も呼ぶ）。
-// yen を渡すと、円の欄に万円の数字が入ったときに答えを出さない（例：{ revenue: 10000 }）
-export function live(form, fn, yen = null) {
+// yen：円の欄に万円の数字が入ったときに答えを出さない（例：{ revenue: 10000 }）。年収・家賃・借入など、その欄だけで主な額になる物だけ
+// ask：本当に小さい額がありえる欄。答えはそのままで、答えのすぐ下に「円で入れていますか」と聞く
+export function live(form, fn, yen = {}, ask = {}) {
   const run = () => {
     written = new Map();
     try {
@@ -70,8 +78,9 @@ export function live(form, fn, yen = null) {
     } catch (e) {
       console.error(e);
     }
-    const msg = yen ? findSlip(form, yen) : "";
+    const msg = findSlip(form, yen);
     if (msg) stopAnswer(written, msg);
+    else if (Object.keys(ask).length) askYen(findSlip(form, ask, true));
     written = null;
   };
   form.addEventListener("input", run);

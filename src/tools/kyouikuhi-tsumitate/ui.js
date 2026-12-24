@@ -63,5 +63,5 @@ function update() {
   setHTML("r-detail", `<dl>${rows.join("")}</dl>${msg}<p class="note">利息なし（0%）の計算です。円未満は切り上げています。</p>`);
 }
 
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { target: 10000, saved: 1000, other: 100 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, {}, { target: 10000, saved: 1000, other: 100 });

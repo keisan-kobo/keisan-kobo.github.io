@@ -33,7 +33,7 @@ function update() {
     m === "income" && r.est
       ? `<dt>年収から求めた値</dt><dd>課税所得（所得税）${fmt(r.est.taxable)} 円、住民税の所得割額 約 ${fmt(r.est.shotokuwari)} 円${r.est.socialIsEstimate ? "（社会保険料は目安）" : ""}</dd>`
       : "";
-  const ask = m === "income" && socialLooksMonthly(num("revenue"), num("social")) ? `<p><strong>社会保険料は1年分の額ですか。</strong>月の額なら12倍してください。このままだと、上限が大きく出ます。</p>` : "";
+  const ask = m === "income" && num("social") >= 1000 && socialLooksMonthly(num("revenue"), num("social")) ? `<p><strong>社会保険料は1年分の額ですか。</strong>月の額なら12倍してください。このままだと、上限が大きく出ます。</p>` : "";
   setHTML(
     "r-detail",
     `<dl>${src}<dt>使った値</dt><dd>住民税の所得割額 ${yen(r.shotokuwari)}、所得税率 ${r.pct}%</dd>` +
@@ -44,5 +44,5 @@ function update() {
   if (ask) $("#r-detail").insertAdjacentHTML("afterbegin", ask); // 答えのすぐ下
 }
 
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { revenue: 10000, social: 1000, shotokuwari: 1000 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, { revenue: 10000 }, { social: 1000, shotokuwari: 1000 });

@@ -139,5 +139,5 @@ for (const el of [expEl, paidEl]) {
 $("#add-expense").addEventListener("click", () => { addExpense("", ""); update(); });
 $("#add-paid").addEventListener("click", () => { addPaid(0, "", ""); update(); });
 exampleButton([expEl, paidEl], () => { addExpense("", ""); addPaid(0, "", ""); }, update);
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { income0: 1000, income1: 1000, income2: 1000, ".r-amount": 100 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, { income0: 1000, income1: 1000, income2: 1000 }, { ".r-amount": 100 });

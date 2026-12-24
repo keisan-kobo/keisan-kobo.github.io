@@ -67,5 +67,5 @@ function update() {
   );
 }
 
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { revenue: 10000, social: 1000, "other-deduct": 1000, taxable: 3000, "res-taxable": 3000 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, { revenue: 10000 }, { social: 1000, "other-deduct": 1000, taxable: 3000, "res-taxable": 3000 });

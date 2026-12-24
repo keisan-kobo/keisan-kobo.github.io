@@ -39,5 +39,5 @@ function update() {
   );
 }
 
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { price: 1000, fees: 1000, resale: 1000, loanDown: 1000, zDown: 1000, zResidual: 1000 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, { price: 1000 }, { fees: 1000, resale: 1000, loanDown: 1000, zDown: 1000, zResidual: 1000 });

@@ -104,5 +104,5 @@ rowsEl.addEventListener("click", (e) => {
   if (all) { all.closest(".trow").querySelectorAll(".r-m").forEach((c) => (c.checked = true)); update(); }
 });
 $("#add-row").addEventListener("click", () => { addRow("", "split", "", [], []); update(); });
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { ".r-yearly": 300, ".r-d": 300 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, {}, { ".r-yearly": 300, ".r-d": 300 });

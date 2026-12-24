@@ -40,5 +40,5 @@ function update() {
   setHTML("r-detail", html);
 }
 
-// 万円のつもりの小さい数なら、答えを出さない（区切りは当サイトの目安）
-live(form, update, { monthly: 10000, net: 10000 });
+// 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）
+live(form, update, { monthly: 10000 }, { net: 10000 });

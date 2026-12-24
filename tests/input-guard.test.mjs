@@ -15,22 +15,38 @@ const src = (p) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n")
 const meta = (s) => JSON.parse(src(`${s}/meta.json`));
 
 test("円の欄に万円の数字：小さすぎる数だけ止める", () => {
-  assert.equal(yenSlip("家賃（月額）", 8, 10000), "「家賃」は円で入れてください（8万円なら 80,000）。");
-  assert.equal(yenSlip("給与の年収（源泉徴収票の「支払金額」）", 500, 10000), "「給与の年収」は円で入れてください（500万円なら 5,000,000）。");
-  assert.equal(yenSlip("家賃", 7.35, 10000), "「家賃」は円で入れてください（7.35万円なら 73,500）。");
+  assert.equal(yenSlip("家賃（月額）", 8, 10000), "「家賃」は円で入れてください（8万円なら 80,000）。本当に8円なら、額が小さすぎて、このツールの対象外です。");
+  assert.equal(yenSlip("給与の年収（源泉徴収票の「支払金額」）", 500, 10000), "「給与の年収」は円で入れてください（500万円なら 5,000,000）。本当に500円なら、額が小さすぎて、このツールの対象外です。");
+  assert.equal(yenSlip("家賃", 7.35, 10000), "「家賃」は円で入れてください（7.35万円なら 73,500）。本当に7.35円なら、額が小さすぎて、このツールの対象外です。");
+  assert.equal(yenSlip("住民税の所得割額（調整控除のあと）", 800, 1000, true), "「住民税の所得割額」は円で入れていますか（800万円なら 8,000,000）。本当に800円なら、このままで大丈夫です。");
   for (const v of [0, -5, NaN, 10000, 80000]) assert.equal(yenSlip("家賃", v, 10000), "", String(v));
 });
 
 // ui.js の live(form, update, { … }) を読み出す
 const guards = readdirSync(root)
   .filter((s) => existsSync(new URL(`${s}/ui.js`, root)))
-  .map((s) => [s, src(`${s}/ui.js`).match(/^live\(form, update, (\{.*\})\);$/m)?.[1]])
+  .map((s) => [s, src(`${s}/ui.js`).match(/^live\(form, update, (\{.*\}(?:, \{.*\})?)\);$/m)?.[1]])
   .filter(([, g]) => g)
-  .map(([s, g]) => [s, new Function("radio", `return ${g}`)(() => "annual")]);
+  .map(([s, g]) => [s, new Function("radio", `return [${g}]`)(() => "annual")]);
 
 test("万円の確認：入れたページの数", () => assert.equal(guards.length, 46));
 
-for (const [slug, g] of guards) {
+// 答えを消してよいのは、その欄だけで主な収入・家賃・借入・値段になる物だけ
+const MAIN = /年収|月給|給料|手取りの額|家賃|借入|ローン残高|物件価格|車両の支払額|退職金|収入金額|課税売上|標準報酬|収入|^価格|^金額/;
+test("止める欄は主な額だけ。足し引きの小さな欄は聞くだけ", () => {
+  for (const [slug, [stop]] of guards)
+    for (const key of Object.keys(stop)) {
+      if (slug === "jikyu-nenshu") continue; // 時給・月給・年収の欄（見出しは ui.js が書く）
+      const label = src(`${slug}/body.html`).match(new RegExp(`<label[^>]*for="${key}"[^>]*>(.*?)</label>`))[1];
+      assert.match(label, MAIN, `${slug} ${key} ${label}`);
+    }
+  const askOf = (s) => Object.keys(guards.find(([x]) => x === s)[1][1] ?? {});
+  for (const [s, ks] of [["furusato-jougen", ["social", "shotokuwari"]], ["aoiro-koujo", ["income", "other"]], ["nenkin-zei", ["other"]], ["shotokuzei", ["social", "other"]], ["fukugyou-shinkoku", ["revenue", "sub", "total", "ded"]], ["kojin-jigyouzei", ["income", "special"]], ["iryouhi-koujo", ["paid", "income", "ded"]], ["haigusha-koujo", ["sp", "taxable"]], ["nisa-waku", ["thisT", "thisG", "prevG"]]])
+    assert.deepEqual(askOf(s), ks, s);
+});
+
+for (const [slug, [stop, ask]] of guards) {
+  const g = { ...stop, ...ask };
   test(`${slug}：万円の確認の欄が本当にあり、初めの値は止めない`, () => {
     const body = src(`${slug}/body.html`);
     for (const [key, m] of Object.entries(g)) {
