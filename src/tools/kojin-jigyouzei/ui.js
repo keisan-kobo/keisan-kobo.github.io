@@ -20,7 +20,8 @@ function update() {
   setHTML(
     "r-detail",
     `<dl><dt>課税される所得</dt><dd>${yen(r.taxable)}</dd><dt>税率</dt><dd>${r.rate}%</dd></dl>` +
-      `<p class="note">${r.taxFree ? "事業主控除以下のため、この計算では課税されません。" : "年2回に分けて納めます（東京都は8月・11月）。"}目安です。</p>`
+      `<p class="note">${r.taxFree ? "事業主控除以下のため、この計算では課税されません。" : "年2回に分けて納めます（東京都は8月・11月）。"}目安です。</p>` +
+      `<p class="note">法律で決まった業種に当たらない仕事（文筆業など）には、かかりません。当てはまるかは、都道府県税事務所で確かめてください。</p>`
   );
   const row = (a, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${b}</td></tr>`;
   setHTML(

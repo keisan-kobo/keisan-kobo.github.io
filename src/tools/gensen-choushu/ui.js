@@ -36,7 +36,8 @@ function update() {
     "r-detail",
     `<dl><dt>源泉徴収税額</dt><dd>${yen(r.withholding)}</dd><dt>手取り（振込額）</dt><dd>${yen(r.net)}</dd>` +
       `<dt>請求額（税込）に対する源泉徴収の割合</dt><dd>${r.effective.toFixed(2)}%</dd></dl>${note}` +
-      `<p class="note">${r.consumption > 0 ? (r.separated ? "消費税を区分して書く前提で、税抜の報酬額を対象にしています。" : "消費税を含む税込の金額を対象にしています。") : ""}目安です。</p>`
+      `<p class="note">${r.consumption > 0 ? (r.separated ? "消費税を区分して書く前提で、税抜の報酬額を対象にしています。" : "消費税を含む税込の金額を対象にしています。") : ""}目安です。</p>` +
+      `<p class="note"><strong>支払う人が、従業員に給料を払っていない個人のときは、源泉徴収はされません。</strong>受け取る側が会社（法人）のときも、引かれません。</p>`
   );
   setHTML(
     "tbl",

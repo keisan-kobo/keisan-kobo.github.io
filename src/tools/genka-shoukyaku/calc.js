@@ -31,6 +31,9 @@ export function specialLimit(year, month) {
   return { limit: ym >= from ? 400000 : 300000, expired: false };
 }
 
+/** 10万円未満の物の、その年分の経費。使い始めた年に全額で、ほかの年は0（国税庁 No.2100 注1） */
+export const under10In = (r, y) => (r.under10 && r.under10.year === y ? r.under10.expense : 0);
+
 /**
  * @param {object} p
  * @param {number} p.price   取得価額（円）

@@ -15,6 +15,7 @@ function update() {
     newPension: v("np"),
     oldGeneral: v("og"),
     oldPension: v("op"),
+    child: $("#child").checked,
     revenue: v("rev"),
     taxable: v("taxable"),
   });
@@ -32,6 +33,8 @@ function update() {
   html += `</dl>`;
   if (r.taxCapped) html += `<p class="note">所得税は合計12万円が上限のため、区分の合計（${yen(r.sumTax)}）より小さくなっています。</p>`;
   if (r.bothOldNew) html += `<p class="note">新制度と旧制度の両方がある区分は、国税庁の表のとおり、旧契約の保険料が6万円超かどうかで計算を分けています。</p>`;
+  if (r.bothChild) html += `<p class="note">一般の生命保険料は、23歳未満の扶養親族がいるため、旧契約の額にかかわらず、新制度と旧制度の控除額を足しています（最高6万円）。</p>`;
+  if (!r.child && r.input.ng > 20000) html += `<p class="note">23歳未満の扶養親族がいる人は、上のチェックを入れてください。控除がこの額より多くなることがあります。</p>`;
   if (!r.saving) html += `<p class="note">節税額を出すには、給与の年収か課税所得を入れてください。</p>`;
   setHTML("r-detail", html);
   const row = (a, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${fmt(b)}</td></tr>`;

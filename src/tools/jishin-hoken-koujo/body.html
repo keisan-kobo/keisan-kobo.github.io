@@ -3,7 +3,7 @@
 <legend>1. 年間に支払った保険料</legend>
 <div class="row2">
 <div class="field"><label for="quake">地震保険料</label><div class="unit"><input type="number" id="quake" inputmode="numeric" min="0" step="1" value="30000"><span>円</span></div><span class="hint">火災保険にセットした地震保険の分も含みます。控除証明書の「地震保険料」の額</span></div>
-<div class="field"><label for="long">旧長期損害保険料</label><div class="unit"><input type="number" id="long" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">ない人は 0 のまま。控除証明書に「旧長期損害保険料」として書いてあります</span></div>
+<div class="field"><label for="long">旧長期損害保険料</label><div class="unit"><input type="number" id="long" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">ない人は 0 のまま。控除証明書に「旧長期損害保険料」として書いてあります。地震保険料と同じ契約の分は、足せません。どちらか一方だけを入れます</span></div>
 </div>
 </fieldset>
 
@@ -44,14 +44,14 @@
 <tr><td rowspan="3">旧長期損害保険料</td><td>1万円以下</td><td>全額</td></tr>
 <tr><td>1万円超 2万円以下</td><td>支払額 × 1/2 ＋ 5,000円</td></tr>
 <tr><td>2万円超</td><td>一律 15,000円</td></tr>
-<tr><td>両方ある場合</td><td>それぞれの控除額の合計</td><td>最高 5万円</td></tr>
+<tr><td>両方ある場合（別々の契約）</td><td>それぞれの控除額の合計</td><td>最高 5万円</td></tr>
 </tbody>
 </table></div>
 <p class="small">出典：国税庁 No.1145（令和8年4月1日現在法令等）。住民税の上限は福岡市の案内（令和8年度分）。</p>
 
 <h2>計算の考え方</h2>
 <div class="formula">所得税：地震保険料の控除 ＝ min（支払額, 5万円）／旧長期の控除 ＝ 表のとおり（最高15,000円）／合計は5万円まで<br>節税額（目安・所得税）＝（控除前の税額 − 控除後の税額）×1.021</div>
-<p>例：地震保険料が年3万円、旧長期損害保険料が年1.5万円。所得税の控除は、地震 30,000円＋旧長期（1.5万×1/2＋5,000＝12,500円）＝ 42,500円。住民税は計算しません。</p>
+<p>例：地震保険料が年3万円、旧長期損害保険料が年1.5万円で、別々の契約の場合。所得税の控除は、地震 30,000円＋旧長期（1.5万×1/2＋5,000＝12,500円）＝ 42,500円。1つの契約に両方ある場合は足せないので、大きい方だけの 30,000円です。住民税は計算しません。</p>
 
 <h2>年末調整で受けるとき</h2>
 <p>保険会社から届く「地震保険料控除証明書」の金額を、勤務先に出す「給与所得者の保険料控除申告書」に書くと、年末調整で控除されます。出し忘れたときは、確定申告で受けられます。</p>

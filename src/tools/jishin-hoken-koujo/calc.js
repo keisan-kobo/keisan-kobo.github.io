@@ -52,6 +52,9 @@ export function estimateQuake(p = {}) {
     quake: { paid: q, tax: qt },
     long: { paid: l, tax: lt },
     sumTax,
+    // 両方あるとき：1つの契約に両方なら、どちらか一方だけ（国税庁 No.1145）。大きい方の控除額
+    both: q > 0 && l > 0,
+    oneSide: Math.max(qt, lt),
     tax,
     taxCapped: sumTax > TAX_CAP,
     taxable,

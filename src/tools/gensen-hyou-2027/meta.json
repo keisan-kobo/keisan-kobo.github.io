@@ -7,7 +7,7 @@
   "lead": "2027年1月の給料から、所得税の天引きに使う国の表が変わります。社会保険料などを引いた後の給料が30万円・扶養0人なら、天引きは7,930円から7,760円になり、月170円少なくなります。ただし、1年分の所得税は年末調整で決まるため、差がそのまま手取りの増減になるとは限りません。",
   "category": "money",
   "order": 28,
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "checked": "2026-12-21",
   "group": [],
   "related": ["tedori-nenshu", "shotokuzei", "jikyu-nenshu", "kenpo-taishokugo"],
@@ -30,6 +30,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "国税庁 タックスアンサー No.2511 税額表の種類と使い方",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2511.htm",
+      "note": "「扶養控除等申告書」を出している人の毎月の給与は、月額表の甲欄を使う"
+    },
     {
       "name": "国税庁「令和9年分 源泉徴収税額表」（月額表、Excel）",
       "url": "https://www.nta.go.jp/publication/pamph/gensen/zeigakuhyo2027/data/01-07.xlsx",

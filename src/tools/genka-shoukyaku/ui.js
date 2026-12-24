@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { depreciate, TARGET_YEAR } from "./calc.js";
+import { depreciate, under10In, TARGET_YEAR } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -7,6 +7,16 @@ const v = (id) => {
   return Number.isNaN(n) ? "" : n;
 };
 const yen = (n) => fmt(n) + " 円";
+
+// 10万円未満：分けて償却しない。使い始めた年に全額
+function underTenDetail(r, showYear) {
+  const other = r.year === showYear ? "" : `<p class="note">この物は、${r.year}年分の経費${r.year < showYear ? "でした" : "になります"}。${showYear}年分の経費にはなりません。</p>`;
+  return (
+    `<dl><dt>${r.year}年分（使い始めた年）に経費にする額</dt><dd>${yen(r.under10.expense)}</dd>` +
+    `<dt>事業で使う割合</dt><dd>${fmt(r.ratio, 1)}%</dd></dl>` +
+    `<p class="note"><strong>10万円未満の物は、使い始めた年に全額を経費にします。</strong>何年かに分ける償却はしません。目安です。</p>${other}`
+  );
+}
 
 function update() {
   const sel = $("#life-sel").value;
@@ -28,10 +38,10 @@ function update() {
   }
   const n = r.normal;
   const t = n.forTarget;
-  setText("r-main", t ? fmt(t.expense) : "0");
+  setText("r-main", r.underTen ? fmt(under10In(r, TARGET_YEAR)) : t ? fmt(t.expense) : "0");
   setHTML(
     "r-detail",
-    `<dl><dt>償却率（定額法）</dt><dd>${n.rate.toFixed(3)}（耐用年数 ${r.life} 年）</dd>` +
+    r.underTen ? underTenDetail(r, TARGET_YEAR) : `<dl><dt>償却率（定額法）</dt><dd>${n.rate.toFixed(3)}（耐用年数 ${r.life} 年）</dd>` +
       `<dt>年間の償却費（満年分）</dt><dd>${yen(n.annual)}</dd>` +
       `<dt>${TARGET_YEAR}年分の償却費</dt><dd>${t ? yen(t.dep) + `（${t.months}か月分）` : "対象外（その年に償却はありません）"}</dd>` +
       `<dt>事業で使う割合</dt><dd>${fmt(r.ratio, 1)}%</dd></dl>` +
@@ -41,7 +51,7 @@ function update() {
   const L = [];
   if (r.underTen) {
     L.push(
-      `<li><strong>10万円未満：全額を使い始めた年（${r.year}年）の必要経費にできます。</strong>経費にできる額は ${yen(r.under10.expense)}（事業割合を反映）です。</li>`
+      `<li><strong>10万円未満：全額を使い始めた年（${r.year}年）の必要経費にします。</strong>経費にする額は ${yen(r.under10.expense)}（事業割合を反映）です。</li>`
     );
   } else {
     if (r.lumpOk) {
@@ -65,19 +75,17 @@ function update() {
   }
   setHTML("r-options", `<ul>${L.join("")}</ul><p class="small">取得価額 ${yen(r.price)}。どの方法を選べるかは要件しだいです。迷ったら税務署や税理士に確認してください。</p>`);
 
-  setHTML(
-    "tbl",
-    r.underTen
-      ? `<tr><td colspan="5">10万円未満は、全額を使い始めた年の経費にするため、償却表はありません。参考として、通常の定額法なら次のとおりです。</td></tr>`
-      : ""
-  );
+  if (r.underTen) {
+    setHTML("tbl", `<tr><td colspan="5">10万円未満の物は、全額を使い始めた年の経費にするため、償却表はありません。</td></tr>`);
+    return;
+  }
   const rows = n.rows
     .map(
       (x) =>
         `<tr${x.year === TARGET_YEAR ? ' style="font-weight:bold"' : ""}><td>${x.year}年</td><td class="num">${x.months}</td><td class="num">${fmt(x.dep)}</td><td class="num">${fmt(x.expense)}</td><td class="num">${fmt(x.end)}</td></tr>`
     )
     .join("");
-  $("#tbl").insertAdjacentHTML("beforeend", rows);
+  setHTML("tbl", rows);
 }
 
 // 円の欄に万円のつもりの小さい数：前の組は答えを出さない、後の組は聞くだけ（区切りは当サイトの目安）

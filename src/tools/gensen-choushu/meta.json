@@ -7,7 +7,7 @@
   "lead": "報酬額と消費税の扱いを入れると、源泉徴収税額と手取り（振込額）の目安が出ます。「手取りをこの額にしたい」ときの請求額の逆算もできます。",
   "category": "money",
   "order": 51,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "checked": "2026-12-06",
   "group": [],
   "amazon": [
@@ -47,6 +47,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "国税庁 タックスアンサー No.2502 源泉徴収義務者とは",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2502.htm",
+      "note": "給与について源泉徴収の義務がない個人が払う報酬・料金は、源泉徴収をする必要がない"
+    },
     {
       "name": "国税庁 タックスアンサー No.2507 復興特別所得税の源泉徴収",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2507.htm",

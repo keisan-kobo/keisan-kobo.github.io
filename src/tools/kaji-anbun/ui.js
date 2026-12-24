@@ -37,7 +37,8 @@ function update() {
     `<dl><dt>経費にできる額（月額の合計）</dt><dd>約 ${yen(r.bizMonthly)}</dd>` +
       `<dt>支払った額（年額、${r.months}か月分）</dt><dd>${yen(r.annual)}</dd>` +
       `<dt>経費にならない私用の分</dt><dd>${yen(r.privateAnnual)}（全体の ${(100 - rate).toFixed(1)}%）</dd></dl>` +
-      `<p class="note">目安です。割合には説明できる根拠が必要です。</p>`
+      `<p class="note">目安です。割合には説明できる根拠が必要です。</p>` +
+      `<p class="note"><strong>会社員などの在宅勤務の家賃・電気代・通信費は、経費にできません。</strong>このページは、事業や副業（事業所得・雑所得など）の支出を分けるためのものです。</p>`
   );
   setHTML(
     "tbl",

@@ -24,6 +24,7 @@ function update() {
   html += `</dl>`;
   if (r.taxCapped) html += `<p class="note">所得税は合計5万円が上限のため、区分の合計（${yen(r.sumTax)}）より小さくなっています。</p>`;
   if (!r.saving) html += `<p class="note">節税額を出すには、給与の年収か課税所得を入れてください。</p>`;
+  if (r.both) html += `<p class="note"><strong>2つが同じ契約なら、足せません。</strong>控除が大きい方だけ（この額なら ${yen(r.oneSide)}）になります。その場合は、大きい方だけを入れてください。</p>`;
   setHTML("r-detail", html);
   const row = (a, p, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${p === null ? "" : fmt(p)}</td><td class="num">${fmt(b)}</td></tr>`;
   setHTML(

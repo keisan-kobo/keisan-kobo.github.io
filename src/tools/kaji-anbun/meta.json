@@ -7,8 +7,8 @@
   "lead": "家賃・電気代・通信費などの月額と、事業で使う割合を入れると、経費にできる月額と年額の目安が出ます。面積比・時間比の補助計算つきです。",
   "category": "money",
   "order": 42,
-  "updated": "2026-12-06",
-  "checked": "2026-12-06",
+  "updated": "2026-12-25",
+  "checked": "2026-12-25",
   "group": [],
   "amazon": [
     {
@@ -46,6 +46,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "国税庁 タックスアンサー No.1415 給与所得者の特定支出控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1415.htm",
+      "note": "給与所得者の特定支出の種類に、在宅勤務の家賃・電気代・通信費はない"
+    },
     {
       "name": "国税庁 タックスアンサー No.2210 必要経費の知識",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
