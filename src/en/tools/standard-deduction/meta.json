@@ -80,6 +80,7 @@
     }
   ],
   "gumroad": "taxDocs",
+  "gumroadNear": {"product": "taxDocs", "text": "Before you file, check off the tax forms you are waiting for:", "label": "Free checklist (25 rows)"},
   "gumroadLabel": "Related spreadsheet (made by us)",
   "gumroadText": "Keep one list of the W-2s, 1099s and other tax forms you are waiting for, and what has arrived. The free version has 25 rows. It does not calculate tax."
 }

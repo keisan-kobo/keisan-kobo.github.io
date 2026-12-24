@@ -75,5 +75,6 @@
     }
   ],
   "gumroad": "printShop",
+  "gumroadNear": {"product": "printShop", "text": "3D print seller? Record each order's fees and profit:", "label": "Free shop tracker (1 channel, 25 orders)"},
   "gumroadText": "Track orders, fees and profit for a small print shop in a spreadsheet. The free version covers the basics."
 }

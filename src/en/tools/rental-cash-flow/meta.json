@@ -46,5 +46,6 @@
     }
   ],
   "gumroad": "landlord",
+  "gumroadNear": {"product": "landlord", "text": "Then record actual rent and expenses each month:", "label": "Rental tracker, up to 4 units, $10"},
   "gumroadText": "Track rent, expenses and cash flow for each rental in a spreadsheet."
 }

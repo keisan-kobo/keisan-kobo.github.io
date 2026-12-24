@@ -62,10 +62,13 @@ function stopAnswer(els, msg) {
   if (shop) shop.hidden = true;
 }
 
-// 答えのすぐ下の自作シートの案内（#booth-near）は、答えが出ていないときは出さない
+// 答えのすぐ下の自作シートの案内（日本語 #booth-near、英語 #sheet-near）は、答えが出ていないときは出さない
 function boothNear() {
-  const p = document.getElementById("booth-near");
-  if (p) p.hidden = /^(—|.*入れてください。)?$/.test(document.getElementById("r-main")?.textContent.trim() ?? "");
+  const el = (id) => document.getElementById(id);
+  const p = el("booth-near") ?? el("sheet-near");
+  if (!p) return;
+  const answer = el("r-main") ?? el("r-mile") ?? el("r-month"); // 英語の EV 充電は r-mile、電気代は r-month が主な答え
+  p.hidden = /^(—|.*入れてください。)?$/.test(answer?.textContent.trim() ?? "");
 }
 
 function askYen(msg) {

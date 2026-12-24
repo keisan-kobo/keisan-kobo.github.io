@@ -51,5 +51,6 @@
     }
   ],
   "gumroad": "mileage",
+  "gumroadNear": {"product": "mileage", "text": "The estimate uses miles. Log each trip's date, purpose and miles:", "label": "2026 mileage log, $5"},
   "gumroadText": "Log each business trip (date, purpose, miles) and total your miles by rate period. The 2026 standard rates are prefilled and editable. Keep a record at the time of each trip."
 }

@@ -47,5 +47,6 @@
     }
   ],
   "gumroad": "homeGym",
+  "gumroadNear": {"product": "homeGym", "text": "Log your sets and follow your estimated 1RM (Epley) over time:", "label": "Workout log, $6"},
   "gumroadText": "Log your lifts and track strength progress over time in a spreadsheet."
 }

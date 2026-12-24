@@ -60,5 +60,6 @@
     }
   ],
   "gumroad": "freelancer",
+  "gumroadNear": {"product": "freelancer", "text": "Next, check real payments against your bare-bones month:", "label": "Free 3-month budget starter"},
   "gumroadText": "Plan a budget around irregular freelance income in a spreadsheet. The free version covers the basics."
 }

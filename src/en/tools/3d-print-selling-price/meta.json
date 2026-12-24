@@ -42,5 +42,6 @@
     }
   ],
   "gumroad": "printShop",
+  "gumroadNear": {"product": "printShop", "text": "Sold one? Record each order's fees and profit:", "label": "Free shop tracker (1 channel, 25 orders)"},
   "gumroadText": "Track orders, costs and profit for a small print shop in a spreadsheet."
 }

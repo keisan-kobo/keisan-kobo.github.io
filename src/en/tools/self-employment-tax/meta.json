@@ -61,5 +61,6 @@
     }
   ],
   "gumroad": "seTax",
+  "gumroadNear": {"product": "seTax", "text": "Track your 2026 income and expenses:", "label": "Free tracker (50 rows each, no tax math)"},
   "gumroadText": "The free version logs income and Schedule C expenses and shows quarterly profit. The full version also tracks estimated tax payments for 2026. It does not calculate tax; use this calculator for the estimate."
 }

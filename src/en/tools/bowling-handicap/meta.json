@@ -42,5 +42,6 @@
     }
   ],
   "gumroad": "bowling",
+  "gumroadNear": {"product": "bowling", "text": "Recalculate handicaps from each week's scores:", "label": "Free score sheet (up to 12 bowlers)"},
   "gumroadText": "Enter weekly scores for up to 12 bowlers and get averages and handicaps. Teams are in the full version."
 }

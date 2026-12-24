@@ -392,6 +392,18 @@ function buildLang(L, tools) {
     const boothNearHtml = m.boothNear
       ? `<p class="near-shop" id="booth-near"><span class="ad">自作シート</span>${esc(m.boothNear.text)} → <a href="${esc(booth[m.boothNear.booth]?.free)}" rel="noopener" target="_blank">${esc(m.boothNear.label)}</a></p>`
       : "";
+    // 英語の、計算結果のすぐ下の自作シートの案内（1行）。meta.gumroadNear = { product, text, label } と、body.html の <!-- GUMROAD_NEAR --> の両方が必要。
+    // 下の gumroad 枠と違う商品でもよい。無料版があれば無料版、なければ製品版へのリンク。製品版だけの商品は label に値段を書く
+    const GUMROAD_NEAR = "<!-- GUMROAD_NEAR -->";
+    const gn = m.gumroadNear;
+    const gnProduct = gn && gumroad[gn.product];
+    if (tool.body.split(GUMROAD_NEAR).length - 1 !== (gn ? 1 : 0)) errors.push(`${tag}${tool.slug}: meta.gumroadNear と body.html の ${GUMROAD_NEAR} は1つずつ対で置いてください`);
+    if (gn && !isEn) errors.push(`${tag}${tool.slug}: gumroadNear は英語ツールだけで使えます`);
+    if (gn && !gnProduct) errors.push(`${tag}${tool.slug}: gumroadNear の商品「${gn.product}」が site.mjs にありません`);
+    if (gnProduct && (gn.label.match(/\$[\d.]+/)?.[0] ?? "") !== (gnProduct.free ? "" : gnProduct.price)) errors.push(`${tag}${tool.slug}: gumroadNear の label の値段は、製品版だけの商品なら site.mjs の price と同じ、無料版なら書かないでください`);
+    const gumroadNearHtml = gnProduct
+      ? `<p class="near-shop" id="sheet-near"><span class="ad">Our sheet</span>${esc(gn.text)} → <a href="${esc(gnProduct.free || gnProduct.url)}" rel="noopener" target="_blank">${esc(gn.label)}</a></p>`
+      : "";
     // 関連ツール（まだ無いものは黙って飛ばす）
     const related = (m.related || []).filter((x) => toolBySlug[x]);
     if (related.length) extra.push(`<section><h2>${t.related}</h2><div class="cards">${related.map((x) => toolCard(L, toolBySlug[x])).join("")}</div></section>`);
@@ -458,7 +470,7 @@ function buildLang(L, tools) {
 <h1>${esc(m.h1)}</h1>
 <p class="lead">${esc(m.lead || m.description)}</p>
 <p class="meta small">${t.updated}${esc(m.updated)}${m.hasAmazon !== false && hasAmazon ? t.adsNote : ""}</p>
-${tool.body.replace(NEAR, () => nearHtml).replace(BOOTH_NEAR, () => boothNearHtml)}
+${tool.body.replace(NEAR, () => nearHtml).replace(BOOTH_NEAR, () => boothNearHtml).replace(GUMROAD_NEAR, () => gumroadNearHtml)}
 ${faqHtml}
 ${extra.join("\n")}
 </article>`;

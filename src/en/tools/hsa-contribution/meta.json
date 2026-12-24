@@ -51,6 +51,7 @@
     }
   ],
   "gumroad": "hsaExpense",
+  "gumroadNear": {"product": "hsaExpense", "text": "Using an HSA? Keep a log of medical bills and receipts:", "label": "Free receipt log (25 rows)"},
   "gumroadLabel": "Related spreadsheet (made by us)",
   "gumroadText": "Keep a log of medical bills and receipts you may reimburse from your HSA later. The free version has 25 rows. It does not check contribution limits; use this calculator for that."
 }

@@ -62,5 +62,6 @@
     }
   ],
   "gumroad": "ev",
+  "gumroadNear": {"product": "ev", "text": "Compare this estimate with your real charges:", "label": "Free EV charging log (30 charges)"},
   "gumroadText": "Log your home charging sessions and track your real cost per mile in a spreadsheet, using the same kind of estimates as this calculator."
 }

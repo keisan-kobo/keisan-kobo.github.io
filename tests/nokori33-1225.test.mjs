@@ -30,3 +30,33 @@ test("答えの下のシート案内：答えが出ていないときは隠し�
     globalThis.document = before;
   }
 });
+
+test("英語の答えの下のシート案内：主な答えの欄が r-main・r-mile・r-month のどれでも、出ていないときは隠す", async () => {
+  const { live } = await import("../public/assets/common.js");
+  const before = globalThis.document;
+  try {
+    for (const id of ["r-main", "r-mile", "r-month"]) {
+      const answer = { textContent: "" };
+      const near = { hidden: false };
+      globalThis.document = Object.assign(new EventTarget(), { getElementById: (x) => ({ [id]: answer, "sheet-near": near })[x] ?? null });
+      for (const [text, hidden] of [["—", true], ["$0.05", false], ["0", false]]) {
+        live(new EventTarget(), () => (answer.textContent = text));
+        assert.equal(near.hidden, hidden, `${id} ${text}`);
+      }
+    }
+  } finally {
+    globalThis.document = before;
+  }
+});
+
+test("英語の答えの下のシート案内：14ページにあり、公開ページで1つだけ出る", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const dir = new URL("../src/en/tools/", import.meta.url);
+  const slugs = readdirSync(dir).filter((s) => JSON.parse(readFileSync(new URL(`${s}/meta.json`, dir), "utf8")).gumroadNear);
+  assert.equal(slugs.length, 14);
+  for (const s of slugs) {
+    const body = readFileSync(new URL(`${s}/body.html`, dir), "utf8");
+    assert.ok(body.indexOf("<!-- GUMROAD_NEAR -->") > body.lastIndexOf('class="result"'), `${s}：答えの下に置く`);
+    assert.match(body, /id="r-(main|mile|month)"/, s);
+  }
+});

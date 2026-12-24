@@ -52,5 +52,6 @@
     }
   ],
   "gumroad": "electricity",
+  "gumroadNear": {"product": "electricity", "text": "Add up your other appliances in one list:", "label": "Free electricity tracker (10 appliances)"},
   "gumroadText": "Track appliance kWh and monthly cost in a spreadsheet. The free version covers the basics."
 }

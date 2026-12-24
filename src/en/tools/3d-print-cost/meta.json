@@ -66,5 +66,6 @@
     }
   ],
   "gumroad": "print3d",
+  "gumroadNear": {"product": "printShop", "text": "Selling prints? Track unit costs and orders:", "label": "Free shop tracker (10 products, 25 orders)"},
   "gumroadText": "Work out per-print cost and a selling price in a spreadsheet. The free version covers the basics."
 }

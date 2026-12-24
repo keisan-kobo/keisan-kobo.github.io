@@ -51,5 +51,6 @@
     }
   ],
   "gumroad": "seTax",
+  "gumroadNear": {"product": "seTax", "text": "See your profit for each payment period:", "label": "Free income and expense log (50 rows each)"},
   "gumroadText": "The free version logs income and Schedule C expenses and shows quarterly totals. The full version also tracks your estimated tax payments against the 2026 due dates. It does not calculate tax; use this calculator for the estimate."
 }
