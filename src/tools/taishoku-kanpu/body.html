@@ -1,0 +1,72 @@
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 2026年（令和8年）の源泉徴収票</legend>
+<div class="field"><label for="revenue">支払金額</label><div class="unit"><input type="number" id="revenue" inputmode="numeric" min="0" step="1" value="3000000"><span>円</span></div><span class="hint">2026年1〜12月に受けた給与・賞与の合計。手取りではありません。源泉徴収票が2枚以上なら足します。退職金は入れません</span></div>
+<div class="field"><label for="withheld">源泉徴収税額</label><div class="unit"><input type="number" id="withheld" inputmode="numeric" min="0" step="1" value="62000"><span>円</span></div><span class="hint">天引きされた所得税です。住民税は入れません。2枚以上なら足します</span></div>
+<div class="field"><label for="social">社会保険料等の金額</label><div class="unit"><input type="number" id="social" inputmode="numeric" min="0" step="1" value="450000"><span>円</span></div><span class="hint">給与から引かれた健康保険・厚生年金・雇用保険などの合計です</span></div>
+</fieldset>
+
+<fieldset>
+<legend>2. 退職したあとの控除（なければ 0）</legend>
+<div class="field"><label for="self-paid">退職後に自分で払った社会保険料</label><div class="unit"><input type="number" id="self-paid" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">2026年中に実際に払った国民健康保険・国民年金・任意継続の保険料。まだ払っていない分と、上の欄の分は入れません</span></div>
+<div class="field"><label for="other">ほかの所得控除の合計</label><div class="unit"><input type="number" id="other" inputmode="numeric" min="0" step="1" value="0"><span>円</span></div><span class="hint">生命保険料控除・扶養控除・配偶者控除・医療費控除などの「控除の額」。払った保険料や医療費の額ではありません。基礎控除と社会保険料は入れません</span></div>
+</fieldset>
+
+<fieldset>
+<legend>3. 当てはまるものはありますか（あればチェック）</legend>
+<div class="field"><div class="choices">
+<label><input type="checkbox" name="stop" value="nenmatsu" id="stop-nenmatsu"> 再就職先などで、前の会社の分も合わせて年末調整を受けた</label>
+<label><input type="checkbox" name="stop" value="hoka" id="stop-hoka"> 給与のほかに所得がある（年金・副業・事業・不動産・申告する株など）</label>
+<label><input type="checkbox" name="stop" value="koujo" id="stop-koujo"> 住宅ローン控除、ふるさと納税などの寄附、株の損失の繰越しがある</label>
+<label><input type="checkbox" name="stop" value="nendo" id="stop-nendo"> 2026年ではない年の給与を計算したい</label>
+<label><input type="checkbox" name="stop" value="shukkoku" id="stop-shukkoku"> 2026年中に出国した、または亡くなった人の申告をする</label>
+</div><span class="hint">失業保険（基本手当）は税金がかからないので、所得に入れません</span></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">戻る所得税の目安（令和8年分）</p>
+<p class="big"><span id="r-main">—</span> <small>円</small></p>
+<div id="r-detail"></div>
+</div>
+<!-- BOOTH_NEAR -->
+
+<h2>使い方</h2>
+<ol>
+<li>退職した会社の2026年分の源泉徴収票を見て、支払金額・源泉徴収税額・社会保険料等の金額を写します。</li>
+<li>退職後に自分で払った国民健康保険や国民年金があれば、払った額を入れます。</li>
+<li>天引きされた所得税と、1年分の所得税の差が「戻る額」として出ます。</li>
+</ol>
+
+<h2>なぜ戻ることがあるのか</h2>
+<p>毎月の給与から引かれる所得税は、1年間働く前提の概算です。会社に残っている人は年末調整で精算されますが、年の途中で退職して再就職しないと、精算されないまま年を越します。納めすぎた分は、確定申告をすると戻ります（国税庁 No.1910）。</p>
+<p>同じ年に再就職した人は、原則として新しい会社が前の会社の給与も合わせて年末調整をします。このときは申告はいりません。</p>
+
+<h2>早見表：1年分の所得税（令和8年分）</h2>
+<p>源泉徴収税額がこの表の額より多ければ、差が戻ります。社会保険料は支払金額の15%、ほかの控除はなしとした目安です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>支払金額（2026年の合計）</th><th class="num">1年分の所得税</th></tr></thead>
+<tbody>
+<tr><td>150万円</td><td class="num">0円</td></tr>
+<tr><td>200万円</td><td class="num">0円</td></tr>
+<tr><td>250万円</td><td class="num">13,017円</td></tr>
+<tr><td>300万円</td><td class="num">27,056円</td></tr>
+<tr><td>350万円</td><td class="num">41,095円</td></tr>
+<tr><td>400万円</td><td class="num">57,176円</td></tr>
+<tr><td>500万円</td><td class="num">90,358円</td></tr>
+</tbody></table></div>
+
+<h2>計算の考え方</h2>
+<div class="formula">給与所得（令和8年分）：支払金額が74万1,000円未満は0円、219万1,000円未満は 支払金額 − 74万円、660万円未満は所得税法の別表第五の額、850万円以下は ×90% − 110万円、それを超えると − 195万円<br>基礎控除（令和8年分）：合計所得489万円以下は104万円、655万円以下は67万円、2,350万円以下は62万円<br>課税所得 ＝ 給与所得 − 社会保険料（自分で払った分も）− ほかの控除 − 基礎控除（千円未満切り捨て）<br>1年分の所得税 ＝ 課税所得 × 税率 − 控除額 ＋ その2.1%（復興特別所得税。1円未満切り捨て）<br>戻る額 ＝ 源泉徴収税額 − 1年分の所得税</div>
+<p>例：支払金額300万円、源泉徴収税額62,000円、社会保険料45万円なら、給与所得は202万円、課税所得は 202万 − 45万 − 104万 ＝ 53万円です。1年分の所得税は 26,500 ＋ 556 ＝ 27,056円なので、62,000 − 27,056 ＝ 34,944円が戻る計算です。退職後に自分で払った社会保険料が268,000円あれば、戻る額は48,625円に増えます。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li>これは<strong>目安</strong>です。申告する額は、国税庁の<a href="https://www.keisan.nta.go.jp/" rel="noopener">確定申告書等作成コーナー</a>で計算してください。画面の案内に沿って入れると、申告書もそのまま作れます。</li>
+<li>源泉徴収税額が0円の人は、申告しても戻る所得税はありません（国税庁 No.2030）。</li>
+<li>国民年金の保険料を控除に入れるときは、日本年金機構から届く控除証明書などで額を確かめます。</li>
+<li>退職金は、給与とは別に計算します。「退職所得の受給に関する申告書」を会社に出さずに20.42%を引かれた人は、確定申告で戻ることがあります。<a href="/tools/taishokukin-zei/">退職金の税金</a>のページで目安を見られます。</li>
+<li>住民税は、この計算では戻りません。退職後に払う住民税は、前の年の所得で決まった分です。</li>
+</ul>
+</div>

@@ -260,6 +260,8 @@ export const published = [
   "poe-kyuuden",
   "engine-oil-koukan",
   "bowling-average",
+  // 退職の計算ページ2つ（2026-12-25）
+  "taishoku-kanpu",
 ];
 
 // ---------- 英語版（/en/） ----------

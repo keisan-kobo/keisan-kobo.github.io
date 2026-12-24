@@ -29,10 +29,10 @@ const guards = readdirSync(root)
   .filter(([, g]) => g)
   .map(([s, g]) => [s, new Function("radio", `return [${g}]`)(() => "annual")]);
 
-test("万円の確認：入れたページの数", () => assert.equal(guards.length, 46));
+test("万円の確認：入れたページの数", () => assert.equal(guards.length, 47));
 
 // 答えを消してよいのは、その欄だけで主な収入・家賃・借入・値段になる物だけ
-const MAIN = /年収|月給|給料|手取りの額|家賃|借入|ローン残高|物件価格|車両の支払額|退職金|収入金額|課税売上|標準報酬|収入|^価格|^金額/;
+const MAIN = /年収|支払金額|月給|給料|手取りの額|家賃|借入|ローン残高|物件価格|車両の支払額|退職金|収入金額|課税売上|標準報酬|収入|^価格|^金額/;
 test("止める欄は主な額だけ。足し引きの小さな欄は聞くだけ", () => {
   for (const [slug, [stop]] of guards)
     for (const key of Object.keys(stop)) {
