@@ -129,17 +129,17 @@ test("ceilWh：浮動小数点の誤差で繰り上がらない／端数は切�
   assert.equal(ceilWh(needEnergy([{ w: 11, hours: 1 }], 3, 0.8).requiredWh), 42); // 41.25
 });
 
-test("sizeClass：境界 300/500/700/1100/2200 は下の区分、空・0・負・NaN は空文字", () => {
+test("sizeClass：境界 300/500/700/1024/2048 は下の区分、空・0・負・NaN は空文字", () => {
   assert.match(sizeClass(300), /300Wh クラス以下/);
   assert.match(sizeClass(300.01), /500Wh クラス（中型）/);
   assert.match(sizeClass(500), /^500Wh クラス/);
   assert.match(sizeClass(500.01), /500〜700/);
   assert.match(sizeClass(700), /500〜700/);
   assert.match(sizeClass(700.01), /1,000Wh クラス/);
-  assert.match(sizeClass(1100), /1,000Wh クラス/);
-  assert.match(sizeClass(1100.01), /2,000Wh クラス（大型）/);
-  assert.match(sizeClass(2200), /2,000Wh クラス（大型）/);
-  assert.match(sizeClass(2200.01), /超える/);
+  assert.match(sizeClass(1024), /1,000Wh クラス/);
+  assert.match(sizeClass(1024.01), /2,000Wh クラス（大型）/);
+  assert.match(sizeClass(2048), /2,000Wh クラス（大型）/);
+  assert.match(sizeClass(2048.01), /超える/);
   assert.equal(sizeClass(0), "");
   assert.equal(sizeClass(-1), "");
   assert.equal(sizeClass(NaN), "");

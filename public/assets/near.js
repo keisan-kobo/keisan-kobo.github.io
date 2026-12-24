@@ -38,8 +38,8 @@ const POWER = [
   [300, "300Wh", "portable-power-kogata-200-300wh-hikaku", "200〜300Whの比較"],
   [500, "500Wh", "portable-power-500wh-hikaku", "500Whクラスの比較"],
   [700, "700Wh", "portable-power-1000wh-hikaku", "1000Whクラスの比較"],
-  [1100, "1000Wh", "portable-power-1000wh-hikaku", "1000Whクラスの比較"],
-  [2200, "2000Wh", "portable-power-2000wh-hikaku", "2000Wh以上の比較"],
+  [1024, "1000Wh", "portable-power-1000wh-hikaku", "1000Whクラスの比較"],
+  [2048, "2000Wh", "portable-power-2000wh-hikaku", "2000Wh以上の比較"],
   [Infinity, "拡張バッテリー", "portable-power-2000wh-hikaku", "2000Wh以上の比較"],
 ];
 // 各クラスで売られている機種の定格出力の、大きいほう（W。でんげんラボの比較記事にあるメーカー公開値。2026-12-24 確認）
@@ -47,6 +47,7 @@ const MAX_W = { "300Wh": 600, "500Wh": 1000, "700Wh": 1000, "1000Wh": 1800, "200
 const MAX_WH = 10240; // 拡張しても届く容量の例の、いちばん大きいもの。これを超えたら、すすめる物がない
 
 export function powerNear(wh) {
+  wh = Math.round(wh * 1e6) / 1e6; // 計算の誤差で境目を越えないように
   if (!(wh > 0)) return null;
   const [, word, slug, label] = POWER.find(([max]) => wh <= max);
   return { links: [{ label: `ポータブル電源 ${word}`, q: `ポータブル電源 ${word}` }], page: { label, url: `${D}${slug}/` } };
@@ -61,7 +62,8 @@ export function powerPick(wh, watt) {
   if (wh > MAX_WH) return { near: null, msg: "ポータブル電源1台（拡張バッテリーを足した場合も含む）では、まかなうのが難しい容量です。使う家電・時間・日数を減らして見直してください。" };
   if (watt > MAX_W[n.links[0].q.replace("ポータブル電源 ", "")])
     return { near: null, msg: `消費電力の大きい家電なので、容量より先に、定格出力が${w}W以上の機種を探してください。` };
+  const cap = Math.ceil(Math.round(wh * 1e6) / 1e6).toLocaleString("ja-JP");
   // 拡張バッテリーは、対応する本体が無いと使えない
-  const ext = wh > 2200 ? "（拡張バッテリーは、対応する本体につなぐ物です）" : "";
-  return { near: { ...n, text: `定格出力${w}W以上かも確かめて、この容量で探すなら${ext}：` }, msg: "" };
+  const ext = wh > 2048 ? "（拡張バッテリーは、対応する本体につなぐ物です）" : "";
+  return { near: { ...n, text: `容量${cap}Wh以上・定格出力${w}W以上の機種を探すなら${ext}：` }, msg: "" };
 }

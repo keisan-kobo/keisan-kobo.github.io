@@ -23,7 +23,8 @@ function update() {
       : "";
   setHTML(
     "r-detail",
-    `${differ}<dl><dt>総返済額</dt><dd>約 ${fmt(r.total)} 円</dd>` +
+    (v("rate") === "" ? "<p><strong>年利が空欄なので、0%で計算しています。</strong></p>" : "") +
+      `${differ}<dl><dt>総返済額</dt><dd>約 ${fmt(r.total)} 円</dd>` +
       `<dt>利息の合計</dt><dd>約 ${fmt(r.totalInterest)} 円${r.graceInterest > 0 ? `（うち返還開始までの分 約 ${fmt(r.graceInterest)} 円）` : ""}</dd>` +
       `<dt>完済の年月</dt><dd>${r.end.year}年${r.end.month}月（${r.count}回目）</dd>` +
       `<dt>最終回の額</dt><dd>約 ${fmt(r.last)} 円</dd></dl>` +

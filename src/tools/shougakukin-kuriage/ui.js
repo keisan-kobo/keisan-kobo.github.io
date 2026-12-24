@@ -18,7 +18,8 @@ function update() {
   setText("r-main", fmt(r.shortenedCount));
   setHTML(
     "r-detail",
-    `<dl><dt>返還回数</dt><dd>${r.count}回 → ${r.newCount}回</dd>` +
+    (v("rate") === "" ? "<p><strong>年利が空欄なので、0%で計算しています。</strong></p>" : "") +
+      `<dl><dt>返還回数</dt><dd>${r.count}回 → ${r.newCount}回</dd>` +
       `<dt>完済の年月</dt><dd>${ymd(r.baseEnd)} → ${ymd(r.newEnd)}</dd>` +
       `<dt>減る利息（繰上げなしとの差）</dt><dd>約 ${fmt(r.interestSaved)} 円</dd>` +
       `<dt>実際に繰り上げる額</dt><dd>${fmt(r.used)} 円（${r.shortenedCount}回分）${r.unused > 0 ? `。入れた金額のうち ${fmt(r.unused)} 円は、次の1回分に足りないので使いません` : ""}</dd>` +

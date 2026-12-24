@@ -28,7 +28,8 @@ function update() {
   const termText = (years ? years + "年" : "") + (rem ? rem + "か月" : "") + `（${r.months}回）`;
   setHTML(
     "r-detail",
-    `<dl>` +
+    (v("rate") === "" ? "<p><strong>年利が空欄なので、0%で計算しています。</strong></p>" : "") +
+      `<dl>` +
       (eq ? "" : `<dt>最終回の返済額</dt><dd>約 ${fmt(r.last)} 円</dd>`) +
       `<dt>総返済額</dt><dd>約 ${fmt(r.total)} 円</dd>` +
       `<dt>利息の合計</dt><dd>約 ${fmt(r.totalInterest)} 円（借入額の ${((r.totalInterest / r.principal) * 100).toFixed(1)}%）</dd>` +

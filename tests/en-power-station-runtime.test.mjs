@@ -60,9 +60,9 @@ test("verify: size class boundaries are inclusive upper bounds", () => {
   assert.match(sizeClass(500), /about 500 Wh/);
   assert.match(sizeClass(500.01), /500 to 700/);
   assert.match(sizeClass(700), /500 to 700/);
-  assert.match(sizeClass(1100), /1,000 Wh/);
-  assert.match(sizeClass(2200), /2,000 Wh class/);
-  assert.match(sizeClass(2200.01), /Over 2,000/);
+  assert.match(sizeClass(1024), /1,000 Wh/);
+  assert.match(sizeClass(2048), /2,000 Wh class/);
+  assert.match(sizeClass(2048.01), /Over 2,000/);
 });
 test("verify: amps 0W=0, 1800W=15A, bad input NaN; ceilWh float guard (21/0.7 -> 30)", () => {
   close(amps(0), 0);

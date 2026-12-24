@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, exampleButton, $ } from "/assets/common.js";
-import { PRESETS, DEFAULT_EFFICIENCY, requiredCapacity, runtimeHours, sizeClass, ceilWh, amps } from "./calc.js";
+import { PRESETS, DEFAULT_EFFICIENCY, requiredCapacity, runtimeHours, sizeText, halfBlank, ceilWh, amps } from "./calc.js";
 
 const tbody = $("#items");
 const form = $("#calc-form");
@@ -51,6 +51,7 @@ function update() {
   const eff = num("eff") / 100;
   const days = num("days");
   const r = requiredCapacity(items, eff, days);
+  const half = halfBlank(items);
   if (!r.valid || !(r.requiredWh > 0)) {
     setText("r-required", "—");
     setHTML("r-detail", "Enter each appliance's watts and hours, plus the number of days and a usable share between 1 and 100%.");
@@ -58,7 +59,7 @@ function update() {
     setText("r-required", fmt(ceilWh(r.requiredWh)));
     setHTML(
       "r-detail",
-      `<dl><dt>Energy the appliances use</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>Size class</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>If all run at once</dt><dd>${fmt(r.peakW)} W or more (about ${fmt(amps(r.peakW), 1)} A at 120 V)</dd></dl><p class="note">Refrigerators, microwaves and anything with a motor or heating element can draw more than this at startup or while heating. Leave headroom in the output rating.</p>`
+      `${half ? `<p><strong>${half === 1 ? "1 row is" : half + " rows are"} missing watts or hours and not included.</strong></p>` : ""}<dl><dt>Energy the appliances use</dt><dd>${fmt(r.loadWh, 1)} Wh</dd><dt>Size class</dt><dd>${escapeHTML(sizeText(r.requiredWh))}</dd><dt>If all run at once</dt><dd>${fmt(r.peakW)} W or more (about ${fmt(amps(r.peakW), 1)} A at 120 V)</dd></dl><p class="note">Refrigerators, microwaves and anything with a motor or heating element can draw more than this at startup or while heating. Leave headroom in the output rating.</p>`
     );
   }
   const cap = num("cap");

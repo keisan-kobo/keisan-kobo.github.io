@@ -24,12 +24,12 @@ test("ケトル1,400Wを6分（175Wh）：300Wh をすすめず、定格出力�
 });
 
 test("容量と定格出力：どのクラスでも、そのクラスの定格の上限を超えたら出さない", () => {
-  for (const [wh, max] of [[300, 600], [500, 1000], [700, 1000], [1100, 1800], [2200, 3000], [5000, 3600]]) {
+  for (const [wh, max] of [[300, 600], [500, 1000], [700, 1000], [1024, 1800], [2048, 3000], [5000, 3600]]) {
     assert.ok(powerPick(wh, max).near, `${wh} ${max}`);
     assert.equal(powerPick(wh, max + 1).near, null, `${wh} ${max + 1}`);
   }
   assert.match(powerPick(10240, 100).near.text, /対応する本体/);
-  assert.doesNotMatch(powerPick(2200, 100).near.text, /対応する本体/);
+  assert.doesNotMatch(powerPick(2048, 100).near.text, /対応する本体/);
   const huge = powerPick(4500000, 100);
   assert.equal(huge.near, null);
   assert.match(huge.msg, /1台/);

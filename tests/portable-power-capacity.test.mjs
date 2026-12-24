@@ -148,7 +148,7 @@ test("冷蔵庫の年間消費電力量 → 平均W の換算（300kWh/年 ≒ 3
   assert.ok(PRESETS.find((p) => p.name.startsWith("冷蔵庫")).w >= 30);
 });
 
-test("sizeClass：区切りの境界（300/700/1100/2200）", () => {
+test("sizeClass：区切りの境界（300/700/1024/2048）", () => {
   assert.equal(sizeClass(0), "");
   assert.equal(sizeClass(NaN), "");
   assert.match(sizeClass(300), /300Wh クラス以下/);
@@ -156,10 +156,10 @@ test("sizeClass：区切りの境界（300/700/1100/2200）", () => {
   assert.match(sizeClass(500.01), /500〜700Wh/);
   assert.match(sizeClass(700), /500〜700Wh/);
   assert.match(sizeClass(700.01), /1,000Wh/);
-  assert.match(sizeClass(1100), /1,000Wh/);
-  assert.match(sizeClass(1100.01), /2,000Wh クラス（大型）/);
-  assert.match(sizeClass(2200), /2,000Wh クラス（大型）/);
-  assert.match(sizeClass(2200.01), /超える/);
+  assert.match(sizeClass(1024), /1,000Wh/);
+  assert.match(sizeClass(1024.01), /2,000Wh クラス（大型）/);
+  assert.match(sizeClass(2048), /2,000Wh クラス（大型）/);
+  assert.match(sizeClass(2048.01), /超える/);
 });
 
 test("プリセットは正の値で、1日の時間は24h以内", () => {

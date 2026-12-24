@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
 import { near, powerPick } from "/assets/near.js";
-import { PRESETS, needEnergy, daysLasting, solarNeededPerDay, sizeClass, ceilWh, ratedOutput, fridgeNote } from "./calc.js";
+import { PRESETS, needEnergy, daysLasting, solarNeededPerDay, sizeText, halfBlank, ceilWh, ratedOutput, fridgeNote } from "./calc.js";
 
 const tbody = $("#items");
 const form = $("#calc-form");
@@ -50,6 +50,7 @@ function update() {
   const days = num("days");
   const r = needEnergy(items, days, eff);
   const out = ratedOutput(items);
+  const half = halfBlank(items);
   const pick = powerPick(r.requiredWh, out.ratedW);
   const badHours = items.some((it) => it.hours < 0 || it.hours > 24);
   const negative = items.some((it) => it.w < 0 || Number(it.count) < 0);
@@ -67,7 +68,7 @@ function update() {
     setText("r-required", fmt(ceilWh(r.requiredWh)));
     setHTML(
       "r-detail",
-      `<dl><dt>1日に使う電力量</dt><dd>${fmt(r.dailyWh, 1)} Wh</dd><dt>${fmt(days, 1)}日分の電力量</dt><dd>${fmt(r.totalWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeClass(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 約 ${fmt(out.ratedW)} W 以上${out.fridge === "avg" ? "（冷蔵庫は動き出すときの分を見て500Wで計算）" : ""}</dd></dl>${pick.msg ? `<p><strong>${pick.msg}</strong></p>` : ""}${out.fridge ? `<p>${fridgeNote(out.fridge)}</p>` : ""}<p class="note">冷蔵庫・電子レンジなどは起動時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
+      `${half ? `<p><strong>W か時間が空欄の行が ${half} 行あります。その家電は入っていません。</strong></p>` : ""}<dl><dt>1日に使う電力量</dt><dd>${fmt(r.dailyWh, 1)} Wh</dd><dt>${fmt(days, 1)}日分の電力量</dt><dd>${fmt(r.totalWh, 1)} Wh</dd><dt>容量の目安</dt><dd>${escapeHTML(sizeText(r.requiredWh))}</dd><dt>全部を同時に使うなら</dt><dd>定格出力 約 ${fmt(out.ratedW)} W 以上${out.fridge === "avg" ? "（冷蔵庫は動き出すときの分を見て500Wで計算）" : ""}</dd></dl>${pick.msg ? `<p><strong>${pick.msg}</strong></p>` : ""}${out.fridge ? `<p>${fridgeNote(out.fridge)}</p>` : ""}<p class="note">冷蔵庫・電子レンジなどは起動時にこれより大きな電力を使います。定格出力は余裕をもって選んでください。</p>`
     );
   }
 

@@ -110,14 +110,16 @@ export function fridgeNote(fridge) {
   return head + "NITEの目安では冷蔵庫は150〜500Wで、起動時はさらに大きくなることがあります。お使いの冷蔵庫と電源の説明書で確かめ、停電の前に試してください。";
 }
 
-// 容量の目安クラス（市販品のよくある区切り。表示用）
-export function sizeClass(requiredWh) {
+// 容量の目安クラス（表示用）。必要な量より小さいクラスを答えないよう、1,000・2,000Wh クラスの上の境目は
+// 近ごろの機種の表示の容量に多い 1,024・2,048Wh にする（near.js の POWER も同じ値）
+export function sizeClass(wh) {
+  const requiredWh = Math.round(wh * 1e6) / 1e6; // 計算の誤差で境目を越えないように
   if (!(requiredWh > 0)) return "";
   if (requiredWh <= 300) return "300Wh クラス以下（小型）";
   if (requiredWh <= 500) return "500Wh クラス（中型）";
   if (requiredWh <= 700) return "500〜700Wh クラス（中型）";
-  if (requiredWh <= 1100) return "1,000Wh クラス";
-  if (requiredWh <= 2200) return "2,000Wh クラス（大型）";
+  if (requiredWh <= 1024) return "1,000Wh クラス";
+  if (requiredWh <= 2048) return "2,000Wh クラス（大型）";
   return "2,000Wh を超える（大型機＋増設バッテリー、または複数台）";
 }
 
@@ -125,3 +127,14 @@ export function sizeClass(requiredWh) {
 export function ceilWh(wh) {
   return Math.ceil(Math.round(wh * 1e6) / 1e6);
 }
+
+/** 「容量の目安」の文字：クラスの名前だけでは足りない機種があるので、要る容量を添える */
+export function sizeText(wh) {
+  const c = sizeClass(wh);
+  if (!c) return "";
+  const n = ceilWh(wh).toLocaleString("ja-JP");
+  return c + (wh > 2048 ? `（合わせて ${n}Wh 以上）` : `（表示の容量が ${n}Wh 以上の機種）`);
+}
+
+/** W か時間のどちらかだけが空欄の行の数（計算に入らないので、画面で断る） */
+export const halfBlank = (items) => items.filter((it) => Number.isNaN(it.w) !== Number.isNaN(it.hours)).length;

@@ -31,13 +31,25 @@ export function amps(w, volts = VOLTS) {
   return w / volts;
 }
 
-/** Rough size class for the required capacity (display only). */
-export function sizeClass(requiredWh) {
+/** Rough size class (display only). The 1,000 and 2,000 Wh classes end at 1,024 and 2,048 Wh, common rated capacities, so the class is never smaller than the need. */
+export function sizeClass(wh) {
+  const requiredWh = Math.round(wh * 1e6) / 1e6;
   if (!(requiredWh > 0)) return "";
   if (requiredWh <= 300) return "Small (about 300 Wh or less)";
   if (requiredWh <= 500) return "Mid-size (about 500 Wh)";
   if (requiredWh <= 700) return "Mid-size (500 to 700 Wh)";
-  if (requiredWh <= 1100) return "About 1,000 Wh class";
-  if (requiredWh <= 2200) return "About 2,000 Wh class (large)";
+  if (requiredWh <= 1024) return "About 1,000 Wh class";
+  if (requiredWh <= 2048) return "About 2,000 Wh class (large)";
   return "Over 2,000 Wh (a large unit plus expansion battery, or more than one unit)";
 }
+
+/** Size class plus the capacity to look for, because models in a class can be rated below the need. */
+export function sizeText(wh) {
+  const c = sizeClass(wh);
+  if (!c) return "";
+  const n = ceilWh(wh).toLocaleString("en-US");
+  return `${c}. Look for ${n} Wh or more ${wh > 2048 ? "in total" : "on the label"}`;
+}
+
+/** Rows with only one of watts / hours filled in: they are left out of the total, so the page says so. */
+export const halfBlank = (items) => items.filter((it) => Number.isNaN(it.w) !== Number.isNaN(it.hours)).length;
