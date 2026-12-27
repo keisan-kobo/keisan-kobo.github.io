@@ -110,6 +110,7 @@ test("書き方：医師の判断・含まない費用・消費税を書き、�
   assert.ok(html.includes("必要な受診はこれまでどおりできます"));
   assert.ok(read("ui.js").includes("診察料・処方箋料・薬局の調剤の手数料は含みません"));
   assert.ok(html.includes("追加の負担にも、消費税はかからない扱いです") && html.includes("追加の負担も、医療費控除の対象になります"));
+  for (const s of [html, JSON.stringify(m)]) assert.ok(s.includes("https://www.mhlw.go.jp/content/001786653.pdf")); // 2026-12-25 の事務連絡
   for (const s of [html, JSON.stringify(m), read("ui.js")]) assert.ok(!/非課税になる方向|法律の改正はこれから|法律が成立/.test(s));
   assert.ok(!html.includes("消費税の扱いは決まって"));
   for (const s of [html, JSON.stringify(m)]) {
