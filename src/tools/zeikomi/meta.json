@@ -18,6 +18,7 @@
   ],
   "related": [
     "shokuhin-shouhizei-1pct",
+    "nefuda-1pct",
     "iryouhi-koujo",
     "booth-fee",
     "dojin-profit",
@@ -65,7 +66,12 @@
     {
       "name": "国税庁 タックスアンサー No.6902 「総額表示」の義務付け",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm",
-      "note": "税込価格の端数は切捨て・四捨五入・切上げのいずれでもよい"
+      "note": "お客さんに見せる価格は税込で表示する"
+    },
+    {
+      "name": "財務省「総額表示に関する主な質問」",
+      "url": "https://www.mof.go.jp/tax_policy/summary/consumption/a_001.htm",
+      "note": "税込価格を決めるときの端数の処理（切捨て・切上げ・四捨五入など）は、それぞれの事業者の判断（Q9）"
     },
     {
       "name": "国税庁 消費税法基本通達 18-1-1（端数処理）",

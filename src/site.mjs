@@ -133,6 +133,7 @@ export const published = [
   // 第4弾（2026-12-03〜）
   "zeikomi",
   "shokuhin-shouhizei-1pct",
+  "nefuda-1pct",
   "shouhizei-2wari",
   "otc-ruiji-futan",
   "gensen-hyou-2027",

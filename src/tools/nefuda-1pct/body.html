@@ -1,0 +1,119 @@
+<style>
+#list{width:100%;min-height:11em;font-size:16px;line-height:1.6;font-family:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+#copy-text{width:100%;height:8em;font-size:16px}
+#r-table{max-height:70vh;overflow:auto}
+#actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#actions button{min-height:44px}
+#tags{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tag{border:1px dashed #888;background:#fff;color:#000;padding:8px;text-align:center;overflow:hidden;line-height:1.3}
+.tag span{display:block}
+.tag-name{font-weight:600;overflow-wrap:anywhere}
+.tag-price{font-size:1.8rem;font-weight:800}
+.tag-price small{font-size:.5em}
+.tag-tax{font-size:.8rem}
+.tag-tax b{display:inline-block;font-weight:400;margin:0 .3em}
+#print-sheet{display:none}
+@media print{
+body.print-tags{background:#fff}
+body.print-tags>*{display:none!important}
+body.print-tags>#print-sheet{display:block!important;font-size:0}
+#print-sheet .tag{display:inline-flex;flex-direction:column;justify-content:center;vertical-align:top;break-inside:avoid;box-sizing:border-box;padding:2mm;border:1px dashed #999}
+#print-sheet .tag-name{max-height:2.6em;overflow:hidden}
+#print-sheet.cols2 .tag{width:50%;height:52mm;font-size:16pt}
+#print-sheet.cols3 .tag{width:33.33%;height:38mm;font-size:11pt}
+#print-sheet.cols4 .tag{width:25%;height:29mm;font-size:9pt}
+#print-sheet .tag-price{font-size:2.3em}
+#print-sheet .tag-tax{font-size:.8em}
+}
+</style>
+<p class="box-warn">お店の人が、<strong>飲食料品</strong>の価格表をまとめて計算するページです。対象の商品だけを貼り付けてください（酒や外食は10%のままです）。本体の価格はお店が決めるもので、ここで出すのは<strong>税抜の価格が今と同じときの額</strong>です。</p>
+<form id="calc-form" class="calc" autocomplete="off">
+<fieldset>
+<legend>1. 商品名と今の価格</legend>
+<div class="field"><label for="list">1行に1商品（表計算ソフトからのコピーも可）</label>
+<textarea id="list" rows="7" spellcheck="false">食パン 108
+牛乳 148
+たまご 298
+りんごジュース 1,080</textarea>
+<span class="hint">「商品名 価格」の順です。入っているのは例です。貼り付けた内容は、この端末の中だけで計算し、外へ送りません。</span></div>
+<button type="button" class="sub" id="clear-example">例を消す</button>
+</fieldset>
+<fieldset>
+<legend>2. 計算のしかた</legend>
+<div class="field"><label>今の価格は</label>
+<div class="choices" role="radiogroup" aria-label="今の価格">
+<label><input type="radio" name="kind" value="incl" checked> 税込（8%）</label>
+<label><input type="radio" name="kind" value="excl"> 税抜</label>
+</div></div>
+<div class="field"><label>1円未満の端数</label>
+<div class="choices" role="radiogroup" aria-label="1円未満の端数">
+<label><input type="radio" name="mode" value="floor" checked> 切り捨て</label>
+<label><input type="radio" name="mode" value="round"> 四捨五入</label>
+<label><input type="radio" name="mode" value="ceil"> 切り上げ</label>
+</div><span class="hint">今の値札やレジと同じものを選びます</span></div>
+</fieldset>
+<fieldset>
+<legend>3. 値札の印刷（使うときだけ）</legend>
+<div class="field"><label for="size">値札の大きさ（A4の紙）</label><select id="size"><option value="2">大（横に2枚）</option><option value="3" selected>中（横に3枚）</option><option value="4">小（横に4枚）</option></select></div>
+<div class="choices"><label><input type="checkbox" id="show-excl" checked> 税抜の価格も小さく入れる</label></div>
+</fieldset>
+</form>
+
+<div class="result" aria-live="polite">
+<p style="margin:0">1%の税込価格を計算できた商品</p>
+<p class="big"><span id="r-main">—</span></p>
+<div id="r-detail"></div>
+</div>
+<div class="table-wrap" id="r-table"></div>
+<div id="actions" hidden>
+<button type="button" id="copy">一覧をコピー</button>
+<button type="button" class="sub" id="print">値札を印刷</button>
+</div>
+<p class="small" id="copy-status" role="status"></p>
+<textarea id="copy-text" form="calc-form" aria-label="コピーする一覧" readonly hidden></textarea>
+<div id="sample" hidden>
+<h3>値札の見本（初めの4商品まで）</h3>
+<div id="tags"></div>
+<p class="small">1%の値札を2027年3月31日までに出すときは、<a href="#tokurei">条件があります</a>。</p>
+</div>
+
+<h2>結果の見方</h2>
+<ul>
+<li><strong>税抜</strong>：今の価格が税込のときは、8%の消費税を除いて戻した額です。</li>
+<li><strong>税込1%</strong>：税抜の価格はそのままで、消費税だけを1%にした額です。</li>
+<li><strong>※の印</strong>：税込から戻した税抜が、元の税抜と1円ずれているかもしれない商品です。税抜の価格表があれば、「税抜」を選んで貼り付けるほうが確かです。</li>
+</ul>
+
+<h2>計算の考え方</h2>
+<div class="formula">税抜 ＝ 今の税込 − 今の税込 × 8 ÷ 108（税額の端数を処理）<br>1%の税込 ＝ 税抜 × 1.01（端数を処理）</div>
+<p>例：税込108円の食パンは、税抜100円、1%の税込は101円です。税込1,080円なら、税抜1,000円、1%の税込は1,010円です。</p>
+<h3 id="zure">税抜に戻すと1円ずれることがあるのは、なぜ？</h3>
+<p>税込の価格を作るときに、1円未満の端数を処理しているためです。切り捨てなら、税抜137円の8%税込は147円、税抜138円では149円で、148円になる税抜はありません。税込148円の牛乳を戻すと、税抜は138円と出ますが、137円かもしれません。1%の税込も、139円か138円かで1円違います。</p>
+
+<h2 id="tokurei">いつから1%の値札にする？</h2>
+<p>飲食料品の税率が1%になるのは、2027年4月1日から2029年3月31日までの2年間です。値札は、その時の税率の税込価格が基本です。貼り替えが間に合わない店のために、次の特例があります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>期間</th><th>レジの税率</th><th>特例で出せる値札</th></tr></thead>
+<tbody>
+<tr><td>2027年2月1日〜3月31日</td><td class="num">8%</td><td>1%の税込価格も出せる</td></tr>
+<tr><td>2027年4月1日〜5月31日</td><td class="num">1%</td><td>8%の税込価格も出せる</td></tr>
+</tbody>
+</table></div>
+<p>特例を使えるのは、次の<strong>両方</strong>にあてはまるときです。</p>
+<ul>
+<li><strong>すぐに直すのが難しい事情がある</strong>：夜の間に貼り替えられない、カタログや包装に価格が印刷してある、など。</li>
+<li><strong>お客さんが支払う額を間違えないようにしている</strong>：棚の近くの目につく場所に、「この棚は8%の税込価格で、レジでは1%で精算する」という内容を掲示する、など。8%と1%の値札がまざるときは、1%の値札に「（1%）」と書く、色を変える、シールを貼るなどで見分けられるようにし、その見分け方も掲示します。</li>
+</ul>
+<p>掲示の文の例は、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf" rel="noopener">国税庁のQ&amp;A</a>の問3-11（33〜34ページ）にあります。このページで印刷する値札には、「税込（1%）」と入ります。</p>
+
+<h2>注意点</h2>
+<div class="box-warn">
+<ul>
+<li><strong>商品が1%の対象かどうかは、判定しません。</strong>おもちゃ付きのお菓子、イートイン、ケータリングなどで迷うときは、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm" rel="noopener">国税庁の特設サイト</a>か、消費税軽減税率・インボイスコールセンター（0120-205-553、平日9時〜17時）で確かめてください。</li>
+<li>お客さんに見せる価格は、税込の表示が必要です（免税事業者を除く）。税抜だけの値札や「＋税」だけの値札は、特例の期間でも認められていません。</li>
+<li>レジが合計に消費税をかける方式だと、値札の税込を足した額と、レシートの合計が数円違うことがあります。</li>
+<li>4月1日より後でも、前からの定期の契約や通信販売で、8%のままになる取引があります。</li>
+<li>値札は、必ず見本を1枚印刷して、大きさと価格を確かめてから使ってください。</li>
+</ul>
+</div>
+<p>買う側で「食費がいくら減るか」を知りたいときは<a href="/tools/shokuhin-shouhizei-1pct/">食料品の消費税1%の計算</a>、1件ずつの税込・税抜や10%の商品は<a href="/tools/zeikomi/">消費税の計算ツール</a>が使えます。</p>
