@@ -81,3 +81,13 @@ test("早見表（静的HTML）と冒頭の答えが、ツールの計算と一�
   const meta = JSON.parse(read("meta.json"));
   for (const s of [meta.lead, meta.description]) assert.ok(s.includes("46枚") && s.includes("3,910円"));
 });
+
+test("12/28 からの説明：届く時期・寒中見舞いの期間が、冒頭・本文・FAQ でそろっている", () => {
+  const read = (f) => fs.readFileSync(new URL("../src/tools/nengajou-maisuu/" + f, import.meta.url), "utf8");
+  const body = read("body.html"), meta = JSON.parse(read("meta.json"));
+  assert.ok(body.includes('id="okure"') && body.includes('href="#okure"'));
+  for (const s of [meta.lead, body, meta.faq[0].a]) assert.match(s, /元日〜1月3日/);
+  for (const s of [body, meta.faq[1].a]) assert.match(s, /1月8日〜2月3日/);
+  assert.ok(!meta.lead.includes("12月27日"));
+  assert.match(body, /ほかは0にします/);
+});
