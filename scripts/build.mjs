@@ -333,7 +333,7 @@ function buildLang(L, tools) {
     // 根拠
     if (m.sources?.length) {
       extra.push(`<section class="sources"><h2>${t.sources}</h2><ul>${m.sources
-        .map((x) => `<li><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.name)}</a>${x.note ? (isEn ? ` (${esc(x.note)})` : `（${esc(x.note)}）`) : ""}</li>`)
+        .map((x) => `<li>${x.url ? `<a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.name)}</a>` : esc(x.name)}${x.note ? (isEn ? ` (${esc(x.note)})` : `（${esc(x.note)}）`) : ""}</li>`)
         .join("")}</ul><p class="small">${t.checked}${esc(m.checked || m.updated)}</p></section>`);
     }
     // BOOTH（日本語のみ）

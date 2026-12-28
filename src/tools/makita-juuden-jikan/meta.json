@@ -55,7 +55,7 @@
     },
     {
       "q": "BL1820G も DC18RF で充電できますか？",
-      "a": "できません。BL1820G はライトバッテリで、マキタの製品ページに「ライトバッテリ専用。他シリーズの充電器は使用できません」と書かれています。名前の似た BL1820B とは別のシリーズです。"
+      "a": "できません。BL1820G はライトバッテリで、マキタの製品ページでは、専用の充電器で充電する電池と案内されています。名前の似た BL1820B とは別のシリーズです。"
     },
     {
       "q": "表の時間より長くかかるのは故障ですか？",
@@ -64,28 +64,23 @@
   ],
   "sources": [
     {
-      "name": "マキタ 18V（バッテリ・充電器・充電時間一覧表）",
-      "url": "https://www.makita.co.jp/product/volt/?cat=18V",
+      "name": "マキタ公式サイトの「18V シリーズ」のページの、充電時間の一覧表",
       "note": "4つの電池と、DC18RF・DC18RC・DC18SD・DC18RD の充電時間。実用充電の時間。2026-12-28 確認"
     },
     {
-      "name": "マキタ DC18RF（製品ページ）",
-      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=DC18RF&title=DC18RF",
+      "name": "マキタ公式サイトの DC18RF の製品ページ",
       "note": "実用充電は80%充電であること、実用充電とフル充電の時間、ライトバッテリは充電できないこと。2026-12-28 確認"
     },
     {
-      "name": "マキタ DC18RC（製品ページ）",
-      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=DC18RC&title=DC18RC",
+      "name": "マキタ公式サイトの DC18RC の製品ページ",
       "note": "充電時間、ライトバッテリは充電できないこと。2026-12-28 確認"
     },
     {
-      "name": "マキタ DC18SD（製品ページ）",
-      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=DC18SD&title=DC18SD",
+      "name": "マキタ公式サイトの DC18SD の製品ページ",
       "note": "充電時間、ライトバッテリは充電できないこと。2026-12-28 確認"
     },
     {
-      "name": "マキタ BL1820G（ライトバッテリ）",
-      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=BL1820G&title=BL1820G",
+      "name": "マキタ公式サイトの BL1820G の製品ページ",
       "note": "ほかのシリーズの充電器は使えないこと。2026-12-24 確認"
     }
   ]
