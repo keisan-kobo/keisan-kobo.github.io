@@ -7,7 +7,7 @@
   "lead": "電圧（V）と容量（Ah）を入れると Wh が出ます。複数のバッテリーを並べて、容量・重さあたりの容量を比べられます。",
   "category": "power",
   "order": 6,
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "group": [
     "kougu",
     "dengen"
@@ -40,7 +40,7 @@
     },
     {
       "q": "マキタの 40Vmax は 40V で計算していいですか？",
-      "a": "Wh の計算には定格の 36V を使うのが無難です。マキタの取扱説明書では BL4040 の電圧が「直流36V（40V max）」と書かれていて、カタログには「40Vmaxは満充電時のバッテリ電圧を表しています」という注記があります。たとえば BL4040（4.0Ah）は 36 × 4.0 ＝ 144Wh です。"
+      "a": "Wh の計算には定格の 36V を使うのが無難です。マキタの製品ページでは、40Vmax のマルノコ HS001G の電源が「直流36(40Vmax)」と書かれていて、「40Vmaxは満充電時のバッテリ電圧を表しています」という注記があります。たとえば BL4040（4.0Ah）は 36 × 4.0 ＝ 144Wh です。"
     },
     {
       "q": "充電時間は計算できますか？",
@@ -54,14 +54,19 @@
       "note": "電圧・容量（Ah）・Wh・質量の一覧（例：18V 5.0Ah は 90Wh、0.72kg）"
     },
     {
-      "name": "マキタ 取扱説明書（40Vmax バッテリー対応の充電器・工具）",
-      "url": "https://www.makita.co.jp/product/files/881J32-4.pdf",
-      "note": "40Vmax バッテリーの電圧表記「36V（40V max）」"
+      "name": "マキタ HS001G（製品ページ）",
+      "url": "https://www.makita.co.jp/product/detail/?model=HS001G",
+      "note": "電源の欄の表記「直流36(40Vmax)」と、40Vmax は満充電時の電圧だという注記。2026-12-28 確認"
+    },
+    {
+      "name": "マキタ BL4040（製品ページ）",
+      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=BL4040&title=BL4040",
+      "note": "40Vmax リチウムイオンバッテリ、容量 4.0Ah。2026-12-28 確認"
     },
     {
       "name": "マキタ カタログ（40Vmax 製品）",
       "url": "https://makita.co.jp/product/files/catalog/AUTO_19.pdf",
-      "note": "「40Vmax は満充電時のバッテリ電圧を表しています」の注記"
+      "note": "仕様の表の電圧「直流36（40Vmax）」と、「40Vmaxは満充電時のバッテリ電圧を表しています」の注記"
     },
     {
       "name": "HiKOKI マルチボルト蓄電池 BSL36A18X",

@@ -7,7 +7,7 @@
   "lead": "128GBに入る写真は、1枚3MBなら約38,400枚、動画はフルHD（21Mbps）で約12時間です。1TBなら約30万枚・約95時間です。容量と、自分の写真1枚の大きさを入れると、入る枚数と、何年で一杯になるかが出ます。",
   "category": "digital",
   "order": 6,
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "checked": "2026-12-23",
   "group": [
     "cloud"
@@ -72,11 +72,6 @@
       "name": "Apple サポート「Apple ProRAW について」",
       "url": "https://support.apple.com/ja-jp/119916",
       "note": "ProRAW のファイルサイズは12MPで約25MB、48MPで約75MB。HEIF との大きさの違い（10〜12倍）。2026-12-23 確認"
-    },
-    {
-      "name": "Apple iPhoneユーザガイド「写真やビデオの情報を見る」",
-      "url": "https://support.apple.com/ja-jp/guide/iphone/iph0edb9c18f/ios",
-      "note": "写真アプリの情報に、ファイルサイズなどのメタデータが出ること。2026-12-23 確認"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { juuden, hm, FULL, QUICK_RF, LONGEST, BATTERIES, CHARGERS } from "../src/tools/makita-juuden-jikan/calc.js";
+import { juuden, hm, FULL, QUICK_RF, BATTERIES, CHARGERS } from "../src/tools/makita-juuden-jikan/calc.js";
 
 test("手計算3例", () => {
   assert.equal(juuden({ BL1860B: 2 }).total.DC18SD, 260);
@@ -21,10 +21,9 @@ test("境目とおかしな値", () => {
   for (const c of [100, -1, 1.5, NaN]) assert.equal(juuden({ BL1860B: 1, BL1820B: c }).valid, false);
 });
 
-test("実用充電はフルより短く、最長はフルより長い（混ぜていないこと）", () => {
+test("実用充電はフルより短い（混ぜていないこと）", () => {
   for (const b of BATTERIES) {
     if (QUICK_RF[b]) assert.ok(QUICK_RF[b] < FULL.DC18RF[b]);
-    assert.ok(LONGEST[b] > FULL.DC18RC[b]);
   }
 });
 
@@ -32,5 +31,5 @@ test("早見表が計算の元の数字と同じ", () => {
   const body = readFileSync(new URL("../src/tools/makita-juuden-jikan/body.html", import.meta.url), "utf8");
   const cells = (id) => [...body.match(new RegExp(`id="${id}"[\\s\\S]*?</table>`))[0].matchAll(/<tr><td>(BL\w+).*?<\/tr>/g)].map((m) => [m[1], ...[...m[0].matchAll(/class="num">(?:約(\d+)分|記載なし)/g)].map((c) => (c[1] ? Number(c[1]) : null))]);
   assert.deepEqual(cells("hayami-table"), BATTERIES.map((b) => [b, ...CHARGERS.map((c) => FULL[c][b])]));
-  assert.deepEqual(cells("rf-table"), BATTERIES.map((b) => [b, QUICK_RF[b], FULL.DC18RF[b], LONGEST[b]]));
+  assert.deepEqual(cells("rf-table"), BATTERIES.map((b) => [b, QUICK_RF[b], FULL.DC18RF[b]]));
 });

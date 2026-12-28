@@ -31,7 +31,7 @@ function update() {
   for (const c of CHARGERS) html += `<dt>${c}${c === ch ? "（選んだ充電器）" : ""}</dt><dd>${hm(r.total[c])}${r.total[c] >= 60 ? `（${r.total[c].toLocaleString("ja-JP")}分）` : ""}</dd>`;
   html += "</dl>";
   const parts = BATTERIES.filter((b) => counts[b] > 0).map((b) => `${b} ${FULL[ch][b]}分×${counts[b]}本`);
-  html += `<p class="note">内訳：${parts.join(" ＋ ")}。差しかえる時間は入っていません。気温や電池の状態、続けて充電したときは、これより長くなることがあります。</p>`;
+  html += `<p class="note">内訳：${parts.join(" ＋ ")}。差しかえる時間は入っていません。気温や電池の状態で変わる目安です。</p>`;
   setHTML("r-detail", html);
 }
 

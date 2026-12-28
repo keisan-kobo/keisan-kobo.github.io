@@ -11,8 +11,6 @@ export const FULL = {
 };
 // 実用充電（約80%）。DC18RF だけ。BL1850B は公式の表に記載がない。本数の計算には使わない
 export const QUICK_RF = { BL1820B: 15, BL1830B: 17, BL1850B: null, BL1860B: 27 };
-// 説明書にある最長の時間（DC18RF・DC18RC で同じ）
-export const LONGEST = { BL1820B: 40, BL1830B: 60, BL1850B: 90, BL1860B: 110 };
 export const MAX_COUNT = 99;
 
 /** @param {Record<string, number>} counts 電池ごとの本数。空欄は 0 で渡す */

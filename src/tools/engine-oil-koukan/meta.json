@@ -7,7 +7,7 @@
   "lead": "エンジンオイルの交換時期は、車の説明書に書かれた「距離」と「期間」の、早く来たほうです。間隔が15,000km・1年の車なら、月1,250kmより少ない人は1年が先に来て、月2,000km走る人は7か月半で距離が先に来ます。前回の交換日と走行距離を入れると、次回の日と距離が出ます。",
   "category": "life",
   "order": 22,
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "checked": "2026-12-24",
   "group": [],
   "booth": "car",
@@ -31,7 +31,6 @@
   "sources": [
     { "name": "トヨタ：エンジンオイルの交換時期の目安", "url": "https://toyota.jp/after_service/tenken/driver/maintenance/engine_oil/", "note": "ガソリン車・ターボ車・ディーゼル車の標準とシビアコンディション。使わなくても劣化すること。2026-12-24 確認" },
     { "name": "Honda：エンジンオイル交換の頻度（よくあるご質問）", "url": "https://www.honda.co.jp/customer/auto/auto-maintenance/faq/qa002/", "note": "3通りの間隔と、シビアコンディションの条件（約30%以上）。早い方で交換すること。2026-12-24 確認" },
-    { "name": "ダイハツ：エンジンオイル・フルード", "url": "https://www.daihatsu.co.jp/accessory/mokuteki/fluid.htm", "note": "軽自動車の間隔。2026-12-24 確認" },
-    { "name": "マツダ：アテンザ（GJ）取扱説明書 エンジンオイル", "url": "https://www2.mazda.co.jp/carlife/owner/manual/atenza/gj/eqtsu/contents/07051300.html", "note": "SKYACTIV-G 2.0・2.5 と SKYACTIV-D 2.2 の間隔。早い方で交換すること。2026-12-24 確認" }
+    { "name": "ダイハツ：エンジンオイル・フルード", "url": "https://www.daihatsu.co.jp/accessory/mokuteki/fluid.htm", "note": "軽自動車の間隔。2026-12-24 確認" }
   ]
 }

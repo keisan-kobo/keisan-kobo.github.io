@@ -6,9 +6,9 @@
 - 余り＝その角度の最大切込み深さ − 材の厚さ（>0 ○／=0 △／<0 ×）
 - HiKOKI FC6MA3 57/38・FC7MA3 68/46 https://www.hikoki-powertools.jp/products/diy/circular-saw/fc6ma3/fc6ma3.html
 - HiKOKI C6MBYA3 66/46 https://www.hikoki-powertools.jp/products/powertools/ac-cutter/c6mbya3/c6mbya3.html
-- マキタ M565 57/38・M585 68/46、刃の外径155〜165mm https://www.makita.co.jp/product/files/882619D5_E6008.pdf
-- マキタ HS631D 66/46 https://www.makita.co.jp/product/files/881C68G1_DT281.pdf
-- マキタ 56/37 の併存 https://www.makita.co.jp/product/files/882224F8_D9796.pdf
+- マキタ M565 57/38・M585 68/46、製品ページ https://www.makita.co.jp/product/detail/?catehide=on&catm=%E5%88%87%E6%96%AD&gmodel=M565_585&modeldirect=null
+- マキタ HS631D 66/46、刃の外径155〜165mm 製品ページ https://www.makita.co.jp/product/detail/?model=HS631D
+- マキタ HS611D 57/41・HS6403 65/45 製品ページ https://www.makita.co.jp/product/detail/?model=HS611D ／ ?model=HS6403（56/37 は製品ページで見つからず、外した）
 - 204材 38×89mm https://www.pref.ishikawa.lg.jp/nousei/kenkyu/seikasyuuhou/documents/r3rinshi_kensansugitaikeizai.pdf
 - 1×4の19mm、4×4の89mm は公式で未確認（ページは「目安」表記）
 - 上の数字は依頼者が当日確認ずみ。今回 M565 の PDF だけ開き直した
@@ -56,3 +56,8 @@
 ## 指摘への対応（2026-12-24 社長）
 - 1〜5と軽い点2つは、すべて本文・結果・説明文に反映した。
 - 直したあとの確認は社長だけで行った（テスト、375px の画面）。
+
+## 出典の入れかえ（2026-12-28・会長の決定「メーカーの説明書は出典に使わない」）
+- 製品ページは社長が画面で開いて読んだ。M565 57/38、M585 68/46、HS631D 66/46・使用できる刃物外径155〜165mm。計算の数字は変えていない。
+- 「56／37 の機種もある」は、165mm の製品ページ（5637BA・5632BLA・HS6301・HS6302・HS6303・HS6402・HS6403・HS611D・HS631D・HS001G・M565）に無いので外し、HS611D 57/41（2×4の45°で余り 41−38＝3mm）と HS6403 65/45（45−38＝7mm）に替えた。
+- 「マキタの説明書にも、薄いときは浅くと書かれている」は外し、深さの決め方を説明書で必ず確かめる案内に替えた。刃を必要以上に出さない注意は残した。

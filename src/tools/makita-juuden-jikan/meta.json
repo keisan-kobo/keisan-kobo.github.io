@@ -7,8 +7,8 @@
   "lead": "BL1860B を1本フル充電する時間は、DC18RF で約40分、DC18RC で約55分、DC18SD で約130分です（マキタ公式の一覧表）。2本を順に充電すると、それぞれ約1時間20分、約1時間50分、約4時間20分です。電池の本数を入れると、充電器ごとの合計が出ます。",
   "category": "fab",
   "order": 21,
-  "updated": "2026-12-25",
-  "checked": "2026-12-24",
+  "updated": "2026-12-28",
+  "checked": "2026-12-28",
   "group": [
     "kougu"
   ],
@@ -59,29 +59,29 @@
     },
     {
       "q": "表の時間より長くかかるのは故障ですか？",
-      "a": "それだけでは決められません。DC18RF と DC18RC の説明書には、BL1860B で最長 約110分とあり、気温や電池の状態で延びます。表示ライトの色や点滅の意味を、説明書で確かめてください。"
+      "a": "それだけでは決められません。一覧表の時間は「約」のついた目安で、気温や電池の状態で変わります。充電器の表示ライトの色や点滅の意味を、お使いの充電器の説明書で確かめてください。"
     }
   ],
   "sources": [
     {
       "name": "マキタ 18V（バッテリ・充電器・充電時間一覧表）",
       "url": "https://www.makita.co.jp/product/volt/?cat=18V",
-      "note": "4つの電池と、DC18RF・DC18RC・DC18SD・DC18RD の充電時間。実用充電の時間。2026-12-24 確認"
+      "note": "4つの電池と、DC18RF・DC18RC・DC18SD・DC18RD の充電時間。実用充電の時間。2026-12-28 確認"
     },
     {
-      "name": "マキタ DC18RF 取扱説明書（PDF）",
-      "url": "https://www.makita.co.jp/product/files/881C01C3_E0290.pdf",
-      "note": "実用充電は約80%であること、最長充電時間、BL1850B は約35分。2026-12-24 確認"
+      "name": "マキタ DC18RF（製品ページ）",
+      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=DC18RF&title=DC18RF",
+      "note": "実用充電は80%充電であること、実用充電とフル充電の時間、ライトバッテリは充電できないこと。2026-12-28 確認"
     },
     {
-      "name": "マキタ DC18RC 取扱説明書（PDF）",
-      "url": "https://www.makita.co.jp/product/files/882562E8_DP242.pdf",
-      "note": "充電時間とその幅、続けて充電すると長くなることがあること。2026-12-24 確認"
+      "name": "マキタ DC18RC（製品ページ）",
+      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=DC18RC&title=DC18RC",
+      "note": "充電時間、ライトバッテリは充電できないこと。2026-12-28 確認"
     },
     {
-      "name": "マキタ DC18SD 取扱説明書（PDF）",
-      "url": "https://www.makita.co.jp/product/files/882347E2_C4477.pdf",
-      "note": "充電時間、熱い電池は温度が下がってから充電が始まること。2026-12-24 確認"
+      "name": "マキタ DC18SD（製品ページ）",
+      "url": "https://www.makita.co.jp/product/detail/?btry=on&gtype=DC18SD&title=DC18SD",
+      "note": "充電時間、ライトバッテリは充電できないこと。2026-12-28 確認"
     },
     {
       "name": "マキタ BL1820G（ライトバッテリ）",
