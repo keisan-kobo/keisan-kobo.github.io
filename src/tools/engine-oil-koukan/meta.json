@@ -30,7 +30,7 @@
   ],
   "sources": [
     { "name": "トヨタ：エンジンオイルの交換時期の目安", "url": "https://toyota.jp/after_service/tenken/driver/maintenance/engine_oil/", "note": "ガソリン車・ターボ車・ディーゼル車の標準とシビアコンディション。使わなくても劣化すること。2026-12-24 確認" },
-    { "name": "Honda：エンジンオイル交換の頻度（よくあるご質問）", "url": "https://www.honda.co.jp/customer/auto/auto-maintenance/faq/qa002/", "note": "3通りの間隔と、シビアコンディションの条件（約30%以上）。早い方で交換すること。2026-12-24 確認" },
+    { "name": "Honda公式サイトの「よくあるご質問」のうち、エンジンオイル交換の頻度のページ", "note": "3通りの間隔と、シビアコンディションの条件（約30%以上）。早い方で交換すること。2026-12-24 確認" },
     { "name": "ダイハツ：エンジンオイル・フルード", "url": "https://www.daihatsu.co.jp/accessory/mokuteki/fluid.htm", "note": "軽自動車の間隔。2026-12-24 確認" }
   ]
 }

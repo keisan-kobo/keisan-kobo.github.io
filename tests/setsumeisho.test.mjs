@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 
 // 会長の決定（2026-12-28）：メーカーの取扱説明書は出典にしない。読む人に「説明書で確かめて」とすすめる文はよい
-// 公式サイトのサポート・FAQ はよい（グループ社長 2026-12-28 の答え1）。Honda は URL に manual が入るが、困りごとの答えのページなので残す
-const SUPPORT = ["https://www.honda.co.jp/manual-access/support/driverecorder/j/072a/question-072a.html"];
+// 公式サイトのサポート・FAQ はよい（グループ社長 2026-12-28 の答え1）
 const URL_NG = /makita\.co\.jp\/product\/files\/(?!catalog)|\/owner\/manual\/|manual-access|support\.apple\.com\/[^"]*\/guide\/|torisetsu|toriatsukai/i;
 
 test("メーカーの取扱説明書を出典にしていない", () => {
@@ -15,7 +14,6 @@ test("メーカーの取扱説明書を出典にしていない", () => {
       if (!existsSync(f)) continue;
       n++;
       for (const s of JSON.parse(readFileSync(f, "utf8")).sources ?? []) {
-        if (SUPPORT.includes(s.url)) continue;
         assert.doesNotMatch(s.url ?? "", URL_NG, slug);
         assert.doesNotMatch(s.name, /取扱説明書|ユーザガイド|owner's manual|user manual/i, slug);
       }
@@ -26,17 +24,17 @@ test("メーカーの取扱説明書を出典にしていない", () => {
   assert.ok(n > 150);
 });
 
-// グループ社長（2026-12-28 の返事2）：マキタの条件で、マキタのサイトへはリンクしない。出どころは文字（製品ページの名前と確認日）で残す
-test("マキタのサイトへのリンクがなく、出どころが確認日つきの文字で残っている", () => {
+// グループ社長（2026-12-28 の返事2）：マキタの条件で、マキタのサイトへはリンクしない。Honda はリンクに連絡を求めているので同じ。出どころは文字（製品ページの名前と確認日）で残す
+test("マキタと Honda のサイトへのリンクがなく、出どころが確認日つきの文字で残っている", () => {
   for (const dir of ["../src/tools/", "../src/en/tools/"])
     for (const slug of readdirSync(new URL(dir, import.meta.url)))
       for (const name of ["meta.json", "body.html", "ui.js", "calc.js"]) {
         const f = new URL(`${dir}${slug}/${name}`, import.meta.url);
-        if (existsSync(f)) assert.doesNotMatch(readFileSync(f, "utf8"), /makita\.(co\.jp|biz)|makita-product/i, `${slug}/${name}`);
+        if (existsSync(f)) assert.doesNotMatch(readFileSync(f, "utf8"), /makita\.(co\.jp|biz)|makita-product|honda\.co\.jp|global\.honda/i, `${slug}/${name}`);
       }
-  for (const [slug, n] of [["makita-juuden-jikan", 5], ["marunoko-kirikomi", 4], ["tool-battery-wh", 3]]) {
+  for (const [slug, n] of [["makita-juuden-jikan", 5], ["marunoko-kirikomi", 4], ["tool-battery-wh", 3], ["engine-oil-koukan", 1], ["rokuga-nissuu", 1]]) {
     const { sources } = JSON.parse(readFileSync(new URL(`../src/tools/${slug}/meta.json`, import.meta.url), "utf8"));
-    const m = sources.filter((s) => s.name.startsWith("マキタ公式サイトの"));
+    const m = sources.filter((s) => /^(マキタ|Honda)公式サイトの/.test(s.name));
     assert.equal(m.length, n, slug);
     for (const s of m) assert.match(s.note, /\d{4}-\d{2}-\d{2} 確認$/, s.name);
     // リンクのない出典は、文字のまま出せる物だけ（ほかの出典の url の書き忘れを見つける）
