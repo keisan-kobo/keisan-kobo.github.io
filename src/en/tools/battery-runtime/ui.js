@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { BATTERY_TYPES, DEFAULT_INVERTER_EFFICIENCY, batteryWh, loadFromInput, runtimeHours, requiredAh, formatHours } from "./calc.js";
+import { BATTERY_TYPES, DEFAULT_INVERTER_EFFICIENCY, batteryWh, loadFromInput, runtimeHours, requiredAh, roundUp, formatHours } from "./calc.js";
 
 const typeSel = $("#type");
 typeSel.innerHTML = BATTERY_TYPES.map((t, i) => `<option value="${i}">${escapeHTML(t.label)}</option>`).join("") + `<option value="custom">Other (enter the share yourself)</option>`;
@@ -44,7 +44,7 @@ function update() {
     setText("r-ah", "—");
     setHTML("r-ah-detail", "Enter the hours you want to run for.");
   } else {
-    setText("r-ah", fmt(Math.ceil(ah)));
+    setText("r-ah", fmt(roundUp(ah)));
     setHTML(
       "r-ah-detail",
       `<dl><dt>Rated energy needed</dt><dd>about ${fmt(ah * volts)} Wh at ${fmt(volts)} V</dd><dt>Hours</dt><dd>${fmt(num("want"), 1)} h at about ${fmt(l.batteryW, 1)} W</dd></dl><p class="note">Rounded up. Pick the next standard size above this, or add batteries in parallel.</p>`

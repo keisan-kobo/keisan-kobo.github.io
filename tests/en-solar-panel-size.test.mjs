@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dailyNeedWh, requiredPanelW, panelCount, panelOptions, batteryWhNeeded, batteryAh } from "../src/en/tools/solar-panel-size/calc.js";
+import { dailyNeedWh, requiredPanelW, panelCount, panelOptions, batteryWhNeeded, batteryAh, roundUp } from "../src/en/tools/solar-panel-size/calc.js";
 
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -71,4 +71,12 @@ test("[verify] extremes: 1 Wh at PSH 0.1 stays tiny and rounds up to 1 panel; 1e
   close(w, 12.5);
   assert.equal(panelCount(w, 100), 1);
   assert.ok(Number.isFinite(requiredPanelW(1e6, 0.1, 0.8)));
+});
+test("rounding up ignores floating-point noise: 350 Wh / (2 h x 0.7) = 250 W, not 251", () => {
+  assert.equal(roundUp(requiredPanelW(350, 2, 0.7)), 250);
+  assert.equal(roundUp(requiredPanelW(1000, 4, 0.8)), 313);
+  assert.equal(roundUp(batteryWhNeeded(350, 1, 0.7)), 500);
+  assert.equal(roundUp(batteryAh(batteryWhNeeded(1750, 3, 0.7), 12)), 625);
+  assert.equal(roundUp(250.01), 251);
+  assert.ok(Number.isNaN(roundUp(NaN)));
 });

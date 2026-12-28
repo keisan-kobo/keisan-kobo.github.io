@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { batteryWh, loadFromInput, runtimeHours, requiredAh, formatHours } from "../src/en/tools/battery-runtime/calc.js";
+import { batteryWh, loadFromInput, runtimeHours, requiredAh, roundUp, formatHours } from "../src/en/tools/battery-runtime/calc.js";
 
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -77,4 +77,10 @@ test("[verify] formatHours boundaries", () => {
   assert.equal(formatHours(1), "1 h 0 min");
   assert.equal(formatHours(9.6), "9 h 36 min");
   assert.equal(formatHours(-1), "—");
+});
+test("rounding up ignores floating-point noise: 3 W x 12 h / (12 V x 0.6) = 5 Ah, not 6", () => {
+  assert.equal(roundUp(requiredAh(3, 12, 12, 0.6)), 5);
+  assert.equal(roundUp(requiredAh(3, 24, 12, 0.3)), 20);
+  assert.equal(roundUp(requiredAh(100 / 0.85, 8, 12, 0.5)), 157);
+  assert.ok(Number.isNaN(roundUp(NaN)));
 });

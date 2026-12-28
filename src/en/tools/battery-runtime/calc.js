@@ -62,3 +62,8 @@ export function formatHours(h) {
   const mm = total % 60;
   return `${hh} h ${mm} min`;
 }
+
+/** Round up to a whole number, ignoring floating-point noise (so an exact 250 stays 250, not 251). */
+export function roundUp(x) {
+  return Number.isFinite(x) ? Math.ceil(Math.round(x * 1e6) / 1e6) : NaN;
+}

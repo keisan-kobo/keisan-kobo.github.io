@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { REGIONS, BATTERY_TYPES, dailyNeedWh, requiredPanelW, panelOptions, batteryWhNeeded, batteryAh } from "./calc.js";
+import { REGIONS, BATTERY_TYPES, dailyNeedWh, requiredPanelW, panelOptions, batteryWhNeeded, batteryAh, roundUp } from "./calc.js";
 
 const pshPick = $("#psh-pick");
 pshPick.innerHTML = `<option value="">Pick to fill the field…</option>` + REGIONS.map((p, i) => `<option value="${i}">${escapeHTML(p.label)}</option>`).join("");
@@ -40,13 +40,13 @@ function update() {
     setHTML("options", `<tr><td colspan="4">Enter the values above to see panel counts.</td></tr>`);
     return;
   }
-  setText("r-w", fmt(Math.ceil(reqW)));
+  setText("r-w", fmt(roundUp(reqW)));
   let h = `<dl><dt>Daily energy</dt><dd>${fmt(daily)} Wh</dd><dt>Sun and efficiency</dt><dd>${fmt(psh, 2)} h x ${fmt(eff, 2)}</dd></dl>`;
   const dod = num("dod") / 100;
   const bWh = batteryWhNeeded(daily, num("days"), dod);
   if (Number.isFinite(bWh)) {
     const volts = Number($("#volts").value);
-    h += `<p><strong>Battery (rough)</strong>: about ${fmt(Math.ceil(bWh))} Wh rated, which is about ${fmt(Math.ceil(batteryAh(bWh, volts)))} Ah at ${fmt(volts)} V, for ${fmt(num("days"), 1)} day(s) of backup at ${fmt(dod * 100)}% usable. Does not include inverter loss. For AC devices, plan about 15% more (85% inverter).</p>`;
+    h += `<p><strong>Battery (rough)</strong>: about ${fmt(roundUp(bWh))} Wh rated, which is about ${fmt(roundUp(batteryAh(bWh, volts)))} Ah at ${fmt(volts)} V, for ${fmt(num("days"), 1)} day(s) of backup at ${fmt(dod * 100)}% usable. Does not include inverter loss. For AC devices, plan about 15% more (85% inverter).</p>`;
   }
   h += `<p class="note">Sized for an average day at your peak sun hours. Winter, shade and angle can cut output a lot. It is an estimate.</p>`;
   setHTML("r-detail", h);
