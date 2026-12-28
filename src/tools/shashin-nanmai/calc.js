@@ -51,3 +51,13 @@ export function moveTo(usedGb, monthMb) {
   const hdd = [2, 4, 6, 8].find((t) => t >= need);
   return [...(ssd ? [{ label: `外付け SSD ${ssd}TB`, q: `外付け SSD ${ssd}TB` }] : []), ...(hdd ? [{ label: `外付けHDD ${hdd}TB`, q: `外付けHDD ${hdd}TB` }] : [])];
 }
+
+/** 選んだ容量のカード。カードとして探しにくい容量なら null（1行を出さない） */
+export function cardShop(gb) {
+  if (![64, 128, 256, 512, 1000].includes(gb)) return null;
+  const size = gb === 1000 ? "1TB" : `${gb}GB`;
+  return {
+    text: "この容量のカードを探すなら（使う機器が対応する最大の容量を、先に確かめてください）：",
+    links: ["SDカード", "microSD"].map((k) => ({ label: `${k} ${size}`, q: `${k} ${size}` })),
+  };
+}

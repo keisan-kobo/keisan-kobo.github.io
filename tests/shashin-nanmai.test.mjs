@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { nanmai, roundPhotos, minutesText, monthsText, VIDEO, PHOTO } from "../src/tools/shashin-nanmai/calc.js";
+import { nanmai, roundPhotos, minutesText, monthsText, VIDEO, PHOTO, cardShop } from "../src/tools/shashin-nanmai/calc.js";
 
 const base = { gb: 128, usedGb: 0, photoMb: 3, videoMb: 157.5, photos: 200, minutes: 10 };
 
@@ -51,4 +51,21 @@ test("早見表・冒頭・FAQ の数字が計算と同じ", () => {
   const tb = (photoMb) => nanmai({ ...base, gb: 1000, photoMb }).photos;
   assert.deepEqual([tb(3), tb(5), tb(25)], [300000, 180000, 36000]);
   assert.equal(Math.floor(nanmai({ ...base, gb: 1000 }).minutes / 60), 95);
+  // 枚数から要る容量：写真だけの大きさ（GB）＝ 枚数 × MB ÷ 1000
+  assert.deepEqual(cells("maisuu-table"), [100, 500, 1000, 5000, 10000].map((n) => [2.5, 3, 5, 10, 25].map((mb) => (n * mb) / 1000)));
+  const erabu = [...body.match(/id="erabu-table"[\s\S]*?<\/table>/)[0].matchAll(/<tr><td>([\d.]+)GBまで<\/td><td class="num">(\d+)(GB|TB)/g)];
+  assert.deepEqual(erabu.map((x) => [Number(x[1]), x[2] * (x[3] === "TB" ? 1000 : 1)]), caps.map((gb) => [Math.round(nanmai({ ...base, gb }).freeMb) / 1000, gb]));
+  // 表の下の例：入る・入らない
+  const fits = (gb, photoMb, n) => nanmai({ ...base, gb, photoMb }).photos >= n;
+  assert.deepEqual([fits(64, 5, 10000), fits(128, 25, 5000), fits(256, 25, 5000)], [true, false, true]);
+  // 写真1枚・1,000枚の答え
+  for (const t of [m.lead, m.description]) assert.ok(t.includes("写真1枚は約3MB") && t.includes("1,000枚で約3GB"));
+  assert.ok(m.lead.includes(`約${PHOTO.jpeg10 / 1000}GB`));
+});
+
+test("カードの1行：選んだ容量の物を出し、無い容量では出さない。ビルドの1行は初めの数字と同じ", () => {
+  assert.deepEqual(cardShop(256).links.map((l) => l.q), ["SDカード 256GB", "microSD 256GB"]);
+  assert.equal(cardShop(1000).links[0].label, "SDカード 1TB");
+  for (const gb of [0, 100, 2000]) assert.equal(cardShop(gb), null);
+  assert.deepEqual(JSON.parse(readFileSync(new URL("../src/tools/shashin-nanmai/meta.json", import.meta.url), "utf8")).amazonNear, cardShop(base.gb));
 });

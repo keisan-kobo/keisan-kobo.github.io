@@ -1,6 +1,6 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
 import { near } from "/assets/near.js";
-import { nanmai, roundPhotos, minutesText, monthsText, PHOTO, VIDEO, USABLE, moveTo } from "./calc.js";
+import { nanmai, roundPhotos, minutesText, monthsText, PHOTO, VIDEO, USABLE, moveTo, cardShop } from "./calc.js";
 
 const form = $("#calc-form");
 // 空欄は 0、数字でない入力は NaN（注意を出す）
@@ -41,7 +41,7 @@ function update() {
     const links = moveTo(zero("used"), r.monthMb);
     const phone = $("#place").value === "phone";
     if (links.length) near({ links, text: phone ? "パソコンを通して移すなら（スマホに直接つなぐときは、端子と対応を先に確かめてください）：" : "写真を移すなら：" });
-  }
+  } else if ($("#place").value === "card" && zero("used") === 0) near(cardShop(gb)); // これから買う人には、選んだ容量のカード
   if (r.full) {
     setText("r-main", "空きがありません");
     setHTML("r-detail", `<p>もう使っている量が、使える量（約${fmt(Math.floor((gb * num("usable")) / 100))}GB）と同じか、こえています。</p>`);
