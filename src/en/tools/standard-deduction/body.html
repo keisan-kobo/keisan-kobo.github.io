@@ -1,8 +1,9 @@
 <form id="calc-form" class="calc" autocomplete="off">
 <fieldset>
-<legend>Your situation (tax year 2026)</legend>
+<legend>Your situation (tax year <span class="yr">2026</span>)</legend>
+<div class="field"><label for="year">Tax year</label><select id="year"><option value="2026" selected>2026 (return filed in 2027)</option><option value="2027">2027 (return filed in 2028)</option></select></div>
 <div class="field"><label for="status">Filing status</label><select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option><option value="qss">Qualifying surviving spouse</option></select></div>
-<div class="field"><label for="seniors">Number of people age 65 or older</label><select id="seniors"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select><span class="hint">You, and your spouse if filing jointly. You count as 65 for 2026 if you were born before January 2, 1962. Use 0 or 1 unless married</span></div>
+<div class="field"><label for="seniors">Number of people age 65 or older</label><select id="seniors"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select><span class="hint">You, and your spouse if filing jointly. You count as 65 for <span class="yr">2026</span> if you were born before January 2, <span id="born">1962</span>. Use 0 or 1 unless married</span></div>
 <div class="field"><label for="blind">Number of people who are blind</label><select id="blind"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select><span class="hint">You, and your spouse if filing jointly</span></div>
 <div class="field"><label><input type="checkbox" id="dep"> Someone else can claim me as a dependent</label><span class="hint">If checked, the basic amount is limited. Enter your earned income below</span></div>
 <div class="field"><label for="earned">Your earned income (only if claimed as a dependent)</label><div class="unit"><span>$</span><input type="number" id="earned" inputmode="decimal" min="0" step="any"></div><span class="hint">Wages, tips and self-employment income. Enter 0 if you had none</span></div>
@@ -11,7 +12,7 @@
 </form>
 
 <div class="result" aria-live="polite">
-<p style="margin:0">Estimated 2026 standard deduction</p>
+<p style="margin:0">Estimated <span class="yr">2026</span> standard deduction</p>
 <p class="big"><small>$</small><span id="r-main">—</span></p>
 <div id="r-detail"></div>
 </div>
@@ -26,13 +27,23 @@
 </ul>
 
 <h2>How it works</h2>
-<div class="formula">Standard deduction = basic amount for your filing status + (boxes x $1,650, or x $2,050 if single or head of household)<br>Dependent: basic amount = lesser of the normal basic amount and the greater of ($1,350, earned income + $450)<br>Senior deduction per person = $6,000 - 6% x (MAGI - $75,000, or $150,000 if joint), not below zero</div>
-<p>Example: a single filer who is 65 and not blind gets $16,100 + $2,050 = $18,150. If MAGI is $90,000, the separate senior deduction is $6,000 - 6% x $15,000 = $5,100. Basic amounts: $16,100 single or married filing separately, $24,150 head of household, $32,200 married filing jointly or qualifying surviving spouse.</p>
+<div class="formula">2026 figures:<br>Standard deduction = basic amount for your filing status + (boxes x $1,650, or x $2,050 if single or head of household)<br>Dependent: basic amount = lesser of the normal basic amount and the greater of ($1,350, earned income + $450)<br>Senior deduction per person = $6,000 - 6% x (MAGI - $75,000, or $150,000 if joint), not below zero</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Amount</th><th class="num">2026</th><th class="num">2027</th></tr></thead>
+<tbody>
+<tr><td>Single, or married filing separately</td><td class="num">$16,100</td><td class="num">$16,600</td></tr>
+<tr><td>Head of household</td><td class="num">$24,150</td><td class="num">$24,925</td></tr>
+<tr><td>Married filing jointly, or surviving spouse</td><td class="num">$32,200</td><td class="num">$33,200</td></tr>
+<tr><td>Age 65+ or blind, per box (married or surviving spouse)</td><td class="num">$1,650</td><td class="num">$1,700</td></tr>
+<tr><td>Age 65+ or blind, per box (single or head of household)</td><td class="num">$2,050</td><td class="num">$2,100</td></tr>
+<tr><td>Dependent: minimum / added to earned income</td><td class="num">$1,350 / $450</td><td class="num">$1,400 / $500</td></tr>
+</tbody></table></div>
+<p>Example for 2026: a single filer who is 65 and not blind gets $16,100 + $2,050 = $18,150. If MAGI is $90,000, the separate senior deduction is $6,000 - 6% x $15,000 = $5,100. Basic amounts: $16,100 single or married filing separately, $24,150 head of household, $32,200 married filing jointly or qualifying surviving spouse.</p>
 
 <h2>Notes</h2>
 <div class="box-warn">
 <ul>
-<li>This is an estimate, not tax advice. It uses tax year 2026 figures (returns filed in 2027) from IRS Rev. Proc. 2025-32 and the 2026 Schedule 1-A, checked on 2026-12-06. The 2026 IRS forms were still drafts when checked, so confirm against the final forms.</li>
+<li>This is an estimate, not tax advice. It uses tax year 2026 figures (returns filed in 2027) from IRS Rev. Proc. 2025-32 and the 2026 Schedule 1-A, checked on 2026-12-06, and tax year 2027 figures from Rev. Proc. 2026-35, checked on 2026-12-24. The 2026 IRS forms were still drafts when checked, so confirm against the final forms.</li>
 <li>The senior deduction has other conditions: a valid Social Security number, and married people must file jointly. This tool shows it as $0 for married filing separately.</li>
 <li>Your standard deduction is zero if you are married filing separately and your spouse itemizes, and in most cases if you were a nonresident or dual-status alien during the year. These cases are not handled here.</li>
 <li>A married-filing-separately spouse can only count the spouse's age or blindness in limited cases. Check the Form 1040 instructions.</li>

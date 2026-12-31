@@ -2,7 +2,7 @@ import fs from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { rateOf } from "../src/tools/iryouhi-koujo/calc.js";
-import { limitFromResident, limitFromIncome, SELF_PAY, TAX_RATES } from "../src/tools/furusato-jougen/calc.js";
+import { limitFromResident, limitFromIncome, SELF_PAY, SPECIAL_CAP, TAX_RATES } from "../src/tools/furusato-jougen/calc.js";
 
 // 根拠：総務省 ふるさと納税ポータル（控除の仕組み）。上限＝所得割額×20%÷(90%−所得税率×1.021)＋2,000円。手計算は検証担当が独立に作成。
 
@@ -124,6 +124,17 @@ test("ワンストップ特例の期限：2027年1月10日は日曜・12日は�
   const urls = [...table.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(urls.length, 4);
   for (const u of urls) assert.ok(meta.sources.some((s) => s.url === u), u);
+});
+
+test("2027年以降の寄附：特例分は所得割の20%と193万円の低いほう（総務省）。所得割965万円が境目", () => {
+  assert.equal(SPECIAL_CAP, 1930000);
+  assert.equal(limitFromResident(9650000, 45, 2027).capped, false);
+  assert.equal(limitFromResident(9650000, 45, 2027).limit, limitFromResident(9650000, 45, 2026).limit);
+  assert.equal(limitFromResident(20000000, 45, 2027).capped, true);
+  assert.equal(limitFromResident(20000000, 45, 2027).limit, 4382887); // 1,930,000÷0.44055＝4,380,887.5…＋2,000
+  assert.equal(limitFromResident(20000000, 45, 2026).limit, 9081559); // 4,000,000÷0.44055＝9,079,559.6…
+  // 早見表の年収では、2年とも同じ
+  for (let man = 100; man <= 3000; man += 50) assert.equal(limitFromIncome({ revenue: man * 10000, year: 2026 }).limit, limitFromIncome({ revenue: man * 10000, year: 2027 }).limit);
 });
 
 // 医療費控除：ツールの部品を使わない別の計算（独身・社会保険料は年収の15%・年収360万〜660万円・合計所得489万円以下）

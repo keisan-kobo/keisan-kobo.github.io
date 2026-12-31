@@ -1,5 +1,5 @@
-// U.S. federal income tax from taxable income, tax year 2026 (pure functions, no DOM).
-// Uses the tax rate tables in Rev. Proc. 2025-32 section 4.01. Not tax advice.
+// U.S. federal income tax from taxable income, tax years 2026 and 2027 (pure functions, no DOM).
+// Uses the tax rate tables in Rev. Proc. 2025-32 section 4.01 (2026) and Rev. Proc. 2026-35 section 3.01 (2027). Not tax advice.
 // Not included: state tax, FICA, capital gains / qualified dividend rates, AMT, credits.
 
 export const YEAR = 2026;
@@ -12,13 +12,22 @@ export const EDGES = {
   mfs: [12400, 50400, 105700, 201775, 256225, 384350],
 };
 
+export const EDGES_2027 = {
+  single: [12800, 52025, 109125, 208325, 264550, 661375],
+  mfj: [25600, 104050, 218250, 416650, 529100, 793650],
+  hoh: [18250, 69650, 109100, 208300, 264550, 661350],
+  mfs: [12800, 52025, 109125, 208325, 264550, 396825],
+};
+const BY_YEAR = { 2026: EDGES, 2027: EDGES_2027 };
+
 export function taxBrackets(p = {}) {
   const status = EDGES[p.status] ? p.status : "single";
+  const year = BY_YEAR[p.year] ? Number(p.year) : YEAR;
   const raw = p.income;
   if (raw === undefined || raw === null || raw === "" || !Number.isFinite(Number(raw)) || Number(raw) < 0)
     return { valid: false, reason: "Enter your taxable income (zero or more)." };
   const income = Number(raw);
-  const edges = EDGES[status];
+  const edges = BY_YEAR[year][status];
   const rows = [];
   let tax = 0;
   let marginal = RATES[0];
@@ -32,7 +41,7 @@ export function taxBrackets(p = {}) {
     if (income > from) marginal = RATES[i];
   }
   return {
-    valid: true, status, income, rows, tax, marginal,
+    valid: true, year, status, income, rows, tax, marginal,
     effective: income > 0 ? tax / income : 0,
     toNext: marginal < 0.37 && income > 0 ? edges[RATES.indexOf(marginal)] - income : null,
   };

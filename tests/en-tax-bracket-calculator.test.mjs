@@ -66,3 +66,18 @@ test("無効入力：空・負・非数", () => {
   assert.equal(tb({ income: "x" }).valid, false);
   assert.equal(tb({ status: "bogus", income: 10000 }).status, "single");
 });
+
+test("2027：全境界の累計税額が Rev. Proc. 2026-35 sec 3.01 の「plus」額と一致", () => {
+  const base = {
+    single: [[12800, 1280], [52025, 5987], [109125, 18549], [208325, 42357], [264550, 60349], [661375, 199237.75]],
+    mfj: [[25600, 2560], [104050, 11974], [218250, 37098], [416650, 84714], [529100, 120698], [793650, 213290.5]],
+    hoh: [[18250, 1825], [69650, 7993], [109100, 16672], [208300, 40480], [264550, 58480], [661350, 197360]],
+    mfs: [[12800, 1280], [52025, 5987], [109125, 18549], [208325, 42357], [264550, 60349], [396825, 106645.25]],
+  };
+  for (const [status, list] of Object.entries(base)) for (const [e, t] of list) {
+    close(tb({ year: 2027, status, income: e }).tax, t);
+    const i = list.findIndex((x) => x[0] === e);
+    assert.equal(tb({ year: 2027, status, income: e + 1 }).marginal, RATE[i + 1]);
+  }
+  close(tb({ year: 2027, status: "single", income: 85000 }).tax, 13241.5); // 5,987＋22%×32,975
+});

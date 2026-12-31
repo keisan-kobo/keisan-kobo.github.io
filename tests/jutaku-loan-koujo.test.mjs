@@ -166,6 +166,11 @@ test("極端な値：残高100億円・認定・2030年 → 4,500万×0.7%＝31.
   assert.equal(r.rows[12].year, 2042);
 });
 
+test("2026年と2027年の入居は、どの区分でも借入限度額と控除期間が同じ（題名と冒頭の説明）", () => {
+  for (const kind of ["cert", "zeh", "eco", "other"]) for (const used of [false, true]) for (const young of [false, true]) for (const transitional of [false, true])
+    assert.deepEqual(limitOf({ year: 2026, kind, used, young, transitional }), limitOf({ year: 2027, kind, used, young, transitional }));
+});
+
 test("2025年までの入居：基礎控除の引き上げ分（−48万円）を足して住民税の上限を出す", () => {
   const base = { kind: "cert", balance: 35000000, incomeTax: 72250, taxable: 1445000 };
   for (const year of [2024, 2025]) {

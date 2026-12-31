@@ -1,14 +1,14 @@
 {
-  "title": "IRS Mileage Deduction Calculator 2026: Standard Mileage Rates",
-  "h1": "IRS Mileage Deduction Calculator (2026)",
+  "title": "IRS Mileage Deduction Calculator 2026 and 2027: Standard Mileage Rates",
+  "h1": "IRS Mileage Deduction Calculator (2026 and 2027)",
   "short": "Mileage deduction",
-  "cardText": "2026 standard mileage rate (72.5 then 76 cents) times your miles, with business, medical and charity rates",
-  "description": "Estimate your IRS mileage deduction: 2026 standard mileage rate is 72.5 cents per mile through June 30 and 76 cents from July 1. Also 2025 rates, medical, charity and actual-expense comparison. Free, in your browser.",
-  "lead": "Enter your miles for each rate period. You get the business, medical or moving, and charitable amounts at the IRS standard mileage rates for 2026 or 2025. These are estimates, not tax advice.",
+  "cardText": "2026 (72.5 then 76 cents) and 2027 (76.5 cents) standard mileage rates times your miles, with medical and charity rates",
+  "description": "Estimate your IRS mileage deduction: the 2027 standard mileage rate is 76.5 cents per mile; 2026 is 72.5 cents through June 30 and 76 cents from July 1. Also 2025, medical and charity rates. Free, in your browser.",
+  "lead": "Enter your miles for each rate period. You get the business, medical or moving, and charitable amounts at the IRS standard mileage rates for 2027, 2026 or 2025. The 2027 business rate is 76.5 cents per mile. These are estimates, not tax advice.",
   "category": "money",
   "order": 26,
-  "updated": "2026-12-25",
-  "checked": "2026-12-06",
+  "updated": "2027-01-01",
+  "checked": "2026-12-29",
   "amazon": [
     { "label": "Vehicle mileage log books", "q": "vehicle mileage log book" },
     { "label": "Business expense and mileage log books", "q": "business expense mileage log book" },
@@ -17,8 +17,12 @@
   "related": ["self-employment-tax", "quarterly-estimated-tax", "home-office-deduction", "rv-trip-fuel-cost"],
   "faq": [
     {
+      "q": "What is the IRS standard mileage rate for 2027?",
+      "a": "For business use it is 76.5 cents per mile from January 1 to December 31, 2027. Medical or eligible moving is 22.5 cents, and charity is 14 cents. Use these for trips in 2027, not for the 2026 trips you report on the return you file in 2027."
+    },
+    {
       "q": "What is the IRS standard mileage rate for 2026?",
-      "a": "For business use it is 72.5 cents per mile from January 1 to June 30, 2026, and 76 cents per mile from July 1 to December 31, 2026. Charity stays at 14 cents. Medical or military moving is 20.5 cents, then 23.5 cents from July 1."
+      "a": "For business use it is 72.5 cents per mile from January 1 to June 30, 2026, and 76 cents per mile from July 1 to December 31, 2026. Charity stays at 14 cents. Medical or eligible moving is 20.5 cents, then 23.5 cents from July 1."
     },
     {
       "q": "What was the 2025 rate?",
@@ -35,9 +39,14 @@
   ],
   "sources": [
     {
+      "name": "IRS: Business standard mileage rate for 2027 (IR-2026-155, December 28, 2026)",
+      "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027",
+      "note": "checked 2026-12-29: 2027 rates 76.5 / 22.5 / 14 cents from January 1, 2027 (Notice 2027-2); who can use the moving rate"
+    },
+    {
       "name": "IRS: Standard mileage rates",
       "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
-      "note": "checked 2026-12-06: 2026 rates 72.5 / 20.5 / 14 cents (Jan 1 - Jun 30) and 76 / 23.5 / 14 cents (Jul 1 - Dec 31); 2025 rates 70 / 21 / 14 cents"
+      "note": "checked 2026-12-29: 2026 rates 72.5 / 20.5 / 14 cents (Jan 1 - Jun 30) and 76 / 23.5 / 14 cents (Jul 1 - Dec 31); 2025 rates 70 / 21 / 14 cents"
     },
     {
       "name": "IRS: Instructions for Schedule C (Form 1040) (2026)",
@@ -51,6 +60,6 @@
     }
   ],
   "gumroad": "mileage",
-  "gumroadNear": {"product": "mileage", "text": "The estimate uses miles. Log each trip's date, purpose and miles:", "label": "2026 mileage log, $5"},
-  "gumroadText": "Log each business trip (date, purpose, miles) and total your miles by rate period. The 2026 standard rates are prefilled and editable. Keep a record at the time of each trip."
+  "gumroadNear": {"product": "mileage", "text": "Log each trip's date, purpose and miles:", "label": "Mileage log, $5 (2026 & 2027 rates prefilled)"},
+  "gumroadText": "Log each business trip (date, purpose, miles) and total your miles by rate period. The 2026 and 2027 business rates are prefilled, and each trip uses the rate for its date. Set the tax year (2026 or 2027) on the Settings sheet. Keep a record at the time of each trip."
 }

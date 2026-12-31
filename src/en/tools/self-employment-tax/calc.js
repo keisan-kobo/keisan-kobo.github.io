@@ -1,9 +1,10 @@
-// U.S. self-employment tax estimate for tax year 2026 (pure functions, no DOM).
+// U.S. self-employment tax estimate for tax years 2026 and 2027 (pure functions, no DOM).
 // Income tax is NOT calculated here. Not tax advice.
 // Figures: IRS Schedule SE instructions (2026) and SSA contribution and benefit base.
 
 export const YEAR = 2026;
 export const SS_WAGE_BASE = 184500; // 2026 maximum earnings subject to Social Security tax
+export const WAGE_BASE = { 2026: SS_WAGE_BASE, 2027: 192300 }; // 2027: SSA notice, Federal Register document 2026-21796
 export const SS_RATE = 0.124;
 export const MEDICARE_RATE = 0.029;
 export const ADDL_MEDICARE_RATE = 0.009;
@@ -15,23 +16,25 @@ const blank = (v) => v === undefined || v === null || v === "";
 const n0 = (v) => (blank(v) ? 0 : Number(v));
 
 /**
- * p: { profit (net profit from Schedule C etc., can be negative), w2Wages (optional: W-2 wages subject to Social Security tax),
+ * p: { year (2026 or 2027; default 2026), profit (net profit from Schedule C etc., can be negative), w2Wages (optional: W-2 wages subject to Social Security tax),
  *      status: "single"|"mfj"|"mfs"|"hoh" }
  */
 export function seTax(p = {}) {
   if (blank(p.profit) || !Number.isFinite(Number(p.profit))) return { valid: false, reason: "Enter your net profit from self-employment." };
   if (!blank(p.w2Wages) && !(Number(p.w2Wages) >= 0)) return { valid: false, reason: "W-2 wages must be zero or more." };
+  const year = WAGE_BASE[p.year] ? Number(p.year) : YEAR;
+  const wageBase = WAGE_BASE[year];
   const status = ADDL_THRESHOLDS[p.status] ? p.status : "single";
   const profit = Number(p.profit);
   const w2 = n0(p.w2Wages);
 
-  const base = { valid: true, status, w2, profit, netEarnings: 0, ssTaxable: 0, ss: 0, medicare: 0, addlMedicare: 0, seTax: 0, total: 0, halfDeduction: 0, quarterly: 0, belowMinimum: false, effectiveRate: 0 };
+  const base = { valid: true, year, wageBase, status, w2, profit, netEarnings: 0, ssTaxable: 0, ss: 0, medicare: 0, addlMedicare: 0, seTax: 0, total: 0, halfDeduction: 0, quarterly: 0, belowMinimum: false, effectiveRate: 0 };
   if (profit <= 0) return base;
   const net = profit * NET_FACTOR;
   base.netEarnings = net;
   if (net < MIN_NET) return { ...base, belowMinimum: true };
 
-  const room = Math.max(0, SS_WAGE_BASE - w2);
+  const room = Math.max(0, wageBase - w2);
   const ssTaxable = Math.min(net, room);
   const ss = ssTaxable * SS_RATE;
   const medicare = net * MEDICARE_RATE;

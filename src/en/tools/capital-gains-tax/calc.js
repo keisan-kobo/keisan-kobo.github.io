@@ -1,5 +1,5 @@
-// U.S. federal capital gains tax estimate for tax year 2026 (pure functions, no DOM).
-// Brackets and 0/15/20% thresholds: IRS Rev. Proc. 2025-32 (Internal Revenue Bulletin 2025-45).
+// U.S. federal capital gains tax estimate for tax years 2026 and 2027 (pure functions, no DOM).
+// Brackets and 0/15/20% thresholds: IRS Rev. Proc. 2025-32 (Internal Revenue Bulletin 2025-45) for 2026, Rev. Proc. 2026-35 for 2027.
 // NIIT: IRS Topic 559. State tax, collectibles (28%), unrecaptured section 1250 gain (25%) are NOT handled. Not tax advice.
 
 export const YEAR = 2026;
@@ -19,15 +19,33 @@ export const LTCG = {
   mfs: { zero: 49450, fifteen: 306850 },
 };
 export const STANDARD_DEDUCTION = { mfj: 32200, hoh: 24150, single: 16100, mfs: 16100 };
+export const BRACKETS_2027 = {
+  mfj: [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [Infinity, 0.37]],
+  hoh: [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661350, 0.35], [Infinity, 0.37]],
+  single: [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [Infinity, 0.37]],
+  mfs: [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [396825, 0.35], [Infinity, 0.37]],
+};
+export const LTCG_2027 = {
+  mfj: { zero: 102100, fifteen: 633600 },
+  hoh: { zero: 68350, fifteen: 598400 },
+  single: { zero: 51050, fifteen: 563200 },
+  mfs: { zero: 51050, fifteen: 316800 },
+};
+export const STANDARD_DEDUCTION_2027 = { mfj: 33200, hoh: 24925, single: 16600, mfs: 16600 };
+const BY_YEAR = {
+  2026: { brackets: BRACKETS, ltcg: LTCG, deduction: STANDARD_DEDUCTION },
+  2027: { brackets: BRACKETS_2027, ltcg: LTCG_2027, deduction: STANDARD_DEDUCTION_2027 },
+};
 export const NIIT_RATE = 0.038;
 export const NIIT_THRESHOLD = { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 }; // not inflation-adjusted
 
 const blank = (v) => v === undefined || v === null || v === "";
 const n0 = (v) => (blank(v) ? 0 : Number(v));
 
-/** Ordinary income tax on a taxable income amount (2026 brackets). */
-export function ordinaryTax(status, income) {
-  const table = BRACKETS[status] || BRACKETS.single;
+/** Ordinary income tax on a taxable income amount (brackets of the given year). */
+export function ordinaryTax(status, income, year = YEAR) {
+  const { brackets } = BY_YEAR[year] || BY_YEAR[YEAR];
+  const table = brackets[status] || brackets.single;
   let tax = 0;
   let lower = 0;
   for (const [upper, rate] of table) {
@@ -39,17 +57,20 @@ export function ordinaryTax(status, income) {
 }
 
 /** Marginal ordinary rate at a taxable income amount. */
-export function marginalRate(status, income) {
-  const table = BRACKETS[status] || BRACKETS.single;
+export function marginalRate(status, income, year = YEAR) {
+  const { brackets } = BY_YEAR[year] || BY_YEAR[YEAR];
+  const table = brackets[status] || brackets.single;
   for (const [upper, rate] of table) if (income < upper) return rate;
   return table[table.length - 1][1];
 }
 
 /**
- * p: { status, income (ordinary taxable income, before gains), ltGain (net long-term gain, >= 0), stGain (net short-term gain, >= 0),
+ * p: { year (2026 or 2027; default 2026), status, income (ordinary taxable income, before gains), ltGain (net long-term gain, >= 0), stGain (net short-term gain, >= 0),
  *      otherNii (optional other net investment income: interest, dividends, rents; already part of income, so it is not added to MAGI again), magi (optional) }
  */
 export function capitalGains(p = {}) {
+  const year = BY_YEAR[p.year] ? Number(p.year) : YEAR;
+  const f = BY_YEAR[year];
   const status = BRACKETS[p.status] ? p.status : "single";
   for (const [k, label] of [["income", "Ordinary taxable income"], ["ltGain", "Long-term gain"], ["stGain", "Short-term gain"], ["otherNii", "Other investment income"]]) {
     if (!blank(p[k]) && !(Number(p[k]) >= 0)) return { valid: false, reason: label + " must be zero or more. Enter net gains after netting losses." };
@@ -62,11 +83,11 @@ export function capitalGains(p = {}) {
   const otherNii = n0(p.otherNii);
 
   const base = income + st; // short-term gain is taxed as ordinary income and sits below long-term gain
-  const taxBaseOnly = ordinaryTax(status, income);
-  const taxWithSt = ordinaryTax(status, base);
+  const taxBaseOnly = ordinaryTax(status, income, year);
+  const taxWithSt = ordinaryTax(status, base, year);
   const stTax = taxWithSt - taxBaseOnly;
 
-  const { zero, fifteen } = LTCG[status];
+  const { zero, fifteen } = f.ltcg[status];
   const s = base;
   const e = base + lt;
   const at0 = Math.max(0, Math.min(e, zero) - s);
@@ -76,7 +97,7 @@ export function capitalGains(p = {}) {
 
   const nii = lt + st + otherNii;
   const magiEstimated = blank(p.magi);
-  const magi = magiEstimated ? income + st + lt + STANDARD_DEDUCTION[status] : Number(p.magi);
+  const magi = magiEstimated ? income + st + lt + f.deduction[status] : Number(p.magi);
   const niitThreshold = NIIT_THRESHOLD[status];
   const niitBase = Math.min(nii, Math.max(0, magi - niitThreshold));
   const niit = niitBase * NIIT_RATE;
@@ -84,9 +105,9 @@ export function capitalGains(p = {}) {
   const total = stTax + ltTax + niit;
   const gains = lt + st;
   return {
-    valid: true, status, base, taxBaseOnly, stTax, at0, at15, at20, ltTax, nii, magi, magiEstimated, niitThreshold, niitBase, niit,
+    valid: true, year, status, base, taxBaseOnly, stTax, at0, at15, at20, ltTax, nii, magi, magiEstimated, niitThreshold, niitBase, niit,
     total, gains, effectiveRate: gains > 0 ? total / gains : 0,
-    ordinaryRate: marginalRate(status, base), zeroLimit: zero, fifteenLimit: fifteen,
+    ordinaryRate: marginalRate(status, base, year), zeroLimit: zero, fifteenLimit: fifteen,
     ordinaryTotal: taxWithSt,
   };
 }

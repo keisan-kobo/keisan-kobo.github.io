@@ -1,14 +1,14 @@
 {
-  "title": "Standard Deduction 2026 Calculator: Single, Married, 65+ and Blind (Tax Year 2026)",
-  "h1": "Standard Deduction Calculator (Tax Year 2026)",
+  "title": "Standard Deduction 2026 and 2027 Calculator: Single, Married, 65+ and Blind",
+  "h1": "Standard Deduction Calculator (Tax Years 2026 and 2027)",
   "short": "Standard deduction",
-  "cardText": "2026 standard deduction by filing status, age 65+, blindness and dependent status, plus the senior deduction shown separately",
-  "description": "Estimate your 2026 U.S. standard deduction: $16,100 single, $32,200 joint, $24,150 head of household, plus extra for age 65+ or blind. Also shows the separate $6,000 senior deduction. Runs in your browser. Not tax advice.",
-  "lead": "Pick your filing status and say whether you or your spouse are 65 or older or blind. You get an estimate of the standard deduction for tax year 2026 (returns filed in 2027). The new senior deduction is shown separately because it is a different deduction. Not tax advice.",
+  "cardText": "2026 and 2027 standard deduction by filing status, age 65+, blindness and dependent status, plus the senior deduction shown separately",
+  "description": "U.S. standard deduction for 2026 and 2027: $16,100 or $16,600 single, $32,200 or $33,200 joint, $24,150 or $24,925 head of household, plus extra for age 65+ or blind. Also shows the separate $6,000 senior deduction. Runs in your browser. Not tax advice.",
+  "lead": "Pick your filing status and say whether you or your spouse are 65 or older or blind. You get an estimate of the standard deduction for tax year 2026 (returns filed in 2027), or switch the year to 2027. The new senior deduction is shown separately because it is a different deduction. Not tax advice.",
   "category": "money",
   "order": 26,
-  "updated": "2026-12-25",
-  "checked": "2026-12-06",
+  "updated": "2027-01-01",
+  "checked": "2026-12-24",
   "amazon": [
     {
       "label": "Tax preparation guides and organizers",
@@ -31,12 +31,16 @@
   ],
   "faq": [
     {
+      "q": "What is the standard deduction for 2027?",
+      "a": "For tax year 2027 (returns filed in 2028) it is $16,600 for single and married filing separately, $24,925 for head of household, and $33,200 for married filing jointly and qualifying surviving spouses (IRS Rev. Proc. 2026-35)."
+    },
+    {
       "q": "What is the standard deduction for 2026?",
       "a": "For tax year 2026 it is $16,100 for single and married filing separately, $24,150 for head of household, and $32,200 for married filing jointly and qualifying surviving spouses (IRS Rev. Proc. 2025-32)."
     },
     {
       "q": "How much extra do I get at 65 or if I am blind?",
-      "a": "$1,650 for each box for married filers and surviving spouses, and $2,050 for each box if you are single or head of household. Age 65 and blind are two separate boxes, so a blind 65-year-old single filer gets two."
+      "a": "For 2026, $1,650 for each box for married filers and surviving spouses, and $2,050 for each box if you are single or head of household. For 2027 the amounts are $1,700 and $2,100. Age 65 and blind are two separate boxes, so a blind 65-year-old single filer gets two."
     },
     {
       "q": "Is the $6,000 senior deduction part of the standard deduction?",
@@ -48,6 +52,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "note": "checked 2026-12-24: section 3.15 standard deduction ($33,200 / $24,925 / $16,600), dependent limit (greater of $1,400 or earned income + $500), aged or blind add-on ($1,700; $2,100 if unmarried and not a surviving spouse)"
+    },
     {
       "name": "IRS Rev. Proc. 2025-32 (tax year 2026 inflation adjustments)",
       "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",

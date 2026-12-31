@@ -116,3 +116,12 @@ test("償却率の掛け算の浮動小数点誤差（665,000円・7年）", () 
   assert.equal(depreciate({ price: 665000, year: 2026, month: 1, life: 7 }).normal.annual, 95095);
   assert.equal(depreciate({ price: 1662000, year: 2026, month: 1, life: 7 }).normal.annual, 237666);
 });
+
+test("令和8年分と令和9年分を並べる。使い始めが2027年なら令和9・10年分", () => {
+  const a = depreciate({ price: 250000, year: 2026, month: 6, life: 4 });
+  assert.deepEqual([a.showYear, a.normal.forTarget.dep, a.normal.forNext.dep], [2026, 36458, 62500]);
+  const b = depreciate({ price: 250000, year: 2027, month: 1, life: 4 });
+  assert.deepEqual([b.showYear, b.normal.forTarget.year, b.normal.forTarget.dep, b.normal.forNext.year], [2027, 2027, 62500, 2028]);
+  const c = depreciate({ price: 250000, year: 2023, month: 1, life: 4 }); // 2026年で償却が終わる
+  assert.deepEqual([c.normal.forTarget.dep, c.normal.forNext], [62499, null]);
+});

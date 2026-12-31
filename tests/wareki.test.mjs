@@ -126,9 +126,9 @@ test("手計算8：早見表（body.html 1900〜2035、全行）を独立の計�
   }
 });
 
-test("手計算9：本文の例と FAQ の数値（令和8=2026、平成31=2019、昭和元年12/25〜31の7日）", () => {
-  assert.equal(2019 + 8 - 1, 2026);
-  assert.equal(fromWareki({ era: "令和", year: 8 }).y, 2026);
+test("手計算9：本文の例と FAQ の数値（令和9=2027、平成31=2019、昭和元年12/25〜31の7日）", () => {
+  assert.equal(2019 + 9 - 1, 2027);
+  assert.equal(fromWareki({ era: "令和", year: 9 }).y, 2027);
   assert.equal(1989 + 31 - 1, 2019);
   const y = yearToWareki(1926).list[1];
   assert.equal(y.to[2] - y.from[2] + 1, 7);

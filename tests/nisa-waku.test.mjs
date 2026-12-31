@@ -126,8 +126,8 @@ test("総枠が詰まった状態でつみたて分を売却すると、翌年�
 test("本文：年間投資枠は受渡日の年で数える（約定した分、と書かない）", () => {
   const html = readFileSync(new URL("../src/tools/nisa-waku/body.html", import.meta.url), "utf8");
   assert.ok(!html.includes("約定した分"));
-  assert.ok(html.includes("受渡日が2026年12月31日までの買付"));
-  // 締切の曜日が正しいこと
+  assert.ok(html.includes("受渡日が2027年1月1日から12月31日までの買付"));
+  // 締切の曜日（表は2026年の例）が正しいこと
   for (const m of html.matchAll(/12月(\d+)日（(.)）/g)) {
     assert.equal("日月火水木金土"[new Date(Date.UTC(2026, 11, Number(m[1]))).getUTCDay()], m[2], m[0]);
   }

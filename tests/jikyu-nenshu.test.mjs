@@ -68,13 +68,10 @@ test("働き方の境界：時間0・24超、日数0・32、週0・54、賞与25
   assert.equal(m.annual, 1000 * 24 * 31 * 36);
 });
 
-test("年収の壁の金額と判定の境界（160万/178万は超えたら、130万/150万/180万は到達で）", () => {
-  assert.deepEqual([WALLS.tax2025, WALLS.tax2026, WALLS.dependent, WALLS.dependent1923, WALLS.dependent60], [1600000, 1780000, 1300000, 1500000, 1800000]);
-  assert.equal(WALLS.tax2025, 650000 + 950000); // 給与所得控除の最低保障65万＋基礎控除95万
+test("年収の壁の金額と判定の境界（178万は超えたら、130万/150万/180万は到達で）", () => {
+  assert.deepEqual([WALLS.tax2026, WALLS.dependent, WALLS.dependent1923, WALLS.dependent60], [1780000, 1300000, 1500000, 1800000]);
   assert.equal(WALLS.tax2026, 740000 + 1040000); // 74万＋104万
   const s = (a) => wallStatus(a);
-  assert.equal(s(1600000).tax2025, false);
-  assert.equal(s(1600001).tax2025, true);
   assert.equal(s(1780000).tax2026, false);
   assert.equal(s(1780001).tax2026, true);
   assert.equal(s(1299999).dependent, false);

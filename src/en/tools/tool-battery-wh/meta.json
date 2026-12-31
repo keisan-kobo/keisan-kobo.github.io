@@ -8,7 +8,7 @@
   "lead": "Enter volts and amp-hours to get watt-hours, and line up several batteries to compare them on the same scale. Use the nominal voltage, not the bigger number on the box. These are estimates; the battery label has the final say.",
   "category": "power",
   "order": 6,
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "checked": "2026-12-02",
   "amazon": [
     {
@@ -67,7 +67,7 @@
     {
       "name": "Japan MLIT: Items restricted in cabin and checked baggage (in Japanese)",
       "url": "https://www.mlit.go.jp/koku/koku_fr2_000007.html",
-      "note": "some airlines will limit power banks to 100 Wh or less from January 1, 2027; ask your airline. Checked December 21, 2026"
+      "note": "some airlines limit power banks to 100 Wh or less from January 1, 2027; ask your airline. Checked December 21, 2026"
     },
     {
       "name": "Travel Watch: ANA lowers its power bank limit (in Japanese)",

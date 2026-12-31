@@ -1,14 +1,14 @@
 {
-  "title": "Self-Employment Tax Calculator 2026: Social Security, Medicare and Quarterly Estimate",
-  "h1": "Self-Employment Tax Calculator (2026)",
+  "title": "Self-Employment Tax Calculator 2026 and 2027: Social Security, Medicare and Quarterly Estimate",
+  "h1": "Self-Employment Tax Calculator (2026 and 2027)",
   "short": "Self-employment tax",
-  "cardText": "2026 SE tax from net profit: Social Security, Medicare, Additional Medicare and a quarterly estimate",
-  "description": "Estimate 2026 U.S. self-employment tax: 92.35% of net profit, 12.4% Social Security up to the wage base, 2.9% Medicare, Additional Medicare Tax and half-of-SE deduction. Free, runs in your browser. Not tax advice.",
-  "lead": "Enter your net profit for 2026, and your W-2 wages if you also have a job. You get an estimate of self-employment tax, the deduction for half of it, and a quarterly figure. Income tax is not included. Not tax advice.",
+  "cardText": "2026 and 2027 SE tax from net profit: Social Security, Medicare, Additional Medicare and a quarterly estimate",
+  "description": "Estimate 2026 or 2027 U.S. self-employment tax: 92.35% of net profit, 12.4% Social Security up to the wage base, 2.9% Medicare, Additional Medicare Tax and half-of-SE deduction. Free, runs in your browser. Not tax advice.",
+  "lead": "Enter your net profit for the year you pick, and your W-2 wages if you also have a job. You get an estimate of self-employment tax, the deduction for half of it, and a quarterly figure. Income tax is not included. Not tax advice.",
   "category": "money",
   "order": 23,
-  "updated": "2026-12-25",
-  "checked": "2026-12-06",
+  "updated": "2027-01-01",
+  "checked": "2026-12-25",
   "amazon": [
     { "label": "Tax organizers and receipt scanners for small business", "q": "receipt scanner small business tax" },
     { "label": "Business expense and mileage log books", "q": "business expense mileage log book" },
@@ -23,6 +23,10 @@
     {
       "q": "What is the Social Security wage base for 2026?",
       "a": "$184,500. Net earnings above that are not subject to the 12.4 percent Social Security part, but the 2.9 percent Medicare part still applies. If you also have W-2 wages, those use up the base first."
+    },
+    {
+      "q": "What is the Social Security wage base for 2027?",
+      "a": "$192,300 for self-employment income earned in tax years beginning in 2027. The Social Security Administration published it in the Federal Register in October 2026."
     },
     {
       "q": "Do I owe SE tax if I made only a little?",
@@ -50,6 +54,11 @@
       "note": "checked 2026-12-06: 92.35% of net earnings, and the deduction for half of SE tax"
     },
     {
+      "name": "Federal Register 2026-21796: Social Security contribution and benefit base for 2027",
+      "url": "https://public-inspection.federalregister.gov/2026-21796.pdf",
+      "note": "checked 2026-12-25: $192,300 for self-employment income earned in tax years beginning in 2027"
+    },
+    {
       "name": "SSA: Contribution and Benefit Base",
       "url": "https://www.ssa.gov/oact/cola/cbb.html",
       "note": "2026 base of $184,500 (page could not be opened by our checker; the figure matches the IRS pages above)"
@@ -62,5 +71,5 @@
   ],
   "gumroad": "seTax",
   "gumroadNear": {"product": "seTax", "text": "Track your 2026 income and expenses:", "label": "Free tracker (50 rows each, no tax math)"},
-  "gumroadText": "The free version logs income and Schedule C expenses and shows quarterly profit. The full version also tracks estimated tax payments for 2026. It does not calculate tax; use this calculator for the estimate."
+  "gumroadText": "The free version logs income and Schedule C expenses and shows quarterly profit. The full version also tracks estimated tax payments for 2026. It does not calculate tax; use this calculator for the estimate. For 2027, change the tax year in the settings. Category names follow the 2026 Schedule C."
 }

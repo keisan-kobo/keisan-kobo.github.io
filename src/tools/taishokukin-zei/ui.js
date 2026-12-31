@@ -34,7 +34,7 @@ function update() {
     `<dl><dt>退職所得控除額</dt><dd>${yen(r.deduction)}（勤続 ${r.years} 年として計算）</dd>` +
       `<dt>退職金 − 控除額</dt><dd>${yen(r.diff)}</dd>` +
       `<dt>課税退職所得金額</dt><dd>${yen(r.taxable)}（${kindTxt}）</dd>` +
-      `<dt>所得税（復興特別所得税込み）</dt><dd>${yen(r.incomeTax)}</dd>` +
+      `<dt>所得税（復興特別所得税などを含む）</dt><dd>${yen(r.incomeTax)}</dd>` +
       `<dt>住民税</dt><dd>${yen(r.resident)}（市町村民税 ${fmt(r.city)} ＋ 道府県民税 ${fmt(r.pref)}）</dd>` +
       `<dt>手取りの目安</dt><dd>${yen(r.net)}</dd></dl>` +
       (r.zeroTax ? `<p class="note">退職金が控除の範囲内のため、税金はかかりません（目安）。</p>` : "") +

@@ -9,7 +9,10 @@ const usd = (n) => "$" + fmt(n, 0);
 const form = document.getElementById("calc-form");
 
 function update() {
+  const year = Number(document.getElementById("year").value);
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = year));
   const r = hsa({
+    year,
     coverage: document.getElementById("coverage").value,
     age55: document.getElementById("age55").checked,
     months: v("months"),
@@ -26,7 +29,7 @@ function update() {
   }
   setText("r-main", fmt(r.limit, 0));
   const rows = [
-    ["2026 limit for you" + (r.usedMonths < 12 ? " (" + r.usedMonths + "/12 months)" : ""), usd(r.limit)],
+    [r.year + " limit for you" + (r.usedMonths < 12 ? " (" + r.usedMonths + "/12 months)" : ""), usd(r.limit)],
     ["Employer contributions (counted against the limit)", usd(r.employer)],
     ["Room left for your own contributions", usd(r.room)],
     ["Your contributions so far", usd(r.own)],

@@ -62,3 +62,13 @@ test("無効入力：人数超過・小数・負の稼得・非数のMAGI", () =
   assert.equal(sd({ status: "single", magi: "abc" }).valid, false);
   assert.equal(sd({ status: "bogus" }).status, "single");
 });
+
+test("2027：Rev. Proc. 2026-35 sec 3.15（16,600／33,200／24,925、1,400・500、1,700・2,100）。年なしは2026", () => {
+  const y = 2027;
+  assert.deepEqual(["single", "mfs", "mfj", "qss", "hoh"].map((status) => sd({ year: y, status }).standard), [16600, 16600, 33200, 33200, 24925]);
+  assert.equal(sd({ year: y, status: "single", seniors: 1, blind: 1 }).standard, 16600 + 4200);
+  assert.equal(sd({ year: y, status: "mfj", seniors: 2 }).standard, 33200 + 3400);
+  assert.equal(sd({ year: y, status: "single", dependent: true }).standard, 1400);
+  assert.equal(sd({ year: y, status: "single", dependent: true, earned: 5000 }).standard, 5500);
+  assert.equal(sd({ status: "single" }).year, 2026);
+});

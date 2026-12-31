@@ -1,14 +1,14 @@
 {
-  "title": "HSA Contribution Limit 2026 Calculator: Remaining Room and Tax Savings",
-  "h1": "HSA Contribution Limit Calculator (2026)",
+  "title": "HSA Contribution Limit 2026 and 2027 Calculator: Remaining Room and Tax Savings",
+  "h1": "HSA Contribution Limit Calculator (2026 and 2027)",
   "short": "HSA contribution limit",
-  "cardText": "2026 HSA limit for self-only or family coverage, age 55 catch-up, months of eligibility, remaining room and an income tax saving estimate",
-  "description": "Estimate your 2026 HSA contribution limit ($4,400 self-only, $8,750 family, $1,000 catch-up at 55+), how much room is left after employer contributions, and the federal income tax you could save. Free, runs in your browser. Not tax advice.",
-  "lead": "Pick self-only or family coverage, add your age and what has gone into your HSA. You get the 2026 limit, the amount still allowed and a rough federal income tax saving. This is an estimate, not tax advice.",
+  "cardText": "2026 and 2027 HSA limit for self-only or family coverage, age 55 catch-up, months of eligibility, remaining room and an income tax saving estimate",
+  "description": "Estimate your HSA contribution limit for 2026 ($4,400 self-only, $8,750 family) or 2027 ($4,500 / $9,000), plus $1,000 at 55+, how much room is left after employer contributions, and the federal income tax you could save. Free, runs in your browser. Not tax advice.",
+  "lead": "Pick self-only or family coverage, add your age and what has gone into your HSA. You get the 2026 or 2027 limit, the amount still allowed and a rough federal income tax saving. This is an estimate, not tax advice.",
   "category": "money",
   "order": 30,
-  "updated": "2026-12-25",
-  "checked": "2026-12-06",
+  "updated": "2027-01-01",
+  "checked": "2026-12-24",
   "amazon": [
     { "label": "Tax organizers and document folders", "q": "tax document organizer folder" },
     { "label": "Receipt scanners for medical expenses", "q": "receipt scanner portable" },
@@ -16,6 +16,10 @@
   ],
   "related": ["self-employment-tax", "freelance-hourly-rate", "rental-cash-flow", "retirement-contribution"],
   "faq": [
+    {
+      "q": "What is the HSA limit for 2027?",
+      "a": "The IRS sets it at $4,500 for self-only high deductible health plan coverage and $9,000 for family coverage (Rev. Proc. 2026-24). The age 55 catch-up is still $1,000."
+    },
     {
       "q": "What is the HSA limit for 2026?",
       "a": "The IRS sets it at $4,400 for self-only high deductible health plan coverage and $8,750 for family coverage. People who are 55 or older at the end of the year can add $1,000."
@@ -34,6 +38,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "IRS Rev. Proc. 2026-24: 2027 HSA inflation adjusted amounts",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+      "note": "checked 2026-12-24: section 3.01 gives $4,500 self-only and $9,000 family for calendar year 2027"
+    },
     {
       "name": "IRS Rev. Proc. 2025-19 (Internal Revenue Bulletin 2025-21): 2026 HSA inflation adjusted amounts",
       "url": "https://www.irs.gov/irb/2025-21_IRB",

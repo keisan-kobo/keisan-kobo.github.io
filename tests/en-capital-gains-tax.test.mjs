@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { capitalGains, ordinaryTax, LTCG, BRACKETS, STANDARD_DEDUCTION, NIIT_THRESHOLD } from "../src/en/tools/capital-gains-tax/calc.js";
+import { capitalGains, ordinaryTax, marginalRate, LTCG, LTCG_2027, BRACKETS, BRACKETS_2027, STANDARD_DEDUCTION, STANDARD_DEDUCTION_2027, NIIT_THRESHOLD } from "../src/en/tools/capital-gains-tax/calc.js";
 
 const close = (a, b, eps = 0.005) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -88,4 +88,40 @@ test("MAGI 概算に otherNii を二重に足さない：163,900・長期20,000�
 });
 test("控除が余るとき：0 と 43,900（60,000-16,100）を入れると税0", () => {
   assert.equal(capitalGains({ status: "single", income: 0, ltGain: 43900 }).total, 0);
+});
+
+test("2027：Rev. Proc. 2026-35 の「$X plus」累計（3.01）・譲渡益の境界（3.03）・標準控除（3.15）", () => {
+  const plus = {
+    mfj: [2560, 11974, 37098, 84714, 120698, 213290.5],
+    hoh: [1825, 7993, 16672, 40480, 58480, 197360],
+    single: [1280, 5987, 18549, 42357, 60349, 199237.75],
+    mfs: [1280, 5987, 18549, 42357, 60349, 106645.25],
+  };
+  for (const [s, list] of Object.entries(plus)) list.forEach((t, i) => {
+    const edge = BRACKETS_2027[s][i][0];
+    close(ordinaryTax(s, edge, 2027), t);
+    assert.equal(marginalRate(s, edge, 2027), BRACKETS_2027[s][i + 1][1]);
+  });
+  assert.deepEqual(LTCG_2027, { mfj: { zero: 102100, fifteen: 633600 }, hoh: { zero: 68350, fifteen: 598400 }, single: { zero: 51050, fifteen: 563200 }, mfs: { zero: 51050, fifteen: 316800 } });
+  assert.deepEqual(STANDARD_DEDUCTION_2027, { mfj: 33200, hoh: 24925, single: 16600, mfs: 16600 });
+});
+
+test("同じ入力で 2026 と 2027 の答えが変わる", () => {
+  // 単身・所得40,000・長期20,000：2026 は 10,550x15%=1,582.50、2027 は 8,950x15%=1,342.50
+  const a = { status: "single", income: 40000, ltGain: 20000 };
+  close(capitalGains(a).total, 1582.5); close(capitalGains({ ...a, year: 2026 }).total, 1582.5);
+  const n = capitalGains({ ...a, year: "2027" });
+  assert.equal(n.year, 2027); assert.equal(n.at0, 11050); assert.equal(n.at15, 8950); close(n.total, 1342.5);
+  // 単身・所得50,000・短期10,000：2026 は 400x12%+9,600x22%=2,160、2027 は 2,025x12%+7,975x22%=1,997.50
+  const s = { status: "single", income: 50000, stGain: 10000 };
+  close(capitalGains(s).stTax, 2160); close(capitalGains({ ...s, year: 2027 }).stTax, 1997.5);
+  // 今の区分の表示も年で変わる：51,000 は 2026 が22%、2027 が12%
+  assert.equal(capitalGains({ income: 51000 }).ordinaryRate, 0.22); assert.equal(capitalGains({ year: 2027, income: 51000 }).ordinaryRate, 0.12);
+  // 世帯主・夫婦別（0%の上限 68,350・51,050、15%の上限 316,800）
+  assert.equal(capitalGains({ year: 2027, status: "hoh", income: 60000, ltGain: 10000 }).at0, 8350);
+  assert.equal(capitalGains({ year: 2027, status: "mfs", income: 300000, ltGain: 20000 }).at20, 3200);
+  // MAGI の概算は年ごとの標準控除（合算 200,000+100,000+33,200）
+  assert.equal(capitalGains({ year: 2027, status: "mfj", income: 200000, ltGain: 100000 }).magi, 333200);
+  // 控除が余る例：60,000-16,600=43,400 → 税0
+  assert.equal(capitalGains({ year: 2027, income: 0, ltGain: 43400 }).total, 0);
 });

@@ -150,3 +150,25 @@ export function ageTable(today, count = 100) {
   }
   return rows;
 }
+
+// 早見表の HTML。最初から body.html に書いてある 2027年の表と、画面で描き直す表の両方がこれを使う
+export function ageTableHTML(today) {
+  const rows = ageTable(today, 100)
+    .map(
+      (r) =>
+        `<tr><td class="num">${r.year}</td><td>${r.wareki}</td><td class="num">${r.manBefore === r.manAfter ? r.manAfter : r.manBefore + "→" + r.manAfter}</td><td class="num">${r.kazoe}</td><td>${r.eto}</td></tr>`
+    )
+    .join("\n");
+  return `<table><thead><tr><th class="num">生まれ年</th><th>和暦</th><th class="num">満年齢（誕生日前→後）</th><th class="num">数え年</th><th>干支</th></tr></thead><tbody>\n${rows}\n</tbody></table>`;
+}
+
+/** 年度の学年の表（小学1年〜大学4年）。学年の年齢は、その年度（4月2日〜翌年4月1日）に迎える年齢 */
+export function gradeRowsHTML(fy) {
+  const rows = [];
+  for (let n = 7; n <= 22; n++) {
+    const c = fy - n;
+    const name = gradeAt(c, { y: fy, m: 4, d: 1 }).replace("（4年制・現役の場合）", "");
+    rows.push(`<tr><td>${name}</td><td>${c}年4月2日〜${c + 1}年4月1日</td><td class="num">${n}歳</td></tr>`);
+  }
+  return rows.join("\n");
+}

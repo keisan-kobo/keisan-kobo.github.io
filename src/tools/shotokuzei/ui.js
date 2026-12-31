@@ -38,9 +38,9 @@ function update() {
     "r-detail",
     low +
     `<dl><dt>所得税（復興特別所得税込み）</dt><dd>約 ${yen(r.tax)}（税率${r.pct}%）</dd>` +
-      `<dt>住民税（令和9年度）</dt><dd>約 ${yen(r.residentTotal)}</dd>` +
+      `<dt>住民税（令和9年度。2026年の所得の分）</dt><dd>約 ${yen(r.residentTotal)}</dd>` +
       `<dt>手取りの目安</dt><dd>約 ${yen(r.takeHome)}（年収の ${rate}% が所得税・住民税）</dd></dl>` +
-      `<p class="note">令和8年分の目安です。${r.socialIsEstimate ? "社会保険料は年収×15%の目安で計算しています。" : ""}</p>` +
+      `<p class="note">令和8年分の目安です。所得税は令和9年分も同じ額です。${r.socialIsEstimate ? "社会保険料は年収×15%の目安で計算しています。" : ""}</p>` +
       family
   );
   const row = (a, b, strong) => `<tr><td>${strong ? "<strong>" + a + "</strong>" : a}</td><td class="num">${b}</td></tr>`;
@@ -55,7 +55,7 @@ function update() {
       row("その他の所得控除", "− " + fmt(r.otherTax)) +
       row("課税所得（所得税）", fmt(r.taxable), true) +
       row(`所得税（税率${r.pct}%の速算表）`, fmt(r.taxBase)) +
-      row("復興特別所得税（2.1%）", fmt(r.tax - r.taxBase)) +
+      row("復興特別所得税など（合計2.1%）", fmt(r.tax - r.taxBase)) +
       row("課税所得（住民税）", fmt(r.residentTaxable), true) +
       row("所得割（10%）", fmt(r.gross)) +
       row("調整控除（簡易）", "− " + fmt(r.adjust)) +

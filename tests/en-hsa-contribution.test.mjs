@@ -61,3 +61,9 @@ test("極端な値：employer 1億でも壊れない", () => {
   const r = hsa({ employer: 1e8, rate: 37 });
   assert.equal(r.room, 0); close(r.excess, 1e8 - 4400);
 });
+
+test("2027：Rev. Proc. 2026-24（4,500／9,000、catch-up 1,000）", () => {
+  assert.equal(hsa({ year: 2027 }).limit, 4500);
+  assert.equal(hsa({ year: 2027, coverage: "family", age55: true }).limit, 10000);
+  assert.equal(hsa({}).year, 2026);
+});

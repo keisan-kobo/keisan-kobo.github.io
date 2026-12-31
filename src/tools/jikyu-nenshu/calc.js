@@ -7,8 +7,7 @@ export const KEYS = ["hourly", "daily", "monthly", "annual"];
 
 // 年収の壁の金額（円）。出典は meta.json の sources を参照。
 export const WALLS = {
-  tax2025: 1600000, // 所得税がかかり始める給与収入の目安（令和7年分）= 給与所得控除の最低保障65万円 + 基礎控除95万円
-  tax2026: 1780000, // 同（令和8・9年分）= 最低保障74万円 + 基礎控除104万円
+  tax2026: 1780000, // 所得税がかかり始める給与収入の目安（令和8・9年分）= 給与所得控除の最低保障74万円 + 基礎控除104万円
   dependent: 1300000, // 健康保険の被扶養者認定の年間収入（130万円未満）
   dependent1923: 1500000, // 19歳以上23歳未満（配偶者を除く）
   dependent60: 1800000, // 60歳以上または一定の障害
@@ -66,7 +65,6 @@ export function threeQuarters(hoursPerWeek, daysPerMonth) {
 /** 年収（円）が各「壁」の金額を超えているか。 */
 export function wallStatus(annual) {
   return {
-    tax2025: annual > WALLS.tax2025,
     tax2026: annual > WALLS.tax2026,
     dependent: annual >= WALLS.dependent,
     dependent1923: annual >= WALLS.dependent1923,

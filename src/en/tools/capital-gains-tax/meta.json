@@ -1,14 +1,14 @@
 {
-  "title": "Capital Gains Tax Calculator 2026: Long-Term 0/15/20%, Short-Term and NIIT",
-  "h1": "Capital Gains Tax Calculator (2026)",
+  "title": "Capital Gains Tax Calculator 2026 and 2027: Long-Term 0/15/20%, Short-Term and NIIT",
+  "h1": "Capital Gains Tax Calculator (2026 and 2027)",
   "short": "Capital gains tax",
-  "cardText": "2026 federal tax on long-term gains (0, 15, 20%), short-term gains at ordinary rates and the 3.8% investment income tax",
-  "description": "Estimate 2026 U.S. federal capital gains tax: long-term gains stacked on your income at 0%, 15% and 20%, short-term gains at ordinary rates, plus the 3.8% Net Investment Income Tax. Free, runs in your browser. Not tax advice.",
-  "lead": "Enter your filing status, your taxable income before gains, and your net long-term and short-term gains. You get an estimate of the 2026 federal tax on the gains, including the 3.8% investment income tax. State tax is not included. Not tax or investment advice.",
+  "cardText": "2026 and 2027 federal tax on long-term gains (0, 15, 20%), short-term gains at ordinary rates and the 3.8% investment income tax",
+  "description": "Estimate 2026 or 2027 U.S. federal capital gains tax: long-term gains stacked on your income at 0%, 15% and 20%, short-term gains at ordinary rates, plus the 3.8% Net Investment Income Tax. Free, runs in your browser. Not tax advice.",
+  "lead": "Enter your filing status, your taxable income before gains, and your net long-term and short-term gains. You get an estimate of the 2026 or 2027 federal tax on the gains, including the 3.8% investment income tax. State tax is not included. Not tax or investment advice.",
   "category": "money",
   "order": 32,
-  "updated": "2026-12-25",
-  "checked": "2026-12-06",
+  "updated": "2027-01-01",
+  "checked": "2026-12-25",
   "amazon": [
     { "label": "Tax organizers and document folders", "q": "tax document organizer folder" },
     { "label": "Investment record and portfolio log books", "q": "investment log book record keeping" },
@@ -34,6 +34,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "note": "checked 2026-12-25: 2027 tax rate tables (section 3.01), maximum zero rate and 15 percent rate amounts for capital gains (3.03), standard deduction (3.15)"
+    },
     {
       "name": "IRS Rev. Proc. 2025-32 (Internal Revenue Bulletin 2025-45): 2026 inflation adjusted amounts",
       "url": "https://www.irs.gov/irb/2025-45_IRB",

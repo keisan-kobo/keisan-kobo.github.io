@@ -1,14 +1,14 @@
 {
-  "title": "Child Tax Credit Calculator 2026: $2,200 per Child, Phase-out and Refundable Amount",
-  "h1": "Child Tax Credit Calculator (Tax Year 2026)",
+  "title": "Child Tax Credit Calculator 2026 and 2027: $2,200 or $2,300 per Child, Phase-out and Refundable Amount",
+  "h1": "Child Tax Credit Calculator (Tax Years 2026 and 2027)",
   "short": "Child Tax Credit",
-  "cardText": "2026 Child Tax Credit and credit for other dependents with income phase-out and the refundable (ACTC) limit",
-  "description": "Estimate your 2026 Child Tax Credit: $2,200 per child under 17, $500 for other dependents, phase-out above $200,000 ($400,000 joint), and the refundable Additional Child Tax Credit. Runs in your browser. Not tax advice.",
-  "lead": "Enter your filing status, modified AGI and the number of children under 17 and other dependents. You get an estimate of the 2026 Child Tax Credit after the income phase-out, and how much of it can be refundable. Tax year 2026, returns filed in 2027. Not tax advice.",
+  "cardText": "2026 and 2027 Child Tax Credit and credit for other dependents with income phase-out and the refundable (ACTC) limit",
+  "description": "Child Tax Credit for 2026 ($2,200 per child under 17) or 2027 ($2,300), $500 for other dependents, phase-out above $200,000 ($400,000 joint), and the refundable Additional Child Tax Credit. Runs in your browser. Not tax advice.",
+  "lead": "Enter your filing status, modified AGI and the number of children under 17 and other dependents. You get an estimate of the 2026 Child Tax Credit after the income phase-out, and how much of it can be refundable. It starts on tax year 2026 (returns filed in 2027); switch the year for 2027. Not tax advice.",
   "category": "money",
   "order": 28,
-  "updated": "2026-12-25",
-  "checked": "2026-12-06",
+  "updated": "2027-01-01",
+  "checked": "2026-12-24",
   "amazon": [
     { "label": "Tax preparation guides and organizers", "q": "tax organizer folder personal" },
     { "label": "Family budget and expense planners", "q": "family budget planner notebook" },
@@ -16,6 +16,10 @@
   ],
   "related": ["standard-deduction", "tax-bracket-calculator", "self-employment-tax", "freelance-hourly-rate"],
   "faq": [
+    {
+      "q": "How much is the Child Tax Credit for 2027?",
+      "a": "For tax year 2027 (returns filed in 2028) it is up to $2,300 per qualifying child, with up to $1,800 of it refundable (IRS Rev. Proc. 2026-35). For tax year 2026 the amounts are $2,200 and $1,700."
+    },
     {
       "q": "How much is the Child Tax Credit for 2026?",
       "a": "Up to $2,200 per qualifying child under age 17, with up to $1,700 of it refundable (the Additional Child Tax Credit). The credit for other dependents is up to $500 each and is not refundable."
@@ -30,10 +34,15 @@
     },
     {
       "q": "What is the 15 percent rule?",
-      "a": "The refundable part is limited to 15 percent of earned income above $2,500, and to $1,700 per child. With low earnings you may get less than $1,700 per child. Filers with three or more children have an alternative calculation that this tool does not model."
+      "a": "The refundable part is limited to 15 percent of earned income above $2,500, and to $1,700 per child for 2026 ($1,800 for 2027). With low earnings you may get less than that. Filers with three or more children have an alternative calculation that this tool does not model."
     }
   ],
   "sources": [
+    {
+      "name": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "note": "checked 2026-12-24: section 3.05, maximum credit $2,300 and refundable amount $1,800 for 2027"
+    },
     {
       "name": "IRS Rev. Proc. 2025-32 (tax year 2026 inflation adjustments)",
       "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",

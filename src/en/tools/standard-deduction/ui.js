@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML } from "/assets/common.js";
-import { standardDeduction, YEAR } from "./calc.js";
+import { standardDeduction } from "./calc.js";
 
 const v = (id) => {
   const n = num(id);
@@ -10,7 +10,11 @@ const el = (id) => document.getElementById(id);
 const form = el("calc-form");
 
 function update() {
+  const year = Number(document.getElementById("year").value);
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = year));
+  setText("born", year - 64);
   const r = standardDeduction({
+    year,
     status: el("status").value,
     seniors: el("seniors").value,
     blind: el("blind").value,
@@ -41,7 +45,7 @@ function update() {
       html += `<dl><dt>Per person</dt><dd>${usd(r.seniorPerPerson)}</dd><dt>${r.seniors} eligible ${r.seniors === 1 ? "person" : "people"}</dt><dd>${usd(r.senior)}</dd></dl><p class="hint">${note}. Needs a valid SSN. Not part of the standard deduction above.</p>`;
     }
   } else {
-    html += `<p class="hint">Tax year ${YEAR}. The senior deduction (up to $6,000 per person age 65+, 2025 to 2028) appears here when you choose 65 or older.</p>`;
+    html += `<p class="hint">Tax year ${r.year}. The senior deduction (up to $6,000 per person age 65+, 2025 to 2028) appears here when you choose 65 or older.</p>`;
   }
   setHTML("r-detail", html);
 }

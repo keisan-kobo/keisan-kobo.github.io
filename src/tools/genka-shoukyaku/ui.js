@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { depreciate, under10In, TARGET_YEAR } from "./calc.js";
+import { depreciate, under10In } from "./calc.js";
 
 const form = $("#calc-form");
 const v = (id) => {
@@ -7,6 +7,7 @@ const v = (id) => {
   return Number.isNaN(n) ? "" : n;
 };
 const yen = (n) => fmt(n) + " 円";
+const bun = (y) => `令和${y - 2018}年分（${y}年）`;
 
 // 10万円未満：分けて償却しない。使い始めた年に全額
 function underTenDetail(r, showYear) {
@@ -39,12 +40,16 @@ function update() {
   }
   const n = r.normal;
   const t = n.forTarget;
-  setText("r-main", r.underTen ? fmt(under10In(r, TARGET_YEAR)) : t ? fmt(t.expense) : "0");
+  const t2 = n.forNext;
+  const line = (x) => (x ? `${yen(x.expense)}（${x.months}か月分${r.ratio < 100 ? `、事業割合をかける前は ${yen(x.dep)}` : ""}）` : "なし（その年に償却はありません）");
+  setText("r-year", bun(r.showYear));
+  setText("r-main", r.underTen ? fmt(under10In(r, r.showYear)) : t ? fmt(t.expense) : "0");
   setHTML(
     "r-detail",
-    r.underTen ? underTenDetail(r, TARGET_YEAR) : `<dl><dt>償却率（定額法）</dt><dd>${n.rate.toFixed(3)}（耐用年数 ${r.life} 年）</dd>` +
+    r.underTen ? underTenDetail(r, r.showYear) : `<dl><dt>償却率（定額法）</dt><dd>${n.rate.toFixed(3)}（耐用年数 ${r.life} 年）</dd>` +
       `<dt>年間の償却費（満年分）</dt><dd>${yen(n.annual)}</dd>` +
-      `<dt>${TARGET_YEAR}年分の償却費</dt><dd>${t ? yen(t.dep) + `（${t.months}か月分）` : "対象外（その年に償却はありません）"}</dd>` +
+      `<dt>${bun(r.showYear)}に経費にできる額</dt><dd>${line(t)}</dd>` +
+      `<dt>${bun(r.showYear + 1)}に経費にできる額</dt><dd>${line(t2)}</dd>` +
       `<dt>事業で使う割合</dt><dd>${fmt(r.ratio, 1)}%</dd></dl>` +
       `<p class="note">この金額は通常の定額法の場合です。下の区分で、全額を一度に経費にできる場合もあります。目安です。</p>`
   );
@@ -71,7 +76,7 @@ function update() {
       );
     }
     L.push(
-      `<li><strong>通常の定額法：</strong>上の償却表のとおり、${n.rows.length} 年にわたって経費にします。${TARGET_YEAR}年分は ${t ? yen(t.expense) : "なし"} です。</li>`
+      `<li><strong>通常の定額法：</strong>上の償却表のとおり、${n.rows.length} 年にわたって経費にします。${r.showYear}年分は ${t ? yen(t.expense) : "なし"}、${r.showYear + 1}年分は ${t2 ? yen(t2.expense) : "なし"} です。</li>`
     );
   }
   setHTML("r-options", `<ul>${L.join("")}</ul><p class="small">取得価額 ${yen(r.price)}。どの方法を選べるかは要件しだいです。迷ったら税務署や税理士に確認してください。</p>`);
@@ -83,7 +88,7 @@ function update() {
   const rows = n.rows
     .map(
       (x) =>
-        `<tr${x.year === TARGET_YEAR ? ' style="font-weight:bold"' : ""}><td>${x.year}年</td><td class="num">${x.months}</td><td class="num">${fmt(x.dep)}</td><td class="num">${fmt(x.expense)}</td><td class="num">${fmt(x.end)}</td></tr>`
+        `<tr${x.year === r.showYear || x.year === r.showYear + 1 ? ' style="font-weight:bold"' : ""}><td>${x.year}年</td><td class="num">${x.months}</td><td class="num">${fmt(x.dep)}</td><td class="num">${fmt(x.expense)}</td><td class="num">${fmt(x.end)}</td></tr>`
     )
     .join("");
   setHTML("tbl", rows);

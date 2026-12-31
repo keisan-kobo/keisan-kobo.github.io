@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML } from "/assets/common.js";
-import { capitalGains } from "./calc.js";
+import { capitalGains, STANDARD_DEDUCTION, STANDARD_DEDUCTION_2027 } from "./calc.js";
 
 const v = (id) => {
   const n = num(id);
@@ -9,7 +9,12 @@ const usd = (n) => "$" + fmt(n, 0);
 const form = document.getElementById("calc-form");
 
 function update() {
+  const year = Number(document.getElementById("year").value);
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = year));
+  // the hint's example: a $60,000 gain minus the single standard deduction of that year
+  setText("hint-gain", fmt(60000 - (year === 2027 ? STANDARD_DEDUCTION_2027 : STANDARD_DEDUCTION).single));
   const r = capitalGains({
+    year,
     status: document.getElementById("status").value,
     income: v("income"),
     ltGain: v("lt"),

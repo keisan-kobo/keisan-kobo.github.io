@@ -7,7 +7,7 @@ export const MIN_LIFE = 2;
 export const MAX_LIFE = 50;
 export const MIN_YEAR = 2007;
 export const MAX_YEAR = 2030;
-export const TARGET_YEAR = 2026; // 令和8年分
+export const TARGET_YEAR = 2026; // 令和8年分（2027年3月15日までの申告）。使い始めが後の年なら、その年を主に見せる
 
 const empty = (v) => v === undefined || v === null || v === "";
 const NG = (reason) => ({ valid: false, reason });
@@ -71,12 +71,15 @@ export function depreciate(p = {}) {
     remain -= dep;
     rows.push({ year: y, months: i === 0 ? first : 12, dep, expense: share(dep), end: remain });
   }
+  const showYear = Math.max(TARGET_YEAR, year);
+  const of = (list, y) => list.find((r) => r.year === y) || null;
   const normal = {
     rate,
     annual,
     rows,
     total: price - remain,
-    forTarget: rows.find((r) => r.year === TARGET_YEAR) || null,
+    forTarget: of(rows, showYear),
+    forNext: of(rows, showYear + 1),
   };
 
   // --- 区分と選べる方法 ---
@@ -101,13 +104,14 @@ export function depreciate(p = {}) {
     month,
     life,
     ratio,
+    showYear,
     normal,
     underTen,
     lumpOk,
     specialOk,
     specialLimit: sp,
     options,
-    lump: lumpOk ? { rows: lumpRows, forTarget: lumpRows.find((r) => r.year === TARGET_YEAR) || null } : null,
+    lump: lumpOk ? { rows: lumpRows } : null,
     special: specialOk ? { year, dep: price, expense: share(price) } : null,
     under10: underTen ? { year, dep: price, expense: share(price) } : null,
   };

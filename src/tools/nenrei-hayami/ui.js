@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML, $ } from "/assets/common.js";
-import { calcNenrei, fromWareki, ageTable, isValidDate } from "./calc.js";
+import { calcNenrei, fromWareki, ageTableHTML, isValidDate } from "./calc.js";
 
 const form = $("#calc-form");
 const radio = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
@@ -39,7 +39,7 @@ function update() {
   };
   if (birth.error) return bad(birth.error);
   const r = calcNenrei({ birth, today });
-  if (isValidDate(today.y, today.m, today.d)) setHTML("r-table", tableHTML(today));
+  if (isValidDate(today.y, today.m, today.d)) setHTML("r-table", ageTableHTML(today));
   if (!r.valid) return bad(r.reason);
   setText("r-main", String(r.manAge));
   const nb = r.nextBirthday;
@@ -60,16 +60,6 @@ function update() {
     "r-school",
     `<h2>入学・卒業の年（目安）</h2><div class="table-wrap"><table><thead><tr><th>区切り</th><th class="num">西暦</th><th>和暦</th></tr></thead><tbody>${rows}</tbody></table></div><p class="small">現役で進学した場合。浪人・留年は含みません。</p>`
   );
-}
-
-function tableHTML(today) {
-  const rows = ageTable(today, 100)
-    .map(
-      (r) =>
-        `<tr><td class="num">${r.year}</td><td>${r.wareki}</td><td class="num">${r.manBefore === r.manAfter ? r.manAfter : r.manBefore + "→" + r.manAfter}</td><td class="num">${r.kazoe}</td><td>${r.eto}</td></tr>`
-    )
-    .join("");
-  return `<table><thead><tr><th class="num">生まれ年</th><th>和暦</th><th class="num">満年齢（誕生日前→後）</th><th class="num">数え年</th><th>干支</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 live(form, update);

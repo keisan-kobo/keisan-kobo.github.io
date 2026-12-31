@@ -10,7 +10,9 @@ const pct = (x) => fmt(x * 100, x * 100 === Math.round(x * 100) ? 0 : 1) + "%";
 const form = document.getElementById("calc-form");
 
 function update() {
-  const r = taxBrackets({ income: v("income"), status: document.getElementById("status").value });
+  const year = Number(document.getElementById("year").value);
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = year));
+  const r = taxBrackets({ year, income: v("income"), status: document.getElementById("status").value });
   if (!r.valid) {
     setText("r-main", "—");
     setHTML("r-detail", escapeHTML(r.reason));

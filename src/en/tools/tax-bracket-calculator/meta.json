@@ -1,14 +1,14 @@
 {
-  "title": "2026 Tax Bracket Calculator: Federal Income Tax, Marginal vs Effective Rate",
-  "h1": "2026 Federal Tax Bracket Calculator",
+  "title": "2026 and 2027 Tax Bracket Calculator: Federal Income Tax, Marginal vs Effective Rate",
+  "h1": "2026 and 2027 Federal Tax Bracket Calculator",
   "short": "Tax bracket calculator",
-  "cardText": "2026 federal income tax by bracket from taxable income, with marginal and effective rate",
-  "description": "Estimate 2026 U.S. federal income tax from taxable income with a bracket-by-bracket table. Shows marginal and effective tax rate for single, joint, separate and head of household. No state tax or FICA. Not tax advice.",
-  "lead": "Enter your taxable income (after deductions) and pick a filing status. You get an estimate of 2026 federal income tax, a table of how much falls in each bracket, and your marginal and effective rates. Tax year 2026, returns filed in 2027. Not tax advice.",
+  "cardText": "2026 and 2027 federal income tax by bracket from taxable income, with marginal and effective rate",
+  "description": "Estimate 2026 or 2027 U.S. federal income tax from taxable income with a bracket-by-bracket table. Shows marginal and effective tax rate for single, joint, separate and head of household. No state tax or FICA. Not tax advice.",
+  "lead": "Enter your taxable income (after deductions) and pick a filing status. You get an estimate of 2026 federal income tax, a table of how much falls in each bracket, and your marginal and effective rates. It starts on tax year 2026 (returns filed in 2027); switch the year for 2027. Not tax advice.",
   "category": "money",
   "order": 27,
-  "updated": "2026-12-25",
-  "checked": "2026-12-06",
+  "updated": "2027-01-01",
+  "checked": "2026-12-24",
   "amazon": [
     { "label": "Tax preparation guides and organizers", "q": "tax organizer folder personal" },
     { "label": "Desk calculators with large display", "q": "desktop calculator large display" },
@@ -34,6 +34,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "note": "checked 2026-12-24: section 3.01 tax rate tables 1 to 4 for taxable years beginning in 2027"
+    },
     {
       "name": "IRS Rev. Proc. 2025-32 (tax year 2026 inflation adjustments)",
       "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",

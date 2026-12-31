@@ -35,7 +35,7 @@ function update() {
     .join("")}</tbody></table></div>`;
   const rows = [
     ["Business mileage deduction", usd(r.businessTotal) + ` on ${fmt(r.businessMiles, 1)} miles`],
-    ["Medical or military moving", usd(r.medicalTotal)],
+    ["Medical or eligible moving", usd(r.medicalTotal)],
     ["Charitable", usd(r.charityTotal)],
   ];
   html += `<dl>${rows.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join("")}</dl>`;

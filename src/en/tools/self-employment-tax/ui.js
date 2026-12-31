@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML } from "/assets/common.js";
-import { seTax, SS_WAGE_BASE, YEAR } from "./calc.js";
+import { seTax } from "./calc.js";
 
 const v = (id) => {
   const n = num(id);
@@ -9,7 +9,9 @@ const usd = (n) => "$" + fmt(n, 0);
 const form = document.getElementById("calc-form");
 
 function update() {
-  const r = seTax({ profit: v("profit"), w2Wages: v("w2"), status: document.getElementById("status").value });
+  const year = Number(document.getElementById("year").value);
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = year));
+  const r = seTax({ year, profit: v("profit"), w2Wages: v("w2"), status: document.getElementById("status").value });
   if (!r.valid) {
     setText("r-main", "—");
     setHTML("r-detail", escapeHTML(r.reason));
@@ -26,7 +28,7 @@ function update() {
   }
   const rows = [
     ["Net earnings (92.35% of profit)", usd(r.netEarnings)],
-    ["Social Security (12.4%)", `${usd(r.ss)} on ${usd(r.ssTaxable)}${r.atWageBase ? " (limited by the " + YEAR + " wage base of " + usd(SS_WAGE_BASE) + ")" : ""}`],
+    ["Social Security (12.4%)", `${usd(r.ss)} on ${usd(r.ssTaxable)}${r.atWageBase ? " (limited by the " + r.year + " wage base of " + usd(r.wageBase) + ")" : ""}`],
     ["Medicare (2.9%)", usd(r.medicare)],
     ["Self-employment tax", usd(r.seTax)],
     ["Additional Medicare Tax (0.9%)", usd(r.addlMedicare)],

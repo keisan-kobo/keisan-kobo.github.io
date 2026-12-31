@@ -45,7 +45,7 @@ function update() {
       row("厚生年金保険料（18.3%の半分）", "− " + fmt(r.pension)) +
       row("雇用保険料（0.5%）", "− " + fmt(r.employment)) +
       row("社会保険料の合計", "− " + fmt(r.social), true) +
-      row("所得税（復興特別所得税込み）", "− " + fmt(r.incomeTax)) +
+      row("所得税（復興特別所得税などを含む）", "− " + fmt(r.incomeTax)) +
       row("住民税", "− " + fmt(r.residentTax)) +
       row("手取り年収", fmt(r.takeHome), true)
   );

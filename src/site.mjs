@@ -100,7 +100,7 @@ export const gumroad = {
   printShop: { name: "3D Print Shop Profit Tracker", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/print-shop-profit-tracker", free: "https://cloudlabouchi.gumroad.com/l/print-shop-profit-tracker-free" },
   bowling: { name: "Bowling League Manager", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/bowling-league-manager", free: "https://cloudlabouchi.gumroad.com/l/bowling-league-manager-free" },
   seTax: { name: "Self-Employed Quarterly Tax & Expense Tracker 2026", price: "$9", url: "https://cloudlabouchi.gumroad.com/l/self-employed-quarterly-tax-tracker", free: "https://cloudlabouchi.gumroad.com/l/self-employed-quarterly-tax-tracker-free" },
-  mileage: { name: "Business Mileage Log 2026", price: "$5", url: "https://cloudlabouchi.gumroad.com/l/business-mileage-log-2026" },
+  mileage: { name: "Business Mileage Log 2026 & 2027", price: "$5", url: "https://cloudlabouchi.gumroad.com/l/business-mileage-log-2026" },
   hsaExpense: { name: "HSA & Medical Expense Receipt Tracker", price: "$7", url: "https://cloudlabouchi.gumroad.com/l/hsa-medical-expense-tracker", free: "https://cloudlabouchi.gumroad.com/l/hsa-medical-expense-tracker-free" },
   taxDocs: { name: "2026 Tax Document Organizer & Checklist", price: "$5", url: "https://cloudlabouchi.gumroad.com/l/tax-document-organizer-2026", free: "https://cloudlabouchi.gumroad.com/l/tax-document-organizer-2026-free" },
   netWorth: { name: "Net Worth Tracker", price: "$6", url: "https://cloudlabouchi.gumroad.com/l/net-worth-tracker", free: "https://cloudlabouchi.gumroad.com/l/net-worth-tracker-free" },

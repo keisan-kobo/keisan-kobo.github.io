@@ -65,6 +65,12 @@ test("無効入力・0", () => {
   assert.equal(c({ magi: 1000, children: 51 }).valid, false);
 });
 
+test("2027：Rev. Proc. 2026-35 sec 3.05（2,300・還付上限1,800）", () => {
+  const r = c({ year: 2027, status: "single", magi: 90000, children: 2, earned: 80000 });
+  close(r.credit, 4600); close(r.refundable, 3600); assert.equal(r.actcMax, 1800);
+  assert.equal(c({ status: "single", magi: 90000, children: 1 }).year, 2026);
+});
+
 test("使える額：税0・勤労0→0、勤労10,000→1,125、税が十分なら満額、税が空欄なら null", () => {
   const u = (o) => c({ status: "single", magi: 0, children: 2, others: 0, ...o }).usable;
   assert.equal(u({ earned: 0, tax: 0 }), 0);

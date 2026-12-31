@@ -9,7 +9,10 @@ const usd = (n) => "$" + fmt(n, 0);
 const form = document.getElementById("calc-form");
 
 function update() {
+  const year = Number(document.getElementById("year").value);
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = year));
   const r = childTaxCredit({
+    year,
     status: document.getElementById("status").value,
     magi: v("magi"),
     children: v("children"),
@@ -51,7 +54,7 @@ function update() {
     } else {
       rows.push(["Most that could be refundable (ACTC)", r.earnedBlank ? "enter earned income" : usd(r.refundable)]);
     }
-    rows.push(["Cap: $1,700 per child", usd(r.actcCap)]);
+    rows.push([`Cap: ${usd(r.actcMax)} per child`, usd(r.actcCap)]);
     rows.push(["Cap: 15% of earned income over $2,500", r.earnedBlank ? "enter earned income" : usd(r.earnedLimit)]);
   } else if (r.taxGiven) {
     rows.push(["Offsets your income tax (nonrefundable)", usd(r.nonrefundable)]);

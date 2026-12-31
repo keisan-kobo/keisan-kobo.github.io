@@ -1,5 +1,5 @@
 import { num, fmt, live, setText, setHTML, escapeHTML } from "/assets/common.js";
-import { retirement } from "./calc.js";
+import { retirement, BY_YEAR } from "./calc.js";
 
 const v = (id) => {
   const n = num(id);
@@ -10,7 +10,12 @@ const $ = (id) => document.getElementById(id);
 const form = $("calc-form");
 
 function update() {
+  const year = Number($("year").value);
+  document.querySelectorAll(".yr").forEach((e) => (e.textContent = year));
+  document.querySelectorAll(".py").forEach((e) => (e.textContent = year - 1));
+  $("wages").placeholder = "leave blank if under $" + fmt(BY_YEAR[year].rothWages);
   const r = retirement({
+    year,
     age: v("age"),
     c401: v("c401"),
     type401: $("type401").value,
@@ -43,8 +48,10 @@ function update() {
     ["Total income tax saved (estimate)", usd(r.saveTotal)]
   );
   const notes = [];
-  if (r.rothCatchRule && r.forcedRoth > 0) notes.push(`Your wages are above $150,000, so about ${usd(r.forcedRoth)} of catch-up may have to be Roth and has no tax saving now.`);
-  else if (r.rothCatchRule) notes.push("Your wages are above $150,000: catch-up contributions in a plan with a Roth option may have to be Roth.");
+  // The final Roth catch-up regulations generally apply from 2027; for 2026 plans may use a good faith reading
+  const must = r.year >= 2027 ? "generally has to be Roth" : "may have to be Roth";
+  if (r.rothCatchRule && r.forcedRoth > 0) notes.push(`Your ${r.year - 1} wages are above ${usd(r.rothWages)}, so about ${usd(r.forcedRoth)} of catch-up ${must} and has no tax saving now.`);
+  else if (r.rothCatchRule) notes.push(`Your ${r.year - 1} wages are above ${usd(r.rothWages)}: catch-up contributions in a plan with a Roth option ${r.year >= 2027 ? "generally have to be Roth" : must}.`);
   if (r.typeIra === "traditional" && r.cIra > 0) {
     const d = r.ded;
     if (d.known && d.zone === "partial") notes.push(`Your MAGI is inside the phase-out range, so the Traditional IRA deduction is reduced to about ${usd(r.iraDeductible)} (Publication 590-A, Worksheet 1-2).`);

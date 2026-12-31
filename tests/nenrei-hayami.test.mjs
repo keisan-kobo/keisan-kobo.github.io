@@ -135,3 +135,17 @@ test("手計算10：入力エラー（基準日より後、実在しない日付
   // 同日生まれ（基準日=誕生日、満年齢の年が変わる日）
   assert.equal(calc(T(1990, 12, 6), T(2026, 12, 6)).manAge, 36);
 });
+
+test("2027年の早見表（静的HTML）：計算で作るものと同じ。学年は4月2日〜翌4月1日生まれ", async () => {
+  const fs = await import("node:fs");
+  const m = await import("../src/tools/nenrei-hayami/calc.js");
+  const html = fs.readFileSync(new URL("../src/tools/nenrei-hayami/body.html", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+  assert.ok(html.includes(`id="r-table">${m.ageTableHTML({ y: 2027, m: 1, d: 1 })}</div>`));
+  assert.ok(html.includes(`<tbody>\n${m.gradeRowsHTML(2027)}\n</tbody>`));
+  // 手計算：2027年4月に小1になるのは、2020年4月2日〜2021年4月1日生まれ（この年度に7歳）。高3は2009年4月2日〜2010年4月1日
+  assert.ok(html.includes("<tr><td>小学1年生</td><td>2020年4月2日〜2021年4月1日</td><td class=\"num\">7歳</td></tr>"));
+  assert.ok(html.includes("<tr><td>高校3年生</td><td>2009年4月2日〜2010年4月1日</td><td class=\"num\">18歳</td></tr>"));
+  assert.ok(html.includes("<td class=\"num\">1990</td><td>平成2年</td><td class=\"num\">36→37</td><td class=\"num\">38</td>"));
+  const lead = JSON.parse(fs.readFileSync(new URL("../src/tools/nenrei-hayami/meta.json", import.meta.url), "utf8")).lead;
+  for (const [, y, a] of lead.matchAll(/(\d{4})年生まれ(?:の人)?は(\d+)歳/g)) assert.equal(2027 - y, Number(a));
+});

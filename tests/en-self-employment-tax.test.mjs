@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { seTax, SS_WAGE_BASE, ADDL_THRESHOLDS } from "../src/en/tools/self-employment-tax/calc.js";
+import { seTax, SS_WAGE_BASE, WAGE_BASE, ADDL_THRESHOLDS } from "../src/en/tools/self-employment-tax/calc.js";
 
 const close = (a, b, eps = 0.005) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -80,4 +80,17 @@ test("極端値：利益1億でも SS は上限 22,878 のまま", () => {
   const r = seTax({ profit: 1e8 });
   close(r.ss, 22878);
   close(r.medicare, 1e8 * 0.9235 * 0.029, 0.01);
+});
+
+test("2027：wage base 192,300（官報 2026-21796）。同じ入力で 2026 と 2027 の答えが変わる", () => {
+  assert.equal(WAGE_BASE[2027], 192300);
+  // 利益250,000・単身：SS 22,878 → 23,845.20、合計 29,851.25 → 30,818.45
+  const a = seTax({ profit: 250000 }), b = seTax({ year: "2027", profit: 250000 });
+  close(a.ss, 22878); close(a.total, 29851.25); close(b.ss, 23845.2); close(b.total, 30818.45);
+  assert.equal(b.year, 2027); assert.equal(b.wageBase, 192300); close(b.halfDeduction, (23845.2 + 6695.375) / 2);
+  // W-2 100,000＋利益100,000：残りの枠 84,500 → 92,300（純所得 92,350 より小さい）
+  close(seTax({ year: 2027, profit: 100000, w2Wages: 100000 }).ss, 92300 * 0.124);
+  // wage base に届かない利益 100,000 は両年とも同じ
+  close(seTax({ year: 2027, profit: 100000 }).total, seTax({ year: 2026, profit: 100000 }).total);
+  assert.equal(seTax({ year: 2030, profit: 100000 }).year, 2026);
 });
